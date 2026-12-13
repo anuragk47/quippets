@@ -1,0 +1,101 @@
+// Web performance benchmark for Quippets (run on CI with Playwright).
+// Phone-sized viewport, CPU slowed 4x, against a URL (default: the live site).
+// Measures start-up, frame times while idle / booping / scrolling / waking
+// everyone, and long main-thread tasks. Writes results/<label>.json + shots.
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const url = process.argv[2] || 'https://anuragk47.github.io/quippets/';
+const label = process.argv[3] || 'run';
+const runs = Number(process.argv[4] || 3);
+fs.mkdirSync('results', { recursive: true });
+
+const state = JSON.stringify(JSON.stringify({
+  adopted: ['cat', 'fish', 'snowman'], nicknames: {}, boops: {}, boopsToday: {}, boopsDay: '',
+  says: {}, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true,
+}));
+
+function stats(deltas) {
+  const d = deltas.filter((x) => x > 0).sort((a, b) => a - b);
+  if (!d.length) return null;
+  const q = (p) => d[Math.min(d.length - 1, Math.floor(p * d.length))];
+  const mean = d.reduce((a, b) => a + b, 0) / d.length;
+  const janky = d.filter((x) => x > 25).length; // missed at least one 60Hz frame
+  return { frames: d.length, fps: +(1000 / mean).toFixed(1), p50: +q(.5).toFixed(1), p95: +q(.95).toFixed(1), p99: +q(.99).toFixed(1), jankPct: +(100 * janky / d.length).toFixed(1) };
+}
+
+async function once(browser, i) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: false });
+  await ctx.addInitScript((s) => {
+    if (!sessionStorage.getItem('seeded')) { localStorage.setItem('flutter.quippets.v1', s); sessionStorage.setItem('seeded', '1'); }
+    window.__longTasks = [];
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__longTasks.push(e.duration); }).observe({ entryTypes: ['longtask'] }); } catch (_) {}
+    window.__frames = null;
+    window.__startFrames = () => { window.__frames = []; let last = performance.now(); const f = (t) => { if (!window.__frames) return; window.__frames.push(t - last); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    window.__stopFrames = () => { const f = window.__frames; window.__frames = null; return f; };
+    // When the pixel loader goes away, the first real screen has drawn.
+    const t0 = performance.now();
+    new MutationObserver(() => {
+      if (!window.__ready && !document.getElementById('loader')) window.__ready = performance.now() - t0;
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }, state);
+  const page = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+
+  const nav0 = Date.now();
+  await page.goto(url + (url.includes('?') ? '&' : '?') + 'time=day', { waitUntil: 'load' });
+  await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
+  const ready = await page.evaluate(() => window.__ready);
+  const loadMs = Date.now() - nav0;
+  await page.waitForTimeout(2500);
+  if (i === 0) await page.screenshot({ path: `results/${label}-pet.png` });
+
+  const W = 390, H = 844;
+  async function measure(name, action, ms = 5000) {
+    await page.evaluate(() => { window.__longTasks = []; window.__startFrames(); });
+    await action(ms);
+    const deltas = await page.evaluate(() => window.__stopFrames());
+    const lt = await page.evaluate(() => window.__longTasks);
+    return [name, { ...stats(deltas.slice(2)), longTasks: lt.length, longTaskMs: Math.round(lt.reduce((a, b) => a + b, 0)) }];
+  }
+  const out = {};
+  let r;
+  r = await measure('idle', async (ms) => page.waitForTimeout(ms)); out[r[0]] = r[1];
+  r = await measure('booping', async (ms) => {
+    const end = Date.now() + ms;
+    while (Date.now() < end) { await page.mouse.click(W / 2, H * .45); await page.waitForTimeout(220); }
+  }); out[r[0]] = r[1];
+  // All pets (4th of 5 nav slots).
+  await page.mouse.click(W * .7, H - 40);
+  await page.waitForTimeout(2000);
+  if (i === 0) await page.screenshot({ path: `results/${label}-all.png` });
+  r = await measure('scrollAll', async (ms) => {
+    const end = Date.now() + ms; let dir = 1;
+    await page.mouse.move(W / 2, H * .6);
+    while (Date.now() < end) { await page.mouse.wheel(0, 120 * dir); await page.waitForTimeout(60); if (Math.random() < .08) dir = -dir; }
+  }); out[r[0]] = r[1];
+  await page.mouse.wheel(0, -5000); await page.waitForTimeout(800);
+  r = await measure('wakeEveryone', async (ms) => {
+    await page.mouse.click(W - 75, 128);
+    await page.waitForTimeout(ms);
+  }); out[r[0]] = r[1];
+  if (i === 0) await page.screenshot({ path: `results/${label}-wake.png` });
+  await ctx.close();
+  return { readyMs: Math.round(ready), loadMs, ...out };
+}
+
+const browser = await chromium.launch({ args: ['--enable-gpu-rasterization', '--ignore-gpu-blocklist'] });
+const all = [];
+for (let i = 0; i < runs; i++) all.push(await once(browser, i));
+await browser.close();
+
+// Median of each number across runs.
+const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const summary = {};
+for (const k of Object.keys(all[0])) {
+  if (typeof all[0][k] === 'number') summary[k] = med(all.map((r) => r[k]));
+  else { summary[k] = {}; for (const m of Object.keys(all[0][k])) summary[k][m] = med(all.map((r) => r[k][m])); }
+}
+fs.writeFileSync(`results/${label}.json`, JSON.stringify({ url, runs: all, median: summary }, null, 1));
+console.log(label, JSON.stringify(summary, null, 1));

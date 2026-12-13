@@ -1,0 +1,50 @@
+name: Web performance
+
+# Headless Chrome benchmark of the live site (phone size, CPU slowed 4x).
+# Results and screenshots go to the ci/perf branch: perf/<label>.json.
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: Name for this run (e.g. baseline, after)
+        required: true
+        default: run
+      url:
+        description: Site to test
+        required: false
+        default: https://anuragk47.github.io/quippets/
+
+permissions:
+  contents: write
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        working-directory: tools/bench
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Run benchmark
+        working-directory: tools/bench
+        run: node web_bench.mjs "${{ inputs.url }}" "${{ inputs.label }}" 3
+      - name: Push results to ci/perf
+        run: |
+          git fetch origin ci/perf:ci/perf 2>/dev/null || true
+          mkdir -p /tmp/perf && cd /tmp/perf
+          if git -C $GITHUB_WORKSPACE rev-parse --verify ci/perf >/dev/null 2>&1; then
+            git -C $GITHUB_WORKSPACE worktree add /tmp/perf/wt ci/perf
+          else
+            git -C $GITHUB_WORKSPACE worktree add --orphan -b ci/perf /tmp/perf/wt
+          fi
+          cd /tmp/perf/wt
+          mkdir -p perf && cp $GITHUB_WORKSPACE/tools/bench/results/* perf/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "perf: ${{ inputs.label }}" && git push -q origin ci/perf
