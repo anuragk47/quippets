@@ -1,5 +1,5 @@
-# On this day: MM-DD | year | event. Cheerful science, culture and discovery only.
-# Days with no entry fall back to the nearest entry and say 'This week in history'.
+# This week in history: MM-DD | year | event. Cheerful science, culture and discovery only.
+# A pet picks from every entry within 7 days of today (keep at least ~8 per window).
 # Check every entry against a reliable source before release.
 01-01 | 1801 | Astronomer Giuseppe Piazzi discovered Ceres, the first asteroid ever found.
 01-04 | 2004 | NASA's Spirit rover landed on Mars.
@@ -228,3 +228,133 @@
 12-25 | 2021 | The James Webb Space Telescope launched.
 12-27 | 1822 | Louis Pasteur, pioneer of vaccines and pasteurisation, was born.
 12-28 | 1895 | The Lumière brothers held the first public paid film screening, in Paris.
+01-13 | 1910 | The first public radio broadcast carried a live opera from New York's Metropolitan Opera.
+03-20 | 1800 | Alessandro Volta wrote the letter describing his battery, the first steady source of electricity.
+03-22 | 1895 | The Lumière brothers showed their first film to a small private audience in Paris.
+03-22 | 1997 | Comet Hale-Bopp made its closest approach to Earth, shining for months in the night sky.
+03-23 | 1857 | The first passenger lift with Elisha Otis's safety brake was installed in a New York shop.
+03-25 | 1655 | Christiaan Huygens discovered Titan, Saturn's largest moon.
+03-26 | 1953 | Jonas Salk announced on the radio that his polio vaccine worked.
+04-07 | 1948 | The World Health Organization was founded; the date is now World Health Day.
+05-16 | 1929 | The first Academy Awards were handed out, in a ceremony that lasted about 15 minutes.
+06-01 | 1869 | Thomas Edison received his very first patent, for an electric vote recorder.
+06-04 | 1896 | Henry Ford took his first car, the Quadricycle, for a test drive.
+06-06 | 1933 | The first drive-in cinema opened, in New Jersey.
+06-08 | 1867 | Architect Frank Lloyd Wright was born.
+06-08 | 1949 | George Orwell's novel Nineteen Eighty-Four was published.
+06-10 | 2003 | NASA's Spirit rover launched towards Mars.
+06-11 | 1776 | Landscape painter John Constable was born.
+06-13 | 1983 | Pioneer 10 crossed Neptune's orbit, the first spacecraft to pass all the planets.
+06-15 | 1844 | Charles Goodyear was granted a patent for vulcanised rubber.
+06-17 | 1885 | The Statue of Liberty arrived in New York Harbour, packed in more than 200 crates.
+06-19 | 1623 | Mathematician Blaise Pascal was born.
+06-20 | 1840 | Samuel Morse received his patent for the telegraph.
+06-21 | 1948 | The Manchester Baby ran the first program stored in a computer's memory.
+06-22 | 1978 | Astronomer James Christy discovered Charon, Pluto's largest moon.
+06-23 | 1868 | Christopher Sholes received a patent for an early typewriter.
+06-24 | 1880 | 'O Canada' was performed for the first time, in Quebec City.
+06-25 | 1678 | Elena Cornaro Piscopia became the first woman to earn a doctorate, in Padua.
+06-26 | 1997 | The first Harry Potter book was published in the UK.
+06-27 | 1880 | Helen Keller, author and campaigner, was born.
+06-29 | 1900 | Antoine de Saint-Exupéry, author of The Little Prince, was born.
+06-30 | 1905 | Albert Einstein's paper on special relativity reached the journal that published it.
+07-09 | 1877 | The first Wimbledon tennis championship began.
+07-12 | 1904 | Poet Pablo Neruda was born.
+07-13 | 1923 | The Hollywood sign was unveiled. It first read 'Hollywoodland'.
+07-14 | 1965 | Mariner 4 flew past Mars and sent back the first close-up photos of another planet.
+07-15 | 1606 | Painter Rembrandt van Rijn was born.
+07-19 | 1843 | Isambard Kingdom Brunel's SS Great Britain, a giant iron steamship, was launched.
+07-31 | 1964 | Ranger 7 sent back the first close-up images of the Moon taken by an American probe.
+08-03 | 1958 | The submarine Nautilus became the first vessel to travel under the North Pole.
+08-06 | 1926 | Gertrude Ederle became the first woman to swim the English Channel.
+08-09 | 1173 | Building work began on the bell tower in Pisa that would become the Leaning Tower.
+08-10 | 1846 | The Smithsonian Institution was founded in Washington.
+08-13 | 1899 | Film director Alfred Hitchcock was born.
+08-14 | 1959 | Explorer 6 sent back the first photo of Earth taken from orbit.
+08-15 | 1947 | India became independent.
+09-01 | 1985 | Explorers found the wreck of the Titanic on the floor of the Atlantic.
+09-04 | 1882 | Thomas Edison's Pearl Street power station lit up part of New York.
+09-06 | 1522 | The ship Victoria returned to Spain, completing the first voyage around the world.
+10-02 | 1869 | Mahatma Gandhi was born.
+10-06 | 1927 | The Jazz Singer opened, the first feature film with synchronised talking scenes.
+10-09 | 1940 | Musician John Lennon was born.
+10-10 | 1846 | William Lassell discovered Triton, Neptune's largest moon.
+10-13 | 1884 | Delegates at a conference in Washington chose Greenwich as the world's prime meridian.
+10-16 | 1846 | Ether was first shown working as an anaesthetic at a public surgery in Boston.
+10-20 | 1973 | The Sydney Opera House opened.
+10-25 | 1881 | Artist Pablo Picasso was born.
+01-01 | 1894 | Physicist Satyendra Nath Bose, after whom bosons are named, was born.
+01-01 | 1983 | The ARPANET switched to TCP/IP, often called the birthday of the internet.
+01-03 | 2019 | China's Chang'e 4 made the first soft landing on the far side of the Moon.
+01-09 | 1793 | Jean-Pierre Blanchard made the first balloon flight in America.
+01-09 | 1922 | Har Gobind Khorana, who helped crack the genetic code, was born.
+01-12 | 1628 | Charles Perrault, who wrote down Cinderella and Puss in Boots, was born.
+01-16 | 1909 | Explorers from Shackleton's expedition reached the South Magnetic Pole.
+01-19 | 2024 | Japan's SLIM lander touched down on the Moon, making Japan the fifth country to land there.
+01-23 | 1832 | Painter Édouard Manet was born.
+01-26 | 1950 | The Constitution of India came into effect; India celebrates Republic Day.
+01-31 | 1797 | Composer Franz Schubert was born.
+02-02 | 1882 | Novelist James Joyce was born.
+02-03 | 1809 | Composer Felix Mendelssohn was born.
+02-06 | 1971 | Astronaut Alan Shepard hit golf balls on the Moon.
+02-07 | 1984 | Bruce McCandless made the first untethered spacewalk, using a jetpack.
+02-15 | 2017 | India's PSLV launched 104 satellites on a single rocket, a record at the time.
+02-21 | 1878 | The first telephone directory was published, in New Haven. It had 50 names.
+02-24 | 1582 | Pope Gregory XIII introduced the Gregorian calendar, the one most of the world uses today.
+02-25 | 1841 | Painter Pierre-Auguste Renoir was born.
+03-01 | 1896 | Henri Becquerel found that uranium gives off invisible rays, the first sign of radioactivity.
+03-04 | 1678 | Composer Antonio Vivaldi, of The Four Seasons, was born.
+03-06 | 1869 | Dmitri Mendeleev presented his periodic table of the elements.
+03-08 | 1618 | Johannes Kepler hit on his third law of planetary motion.
+03-13 | 1610 | Galileo published The Starry Messenger, describing what he saw through his telescope.
+03-15 | 1985 | The first .com website address was registered.
+03-17 | 1962 | Astronaut Kalpana Chawla, the first woman of Indian origin in space, was born.
+03-31 | 1596 | Philosopher and mathematician René Descartes was born.
+03-31 | 1865 | Anandi Gopal Joshi, one of the first Indian women to qualify as a doctor, was born.
+04-03 | 1984 | Rakesh Sharma became the first Indian in space.
+04-09 | 1959 | NASA introduced its first seven astronauts, the 'Mercury Seven'.
+04-19 | 1971 | Salyut 1, the first space station, launched.
+04-22 | 1724 | Philosopher Immanuel Kant was born.
+04-29 | 1961 | The World Wildlife Fund was founded.
+05-02 | 1921 | Film-maker Satyajit Ray was born.
+05-07 | 1861 | Poet Rabindranath Tagore, the first non-European Nobel laureate in literature, was born.
+05-14 | 1973 | Skylab, America's first space station, launched.
+05-15 | 1859 | Physicist Pierre Curie was born.
+05-29 | 1919 | Eclipse photos taken by Arthur Eddington's teams later confirmed Einstein's prediction that gravity bends light.
+05-30 | 2020 | A spacecraft built by a private company carried astronauts to orbit for the first time.
+06-05 | 1972 | A UN conference on the environment opened in Stockholm; the date became World Environment Day.
+07-04 | 2012 | Scientists at CERN announced the discovery of the Higgs boson.
+07-05 | 1687 | Isaac Newton's Principia, setting out his laws of motion and gravity, was published.
+07-10 | 1962 | The Telstar satellite launched and soon carried the first live TV pictures across the Atlantic.
+07-14 | 2023 | India's Chandrayaan-3 launched towards the Moon.
+07-17 | 1975 | American and Soviet spacecraft docked in orbit, and their crews shook hands.
+07-20 | 1976 | Viking 1 became the first American spacecraft to land on Mars.
+07-25 | 1909 | Louis Blériot made the first flight across the English Channel in an aeroplane.
+08-16 | 1858 | The first message crossed the Atlantic by undersea telegraph cable.
+08-21 | 2017 | A total solar eclipse crossed the whole United States from coast to coast.
+08-25 | 1916 | The US National Park Service was created.
+08-28 | 1749 | Writer Johann Wolfgang von Goethe was born.
+09-02 | 2023 | India's first solar mission, Aditya-L1, launched.
+09-08 | 1841 | Composer Antonín Dvořák was born.
+09-14 | 1752 | Britain switched calendars, so the day after 2 September was 14 September.
+09-14 | 1769 | Naturalist and explorer Alexander von Humboldt was born.
+09-26 | 2022 | NASA's DART spacecraft crashed into an asteroid on purpose and nudged its orbit.
+09-28 | 1929 | Singer Lata Mangeshkar was born.
+10-06 | 1995 | Astronomers announced the first planet found orbiting a Sun-like star.
+10-10 | 1906 | Novelist R. K. Narayan, creator of Malgudi, was born.
+10-18 | 1958 | Physicist William Higinbotham showed 'Tennis for Two', one of the first video games.
+10-19 | 1910 | Astrophysicist Subrahmanyan Chandrasekhar was born.
+10-22 | 1811 | Composer Franz Liszt was born.
+10-30 | 1909 | Physicist Homi J. Bhabha, father of India's nuclear research programme, was born.
+11-02 | 1936 | The BBC began the world's first regular high-definition TV service.
+11-08 | 1656 | Astronomer Edmond Halley, who predicted the return of his comet, was born.
+11-12 | 1896 | Ornithologist Salim Ali, the 'Birdman of India', was born.
+11-14 | 1840 | Painter Claude Monet was born.
+11-15 | 1738 | Astronomer William Herschel, who discovered Uranus, was born.
+11-21 | 1963 | India launched its first rocket, from Thumba near Thiruvananthapuram.
+11-26 | 2018 | NASA's InSight lander touched down on Mars.
+11-27 | 1701 | Astronomer Anders Celsius, of the temperature scale, was born.
+11-30 | 1858 | Scientist Jagadish Chandra Bose, a pioneer of radio and plant science, was born.
+12-02 | 1971 | The Soviet Mars 3 made the first soft landing on Mars.
+12-20 | 1990 | The first web page went live at CERN.
+12-30 | 1865 | Rudyard Kipling, author of The Jungle Book, was born.

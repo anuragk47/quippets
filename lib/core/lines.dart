@@ -29,7 +29,7 @@ const catMeta = <Cat, CatMeta>{
   Cat.cheesy: CatMeta('Cheesy lines', 'Sweet things about you', 'cheesy line', Color(0xFFFFB3D1)),
   Cat.fact: CatMeta('Fun facts', 'Real, checked facts', 'fun fact', Color(0xFF7CD4FF)),
   Cat.word: CatMeta('Word of the day', 'One new word a day', 'word of the day', Color(0xFF6EE7B7)),
-  Cat.day: CatMeta('On this day', 'A bit of history', 'on this day', Color(0xFFD6B98C)),
+  Cat.day: CatMeta('This week in history', 'History from around today', 'this week in history', Color(0xFFD6B98C)),
   Cat.riddle: CatMeta('Riddles', 'Tap again for the answer', 'riddle', Color(0xFFC9A9FF)),
 };
 
@@ -228,28 +228,33 @@ class LinePicker {
     return _line(c, text);
   }
 
+  /// History from within a week either side of today. Shuffle bag per day,
+  /// so a pet goes through every entry in the window before repeating.
   Line _onThisDay(Pet pet) {
     if (lib.days.isEmpty) return _line(Cat.sound, pet.soundLine);
     final now = DateTime.now();
-    final exact = lib.days.where((d) => d.month == now.month && d.day == now.day).toList();
-    String fmt(_DayEntry e) => '${e.day} ${_months[e.month - 1]} ${e.year}: ${e.text}';
-    if (exact.isNotEmpty) {
-      final e = exact[_draw('day:${now.month}-${now.day}', exact.length)];
-      return _line(Cat.day, fmt(e));
-    }
     final doy = DateTime(2001, now.month, now.day).difference(DateTime(2001, 1, 1)).inDays;
-    _DayEntry? best;
-    var bestD = 999;
-    for (final e in lib.days) {
+    int dist(_DayEntry e) {
       final raw = (e.doy - doy).abs();
-      final d = min(raw, 365 - raw);
-      if (d < bestD) {
-        bestD = d;
-        best = e;
-      }
+      return min(raw, 365 - raw);
     }
-    return _line(Cat.day, fmt(best!), tag: bestD <= 7 ? 'this week in history' : 'from the history books');
+
+    String fmt(_DayEntry e) => '${e.day} ${_months[e.month - 1]} ${e.year}: ${e.text}';
+    var week = lib.days.where((e) => dist(e) <= 7).toList();
+    if (week.isEmpty) {
+      // Shouldn't happen with the current file; fall back to the closest entries.
+      final closest = lib.days.map(dist).reduce(min);
+      week = lib.days.where((e) => dist(e) == closest).toList();
+    }
+    // Drop bags from earlier days so storage doesn't grow.
+    final key = 'week:$doy';
+    bool stale(String k) => (k.startsWith('week:') && k != key) || k.startsWith('day:');
+    s.bags.removeWhere((k, _) => stale(k));
+    s.bagN.removeWhere((k, _) => stale(k));
+    s.lastIdx.removeWhere((k, _) => stale(k));
+    return _line(Cat.day, fmt(week[_draw(key, week.length)]));
   }
+
 
   Line cheesy(Pet pet) => _pick(pet, Cat.cheesy, pet.name);
 
