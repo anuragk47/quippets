@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'lines.dart';
+
 /// Talks to the native home-screen widget (Android for now) over one channel.
 ///
 /// Data contract, all strings in the app's "quippets_widget" preferences:
@@ -22,6 +24,10 @@ class WidgetBridge {
 
   /// Links opened from a widget (quippets://pet/<id>, quippets://customise/<widgetId>).
   static final ValueNotifier<Uri?> link = ValueNotifier(null);
+
+  /// The line a widget was showing when it opened the app (pet id, line), so
+  /// the pet page can carry on saying it (and share it).
+  static final ValueNotifier<(String, Line)?> openedLine = ValueNotifier(null);
 
   static bool _listening = false;
 

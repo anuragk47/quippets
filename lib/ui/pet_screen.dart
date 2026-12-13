@@ -6,6 +6,7 @@ import '../core/models.dart';
 import '../core/tokens.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
+import 'pickers.dart';
 import 'share_card.dart';
 import 'widget_ui.dart';
 
@@ -100,40 +101,13 @@ class PetScreen extends StatelessWidget {
     showPxSheet<void>(
       context,
       title: 'What should $name say?',
-      body: (ctx) => LayoutBuilder(builder: (ctx, box) {
-        const cols = 2;
-        final current = catFromName(Pp.state.says[pet.id]);
-        final tiles = Cat.values.map((c) {
-          final m = catMeta[c]!;
-          final on = c == current;
-          return SizedBox(
-            width: (box.maxWidth - 8 * (cols - 1)) / cols,
-            height: 74,
-            child: Pressable(
-              onTap: () {
-                Pp.state.setSays(pet.id, c.name);
-                Navigator.of(ctx).pop();
-              },
-              selected: on,
-              radius: 12,
-              color: on ? C.raised : C.surface,
-              // Same border width on every tile so content never shifts.
-              border: Border.all(color: on ? C.accent : C.surface, width: 2),
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-                Row(children: [
-                  Container(width: 6, height: 6, color: m.dot),
-                  const SizedBox(width: 6),
-                  Flexible(child: Text(m.label, overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
-                ]),
-                const SizedBox(height: 2),
-                Text(m.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(12, color: C.mute, height: 1.3)),
-              ]),
-            ),
-          );
-        }).toList();
-        return Wrap(spacing: 8, runSpacing: 8, children: tiles);
-      }),
+      body: (ctx) => SaysGrid(
+        current: catFromName(Pp.state.says[pet.id]),
+        onPick: (c) {
+          Pp.state.setSays(pet.id, c.name);
+          Navigator.of(ctx).pop();
+        },
+      ),
     );
   }
 }

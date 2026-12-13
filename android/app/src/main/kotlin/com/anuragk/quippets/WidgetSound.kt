@@ -71,11 +71,15 @@ object WidgetSound {
                 @Suppress("DEPRECATION")
                 ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                v.vibrate(VibrationEffect.createPredefined(if (strong) VibrationEffect.EFFECT_HEAVY_CLICK else VibrationEffect.EFFECT_TICK))
+            // A firm, short buzz you can actually feel (the old "tick" was too
+            // faint on most phones); a double buzz for the pixel burst.
+            val amp = if (v.hasAmplitudeControl()) 255 else VibrationEffect.DEFAULT_AMPLITUDE
+            val effect = if (strong) {
+                VibrationEffect.createWaveform(longArrayOf(0, 45, 70, 60), intArrayOf(0, amp, 0, amp), -1)
             } else {
-                v.vibrate(VibrationEffect.createOneShot(if (strong) 30 else 12, VibrationEffect.DEFAULT_AMPLITUDE))
+                VibrationEffect.createOneShot(40, amp)
             }
+            v.vibrate(effect)
         } catch (_: Exception) {
         }
     }

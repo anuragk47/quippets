@@ -112,9 +112,9 @@ class WidgetSync with WidgetsBindingObserver {
   }
 
   /// Saves one widget's settings from the Customise screen.
-  Future<void> saveConfig(int widgetId, {required String pet, String? says, required bool sound, required bool bubble}) async {
+  Future<void> saveConfig(int widgetId, {required String pet, String? says, required bool sound, required bool haptics}) async {
     await WidgetBridge.put({
-      'cfg.$widgetId': jsonEncode({'pet': pet, 'says': says, 'sound': sound, 'bubble': bubble}),
+      'cfg.$widgetId': jsonEncode({'pet': pet, 'says': says, 'sound': sound, 'haptics': haptics}),
     });
     await sync();
   }

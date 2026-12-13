@@ -9,6 +9,7 @@ import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/tokens.dart';
 import 'moves.dart';
+import '../core/widget_bridge.dart';
 import 'particles.dart';
 import 'scene.dart';
 
@@ -117,6 +118,18 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   void initState() {
     super.initState();
     _ticker = createTicker(_tick)..start();
+    WidgetBridge.openedLine.addListener(_takeOpenedLine);
+    // After the first frame, so the share button (built later) sees the line.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _takeOpenedLine());
+  }
+
+  /// Opened from a home-screen widget: keep saying what the widget said.
+  void _takeOpenedLine() {
+    final o = WidgetBridge.openedLine.value;
+    if (o == null || !mounted || o.$1 != widget.pet.id) return;
+    WidgetBridge.openedLine.value = null;
+    _show(o.$2);
+    _pendingAnswer = o.$2.answer;
   }
 
   @override
@@ -142,6 +155,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   @override
   void dispose() {
+    WidgetBridge.openedLine.removeListener(_takeOpenedLine);
     _ticker.dispose();
     super.dispose();
   }

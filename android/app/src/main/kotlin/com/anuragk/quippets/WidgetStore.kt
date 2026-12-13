@@ -46,7 +46,8 @@ object WidgetStore {
         }
     }
 
-    data class Config(val pet: String?, val says: String?, val sound: Boolean, val bubble: Boolean)
+    /** One widget's settings. The speech bubble is always on. */
+    data class Config(val pet: String?, val says: String?, val sound: Boolean, val haptics: Boolean)
 
     fun config(ctx: Context, id: Int): Config {
         val raw = prefs(ctx).getString("cfg.$id", null) ?: return Config(null, null, true, true)
@@ -56,7 +57,7 @@ object WidgetStore {
                 pet = if (j.isNull("pet")) null else j.optString("pet", null),
                 says = if (j.isNull("says")) null else j.optString("says", null),
                 sound = j.optBoolean("sound", true),
-                bubble = j.optBoolean("bubble", true),
+                haptics = j.optBoolean("haptics", true),
             )
         } catch (_: Exception) {
             Config(null, null, true, true)
@@ -69,7 +70,7 @@ object WidgetStore {
             .put("pet", pet)
             .put("says", old.says ?: JSONObject.NULL)
             .put("sound", old.sound)
-            .put("bubble", old.bubble)
+            .put("haptics", old.haptics)
         prefs(ctx).edit().putString("cfg.$id", j.toString()).apply()
     }
 

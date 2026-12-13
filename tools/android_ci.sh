@@ -50,5 +50,13 @@ adb shell input tap 205 1500; sleep 2
 shot app-picked
 adb shell input tap 745 2215; sleep 6
 shot app-step2
+# "Maybe later", then open the app the way the widget's arrow does.
+adb shell input tap 540 1808; sleep 4
+adb shell am start -a android.intent.action.VIEW -d "'quippets://pet/reindeer?tag=fortune%20cookie&dot=%23FF6B6B&text=A%20small%20kindness%20will%20come%20back%20to%20you%20this%20week.'" $PKG
+sleep 5
+shot app-from-widget
+adb shell am start -a android.intent.action.VIEW -d "'quippets://customise/7'" $PKG
+sleep 4
+shot app-customise
 adb logcat -d -s flutter:* AndroidRuntime:E > shots/logcat-app.txt
 exit 0

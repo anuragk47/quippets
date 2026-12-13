@@ -74,7 +74,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             val name = st.nameOf(pet.id, pet.name)
             val line = WidgetStore.currentLine(ctx, id)
                 ?: WidgetStore.Line("sound", SOUND_DOT, pet.hello.ifBlank { pet.soundLine }, null)
-            return View(pet, WidgetRenderer.Mode.NORMAL, line, cfg.bubble, "$name says: ${line.text}. Tap to boop.")
+            return View(pet, WidgetRenderer.Mode.NORMAL, line, true, "$name says: ${line.text}. Tap to boop.")
         }
 
         fun draw(ctx: Context, m: AppWidgetManager, id: Int, frame: WidgetRenderer.Frame) {
@@ -99,8 +99,21 @@ class WideWidgetProvider : AppWidgetProvider() {
             }
             rv.setOnClickPendingIntent(R.id.canvas, tap)
             rv.setOnClickPendingIntent(R.id.hit_customise, link(ctx, "quippets://customise/$id", id * 10 + 1))
-            rv.setOnClickPendingIntent(R.id.hit_open, link(ctx, if (petId.isEmpty()) "quippets://home" else "quippets://pet/$petId", id * 10 + 2))
+            rv.setOnClickPendingIntent(R.id.hit_open, link(ctx, openUri(petId, if (v.mode == WidgetRenderer.Mode.NORMAL) v.line else null), id * 10 + 2))
             m.updateAppWidget(id, rv)
+        }
+
+        /** quippets://pet/<id> plus the line on show, so the app keeps saying it. */
+        private fun openUri(petId: String, line: WidgetStore.Line?): String {
+            if (petId.isEmpty()) return "quippets://home"
+            val b = Uri.Builder().scheme("quippets").authority("pet").appendPath(petId)
+            if (line != null) {
+                b.appendQueryParameter("tag", line.tag)
+                b.appendQueryParameter("dot", String.format("#%06X", 0xFFFFFF and line.dot))
+                b.appendQueryParameter("text", line.text)
+                line.answer?.let { b.appendQueryParameter("answer", it) }
+            }
+            return b.build().toString()
         }
 
         private fun link(ctx: Context, uri: String, code: Int): PendingIntent {
@@ -125,7 +138,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             prefs.edit().putString("taps.$id", if (burst) "" else taps.joinToString(",")).apply()
 
             WidgetStore.addBoop(ctx, pet.id)
-            if (st.haptics) WidgetSound.tick(ctx, strong = burst)
+            if (st.haptics && cfg.haptics) WidgetSound.tick(ctx, strong = burst)
             if (st.sound && cfg.sound) WidgetSound.play(ctx, if (burst) "boom" else pet.sound, if (burst) .6f else .8f)
 
             val seed = Random.nextInt()

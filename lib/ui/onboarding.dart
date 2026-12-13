@@ -15,6 +15,7 @@ import '../core/widget_sync.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
+import 'pickers.dart';
 import 'share_card.dart';
 
 /// Step 1: pick up to 3 pets.
@@ -358,7 +359,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                 Row(children: [
                   for (var i = 0; i < mine.length; i++) ...[
                     if (i > 0) const SizedBox(width: 8),
-                    Expanded(child: _PetChoice(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
+                    Expanded(child: PetChoice(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
                   ],
                 ]),
               ],
@@ -387,33 +388,6 @@ class _GetAppScreenState extends State<GetAppScreen> {
       ),
     );
   }
-}
-
-/// One of your pets, to pick for the widget on step 2.
-class _PetChoice extends StatelessWidget {
-  final Pet pet;
-  final bool selected;
-  final VoidCallback onTap;
-  const _PetChoice({required this.pet, required this.selected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        selected: selected,
-        button: true,
-        child: Pressable(
-          onTap: onTap,
-          selected: selected,
-          radius: 12,
-          color: selected ? C.raised : C.surface,
-          border: Border.all(color: selected ? C.accent : C.surface, width: 2),
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            PetSprite(pet, size: 40),
-            const SizedBox(height: 4),
-            Text(Pp.state.nameOf(pet.id, pet.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13, w: selected ? 700 : 400)),
-          ]),
-        ),
-      );
 }
 
 class _WidgetPreview extends StatefulWidget {

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
+import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
@@ -72,6 +73,17 @@ class _ShellState extends State<Shell> {
     final parts = [u.host, ...u.pathSegments].where((p) => p.isNotEmpty).toList();
     if (parts.length < 2) return;
     if (parts[0] == 'pet') {
+      // quippets://pet/<id>?tag=..&dot=#rrggbb&text=..&answer=..
+      final q = u.queryParameters;
+      final text = q['text'];
+      if (text != null && text.isNotEmpty) {
+        final tag = (q['tag'] ?? '').replaceAll(' · tap to answer', '');
+        final answer = q['answer'];
+        WidgetBridge.openedLine.value = (
+          parts[1],
+          Line(tag, hex(q['dot'] ?? '#A79FC4'), text, answer: (answer == null || answer.isEmpty) ? null : answer),
+        );
+      }
       _openFromAll(parts[1]);
     } else if (parts[0] == 'customise') {
       final id = int.tryParse(parts[1]);
