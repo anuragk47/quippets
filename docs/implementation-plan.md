@@ -165,6 +165,13 @@ Needs: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
 - Keep growing the copy (see "What pets say" for current counts).
 - More pets and seasonal collections (e.g. Halloween, Diwali, Lunar New Year) using the collections system.
 
+## Performance (13 Dec 2026)
+
+- **Benchmark:** `.github/workflows/perf.yml` (run from the Actions tab or `gh api -X POST .../actions/workflows/perf.yml/dispatches -f ref=main -f 'inputs[label]=<name>'`). Headless Chrome, 390×844 phone, CPU slowed 4×, no GPU, against the live site; 3 runs, medians. Results, screenshots and a CPU profile of booping land on the `ci/perf` branch (`perf/<label>.json`).
+- **What changed:** the pet stage repaints through a notifier and rebuilds widgets only when its overlay changes; still scene layers are recorded once as pictures; sprites are cached pictures; repaint boundaries around the stage and the Wake everyone effects; **frame pacing** (60fps only while something reacts, 20fps for gentle ambient motion, 10fps for a still scene: every running ticker frame makes Flutter composite the whole screen); widget sync writes only changed keys and redraws home-screen widgets only when their state changed; the Android widget reuses its scene bitmap across boop frames.
+- **Results (baseline → after):** pet page idle 13 → 30 fps on the benchmark with long main-thread tasks 68 → 52 per 5 s, and most idle time is now free (10 frames/s instead of 60). Booping and scrolling are bound by the renderer on a GPU-less machine (profile: CanvasKit 46%, createImageBitmap 27%, our Dart 15%), so they move little there; real phones rasterise on the GPU.
+- **WebAssembly build (`--wasm`, skwasm) was tried:** faster frames (booping 11 fps, scroll 36) but 28 s to the first screen on the benchmark vs 4 s, so the JS/CanvasKit build stays. Worth retrying on newer Flutter, or with cross-origin isolation headers (needs hosting other than GitHub Pages).
+
 ## Risks to check early
 
 - Flutter web: first load is heavier than a plain web page (a few MB). The pixel loader covers it; check on a slow mobile connection.
