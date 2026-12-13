@@ -31,6 +31,11 @@ class _PickScreenState extends State<PickScreen> {
   String? _sayText;
   int _saySeq = 0;
   Timer? _sayTimer;
+  int _sayAlign = 0; // -1 = tile near the left edge, 0 = middle, 1 = right
+  final Map<String, LayerLink> _links = {};
+  final Map<String, GlobalKey> _keys = {};
+  LayerLink _link(String id) => _links.putIfAbsent(id, LayerLink.new);
+  GlobalKey _key(String id) => _keys.putIfAbsent(id, GlobalKey.new);
 
   // Every tile hops when its counter goes up; ambient chatter bubbles.
   final Map<String, int> _hops = {};
@@ -70,6 +75,12 @@ class _PickScreenState extends State<PickScreen> {
 
   void _say(Pet p, String text) {
     _sayTimer?.cancel();
+    final box = _key(p.id).currentContext?.findRenderObject() as RenderBox?;
+    final w = MediaQuery.of(context).size.width;
+    if (box != null && box.hasSize) {
+      final cx = box.localToGlobal(box.size.center(Offset.zero)).dx;
+      _sayAlign = cx < 150 ? -1 : (cx > w - 150 ? 1 : 0);
+    }
     setState(() {
       _sayPet = p;
       _sayText = text;
@@ -100,39 +111,49 @@ class _PickScreenState extends State<PickScreen> {
     _say(p, p.hello);
   }
 
-  Widget _speech() {
+  /// The picked pet's line, floating just above its tile.
+  Widget _bubble() {
     final p = _sayPet!;
-    return Padding(
+    final target = _sayAlign < 0 ? Alignment.topLeft : (_sayAlign > 0 ? Alignment.topRight : Alignment.topCenter);
+    final follower = _sayAlign < 0 ? Alignment.bottomLeft : (_sayAlign > 0 ? Alignment.bottomRight : Alignment.bottomCenter);
+    final tailAlign = _sayAlign < 0 ? const Alignment(-.55, 0) : (_sayAlign > 0 ? const Alignment(.55, 0) : Alignment.center);
+    return CompositedTransformFollower(
       key: ValueKey(_saySeq),
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-      child: Semantics(
-        liveRegion: true,
-        label: '${p.name} says: $_sayText',
-        child: ExcludeSemantics(
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Container(
-              width: 44,
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: C.surface, borderRadius: BorderRadius.circular(12)),
-              child: PetSprite(p, size: 32),
-            ),
-            const SizedBox(width: 10),
-            Flexible(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(12, 7, 12, 9),
-                decoration: BoxDecoration(
-                  color: C.bubble,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
-                ),
-                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(p.name, style: px(11, w: 700, color: C.onBubbleMute)),
-                  Text(_sayText ?? '', style: px(15, w: 600, color: C.onBubble, height: 1.3)),
+      link: _link(p.id),
+      showWhenUnlinked: false,
+      targetAnchor: target,
+      followerAnchor: follower,
+      offset: Offset(_sayAlign * -2.0, 2),
+      child: IgnorePointer(
+        child: Semantics(
+          liveRegion: true,
+          label: '${p.name} says: $_sayText',
+          child: ExcludeSemantics(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: .6, end: 1),
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOutBack,
+              builder: (context, s, c) => Transform.scale(scale: s, alignment: Alignment(tailAlign.x, 1), child: c),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 230),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(12, 7, 12, 9),
+                    decoration: BoxDecoration(
+                      color: C.bubble,
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
+                    ),
+                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(p.name, style: px(11, w: 700, color: C.onBubbleMute)),
+                      Text(_sayText ?? '', style: px(15, w: 600, color: C.onBubble, height: 1.3)),
+                    ]),
+                  ),
+                  Align(alignment: tailAlign, child: CustomPaint(size: const Size(14, 8), painter: _Tail())),
                 ]),
               ),
             ),
-          ]),
+          ),
         ),
       ),
     );
@@ -150,7 +171,8 @@ class _PickScreenState extends State<PickScreen> {
     final wide = MediaQuery.of(context).size.width >= 900;
 
     return Scaffold(
-      body: SafeArea(
+      body: Stack(children: [
+        SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 980),
@@ -187,7 +209,11 @@ class _PickScreenState extends State<PickScreen> {
                         final p = list[i];
                         final idx = _picked.indexOf(p.id);
                         final dim = n >= AppState.maxPets && idx < 0;
-                        return Opacity(
+                        return CompositedTransformTarget(
+                          link: _link(p.id),
+                          child: KeyedSubtree(
+                            key: _key(p.id),
+                            child: Opacity(
                           opacity: dim ? .45 : 1,
                           child: Stack(children: [
                             Positioned.fill(child: PetCard(pet: p, mine: idx >= 0, onTap: () => _toggle(p), hideBadge: idx >= 0, showMineTag: false, hopSeq: _hops[p.id] ?? 0, chat: _chat[p.id])),
@@ -204,16 +230,13 @@ class _PickScreenState extends State<PickScreen> {
                                 ),
                               ),
                           ]),
+                        ),
+                          ),
                         );
                       }, childCount: list.length),
                     ),
                   ),
                 ]),
-              ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                transitionBuilder: (c, a) => FadeTransition(opacity: a, child: SizeTransition(sizeFactor: a, axisAlignment: 1, child: c)),
-                child: _sayPet == null ? const SizedBox(key: ValueKey('quiet'), width: double.infinity) : _speech(),
               ),
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
@@ -247,8 +270,25 @@ class _PickScreenState extends State<PickScreen> {
           ),
         ),
       ),
+        if (_sayPet != null) _bubble(),
+      ]),
     );
   }
+}
+
+class _Tail extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = C.bubble);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Step 2 on the web: the app is where widgets live.
