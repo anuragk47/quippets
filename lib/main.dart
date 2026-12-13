@@ -29,7 +29,7 @@ class PixelPetsApp extends StatelessWidget {
       theme: base.copyWith(
         scaffoldBackgroundColor: C.bg,
         colorScheme: base.colorScheme.copyWith(primary: C.accent, secondary: C.sky, surface: C.bg, onSurface: C.ink),
-        textTheme: base.textTheme.apply(fontFamily: 'Pixelify', bodyColor: C.ink, displayColor: C.ink),
+        textTheme: base.textTheme.apply(fontFamily: 'QuippetsDigits', fontFamilyFallback: const ['Pixelify'], bodyColor: C.ink, displayColor: C.ink),
         splashFactory: NoSplash.splashFactory,
         highlightColor: Colors.transparent,
         hoverColor: const Color(0x14FFFFFF),

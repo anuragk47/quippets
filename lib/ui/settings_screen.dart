@@ -130,6 +130,8 @@ class SettingsScreen extends StatelessWidget {
                       _link('MIT licence', 'https://github.com/anuragk47/quippets/blob/main/THIRD_PARTY_LICENSE_PIXBITS.txt'),
                       const TextSpan(text: ').\nFont is Pixelify Sans by Stefie Justprince ('),
                       _link('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL.txt'),
+                      const TextSpan(text: ').\nNumbers use Silkscreen by Jason Kottke ('),
+                      _link('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL-Silkscreen.txt'),
                       const TextSpan(text: ').'),
                     ]),
                   ),

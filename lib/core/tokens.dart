@@ -54,8 +54,11 @@ Color habitatColor(String h) {
 /// Pixelify Sans is a variable font: weight goes through the wght axis,
 /// not FontWeight, so the engine never fakes a bold on top of it.
 TextStyle px(double size, {double w = 400, Color color = C.ink, double? height}) {
+  // Numbers come from a digits-only Silkscreen cut; everything else falls
+  // back to Pixelify.
   return TextStyle(
-    fontFamily: 'Pixelify',
+    fontFamily: w >= 600 ? 'QuippetsDigitsBold' : 'QuippetsDigits',
+    fontFamilyFallback: const ['Pixelify'],
     fontSize: size,
     color: color,
     height: height,

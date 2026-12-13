@@ -150,4 +150,4 @@ Quippets is free and open source under the [MIT licence](LICENSE), © 2026 Anura
 
 ## Credits
 
-Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`).
+Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`). Numbers: a digits-only cut of Silkscreen by Jason Kottke, renamed Quippets Digits, SIL Open Font Licence (`assets/fonts/OFL-Silkscreen.txt`).

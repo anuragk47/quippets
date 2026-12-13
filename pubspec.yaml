@@ -30,3 +30,10 @@ flutter:
     - family: Pixelify
       fonts:
         - asset: assets/fonts/PixelifySans.ttf
+    # Digits only, from Silkscreen: clearer numbers (Pixelify's 5 reads as S).
+    - family: QuippetsDigits
+      fonts:
+        - asset: assets/fonts/QuippetsDigits-Regular.ttf
+    - family: QuippetsDigitsBold
+      fonts:
+        - asset: assets/fonts/QuippetsDigits-Bold.ttf
