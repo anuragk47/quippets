@@ -316,7 +316,7 @@ class GetAppScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const StoreButtons(stacked: true),
               const SizedBox(height: 12),
-              PrimaryButton('Continue on web', onTap: Pp.state.finishGetApp),
+              PrimaryButton('Continue on web', icon: const PxIcon('globe', size: 16, color: C.onAccent), leading: true, onTap: Pp.state.finishGetApp),
             ]),
           ),
         ),

@@ -94,7 +94,8 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? icon;
   final double height;
-  const PrimaryButton(this.label, {super.key, this.onTap, this.icon, this.height = 56});
+  final bool leading; // icon + label from the left edge instead of centred
+  const PrimaryButton(this.label, {super.key, this.onTap, this.icon, this.height = 56, this.leading = false});
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +105,9 @@ class PrimaryButton extends StatelessWidget {
       height: height,
       color: on ? C.accent : C.disabled,
       pressedColor: const Color(0xFFF0BD34),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[icon!, const SizedBox(width: 10)],
+      padding: EdgeInsets.symmetric(horizontal: leading ? 18 : 16),
+      child: Row(mainAxisSize: leading ? MainAxisSize.max : MainAxisSize.min, children: [
+        if (icon != null) ...[icon!, const SizedBox(width: 12)],
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: px(17, w: 700, color: on ? C.onAccent : C.onDisabled))),
       ]),
     );
@@ -253,6 +255,7 @@ class PxIcon extends StatelessWidget {
     'chevron': ['..X.....', '..XX....', '...XX...', '....XX..', '...XX...', '..XX....', '..X.....', '........'],
     'phone': ['.XXXXXX.', '.X....X.', '.X....X.', '.X....X.', '.X....X.', '.X....X.', '.XXXXXX.', '.XXX.XX.'],
     'download': ['...XX...', '...XX...', '...XX...', '.XXXXXX.', '..XXXX..', '...XX...', 'X......X', 'XXXXXXXX'],
+    'globe': ['..XXXX..', '.XX..XX.', 'X.X..X.X', 'XXXXXXXX', 'X.X..X.X', 'XXXXXXXX', '.XX..XX.', '..XXXX..'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 
@@ -367,11 +370,11 @@ class StoreButtons extends StatelessWidget {
           radius: 12,
           color: C.ink,
           pressedColor: const Color(0xFFDCD6EA),
-          padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18),
           semanticLabel: 'Get it for $store. ${url == null ? 'Coming soon' : ''}',
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: Row(mainAxisSize: stacked ? MainAxisSize.max : MainAxisSize.min, children: [
             PxIcon('download', size: compact ? 14 : 16, color: C.onBubble),
-            SizedBox(width: compact ? 8 : 10),
+            SizedBox(width: compact ? 8 : 12),
             Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (!compact) Text(url == null ? 'Coming soon' : sub, style: px(11, color: C.onBubbleMute)),
               Text(store, style: px(compact ? 14 : 16, w: 700, color: C.onBubble)),
