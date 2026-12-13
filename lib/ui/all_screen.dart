@@ -360,8 +360,7 @@ class _Showcase extends StatelessWidget {
           padding: const EdgeInsets.only(right: 16),
           child: Row(children: [
             Expanded(
-              child: Text(collection.name,
-                  style: px(22, w: 700, color: collection.color == null ? C.accent : Color.lerp(collection.color, const Color(0xFFFFFFFF), .3)!)),
+              child: Text(collection.name, style: px(22, w: 700)),
             ),
             if (collection.badge != null) collectionTag(collection.badge!, bg: collection.color, icon: collection.icon, size: 12),
           ]),
