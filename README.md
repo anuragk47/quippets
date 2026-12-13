@@ -59,6 +59,7 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
   - leave it alone: it fidgets now and then, and falls asleep after 30 seconds (tap to wake it)
   - keyboard: Tab to the stage, Enter or Space to boop
 - **They say:** Random (default) or one of 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, New words, This week in history, Riddles (two taps: question, then answer).
+- **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
 - **All pets:** showcased collections on top (Christmas specials right now), filters, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound, haptics, change my pets, get the app, credits, start over.
 - **Header:** "Get the app" with Android and iOS buttons (placeholders until the stores are live).
@@ -89,6 +90,7 @@ lib/
     all_screen.dart      All pets, showcases, pet cards
     onboarding.dart      Pick your pets, Get the app
     settings_screen.dart
+    share_card.dart      the share picture and the share button
     kit.dart             buttons, chips, sheets, toasts, sprites, pixel icons, store buttons
 assets/
   pets/index.json        collections and their pet files
@@ -97,7 +99,8 @@ assets/
   lines/*.txt            all the copy, one line each
   sounds/*.wav           synthesised sound effects
   fonts/                 Pixelify Sans (OFL)
-web/index.html           the pixel loading screen
+web/index.html           the pixel loading screen and link-preview tags
+web/og.png               link-preview picture (tools/build_og_image.py)
 tools/                   scripts that rebuild pets and sounds
 ```
 

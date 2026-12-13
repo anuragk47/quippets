@@ -12,6 +12,7 @@ import 'all_screen.dart';
 import 'kit.dart';
 import 'pet_screen.dart';
 import 'settings_screen.dart';
+import 'share_card.dart';
 import 'widget_ui.dart';
 
 enum NavTab { pet, all, settings }
@@ -39,7 +40,21 @@ class _ShellState extends State<Shell> {
     _petId = s.lastPet != null && s.isAdopted(s.lastPet!) ? s.lastPet : (s.adopted.isEmpty ? null : s.adopted.first);
     if (_petId == null) _tab = NavTab.all;
     WidgetBridge.link.addListener(_onLink);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onLink());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onLink();
+      // Opened from a shared picture's link: show that pet.
+      final shared = takeSharedPet();
+      if (shared == null || !mounted) return;
+      if (Pp.state.isAdopted(shared.id)) {
+        _openPet(shared.id);
+      } else {
+        // Not one of theirs: show it over All pets, where it can be adopted.
+        setState(() {
+          _tab = NavTab.all;
+          _viewing = shared.id;
+        });
+      }
+    });
   }
 
   @override

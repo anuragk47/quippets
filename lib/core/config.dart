@@ -5,6 +5,12 @@ class StoreLinks {
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }
 
+/// Where shared pictures point people.
+class ShareLinks {
+  static const app = 'https://anuragk47.github.io/quippets/';
+  static const display = 'anuragk47.github.io/quippets'; // printed on the card
+}
+
 /// Interaction tuning. Changing these changes the feel everywhere.
 class Tuning {
   static const burstTaps = 5; // taps on the same pet...

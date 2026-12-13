@@ -15,6 +15,7 @@ import '../core/widget_sync.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
+import 'share_card.dart';
 
 /// Step 1: pick up to 3 pets.
 class PickScreen extends StatefulWidget {
@@ -64,6 +65,14 @@ class _PickScreenState extends State<PickScreen> {
   void initState() {
     super.initState();
     _ambient = Timer.periodic(const Duration(milliseconds: 2400), (_) => _chatter());
+    // Arrived from a shared picture: that pet is already picked and says hello.
+    final shared = takeSharedPet();
+    if (shared != null) {
+      _picked.add(shared.id);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _say(shared, _fresh(shared, 'hello', shared.hellos));
+      });
+    }
   }
 
   @override

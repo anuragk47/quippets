@@ -29,6 +29,9 @@ class PetStage extends StatefulWidget {
   final VoidCallback onBoop;
   final double radius;
 
+  /// Called with every line the pet says (for the share card).
+  final ValueChanged<Line>? onLine;
+
   const PetStage({
     super.key,
     required this.pet,
@@ -37,6 +40,7 @@ class PetStage extends StatefulWidget {
     required this.cheesyLine,
     required this.onBoop,
     this.radius = 22,
+    this.onLine,
   });
 
   @override
@@ -325,6 +329,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   void _show(Line l) {
     _line = l;
+    widget.onLine?.call(l);
     _lineT0 = _now;
     if (l.tag == 'sound' || l.tag == 'being petted' || l.tag == 'surprise') {
       _lineDur = 1300;
