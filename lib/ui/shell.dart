@@ -238,21 +238,25 @@ class _BottomNav extends StatelessWidget {
       decoration: const BoxDecoration(color: C.bar, border: Border(top: BorderSide(color: C.raised))),
       child: SafeArea(
         top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-          child: Row(children: [
-            for (final i in items) Expanded(child: i),
-            Container(width: 1, height: 40, margin: const EdgeInsets.symmetric(horizontal: 4), color: C.raised),
-            SizedBox(
-              width: 60,
-              child: _NavItem(
-                icon: PxIcon('gear', size: 18, color: tab == NavTab.settings ? C.accent : C.mute),
-                label: 'Settings',
-                selected: tab == NavTab.settings,
-                onTap: onSettings,
-              ),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                for (final i in items) Expanded(child: i),
+                Expanded(
+                  child: _NavItem(
+                    icon: PxIcon('gear', size: 18, color: tab == NavTab.settings ? C.accent : C.mute),
+                    label: 'Settings',
+                    selected: tab == NavTab.settings,
+                    onTap: onSettings,
+                  ),
+                ),
+              ]),
             ),
-          ]),
+          ),
         ),
       ),
     );
