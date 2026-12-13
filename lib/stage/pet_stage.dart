@@ -565,12 +565,30 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       s = .6 + .4 * step;
       o = step.clamp(.2, 1.0).toDouble();
     }
-    final big = _size.width > 420;
+    // Text size follows the pet's sprite pixel, so bubble and pet scale
+    // together: about 14px on small phones up to 22px on big windows,
+    // in 2px steps (Pixelify is crisper at even sizes). Long lines go one step down.
+    var fs = ((11.5 + _cell * 0.5) / 2).floorToDouble() * 2;
+    if (l.text.length > 90) fs -= 2;
+    fs = fs.clamp(14.0, 22.0).toDouble();
+    final tagFs = max(10.0, (fs * 0.68).roundToDouble());
+
+    // Sit just above the pet's head (where it rests, so the bubble doesn't
+    // chase hops and tosses), leaving room for a hop. Grows upwards and
+    // never closer than 12px to the top; if there's barely room above the
+    // pet, keep space for a couple of lines and let it overlap.
+    final gap = 32 * _f + 8;
+    final headY = _pivot.dy - _spriteH;
+    final minRoom = fs * 5;
+    final bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
+
     return Positioned(
-      top: 14,
+      top: 12,
       left: 12,
       right: 12,
-      child: Center(
+      bottom: bottom,
+      child: Align(
+        alignment: Alignment.bottomCenter,
         child: Opacity(
           opacity: o.clamp(0.0, 1.0).toDouble(),
           child: Transform.scale(
@@ -580,27 +598,42 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
               liveRegion: true,
               label: '${l.tag}. ${l.text}',
               child: ExcludeSemantics(
-                child: Container(
-                  constraints: BoxConstraints(maxWidth: big ? 320 : 270),
-                  padding: const EdgeInsets.fromLTRB(14, 7, 14, 10),
-                  decoration: BoxDecoration(
-                    color: C.bubble,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
-                  ),
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.3,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(width: 6, height: 6, color: l.dot == C.bubble ? C.mute : l.dot),
-                          const SizedBox(width: 5),
-                          Flexible(child: Text(l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag, style: px(11, w: 700, color: C.onBubbleMute))),
-                        ],
+                      Flexible(
+                        child: Container(
+                          constraints: BoxConstraints(maxWidth: min(_size.width * 0.82, fs * 20)),
+                          padding: EdgeInsets.fromLTRB(fs * 0.85, fs * 0.45, fs * 0.85, fs * 0.6),
+                          decoration: BoxDecoration(
+                            color: C.bubble,
+                            borderRadius: BorderRadius.circular(fs * 0.6),
+                            boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(width: tagFs * 0.55, height: tagFs * 0.55, color: l.dot == C.bubble ? C.mute : l.dot),
+                                  SizedBox(width: tagFs * 0.45),
+                                  Flexible(
+                                    child: Text(l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag,
+                                        style: px(tagFs, w: 700, color: C.onBubbleMute)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: fs * 0.12),
+                              Text(l.text, textAlign: TextAlign.center, style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
+                            ],
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(l.text, textAlign: TextAlign.center, style: px(big ? 18 : 16, w: 600, color: C.onBubble, height: 1.3)),
+                      // Tail pointing down at the pet.
+                      CustomPaint(size: Size(fs * 0.9, fs * 0.5), painter: const _TailPainter(C.bubble)),
                     ],
                   ),
                 ),
@@ -611,6 +644,28 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       ),
     );
   }
+}
+
+/// Speech-bubble tail: a pixel staircase triangle pointing down.
+class _TailPainter extends CustomPainter {
+  final Color color;
+  const _TailPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..isAntiAlias = false;
+    const rows = 3;
+    final h = size.height / rows;
+    for (var r = 0; r < rows; r++) {
+      final w = size.width * (rows - r) / rows;
+      canvas.drawRect(Rect.fromLTWH((size.width - w) / 2, r * h - 0.5, w, h + 0.5), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _TailPainter old) => old.color != color;
 }
 
 class _StagePainter extends CustomPainter {
