@@ -10,6 +10,7 @@
  "particles": "note",
  "sound": "chirp",
  "soundLine": "tweet!",
+ "hello": "Tweet! I sing at dawn and gossip all day.",
  "palette": {
   "K": "#000000",
   "b": "#8a5a3a",

@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "squeak",
  "soundLine": "can't catch me!",
+ "hello": "Can't catch me! But you can pick me.",
  "palette": {
   "K": "#000000",
   "b": "#c8793a",

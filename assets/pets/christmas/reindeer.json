@@ -10,6 +10,7 @@
  "particles": "snow",
  "sound": "jingle",
  "soundLine": "jingle jangle",
+ "hello": "Jingle jangle! I've got the moves and the antlers.",
  "palette": {
   "K": "#000000",
   "t": "#c8925a",

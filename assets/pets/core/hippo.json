@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "growl",
  "soundLine": "hrrmph",
+ "hello": "Hrrmph. I look grumpy, but I'm a bubbly sweetheart.",
  "palette": {
   "K": "#000000",
   "p": "#9a8ab0",

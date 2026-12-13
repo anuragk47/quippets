@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "yip",
  "soundLine": "yip!",
+ "hello": "Yip! I'm clever, quick and a little bit sneaky.",
  "palette": {
   "K": "#000000",
   "o": "#f2862e",

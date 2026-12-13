@@ -10,6 +10,7 @@
  "particles": "snow",
  "sound": "growl",
  "soundLine": "brrr!",
+ "hello": "Brrr! Chilly outside, warm and fuzzy inside.",
  "palette": {
   "K": "#000000",
   "w": "#ffffff",

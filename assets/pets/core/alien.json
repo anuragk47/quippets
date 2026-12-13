@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "warble",
  "soundLine": "beep boop",
+ "hello": "Beep boop. I came in peace. I'm staying for the boops.",
  "palette": {
   "K": "#000000",
   "g": "#8ee05a",

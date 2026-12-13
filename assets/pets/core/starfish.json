@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "twinkle",
  "soundLine": "twinkle",
+ "hello": "Twinkle! I'm a star. Five arms, zero drama.",
  "palette": {
   "K": "#000000",
   "o": "#f2862e",

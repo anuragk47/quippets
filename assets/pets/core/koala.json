@@ -10,6 +10,7 @@
  "particles": "z",
  "sound": "yawn",
  "soundLine": "zzz...",
+ "hello": "Zzz... oh, hi. Hug first, talk later?",
  "palette": {
   "K": "#000000",
   "g": "#a9b1bd",

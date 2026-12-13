@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "pop",
  "soundLine": "noot noot",
+ "hello": "Noot noot! Dressed for a party, every single day.",
  "palette": {
   "K": "#000000",
   "d": "#2e3440",

@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "squeak",
  "soundLine": "sloooow",
+ "hello": "Hello... I'll... get... there... eventually.",
  "palette": {
   "K": "#000000",
   "s": "#b0632a",

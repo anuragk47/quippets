@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "bloop",
  "soundLine": "blub blub",
+ "hello": "Blub! I'm small, shiny and full of opinions.",
  "palette": {
   "K": "#000000",
   "o": "#f5861f",

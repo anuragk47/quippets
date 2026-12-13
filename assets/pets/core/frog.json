@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "ribbit",
  "soundLine": "ribbit",
+ "hello": "Hi! I jump first and ask questions never.",
  "palette": {
   "K": "#000000",
   "g": "#5cbf3a",

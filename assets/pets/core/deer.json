@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "pop",
  "soundLine": "boing",
+ "hello": "Boing! Gentle, jumpy and a little bit dreamy.",
  "palette": {
   "K": "#000000",
   "b": "#b07a4a",

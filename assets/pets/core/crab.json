@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "click",
  "soundLine": "snip snap",
+ "hello": "Snip snap! Sideways is my favourite direction.",
  "palette": {
   "K": "#000000",
   "r": "#e8433c",

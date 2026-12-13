@@ -19,6 +19,7 @@ class Pet {
   final String particles;
   final String sound;
   final String soundLine;
+  final String hello;
   final List<String> puns;
   final List<String> facts;
   final String collectionId;
@@ -35,6 +36,7 @@ class Pet {
     required this.particles,
     required this.sound,
     required this.soundLine,
+    required this.hello,
     required this.puns,
     required this.facts,
     required this.collectionId,
@@ -69,6 +71,7 @@ class Pet {
       particles: (j['particles'] as String?) ?? 'heart',
       sound: (j['sound'] as String?) ?? 'pop',
       soundLine: (j['soundLine'] as String?) ?? 'hi!',
+      hello: (j['hello'] as String?) ?? 'Hi! Nice to meet you.',
       puns: strs('puns'),
       facts: strs('facts'),
       collectionId: collectionId,

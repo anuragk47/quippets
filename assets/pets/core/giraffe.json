@@ -10,6 +10,7 @@
  "particles": "heart",
  "sound": "pop",
  "soundLine": "hi down there",
+ "hello": "Hi down there! I've got the best view in town.",
  "palette": {
   "K": "#000000",
   "y": "#f2c45a",

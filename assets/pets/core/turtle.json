@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "pop",
  "soundLine": "eep!",
+ "hello": "Eep! Hi. I'm shy, but my shell is very cosy.",
  "palette": {
   "K": "#000000",
   "g": "#6aa84f",

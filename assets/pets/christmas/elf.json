@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "jingle",
  "soundLine": "jingle!",
+ "hello": "Jingle! I make toys, mischief and mischievous toys.",
  "palette": {
   "K": "#000000",
   "e": "#00c443",

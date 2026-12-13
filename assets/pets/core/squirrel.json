@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "yip",
  "soundLine": "chitter!",
+ "hello": "Chitter! Fast, fluffy and nuts about you already.",
  "palette": {
   "K": "#000000",
   "o": "#c9772e",

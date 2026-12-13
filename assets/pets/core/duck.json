@@ -10,6 +10,7 @@
  "particles": "note",
  "sound": "quack",
  "soundLine": "quack",
+ "hello": "Quack! I waddle, I wing it, I win.",
  "palette": {
   "K": "#000000",
   "w": "#ffffff",

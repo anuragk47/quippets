@@ -1,7 +1,11 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
 import '../core/models.dart';
+import '../core/sfx.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
 import 'all_screen.dart';
@@ -15,20 +19,123 @@ class PickScreen extends StatefulWidget {
   State<PickScreen> createState() => _PickScreenState();
 }
 
+const _byeLines = ['Fine. I\'ll nap.', 'Oh. Okay then.', 'I\'ll be right here...', 'Your loss! Kidding. Mostly.', 'No worries. Another time!', 'Sniff. That\'s fine.'];
+
 class _PickScreenState extends State<PickScreen> {
   final List<String> _picked = [];
   String _filter = 'all';
+  final _rng = Random();
+
+  // Pick reactions: who's talking in the speech strip, and what.
+  Pet? _sayPet;
+  String? _sayText;
+  int _saySeq = 0;
+  Timer? _sayTimer;
+
+  // Every tile hops when its counter goes up; ambient chatter bubbles.
+  final Map<String, int> _hops = {};
+  final Map<String, String> _chat = {};
+  Timer? _ambient;
+  List<Pet> _shown = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _ambient = Timer.periodic(const Duration(milliseconds: 2400), (_) => _chatter());
+  }
+
+  @override
+  void dispose() {
+    _ambient?.cancel();
+    _sayTimer?.cancel();
+    super.dispose();
+  }
+
+  bool _reduce = false; // set in build from the system setting
+
+  /// A random unpicked pet on screen hops and says its sound line.
+  void _chatter() {
+    if (!mounted) return;
+    final options = _shown.where((p) => !_picked.contains(p.id) && !_chat.containsKey(p.id)).toList();
+    if (options.isEmpty) return;
+    final p = options[_rng.nextInt(options.length)];
+    setState(() {
+      _chat[p.id] = p.soundLine;
+      if (!_reduce) _hops[p.id] = (_hops[p.id] ?? 0) + 1;
+    });
+    Timer(const Duration(milliseconds: 1700), () {
+      if (mounted) setState(() => _chat.remove(p.id));
+    });
+  }
+
+  void _say(Pet p, String text) {
+    _sayTimer?.cancel();
+    setState(() {
+      _sayPet = p;
+      _sayText = text;
+      _saySeq++;
+      if (!_reduce) _hops[p.id] = (_hops[p.id] ?? 0) + 1;
+    });
+    _sayTimer = Timer(Duration(milliseconds: 1800 + 45 * text.length), () {
+      if (mounted) setState(() => _sayPet = null);
+    });
+  }
 
   void _toggle(Pet p) {
+    if (_picked.contains(p.id)) {
+      setState(() => _picked.remove(p.id));
+      _say(p, _byeLines[_rng.nextInt(_byeLines.length)]);
+      return;
+    }
+    if (_picked.length >= AppState.maxPets) {
+      toast(context, 'You can adopt 3 pets. Tap one of yours to swap it out.');
+      return;
+    }
     setState(() {
-      if (_picked.contains(p.id)) {
-        _picked.remove(p.id);
-      } else if (_picked.length >= AppState.maxPets) {
-        toast(context, 'You can adopt 3 pets. Tap one of yours to swap it out.');
-      } else {
-        _picked.add(p.id);
-      }
+      _picked.add(p.id);
+      _chat.remove(p.id);
     });
+    Sfx.i.play(p.sound);
+    Sfx.i.tick();
+    _say(p, p.hello);
+  }
+
+  Widget _speech() {
+    final p = _sayPet!;
+    return Padding(
+      key: ValueKey(_saySeq),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+      child: Semantics(
+        liveRegion: true,
+        label: '${p.name} says: $_sayText',
+        child: ExcludeSemantics(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: C.surface, borderRadius: BorderRadius.circular(12)),
+              child: PetSprite(p, size: 32),
+            ),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 7, 12, 9),
+                decoration: BoxDecoration(
+                  color: C.bubble,
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
+                ),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(p.name, style: px(11, w: 700, color: C.onBubbleMute)),
+                  Text(_sayText ?? '', style: px(15, w: 600, color: C.onBubble, height: 1.3)),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 
   @override
@@ -37,6 +144,8 @@ class _PickScreenState extends State<PickScreen> {
     final pets = Pp.reg.visible(now, const <String>{});
     final habs = habitats.keys.where((h) => pets.any((p) => p.habitat == h)).toList();
     final list = pets.where((p) => _filter == 'all' || p.habitat == _filter).toList();
+    _shown = list;
+    _reduce = MediaQuery.of(context).disableAnimations;
     final n = _picked.length;
     final wide = MediaQuery.of(context).size.width >= 900;
 
@@ -81,7 +190,7 @@ class _PickScreenState extends State<PickScreen> {
                         return Opacity(
                           opacity: dim ? .45 : 1,
                           child: Stack(children: [
-                            Positioned.fill(child: PetCard(pet: p, mine: idx >= 0, onTap: () => _toggle(p), hideBadge: idx >= 0, showMineTag: false)),
+                            Positioned.fill(child: PetCard(pet: p, mine: idx >= 0, onTap: () => _toggle(p), hideBadge: idx >= 0, showMineTag: false, hopSeq: _hops[p.id] ?? 0, chat: _chat[p.id])),
                             if (idx >= 0)
                               Positioned(
                                 top: 6,
@@ -100,6 +209,11 @@ class _PickScreenState extends State<PickScreen> {
                     ),
                   ),
                 ]),
+              ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                transitionBuilder: (c, a) => FadeTransition(opacity: a, child: SizeTransition(sizeFactor: a, axisAlignment: 1, child: c)),
+                child: _sayPet == null ? const SizedBox(key: ValueKey('quiet'), width: double.infinity) : _speech(),
               ),
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),

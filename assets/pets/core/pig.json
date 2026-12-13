@@ -10,6 +10,7 @@
  "particles": "heart",
  "sound": "oink",
  "soundLine": "oink",
+ "hello": "Oink! I'm here for snacks, mud and hugs.",
  "palette": {
   "K": "#000000",
   "p": "#ffb0c4",

@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "twinkle",
  "soundLine": "flit flit",
+ "hello": "Hello! I used to be a caterpillar. Glow-up complete.",
  "palette": {
   "K": "#000000",
   "o": "#f2862e",

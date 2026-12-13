@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "bloop",
  "soundLine": "bloop",
+ "hello": "Bloop. No brain, no worries, all vibes.",
  "palette": {
   "K": "#000000",
   "p": "#ff9ad0",

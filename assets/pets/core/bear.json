@@ -10,6 +10,7 @@
  "particles": "star",
  "sound": "growl",
  "soundLine": "rawr!",
+ "hello": "Rawr! Don't worry, I'm a big softie.",
  "palette": {
   "K": "#000000",
   "b": "#9a6a3a",

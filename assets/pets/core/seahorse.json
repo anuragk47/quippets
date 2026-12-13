@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "squeak",
  "soundLine": "whee",
+ "hello": "Whee! Part horse, part fish, all fun.",
  "palette": {
   "K": "#000000",
   "o": "#f2a62e",

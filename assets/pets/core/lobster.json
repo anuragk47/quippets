@@ -10,6 +10,7 @@
  "particles": "bubble",
  "sound": "click",
  "soundLine": "clack clack",
+ "hello": "Clack clack! A little shellfish, a lot of fun.",
  "palette": {
   "K": "#000000",
   "r": "#e8433c",

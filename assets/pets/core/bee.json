@@ -10,6 +10,7 @@
  "particles": "spark",
  "sound": "buzz",
  "soundLine": "bzzz",
+ "hello": "Bzzz! Busy, buzzy and sweet as honey.",
  "palette": {
   "K": "#000000",
   "y": "#ffd23f",

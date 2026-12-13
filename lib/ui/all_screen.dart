@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
@@ -148,7 +150,9 @@ class PetCard extends StatelessWidget {
   final VoidCallback onTap;
   final bool hideBadge;
   final bool showMineTag;
-  const PetCard({super.key, required this.pet, required this.mine, required this.onTap, this.hideBadge = false, this.showMineTag = true});
+  final int hopSeq; // bump to make the pet hop
+  final String? chat; // short bubble over the tile
+  const PetCard({super.key, required this.pet, required this.mine, required this.onTap, this.hideBadge = false, this.showMineTag = true, this.hopSeq = 0, this.chat});
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +181,7 @@ class PetCard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
               child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                PetSprite(pet, size: 64),
+                _hop(PetSprite(pet, size: 64)),
                 const SizedBox(height: 4),
                 Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13)),
               ]),
@@ -185,10 +189,42 @@ class PetCard extends StatelessWidget {
           ),
           if (mine && showMineTag)
             Positioned(top: 6, right: 6, child: _tag('Mine')),
-          if (!mine && badge != null)
+          if (!mine && badge != null && chat == null)
             Positioned(top: 6, right: 6, child: _tag(badge)),
+          if (chat != null)
+            Positioned(
+              top: 5,
+              left: 4,
+              right: 4,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  decoration: BoxDecoration(color: C.bubble, borderRadius: BorderRadius.circular(7), boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 2))]),
+                  child: Text(chat!, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(12, w: 600, color: C.onBubble)),
+                ),
+              ),
+            ),
         ]),
       ),
+    );
+  }
+
+  /// A quick hop with a squash on landing, replayed whenever hopSeq changes.
+  Widget _hop(Widget child) {
+    if (hopSeq == 0) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(hopSeq),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      child: child,
+      builder: (context, t, c) {
+        final lift = t < .7 ? sin(t / .7 * pi) * 16 : 0.0;
+        final squash = t >= .7 ? sin((t - .7) / .3 * pi) * .14 : 0.0;
+        return Transform.translate(
+          offset: Offset(0, -lift),
+          child: Transform.scale(scaleX: 1 + squash, scaleY: 1 - squash, alignment: Alignment.bottomCenter, child: c),
+        );
+      },
     );
   }
 

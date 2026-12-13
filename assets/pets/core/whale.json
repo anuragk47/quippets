@@ -10,6 +10,7 @@
  "particles": "drop",
  "sound": "whale",
  "soundLine": "fwoosh",
+ "hello": "Fwoosh! Big heart, bigger splashes.",
  "palette": {
   "K": "#000000",
   "b": "#3b8fe0",
