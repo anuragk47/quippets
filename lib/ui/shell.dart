@@ -94,7 +94,7 @@ class _ShellState extends State<Shell> {
               bottom: false,
               child: Column(children: [
                 // Header, page and nav share one 720px column so their edges line up.
-                const Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: 720), child: _Header(wide: false))),
+                Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: const _Header(wide: false))),
                 const Divider(height: 1, thickness: 1, color: C.raised),
                 const SizedBox(height: 12),
                 Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
