@@ -49,10 +49,33 @@ jobs:
       - name: Analyze (errors fail the build)
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
+      # Sign with the permanent release key from the repository secrets, so a
+      # new APK installs over the old one and keeps everyone's pets.
+      - name: Release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the release APK is signed with a throwaway debug key and won't install over earlier builds."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+          {
+            echo "storeFile=app/release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          } > android/key.properties
+
+      # Version code = this workflow's run number, so every build is newer
+      # than the last (Android won't install an older or unnumbered update).
       - name: Build APKs
         run: |
-          flutter build apk --release
-          flutter build apk --debug
+          flutter build apk --release --build-number=${{ github.run_number }}
+          flutter build apk --debug --build-number=${{ github.run_number }}
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
@@ -69,7 +92,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk quippets.apk
-          NOTES="Latest Android build from ${GITHUB_SHA::7}. Install: open this page on your phone, tap quippets.apk, allow installs from your browser if asked."
+          VERSION="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//') (build ${{ github.run_number }})"
+          NOTES="Quippets for Android $VERSION, from ${GITHUB_SHA::7}. Install: open this page on your phone, tap quippets.apk, allow installs from your browser if asked. Newer builds install over this one and keep your pets."
           if gh release view android-latest >/dev/null 2>&1; then
             gh release upload android-latest quippets.apk --clobber
             gh release edit android-latest --notes "$NOTES" --target "$GITHUB_SHA"
