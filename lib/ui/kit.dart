@@ -401,7 +401,7 @@ class StoreButtons extends StatelessWidget {
           color: C.ink,
           pressedColor: const Color(0xFFDCD6EA),
           padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18),
-          semanticLabel: 'Get it for $store. ${url == null ? 'Coming soon' : ''}',
+          semanticLabel: url == null ? '$store app. Coming soon' : '$sub $store',
           child: Row(mainAxisSize: stacked ? MainAxisSize.max : MainAxisSize.min, children: [
             PxIcon('download', size: compact ? 14 : 16, color: C.onBubble),
             SizedBox(width: compact ? 8 : 12),
@@ -411,10 +411,21 @@ class StoreButtons extends StatelessWidget {
             ]),
           ]),
         );
-    final a = b('Android', 'Get it on', StoreLinks.android);
+    final a = b('Android', StoreLinks.androidIsApk ? 'Download APK for' : 'Get it on', StoreLinks.android);
     final i = b('iOS', 'Download for', StoreLinks.ios);
     if (stacked) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, const SizedBox(height: 10), i]);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        a,
+        const SizedBox(height: 10),
+        i,
+        if (StoreLinks.androidIsApk && StoreLinks.android != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',
+            style: px(13, color: C.mute, height: 1.4),
+          ),
+        ],
+      ]);
     }
     return Row(mainAxisSize: MainAxisSize.min, children: [a, const SizedBox(width: 8), i]);
   }

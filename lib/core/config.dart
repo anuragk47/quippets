@@ -1,7 +1,11 @@
 /// Store links for the 'Get the app' buttons. Leave null to show
 /// 'Coming soon'. Fill these in when the apps go live (v1, v2).
 class StoreLinks {
-  static const String? android = null; // e.g. 'https://play.google.com/store/apps/details?id=...'
+  /// The latest APK, published by the Android workflow to the
+  /// android-latest release. When the Play Store listing is live, put its
+  /// link here and set [androidIsApk] to false.
+  static const String? android = 'https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk';
+  static const bool androidIsApk = true;
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }
 

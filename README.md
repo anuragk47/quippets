@@ -3,9 +3,9 @@
 Playful pixel pets you can boop, pet and toss around. They say the funniest things.
 
 <p align="center">
-  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="243" height="84"></a>&nbsp;
-  <a href="docs/implementation-plan.md"><img src="docs/readme/btn-android.svg" alt="Android app: coming soon" width="243" height="84"></a>&nbsp;
-  <a href="docs/implementation-plan.md"><img src="docs/readme/btn-ios.svg" alt="iOS app: coming soon" width="243" height="84"></a>
+  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="84"></a>&nbsp;
+  <a href="https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk"><img src="docs/readme/btn-android.svg" alt="Download the Android APK" width="252" height="84"></a>&nbsp;
+  <a href="docs/implementation-plan.md"><img src="docs/readme/btn-ios.svg" alt="iOS app: coming soon" width="252" height="84"></a>
 </p>
 
 <p align="center">
@@ -14,6 +14,8 @@ Playful pixel pets you can boop, pet and toss around. They say the funniest thin
   <img src="docs/readme/shot-frog.png" alt="Frog leaping mid-boop with sparkles and a fun fact in its speech bubble" width="195">
   <img src="docs/readme/shot-penguin.png" alt="Penguin underwater sharing a hot take about moon-watching" width="195">
 </p>
+
+**Android:** until Quippets is on the Play Store, install the latest build as an APK. On your phone, tap **Download APK** above (or get it from the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest)), open `quippets.apk`, and allow installs from your browser if Android asks. It's rebuilt from `main` on every change.
 
 One Flutter codebase for the web app (live now), Android and iOS. Home-screen widgets come in v1 (Android) and v2 (iOS); see [docs/implementation-plan.md](docs/implementation-plan.md).
 
@@ -62,7 +64,7 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
 - **All pets:** showcased collections on top (Christmas specials right now), filters, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound, haptics, change my pets, get the app, credits, start over.
-- **Header:** "Get the app" with Android and iOS buttons (placeholders until the stores are live).
+- **Header:** "Get the app" with Android and iOS buttons. Android downloads the latest APK until the Play Store listing is live; iOS says coming soon.
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
 
 Everything is saved in the browser (shared_preferences, which uses localStorage on web).
