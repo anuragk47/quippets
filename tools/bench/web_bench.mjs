@@ -82,10 +82,32 @@ async function once(browser, i) {
   const out = {};
   let r;
   r = await measure('idle', async (ms) => page.waitForTimeout(ms)); out[r[0]] = r[1];
+  if (i === 0) await cdp.send('Profiler.enable'), await cdp.send('Profiler.setSamplingInterval', { interval: 500 }), await cdp.send('Profiler.start');
   r = await measure('booping', async (ms) => {
     const end = Date.now() + ms;
     while (Date.now() < end) { await page.mouse.click(W / 2, H * .45); await page.waitForTimeout(220); }
   }); out[r[0]] = r[1];
+  if (i === 0) {
+    // Where the time went while booping: self time by script and the top
+    // functions (Dart names are minified, but CanvasKit's are not).
+    const { profile } = await cdp.send('Profiler.stop');
+    const self = new Map();
+    const dt = profile.timeDeltas;
+    const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+    const counts = new Map();
+    for (const sid of profile.samples) counts.set(sid, (counts.get(sid) || 0) + 1);
+    const byUrl = {}, byFn = {};
+    let total = 0;
+    for (const [id, c] of counts) {
+      const n = byId.get(id); const cf = n.callFrame;
+      const url = (cf.url || '').split('/').pop() || cf.functionName || '(native)';
+      byUrl[url] = (byUrl[url] || 0) + c; total += c;
+      const fn = `${cf.functionName || '(anon)'} @ ${url}`;
+      byFn[fn] = (byFn[fn] || 0) + c;
+    }
+    const pct = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => [k, +(100 * v / total).toFixed(1)]));
+    fs.writeFileSync(`results/${label}-profile.json`, JSON.stringify({ byScript: pct(byUrl), topFunctions: pct(byFn) }, null, 1));
+  }
   // All pets (4th of 5 nav slots).
   await page.mouse.click(W * .7, H - 40);
   await page.waitForTimeout(2000);
