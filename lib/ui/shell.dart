@@ -93,7 +93,10 @@ class _ShellState extends State<Shell> {
             body: SafeArea(
               bottom: false,
               child: Column(children: [
-                const _Header(wide: false),
+                // Header, page and nav share one 720px column so their edges line up.
+                const Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: 720), child: _Header(wide: false))),
+                const Divider(height: 1, thickness: 1, color: C.raised),
+                const SizedBox(height: 12),
                 Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
                 _BottomNav(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
               ]),
@@ -142,7 +145,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(wide ? 32 : 20, 10, wide ? 32 : 12, 6),
+      padding: EdgeInsets.fromLTRB(wide ? 32 : 20, wide ? 10 : 12, wide ? 32 : 20, wide ? 6 : 12),
       child: Row(children: [
         if (!wide) Text('Quippets', style: titleStyle(22)),
         const Spacer(),
@@ -151,17 +154,19 @@ class _Header extends StatelessWidget {
           const SizedBox(width: 12),
           const StoreButtons(compact: true),
         ] else
+          // Quiet outline button: the page's own action keeps the yellow.
           Pressable(
             onTap: () => showGetApp(context),
-            height: 36,
+            height: 34,
             radius: 10,
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            color: C.ink,
-            pressedColor: const Color(0xFFDCD6EA),
+            color: Colors.transparent,
+            pressedColor: C.raised,
+            border: Border.all(color: C.line, width: 1.5),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const PxIcon('download', size: 12, color: C.onBubble),
+              const PxIcon('download', size: 12, color: C.ink),
               const SizedBox(width: 6),
-              Text('Get the app', style: px(13, w: 700, color: C.onBubble)),
+              Text('Get the app', style: px(13, w: 600, color: C.ink)),
             ]),
           ),
       ]),
@@ -254,7 +259,7 @@ class _BottomNav extends StatelessWidget {
         child: Center(
           heightFactor: 1,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
+            constraints: const BoxConstraints(maxWidth: 720),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
