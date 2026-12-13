@@ -162,7 +162,8 @@ class WideWidgetProvider : AppWidgetProvider() {
                 line = WidgetStore.Line("answer", prev?.dot ?: SOUND_DOT, pendingAnswer, null)
                 prefs.edit().remove("answer.$id").apply()
             } else {
-                val cat = cfg.says ?: st.says[pet.id] ?: "random"
+                // Same "they say" setting as the app's pet page.
+                val cat = st.says[pet.id] ?: "random"
                 val queued = WidgetStore.popLine(ctx, pet.id, cat)
                 line = if (queued != null) {
                     if (queued.answer != null) {

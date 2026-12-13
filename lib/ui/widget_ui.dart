@@ -48,7 +48,8 @@ Future<void> addAWidget(BuildContext context) async {
 }
 
 /// Customise one home-screen widget: which pet lives there and what it
-/// says (the same grid as the pet page), plus sound and vibration.
+/// says (the same grid and the same setting as the pet page), plus sound
+/// and vibration.
 /// The speech bubble is always on.
 Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
   final cfg = await WidgetSync.i.config(widgetId) ?? {};
@@ -56,7 +57,8 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
   final mine = Pp.state.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
   String? pet = cfg['pet'] as String?;
   if (pet == null || !Pp.state.isAdopted(pet)) pet = mine.isEmpty ? null : mine.first.id;
-  String? says = cfg['says'] as String?;
+  // What a pet says is one setting, shared by the app and every widget.
+  String? says;
   bool sound = (cfg['sound'] as bool?) ?? true;
   bool haptics = (cfg['haptics'] as bool?) ?? true;
 
@@ -69,7 +71,7 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
       }
       final p = Pp.reg.byId(pet!)!;
       final name = Pp.state.nameOf(p.id, p.name);
-      final current = catFromName(says ?? Pp.state.says[pet] ?? Cat.random.name);
+      final current = catFromName(says ?? Pp.state.says[pet]);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text('Who lives here?', style: px(14, color: C.mute)),
         const SizedBox(height: 8),
@@ -82,7 +84,7 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
                 selected: pet == mine[i].id,
                 onTap: () => set(() {
                   pet = mine[i].id;
-                  says = null; // follow that pet's own choice unless changed here
+                  says = null; // show that pet's own setting
                 }),
               ),
             ),
@@ -108,7 +110,8 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
         const SizedBox(height: 16),
         PrimaryButton('Save', onTap: () async {
           Navigator.of(ctx).pop();
-          await WidgetSync.i.saveConfig(widgetId, pet: pet!, says: says, sound: sound, haptics: haptics);
+          if (says != null) Pp.state.setSays(pet!, says!); // same as changing it on the pet page
+          await WidgetSync.i.saveConfig(widgetId, pet: pet!, sound: sound, haptics: haptics);
         }),
       ]);
     }),

@@ -73,7 +73,7 @@ class WidgetSync with WidgetsBindingObserver {
         final cfg = jsonDecode(cfgRaw) as Map<String, dynamic>;
         final pet = cfg['pet'] as String?;
         if (pet == null || !s.isAdopted(pet)) continue;
-        need(pet, (cfg['says'] as String?) ?? s.says[pet] ?? Cat.random.name);
+        need(pet, s.says[pet] ?? Cat.random.name); // same setting as the app
       }
 
       // 3. Top up queues to [queueSize].
@@ -112,9 +112,9 @@ class WidgetSync with WidgetsBindingObserver {
   }
 
   /// Saves one widget's settings from the Customise screen.
-  Future<void> saveConfig(int widgetId, {required String pet, String? says, required bool sound, required bool haptics}) async {
+  Future<void> saveConfig(int widgetId, {required String pet, required bool sound, required bool haptics}) async {
     await WidgetBridge.put({
-      'cfg.$widgetId': jsonEncode({'pet': pet, 'says': says, 'sound': sound, 'haptics': haptics}),
+      'cfg.$widgetId': jsonEncode({'pet': pet, 'sound': sound, 'haptics': haptics}),
     });
     await sync();
   }
