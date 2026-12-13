@@ -12,7 +12,7 @@ import 'settings_screen.dart';
 enum NavTab { pet, all, settings }
 
 /// Main app frame. Phones: header + content + bottom nav.
-/// Desktop (>= 900px): side rail + header + content.
+/// Desktop (>= 1200px): side rail + header + content.
 class Shell extends StatefulWidget {
   const Shell({super.key});
 
@@ -67,7 +67,7 @@ class _ShellState extends State<Shell> {
         if (_tab == NavTab.pet && _petId == null) _tab = NavTab.all;
 
         return LayoutBuilder(builder: (context, box) {
-          final wide = box.maxWidth >= 900;
+          final wide = box.maxWidth >= 1200;
           final content = _content(wide);
           if (wide) {
             return Scaffold(
@@ -90,7 +90,7 @@ class _ShellState extends State<Shell> {
               bottom: false,
               child: Column(children: [
                 const _Header(wide: false),
-                Expanded(child: content),
+                Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
                 _BottomNav(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
               ]),
             ),
