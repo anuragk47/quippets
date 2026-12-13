@@ -10,6 +10,7 @@ import '../core/sfx.dart';
 import '../core/tokens.dart';
 import 'moves.dart';
 import 'particles.dart';
+import 'scene.dart';
 
 typedef LineSource = Line Function();
 
@@ -102,6 +103,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   String? _badge;
   double _badgeT0 = -1e9;
 
+  final SceneFx _scene = SceneFx();
+  double _daylight = sceneDaylight();
+  double _lastDaylight = 0;
+
   double _rr(double a, double b) => a + _rng.nextDouble() * (b - a);
 
   @override
@@ -127,6 +132,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _taps.clear();
       _combo = 0;
       _lastInteract = _now;
+      _scene.reset();
     }
   }
 
@@ -157,6 +163,11 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final dt = min(raw, 50.0);
     _now += dt;
     final k = dt / 16.7;
+    if (_now - _lastDaylight > 30000) {
+      _daylight = sceneDaylight();
+      _lastDaylight = _now;
+    }
+    _scene.step(dt, _now, _size, widget.pet.habitat, .74, _reduce, _daylight);
 
     if (_move != null && _now - _moveT0 > _move!.ms) _move = null;
 
@@ -272,6 +283,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
           Sfx.i.play('thud', volume: .5);
           Sfx.i.thump();
           _start('land');
+          _scene.land(_pivot.dx + o.dx);
         }
         v = Offset(v.dx * .8, -v.dy * .45);
       } else {
@@ -331,6 +343,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (_sleeping) {
       _sleeping = false;
       _start('wake');
+      _scene.boop(_pivot + _off);
       Sfx.i.play('yawn', volume: .6);
       _show(Line('just woke up', catMeta[Cat.sound]!.dot, _wakeLines[_rng.nextInt(_wakeLines.length)]));
       return;
@@ -341,6 +354,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (_taps.length >= Tuning.burstTaps && _burst == null) {
       _taps.clear();
       _pixelBurst();
+      _scene.combo(_pivot + _off, _daylight);
       _spawn('star', big: true);
       Sfx.i.play('boom', volume: .6);
       _show(const Line('surprise', Color(0xFFFFCF4A), 'ta-da!'));
@@ -364,6 +378,11 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _start(moveName);
     }
     _spawn(widget.pet.particles);
+    if (comboHit) {
+      _scene.combo(_pivot + _off, _daylight);
+    } else {
+      _scene.boop(_pivot + _off);
+    }
     if (!comboHit) Sfx.i.play(widget.pet.sound);
 
     final pending = _pendingAnswer;
@@ -412,6 +431,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _interact();
     widget.onBoop();
     _spawn('heart', big: true);
+    _scene.boop(_pivot + _off);
     Sfx.i.play(widget.pet.sound);
     _start(widget.pet.signature == 'teleport' ? 'float' : 'squash');
     _show(widget.cheesyLine());
@@ -446,6 +466,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       if (speed > 14) {
         widget.onBoop();
         Sfx.i.play('whoosh', volume: .5);
+        _scene.toss(_vel.dx);
         _show(Line('sound', catMeta[Cat.sound]!.dot, _tossLines[_rng.nextInt(_tossLines.length)]));
       }
     } else {
@@ -490,12 +511,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(widget.radius),
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [hab, hab, C.surface, C.surface],
-                    stops: const [0, .26, .26, 1],
-                  ),
+                  color: hab,
                   border: _focused ? Border.all(color: C.accent, width: 3) : null,
                   boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 5))],
                 ),
@@ -519,7 +535,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                         left: 0,
                         right: 0,
                         bottom: 10,
-                        child: Text('Shh, sleeping. Tap to wake.', textAlign: TextAlign.center, style: px(12, color: C.ink.withAlpha(170))),
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(color: C.bar.withAlpha(190), borderRadius: BorderRadius.circular(8)),
+                            child: Text('Shh, sleeping. Tap to wake.', textAlign: TextAlign.center, style: px(12, color: C.ink.withAlpha(210))),
+                          ),
+                        ),
                       ),
                   ],
                 ),
@@ -603,6 +625,7 @@ class _StagePainter extends CustomPainter {
     final w = s._spriteW;
     final h = s._spriteH;
     final pivot = s._pivot;
+    s._scene.paint(canvas, size, pet.habitat, s._daylight, s._now, reduce: s._reduce);
     final paint = Paint()..isAntiAlias = false;
 
     // Current pose.

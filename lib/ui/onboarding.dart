@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../core/app.dart';
 import '../core/lines.dart';
@@ -9,6 +10,7 @@ import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
+import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
 
@@ -350,17 +352,40 @@ class _WidgetPreview extends StatefulWidget {
 
 /// Works like the home-screen widget will: tap to boop, the pet hops and
 /// says a fresh Random line. Riddles reveal their answer on the next tap.
-class _WidgetPreviewState extends State<_WidgetPreview> {
+class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProviderStateMixin {
   late Line _line;
   bool _showAnswer = false;
   int _hop = 0;
   int _taps = 0;
 
+  final SceneFx _scene = SceneFx();
+  final ValueNotifier<double> _clock = ValueNotifier(0);
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+  Size _sceneSize = Size.zero;
+  final double _daylight = sceneDaylight();
+
   Pet get pet => widget.pet;
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _clock.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
+    _ticker = createTicker((e) {
+      final dt = _last == Duration.zero ? 16.7 : min(50.0, (e - _last).inMicroseconds / 1000);
+      _last = e;
+      if (!mounted) return;
+      final reduce = MediaQuery.of(context).disableAnimations;
+      _scene.step(dt, _clock.value + dt, _sceneSize, pet.habitat, .72, reduce, _daylight);
+      _clock.value += dt;
+    })
+      ..start();
     _line = pet.puns.isNotEmpty
         ? Line(catMeta[Cat.pun]!.tag, catMeta[Cat.pun]!.dot, pet.puns.first, cat: Cat.pun)
         : Line(catMeta[Cat.sound]!.tag, catMeta[Cat.sound]!.dot, pet.soundLine, cat: Cat.sound);
@@ -370,6 +395,12 @@ class _WidgetPreviewState extends State<_WidgetPreview> {
     Sfx.i.play(pet.sound);
     Sfx.i.tick();
     Pp.state.boop(pet.id);
+    final feet = Offset(16 + 48, _sceneSize.height - 14);
+    if ((_taps + 1) % 10 == 0) {
+      _scene.combo(feet, _daylight);
+    } else {
+      _scene.boop(feet);
+    }
     setState(() {
       _hop++;
       _taps++;
@@ -415,15 +446,24 @@ class _WidgetPreviewState extends State<_WidgetPreview> {
               onTap: _tap,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 150),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [habitatColor(pet.habitat), habitatColor(pet.habitat), C.surface, C.surface],
-                    stops: const [0, .28, .28, 1],
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(24), color: habitatColor(pet.habitat)),
+                child: Stack(children: [
+                  Positioned.fill(
+                    child: LayoutBuilder(builder: (context, box) {
+                      _sceneSize = Size(box.maxWidth, box.maxHeight);
+                      return CustomPaint(
+                        painter: ScenePainter(
+                          fx: _scene,
+                          habitat: pet.habitat,
+                          daylight: _daylight,
+                          clock: _clock,
+                          reduce: reduce,
+                        ),
+                      );
+                    }),
                   ),
-                ),
+                  Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   _hopper(PetSprite(pet, size: 96), reduce),
@@ -441,6 +481,8 @@ class _WidgetPreviewState extends State<_WidgetPreview> {
                         child: _bubble(text, key: ValueKey('$_taps')),
                       ),
                     ),
+                  ),
+                ]),
                   ),
                 ]),
               ),
