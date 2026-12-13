@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -387,8 +388,40 @@ class SceneFx {
 
   // ---------- painting ----------
 
+  ui.Picture? _still1, _still3, _still5;
+  String _stillKey = '';
+
+  /// Paints the scene. The still parts (sky bands, sun/moon, planet, hills,
+  /// pines, floor) are recorded once into pictures and replayed; only the
+  /// moving parts (stars, clouds, grass, seaweed, motes...) are drawn per frame.
   void paint(Canvas c, Size size, String hab, double daylight, double now, {bool reduce = false}) {
     if (size.isEmpty) return;
+    _layout(hab);
+    final key = '$hab|${size.width.toStringAsFixed(1)}x${size.height.toStringAsFixed(1)}|${daylight.toStringAsFixed(3)}|$_floorTop|${_size == size}';
+    if (key != _stillKey || _still1 == null) {
+      _stillKey = key;
+      _still1?.dispose();
+      _still3?.dispose();
+      _still5?.dispose();
+      _still1 = _record(size, hab, daylight, 1);
+      _still3 = _record(size, hab, daylight, 3);
+      _still5 = _record(size, hab, daylight, 5);
+    }
+    c.drawPicture(_still1!);
+    _paintLayer(c, size, hab, daylight, now, reduce, 2);
+    c.drawPicture(_still3!);
+    _paintLayer(c, size, hab, daylight, now, reduce, 4);
+    c.drawPicture(_still5!);
+    _paintLayer(c, size, hab, daylight, now, reduce, 6);
+  }
+
+  ui.Picture _record(Size size, String hab, double daylight, int layer) {
+    final rec = ui.PictureRecorder();
+    _paintLayer(Canvas(rec), size, hab, daylight, 0, true, layer);
+    return rec.endRecording();
+  }
+
+  void _paintLayer(Canvas c, Size size, String hab, double daylight, double now, bool reduce, int layer) {
     final lay = _layout(hab);
     final u = unitFor(size);
     final floorTop = _floorTop > 0 && _size == size ? _floorTop : (size.height * .74 / u).round() * u;
@@ -401,17 +434,7 @@ class SceneFx {
     final p = Paint()..isAntiAlias = false;
     final w = size.width;
 
-    // Sky in pixel bands.
     const bands = 12;
-    final bh = (floorTop / bands / u).ceil() * u;
-    for (var i = 0; i < bands; i++) {
-      final f = i / (bands - 1);
-      var col = Color.lerp(pal.top, pal.bottom, f)!;
-      if (glow > 0) col = Color.lerp(col, _dusk, glow * .35 * f)!;
-      p.color = col;
-      c.drawRect(Rect.fromLTWH(0, i * bh, w, bh + 1), p);
-    }
-
     Color skyAt(double y) {
       final f = (y / floorTop).clamp(0.0, 1.0).toDouble();
       var col = Color.lerp(pal.top, pal.bottom, (f * (bands - 1)).floor() / (bands - 1))!;
@@ -451,6 +474,20 @@ class SceneFx {
       }
     }
 
+    if (layer == 1) {
+    // Sky in pixel bands.
+    final bh = (floorTop / bands / u).ceil() * u;
+    for (var i = 0; i < bands; i++) {
+      final f = i / (bands - 1);
+      var col = Color.lerp(pal.top, pal.bottom, f)!;
+      if (glow > 0) col = Color.lerp(col, _dusk, glow * .35 * f)!;
+      p.color = col;
+      c.drawRect(Rect.fromLTWH(0, i * bh, w, bh + 1), p);
+    }
+
+    }
+
+    if (layer == 2) {
     // Stars (night, and always in space).
     final starA = hab == 'space' ? 1 - .25 * d : (hab == 'sea' ? 0.0 : 1 - d);
     if (starA > .02) {
@@ -467,7 +504,9 @@ class SceneFx {
         }
       }
     }
+    }
 
+    if (layer == 3) {
     // Nebula (space).
     if (hab == 'space') {
       final neb = Color.lerp(const Color(0xFF5A6CFF), const Color(0xFFFF6FA8), d)!;
@@ -475,7 +514,9 @@ class SceneFx {
       disk(w * .82, floorTop * .22, (floorTop * .14 / u).round(), neb.withAlpha(14));
       disk(w * .3, floorTop * .55, (floorTop * .16 / u).round(), const Color(0xFF8A5CFF).withAlpha(12));
     }
+    }
 
+    if (layer == 4) {
     // Aurora (snow at night, or on a combo).
     if (hab == 'snow') {
       final boost = max(0.0, 1 - (now - _auroraT0) / 4000);
@@ -489,7 +530,9 @@ class SceneFx {
         }
       }
     }
+    }
 
+    if (layer == 3) {
     // Sun or moon.
     if (hab != 'sea' && hab != 'space') {
       final cx = w * .82, cy = floorTop * .24;
@@ -504,7 +547,9 @@ class SceneFx {
         disk(cx + u * 2, my - u, r - 1, skyAt(my).withAlpha(((1 - d) * 255).round()));
       }
     }
+    }
 
+    if (layer == 4) {
     // Light rays (sea).
     if (hab == 'sea') {
       final a = (14 + 26 * d).round();
@@ -520,7 +565,9 @@ class SceneFx {
         c.drawPath(path, p);
       }
     }
+    }
 
+    if (layer == 3) {
     // Planet (space).
     if (hab == 'space') {
       final cx = w * .2, cy = floorTop * .26;
@@ -538,7 +585,9 @@ class SceneFx {
       disk(cx + u * (r * .35), cy + u * (r * .2), (r * .7).round(), const Color(0xFF5E4C84));
       ring(true);
     }
+    }
 
+    if (layer == 4) {
     // Rainbow (sky combo, daytime).
     final rb = now - _rainbowT0;
     if (hab == 'sky' && rb < 2800) {
@@ -555,7 +604,9 @@ class SceneFx {
         c.drawArc(Rect.fromCircle(center: Offset(w / 2, floorTop + u * 4), radius: rad), pi, pi, false, sp);
       }
     }
+    }
 
+    if (layer == 4) {
     // Clouds (land, sky; dimmer at night).
     if (hab == 'land' || hab == 'sky') {
       const c1 = ['...XXX......', '..XXXXX.XX..', '.XXXXXXXXXX.', 'XXXXXXXXXXXX'];
@@ -571,7 +622,9 @@ class SceneFx {
         mask(shape, x, cl[0] * floorTop, base.withAlpha((a * 255).round()), s);
       }
     }
+    }
 
+    if (layer == 4) {
     // Birds (sky, daytime).
     if (hab == 'sky' && d > .3) {
       for (var i = 0; i < 2; i++) {
@@ -584,7 +637,9 @@ class SceneFx {
         px(x + 2 * u, y + (flap ? 0 : u), u, u, col);
       }
     }
+    }
 
+    if (layer == 5) {
     // Hills (land).
     if (hab == 'land') {
       p.color = pal.far;
@@ -594,7 +649,9 @@ class SceneFx {
         c.drawRect(Rect.fromLTWH(x, floorTop - hh, u, hh), p);
       }
     }
+    }
 
+    if (layer == 5) {
     // Pines (snow), with snowy caps.
     if (hab == 'snow') {
       for (final tr in lay.trees) {
@@ -612,7 +669,9 @@ class SceneFx {
         px(cx - u, floorTop - 2 * u, 3 * u, 2 * u, Color.lerp(pal.far, Colors.black, .3)!);
       }
     }
+    }
 
+    if (layer == 5) {
     // Floor.
     p.color = pal.floor;
     c.drawRect(Rect.fromLTWH(0, floorTop, w, size.height - floorTop), p);
@@ -622,7 +681,9 @@ class SceneFx {
       final sy = floorTop + u * 2 + s[1] * (size.height - floorTop - u * 3);
       px(s[0] * w, sy, u * (s[2] > .7 ? 2 : 1), u, (s[2] > .5 ? pal.edge : Color.lerp(pal.floor, Colors.black, .25)!).withAlpha(150));
     }
+    }
 
+    if (layer == 5) {
     // Cloud-top floor (sky) and snow drifts.
     if (hab == 'sky' || hab == 'snow') {
       // Soft rounded mounds: a light rim, then the body one pixel lower.
@@ -632,6 +693,11 @@ class SceneFx {
       for (final b in lay.bumps) {
         disk(b[0] * w, floorTop + u * 3, b[1].toInt(), pal.floor);
       }
+    }
+    }
+
+    if (layer == 6) {
+      // Snow sparkles (twinkle).
       if (hab == 'snow') {
         for (var i = 0; i < lay.specks.length; i += 3) {
           final s = lay.specks[i];
@@ -641,6 +707,7 @@ class SceneFx {
       }
     }
 
+    if (layer == 5) {
     // Craters (space).
     if (hab == 'space') {
       for (final cr in lay.craters) {
@@ -650,12 +717,14 @@ class SceneFx {
         px(cx - (cw / 2 - 1) * u, cy + u, (cw - 2) * u, u * 2, Color.lerp(pal.floor, Colors.black, .35)!);
       }
     }
+    }
 
     double sway(double fx, double i) {
       final near = exp(-pow((fx - _rustleX) / .3, 2));
       return sin(t / 850 + i * 1.7) * .7 + (reduce ? 0 : rustle * near * (sin(t / 70 + i) * 1.6 + _rustleDir * 1.4));
     }
 
+    if (layer == 6) {
     // Grass and flowers (land).
     if (hab == 'land') {
       final blade = Color.lerp(const Color(0xFF2A5236), const Color(0xFF5DA060), d)!;
@@ -686,7 +755,9 @@ class SceneFx {
         px(top, floorTop - (hb + 2) * u, u, u * 3, col);
       }
     }
+    }
 
+    if (layer == 6) {
     // Seaweed, shell and rock (sea).
     if (hab == 'sea') {
       for (var i = 0; i < lay.weeds.length; i++) {
@@ -706,7 +777,9 @@ class SceneFx {
       // Rock.
       mask(['..XXXX..', '.XXXXXXX', 'XXXXXXXX'], w * .33, floorTop - u, Color.lerp(pal.floor, Colors.black, .35)!);
     }
+    }
 
+    if (layer == 6) {
     // Shooting stars.
     for (final s in _shoots) {
       final el = now - s.t0;
@@ -720,7 +793,9 @@ class SceneFx {
         px(hx - s.vx / len * step, hy - s.vy / len * step, u, u, const Color(0xFFFFF3B0).withAlpha(a));
       }
     }
+    }
 
+    if (layer == 6) {
     // Motes.
     for (final m in _motes) {
       if (m.age < 0) continue;
@@ -740,6 +815,8 @@ class SceneFx {
           px(m.x, m.y, u * m.size, u * m.size, m.color.withAlpha(a));
       }
     }
+    }
+
   }
 }
 

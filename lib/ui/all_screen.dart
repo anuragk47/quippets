@@ -310,7 +310,8 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
           ),
           Positioned.fill(
             child: IgnorePointer(
-              child: ClipRect(child: CustomPaint(key: _fxKey, painter: _FxPainter(_parts, _booms, _frame))),
+              // Own layer: particles repaint 60fps without repainting the grid.
+              child: RepaintBoundary(child: ClipRect(child: CustomPaint(key: _fxKey, painter: _FxPainter(_parts, _booms, _frame)))),
             ),
           ),
         ]);

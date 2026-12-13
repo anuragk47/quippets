@@ -75,6 +75,7 @@ object WidgetRenderer {
     private val iconOpen = listOf("...XXXXX", "......XX", ".....X.X", "....X..X", "...X....", "..X.....", ".X......", "X.......")
 
     private val faces = mutableMapOf<Int, Typeface>()
+    private val sceneCache = LinkedHashMap<String, Bitmap>()
 
     /** Pixelify Sans with Quippets Digits for numbers, at a real variable weight. */
     fun face(ctx: Context, weight: Int): Typeface = faces.getOrPut(weight) {
@@ -115,14 +116,23 @@ object WidgetRenderer {
     ): Bitmap {
         val w = max(1, (wDp * scale).roundToInt())
         val h = max(1, (hDp * scale).roundToInt())
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565)
-        val cv = Canvas(bmp)
         val dp = scale
         val u = max(2f, floor(h / 90f))
         val floorTop = ((h * .72f) / u).roundToInt() * u
 
-        // Sun and moon sit left of the corner icons.
-        Scene.paint(cv, w.toFloat(), h.toFloat(), u, floorTop, pet?.habitat ?: "land", daylight, sunX = .6f)
+        // The scene is the same for every boop frame: draw it once, then copy.
+        val hab = pet?.habitat ?: "land"
+        val sceneKey = "$w x $h|$hab|${(daylight * 50).roundToInt()}"
+        val base = synchronized(sceneCache) {
+            sceneCache[sceneKey] ?: Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565).also { b ->
+                // Sun and moon sit left of the corner icons.
+                Scene.paint(Canvas(b), w.toFloat(), h.toFloat(), u, floorTop, hab, daylight, sunX = .6f)
+                sceneCache[sceneKey] = b
+                while (sceneCache.size > 6) sceneCache.remove(sceneCache.keys.first())
+            }
+        }
+        val bmp = base.copy(Bitmap.Config.RGB_565, true)
+        val cv = Canvas(bmp)
 
         val p = Paint().apply { isAntiAlias = false }
 

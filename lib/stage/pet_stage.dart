@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -67,6 +68,29 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   Size _size = Size.zero;
   bool _reduce = false;
   bool _focused = false;
+
+  // Frames repaint through this notifier; the widget tree rebuilds only when
+  // something on top of the stage changes (see _overlaySig).
+  final ValueNotifier<int> _frame = ValueNotifier(0);
+  late final _StagePainter _painter = _StagePainter(this, _frame);
+  Object? _overlaySig;
+
+  // The pet's sprite recorded once per cell size (and seam padding), then
+  // replayed every frame instead of ~150 separate rectangles.
+  final Map<String, ui.Picture> _spritePics = {};
+  ui.Picture spritePicture(double cell, double pad) {
+    final key = '${widget.pet.id}|$cell|$pad';
+    return _spritePics.putIfAbsent(key, () {
+      final rec = ui.PictureRecorder();
+      final c = Canvas(rec);
+      final paint = Paint()..isAntiAlias = false;
+      for (final px in widget.pet.cells) {
+        paint.color = px.color;
+        c.drawRect(Rect.fromLTWH(px.x * cell, px.y * cell, cell + pad, cell + pad), paint);
+      }
+      return rec.endRecording();
+    });
+  }
 
   Move? _move;
   double _moveT0 = 0;
@@ -157,6 +181,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   void dispose() {
     WidgetBridge.openedLine.removeListener(_takeOpenedLine);
     _ticker.dispose();
+    _frame.dispose();
+    for (final p in _spritePics.values) {
+      p.dispose();
+    }
     super.dispose();
   }
 
@@ -272,7 +300,16 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _lean += (_leanTarget - _lean) * min(1.0, .12 * k);
     if (_badge != null && _now - _badgeT0 > 1400) _badge = null;
 
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    _frame.value++;
+    // Rebuild widgets only when the overlay (bubble pop-in, badge, sleep
+    // note, cursor) actually changes, not 60 times a second.
+    final lt = _now - _lineT0;
+    final sig = Object.hash(_line, _line == null ? 0 : (lt < 0 ? -1 : (lt < 200 ? (lt / 200 * 3).floor() : 3)), _badge, _sleeping, _dragging, _size);
+    if (sig != _overlaySig) {
+      _overlaySig = sig;
+      setState(() {});
+    }
   }
 
   double get _minX => -(_size.width / 2 - _spriteW / 2 - 8);
@@ -537,7 +574,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   children: [
-                    Positioned.fill(child: CustomPaint(painter: _StagePainter(this))),
+                    Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _painter))),
                     _bubble(),
                     if (_badge != null)
                       Positioned(
@@ -689,7 +726,7 @@ class _TailPainter extends CustomPainter {
 
 class _StagePainter extends CustomPainter {
   final _PetStageState s;
-  _StagePainter(this.s);
+  _StagePainter(this.s, Listenable frame) : super(repaint: frame);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -747,13 +784,9 @@ class _StagePainter extends CustomPainter {
       canvas.rotate(rot);
       canvas.translate(0, h / 2);
       canvas.scale(sx, sy);
-      final left = -w / 2;
-      final top = -h;
       final pad = (rot != 0 || sx != 1 || sy != 1) ? .6 : 0.0; // hide seams when transformed
-      for (final c in pet.cells) {
-        paint.color = c.color;
-        canvas.drawRect(Rect.fromLTWH(left + c.x * cell, top + c.y * cell, cell + pad, cell + pad), paint);
-      }
+      canvas.translate(-w / 2, -h);
+      canvas.drawPicture(s.spritePicture(cell, pad));
       canvas.restore();
     }
 
@@ -763,5 +796,5 @@ class _StagePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _StagePainter old) => true;
+  bool shouldRepaint(covariant _StagePainter old) => old.s != s;
 }

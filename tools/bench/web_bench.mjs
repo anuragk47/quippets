@@ -97,7 +97,7 @@ async function once(browser, i) {
   }); out[r[0]] = r[1];
   await page.mouse.wheel(0, -5000); await page.waitForTimeout(800);
   r = await measure('wakeEveryone', async (ms) => {
-    await page.mouse.click(W - 75, 128);
+    await page.mouse.click(W - 75, 105);
     await page.waitForTimeout(ms);
   }); out[r[0]] = r[1];
   if (i === 0) await page.screenshot({ path: `results/${label}-wake.png` });

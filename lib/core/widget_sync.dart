@@ -18,6 +18,7 @@ class WidgetSync with WidgetsBindingObserver {
   static const queueSize = 20;
   Timer? _debounce;
   bool _running = false;
+  final Map<String, String> _pushed = {}; // last values sent, to skip no-op writes and redraws
 
   Future<void> start() async {
     if (!WidgetBridge.supported) return;
@@ -103,8 +104,14 @@ class WidgetSync with WidgetsBindingObserver {
         'haptics': s.haptics,
         'names': {for (final p in Pp.reg.all) p.id: p.name},
       });
-      await WidgetBridge.put(out);
-      await WidgetBridge.refresh();
+      // Only send what changed, and only redraw widgets when something they
+      // show changed (booping in the app used to redraw every widget).
+      final changed = {for (final e in out.entries) if (_pushed[e.key] != e.value) e.key: e.value};
+      if (changed.isNotEmpty) {
+        await WidgetBridge.put(changed);
+        _pushed.addAll(changed);
+        if (changed.containsKey('state')) await WidgetBridge.refresh();
+      }
       WidgetBridge.changes.value++;
     } finally {
       _running = false;
