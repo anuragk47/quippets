@@ -7,7 +7,7 @@ Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the 
 - **Repo:** github.com/anuragk47/quippets (web app, Android and iOS from one Flutter codebase). MIT licence.
 - **v0 (web):** live at anuragk47.github.io/quippets; deploys to GitHub Pages on every push to `main`. Remaining: see "Backlog" and "Remaining v0 work".
 - **Copy expansion:** merged to `main` on 13 Dec 2026 (PR #1): roughly triples every category, adds puns about everything, and ~8 hellos and 6 goodbyes per pet for the Pick screen. PR #2 (same day) replaced "On this day" with "This week in history". CI build and deploy passed for both.
-- **v1 (Android + Wide widget): built 13 Dec 2026, waiting on a real-phone test.** App id `com.anuragk.quippets`, minSdk 26. Every push builds it on CI (`.github/workflows/android.yml`) and publishes the APK to the `android-latest` pre-release (github.com/anuragk47/quippets/releases/tag/android-latest), signed with the debug key for sideloading. CI also runs it on an API 34 emulator and pushes screenshots of the widget gallery, a hosted widget being tapped and the first-run flow to the `ci/android-shots` branch.
+- **v1 (Android + Wide widget): built 13 Dec 2026, waiting on a real-phone test.** App id `com.anuragk.quippets`, minSdk 26. Every push builds it on CI (`.github/workflows/android.yml`) and publishes the APK to the `android-latest` pre-release (github.com/anuragk47/quippets/releases/tag/android-latest), signed with a throwaway CI debug key for sideloading; version code = the workflow's run number. See "Android signing" below. CI also runs it on an API 34 emulator and pushes screenshots of the widget gallery, a hosted widget being tapped and the first-run flow to the `ci/android-shots` branch.
 - v2 and v3 not started. The iOS folder exists (generated with Android) but has no widget yet.
 
 ## Backlog (agreed 13 Dec 2026, in this order)
@@ -133,6 +133,15 @@ Milestones:
 3. Android Wide widget: layout, tap handling + frames + SoundPool, bubble timeout, five-tap, open deep link, customise (configure activity), pin from the app, empty / swapped-out states, line queue.
 4. TalkBack pass, test on real launchers (OnePlus, Pixel, Samsung).
 5. Play Store release. Fill in the Android store link for the web.
+
+### Android signing (13 Dec 2026)
+
+- For now the GitHub APK stays signed with a throwaway CI debug key, so each new APK has to replace the old one by uninstalling first (pets reset). Anurag will uninstall it and move to the Play build.
+- CI is ready for a real key: add repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`, and it signs release builds with it (`android/key.properties`, git-ignored). Version code = the workflow's run number.
+- Signing is set up together with the Play Console listing:
+  - Simplest: accept Play App Signing's Google-generated app signing key and create only an *upload key* for CI. Google can reset a lost upload key. Stop publishing the GitHub APK then (or accept that it can't update a Play install).
+  - Only if APK and Play installs must update each other: make one app signing key, upload it to Play with the PEPK tool before the first upload to any track, and use a separate upload key for Play.
+  - CI then builds an app bundle (`flutter build appbundle`) signed with the upload key.
 
 ## v2: iOS
 
