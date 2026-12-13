@@ -77,5 +77,22 @@
   "shloop",
   "*pulse*",
   "jiggle"
+ ],
+ "hellos": [
+  "Bloop! I'm wobbling with joy!",
+  "Picked! I'm glowing. Literally.",
+  "Hi! Squishy, glowy and chill.",
+  "You picked me? That's jelly-cious.",
+  "Hello! I go with the flow. Your flow now.",
+  "Wobble wobble! Hi!",
+  "No brain, but so much happiness."
+ ],
+ "byes": [
+  "Bloop. I'll drift away.",
+  "Wobbling sadly now.",
+  "I'm not jelly. I'm fine. Okay, a bit jelly.",
+  "Back to floating around aimlessly.",
+  "Glow dimmed slightly.",
+  "Going with the flow. Away."
  ]
 }

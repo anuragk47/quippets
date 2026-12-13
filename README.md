@@ -117,6 +117,7 @@ tools/                   scripts that rebuild pets and sounds
 - `habitat`: land, sea, sky, space or snow (sets the floor colour and the filter).
 - `"new": true` shows a "New" badge on its card.
 - `sounds` (optional): extra noises for the Sounds category, on top of `soundLine`.
+- `hello` plus optional `hellos`: what it says when picked on the Pick screen. `byes`: what it says when un-picked (mixed with a few shared goodbyes). Neither repeats back to back.
 - `puns`: about 30 per pet. In Puns mode a pet says one of its own about 40% of the time and a line from the shared `assets/lines/pun.txt` the rest.
 - The sprite grid uses the Pixbits format; `tools/build_pets.py` builds pet files straight from Pixbits' `icons.json`.
 

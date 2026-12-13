@@ -77,5 +77,22 @@
   "huff huff",
   "grumble",
   "*big yawn*"
+ ],
+ "hellos": [
+  "Rawr! Happy rawr!",
+  "Picked! Bear hug incoming.",
+  "Hi! I'm big, soft and honey-powered.",
+  "You picked me? Un-bear-ably happy.",
+  "Hello! I'll protect you. And your snacks.",
+  "Grrr-eat choice!",
+  "Let's be best friends. Bear-y best."
+ ],
+ "byes": [
+  "Grumble. Back to the cave.",
+  "I'll just go hibernate early.",
+  "Bear-ly coping. Kidding. Bye.",
+  "No hug? Okay. No hug.",
+  "Rawr. That was a sad rawr.",
+  "I'll go find some honey to cheer up."
  ]
 }

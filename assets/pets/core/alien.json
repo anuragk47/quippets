@@ -79,5 +79,22 @@
   "beep?",
   "gleep glorp",
   "*antenna wiggle*"
+ ],
+ "hellos": [
+  "Beep boop! Earthling has chosen me!",
+  "Picked! Mission success!",
+  "Greetings! Take me to your home screen.",
+  "Zorp! Best planet. Best human.",
+  "Hello! I come in peace and in pixels.",
+  "Selected. Initiating happy dance.",
+  "My antennae are wiggling with joy."
+ ],
+ "byes": [
+  "Beep... boop... error: unpicked.",
+  "Returning to mothership. Sad beep.",
+  "Earthlings are confusing.",
+  "Phoning home. To complain.",
+  "I'll orbit nearby, just in case.",
+  "Gleep glorp. That means 'okay'."
  ]
 }

@@ -81,5 +81,22 @@
   "gribbit",
   "boing!",
   "croooak"
+ ],
+ "hellos": [
+  "Ribbit! I'm hopping with joy!",
+  "You picked me? Toad-ally awesome!",
+  "Hi! Let's leap into this.",
+  "Croak! Best lily pad in town is yours now.",
+  "Hello! I'm green, keen and a little damp.",
+  "Picked! That's a ribbiting turn of events.",
+  "Boing! New friend unlocked."
+ ],
+ "byes": [
+  "Croak. I'll hop back to my pond.",
+  "Oh, unpicked? That's a leap backwards.",
+  "I'm toad-ally fine. Totally.",
+  "Back to catching flies, I guess.",
+  "Ribbit... that was a sad ribbit.",
+  "Fine. I'll go sit on a rock and think."
  ]
 }

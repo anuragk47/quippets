@@ -845,3 +845,183 @@ EXTRA = {
   "Let it snow, let it snow, let it boop.",
  ]},
 }
+
+# Pick screen lines. hellos: said when the pet is picked (petdata.HELLO is the first one).
+# byes: said when it's un-picked. Keep both short: they float above the pet's tile.
+GREET = {
+'cat': (
+ ["Oh, you picked me. Correct choice.", "Fine. I'll allow it. Purr.", "Mrrp! Lap reserved. Yours.", "I accept your offer of snacks and warmth.",
+  "Hello, human. I'll be ignoring you lovingly.", "You may pet me. Twice. Then we'll see.", "Ah, a person with taste. Hi."],
+ ["Rude. I'm pretending I didn't care.", "Fine. I was going to nap anyway.", "I'll knock something off a table about this.",
+  "Your loss. My nap.", "Hmph. I'll be on the windowsill. Sulking.", "Mrrow. I'll remember this. Briefly."]),
+'fish': (
+ ["Blub blub! Best day of my bowl life!", "Me? Really? I'm doing happy laps!", "Hi! I'm small, orange and very loyal.",
+  "Glub! Let's be fin-tastic together.", "You picked a goldfish. Bold. I love it.", "Hello! I promise I'll remember you.", "Bloop! Welcome to the bowl club."],
+ ["Blub... I'll just swim in a sad circle.", "Oh. Water you doing?", "That's okay. I'll forget in... no I won't.",
+  "Sea you later, I guess.", "I'm fine. These are just bubbles, not tears.", "Back to the castle ornament for me."]),
+'snail': (
+ ["Oh! Me? Give me... a minute... to celebrate.", "Hello! I've been waiting... since Tuesday.", "Slow... and... steady... picked!",
+  "I'm moving in. It'll take a week.", "Hi! I brought my house. Saves time.", "Yay... that's my fastest yay.", "Picked? I'm shell-ebrating. Slowly."],
+ ["Oh... I'll... see myself out. By Friday.", "That's okay. I'm used to being left behind.", "I'll retreat into my shell now. Bye.",
+  "Unpicked faster than I can blink. Twice.", "Fine... I'll... slide... away...", "No rush. I'll still be here. Literally."]),
+'bird': (
+ ["Tweet tweet! Best news all morning!", "Chirp! I'll sing about this at dawn.", "Hi! I'm a robin. Red, round, ready.",
+  "Picked! I'm flying high. Well, low. But happy.", "Cheep! Let's wing it together.", "Hello! I've got songs and gossip.", "You picked me? Tweet-heart."],
+ ["Cheep... I'll fly off and sulk on a fence.", "Okay. I'll go sing a sad song.", "Feathers ruffled, but I'll live.",
+  "Back to the bird feeder, then.", "Fly away? Fine. Flying away.", "Tweet. That was a sad tweet."]),
+'dog': (
+ ["YES! YES! Best human! Best day!", "You picked me?! I'm wagging so hard!", "HI HI HI! Walkies? Treats? Both?",
+  "I'm a good boy and you're a good human!", "I've loved you for three whole seconds already!", "Boop me! Throw a ball! I'm so happy!", "Woof! You won't regret this. Mostly."],
+ ["Wait, was it something I barked?", "Oh. I'll just sit here. Being good.", "*sad puppy eyes* It's fine.",
+  "I'll wait by the door. Forever. No pressure.", "Okay! Still love you! Bye! Come back!", "Whimper. I'll go chew a sock."]),
+'frog': (
+ ["Ribbit! I'm hopping with joy!", "You picked me? Toad-ally awesome!", "Hi! Let's leap into this.",
+  "Croak! Best lily pad in town is yours now.", "Hello! I'm green, keen and a little damp.", "Picked! That's a ribbiting turn of events.", "Boing! New friend unlocked."],
+ ["Croak. I'll hop back to my pond.", "Oh, unpicked? That's a leap backwards.", "I'm toad-ally fine. Totally.",
+  "Back to catching flies, I guess.", "Ribbit... that was a sad ribbit.", "Fine. I'll go sit on a rock and think."]),
+'bee': (
+ ["Bzzz! I'm buzzing with joy!", "Picked! That's the bee's knees.", "Hi! I'll make your day sweeter.",
+  "Bee-lieve it, I'm yours now!", "Hello! Busy bee reporting for boops.", "Bzz! You're un-bee-lievably kind.", "I'm hive-ly honoured."],
+ ["Bzz... buzzkill.", "I'll just bee over here. Sadly.", "Back to the hive. Mum'll ask questions.",
+  "No sting. Just a little sting in my heart.", "Fine. More flowers for me.", "Buzz off? Okay, buzzing off."]),
+'butterfly': (
+ ["Oh! I've got butterflies. Well, I am one.", "Picked! I'm fluttering with joy.", "Hello! I'm pretty and a little flighty.",
+  "You picked me? That's wing-credible.", "Hi! Let's float through the day.", "Flit flit! Best moment since my cocoon.", "I'm all aflutter. Hi!"],
+ ["Oh. I'll flutter off then.", "Back to the flowers, I suppose.", "I'm not sad. I'm just going through a phase.",
+  "Wings drooping slightly. It's fine.", "Flit... that was a sad flit.", "I'll float away gracefully. Watch."]),
+'penguin': (
+ ["Noot noot! Party time!", "Picked! I'm waddling with joy.", "Hi! I came dressed for the occasion.",
+  "You picked me? Ice choice.", "Hello! Fish, slides and friendship await.", "Waddle we do first?", "Squawk! Best day on the ice."],
+ ["Noot... noot. That was a sad noot.", "I'll waddle away with dignity.", "Cold shoulder? I'm used to the cold.",
+  "Back to the iceberg, then.", "I'll slide off on my belly. Bye.", "Chilly reception. Fine."]),
+'owl': (
+ ["Hoo! A wise choice indeed.", "Picked! I'll be up all night celebrating.", "Hello. I have riddles. And feathers.",
+  "Whooo got picked? Me!", "Hoot! I give a hoot about you already.", "Good evening. Or morning. Whatever it is.", "Owl be the best pet ever."],
+ ["Hoo. Hoo hoo. That's owl-ful.", "I saw that coming. I see everything.", "Back to my branch to think about it.",
+  "Owl be fine. Eventually.", "Unpicked? Whooo does that?", "I'll just swivel my head away. Bye."]),
+'ladybug': (
+ ["Lucky you! And lucky me!", "Picked! That's spot-on.", "Hi! I bring good luck. Seven spots of it.",
+  "Zip! Best day of my tiny life!", "Hello! I'm small but very lucky.", "Spot-tacular choice!", "You picked a lucky charm. Smart."],
+ ["Oh. There goes your luck. Kidding!", "I'll zip off to a leaf.", "Spot you later, I guess.",
+  "Bug off? Fine, bugging off.", "My spots are drooping.", "That's okay. I'll be lucky for someone else."]),
+'turtle': (
+ ["Eep! Me? Coming out of my shell!", "Hi! Slow but very loyal.", "Picked! Turtle-y wonderful.",
+  "Hello. I brought my house, if that's okay.", "Shell yeah!", "I'm so happy I might speed up. Slightly.", "Oh! A friend. Hello, friend."],
+ ["Eep. Back into the shell I go.", "That's okay. I'm used to waiting.", "I'll just hide for a bit.",
+  "Shell-shocked, honestly.", "Slowly... walking... away.", "No worries. I'll still be here in 100 years."]),
+'fox': (
+ ["Yip! Clever choice. Very clever.", "Picked! I outfoxed the others.", "Hi! I'm quick, sly and all yours.",
+  "You picked the fox. Smart move.", "Hello! I've got tricks and a fluffy tail.", "Foxy news! I'm in.", "Yip yip! Let's get into mischief."],
+ ["Outfoxed. By you. Impressive.", "Yip... I'll slink off now.", "I had a plan for this. It didn't work.",
+  "Back to the den to plot.", "Sly move. I respect it. I don't like it.", "Fine. I'll pounce on some leaves."]),
+'pig': (
+ ["Oink! Best day ever!", "Picked! I'm in hog heaven.", "Hi! I love snacks. And now you.",
+  "Squee! Let's roll in happiness.", "Hello! Pink, plump and pleased.", "You picked me? That's sow sweet.", "Oink oink! Hugs?"],
+ ["Oink. That was a sad oink.", "Back to the mud for a comfort roll.", "I'm not upset. I'm just snorting.",
+  "Hogwash! Okay, fine.", "I'll go eat my feelings. And some apples.", "Squeal. A quiet, sad squeal."]),
+'crab': (
+ ["Snip snap! I'm in!", "Picked! I'm doing a sideways happy dance.", "Hi! I've got claws but I'm a hugger.",
+  "Clack clack! Best tide of my life.", "Hello! Crabby? Never with you.", "You picked me? Shore thing!", "Let's scuttle into friendship."],
+ ["Now I'm crabby.", "I'll scuttle away sideways. Dramatically.", "Snip. That's my heart. Kidding.",
+  "Back to my rock, then.", "That pinched a little.", "Fine. I'll go dig in the sand."]),
+'whale': (
+ ["Wooo! Big splash of joy!", "Picked! I'm having a whale of a time.", "Hello! I'm huge, but gentle.",
+  "You picked me? Whale, whale, how lovely.", "Fwoosh! Let's make waves.", "Hi! I've got songs for miles.", "Best day in the whole ocean."],
+ ["Wooooo... that was a sad song.", "I'll dive deep and think about it.", "Whale, that's a shame.",
+  "Back to the big blue.", "Big body, big feelings. Bye.", "Sea you around. I'm hard to miss."]),
+'duck': (
+ ["Quack! Picked! Waddle-ful!", "Hi! I'm calm on top, excited underneath.", "You picked a duck. Bold. Correct.",
+  "Quack quack! Best pond day ever.", "Hello! I've got waddles and wisdom.", "Let's get our ducks in a row. Me first.", "I'm quackers about this."],
+ ["Quack. That was a sad quack.", "I'll waddle back to the pond.", "Water off a duck's back. Mostly.",
+  "Fine. I'll go bother some bread.", "Duck and cover. My feelings.", "Unpicked? Well, quack."]),
+'bear': (
+ ["Rawr! Happy rawr!", "Picked! Bear hug incoming.", "Hi! I'm big, soft and honey-powered.",
+  "You picked me? Un-bear-ably happy.", "Hello! I'll protect you. And your snacks.", "Grrr-eat choice!", "Let's be best friends. Bear-y best."],
+ ["Grumble. Back to the cave.", "I'll just go hibernate early.", "Bear-ly coping. Kidding. Bye.",
+  "No hug? Okay. No hug.", "Rawr. That was a sad rawr.", "I'll go find some honey to cheer up."]),
+'starfish': (
+ ["A star is picked!", "Twinkle! I'm shining extra bright now.", "Hi! Five arms, all for hugging.",
+  "Picked! I'm star-struck.", "Hello! I'm a sea star. Very famous.", "Best day on the rocks ever.", "You picked a star. Naturally."],
+ ["Oh. A falling star.", "I'll just stick to my rock.", "Twinkle... dimming slightly.",
+  "Five arms and none of them picked. Sigh.", "Back to the tide pool.", "That's okay. I'll regrow my confidence."]),
+'koala': (
+ ["Mmm... picked? Nice. Can I nap on you?", "Oh hi. Hug now, chat later.", "Yawn... I'm so happy. Very sleepily happy.",
+  "Picked! I'll celebrate after my nap.", "Hello. I'm a professional cuddler.", "You picked me? Koala-ty choice.", "Zzz... oh! Yes! Hi!"],
+ ["Zzz... oh, unpicked? Okay. Zzz.", "Back to my tree for a long nap.", "I'll hug this branch instead.",
+  "That's fine. I was sleepy anyway.", "Mmmph. Wake me if you change your mind.", "Yawn. Bye."]),
+'jellyfish': (
+ ["Bloop! I'm wobbling with joy!", "Picked! I'm glowing. Literally.", "Hi! Squishy, glowy and chill.",
+  "You picked me? That's jelly-cious.", "Hello! I go with the flow. Your flow now.", "Wobble wobble! Hi!", "No brain, but so much happiness."],
+ ["Bloop. I'll drift away.", "Wobbling sadly now.", "I'm not jelly. I'm fine. Okay, a bit jelly.",
+  "Back to floating around aimlessly.", "Glow dimmed slightly.", "Going with the flow. Away."]),
+'seahorse': (
+ ["Whee! Gallop of joy! Well, a bob.", "Picked! I'm on cloud nine. Underwater.", "Hi! Part horse, part fish, all yours.",
+  "Hold your seahorses: I'm picked!", "Hello! I'm small but very stable.", "Neigh-ver been happier.", "Bob bob! Hi!"],
+ ["Oh. I'll bob away now.", "Neigh. I mean, no. I mean, bye.", "Back to my seaweed to hold on tight.",
+  "That's a bit of a tail-spin.", "I'll curl up my tail and sulk.", "Hay, it's okay. Sea hay."]),
+'cow': (
+ ["Moo! Udderly delighted!", "Picked! Holy cow!", "Hi! Calm, cuddly and cheesy.",
+  "Moooo! Best day in the field.", "Hello! I've herd great things about you.", "You picked me? That's moo-sic to my ears.", "Let's moove in together."],
+ ["Moo. That was a sad moo.", "Back to chewing grass. And thoughts.", "I'm not mad. Just a bit moo-dy.",
+  "Fine. I'll go stand in a field.", "Udderly disappointed. Briefly.", "I'll moo-ve on. Eventually."]),
+'deer': (
+ ["Boing! Oh deer, I'm so happy!", "Picked! I'm leaping for joy.", "Hi! Gentle, shy and very fond of you.",
+  "You picked me? You're so deer.", "Hello! I've got big eyes and a big heart.", "Hooray! Hoof-ray!", "Doe you know how happy I am?"],
+ ["Oh deer. Bye.", "I'll prance away quietly.", "Frozen like headlights. Okay, moving now.",
+  "Back to the forest.", "That stung a little. Doe-n't worry.", "I'll be in the meadow if you need me."]),
+'alien': (
+ ["Beep boop! Earthling has chosen me!", "Picked! Mission success!", "Greetings! Take me to your home screen.",
+  "Zorp! Best planet. Best human.", "Hello! I come in peace and in pixels.", "Selected. Initiating happy dance.", "My antennae are wiggling with joy."],
+ ["Beep... boop... error: unpicked.", "Returning to mothership. Sad beep.", "Earthlings are confusing.",
+  "Phoning home. To complain.", "I'll orbit nearby, just in case.", "Gleep glorp. That means 'okay'."]),
+'giraffe': (
+ ["Hi from up here! Picked!", "Yay! I'm walking on air. Well, my head is.", "Hello! Long neck, longer friendship.",
+  "You picked me? That's the high point of my day.", "Picked! Neck-st level joy.", "I'll keep an eye out for you. From way up here.", "Tall order filled!"],
+ ["Oh. That's a long way down.", "I'll just stick my neck out elsewhere.", "Head in the clouds. Heart a bit low.",
+  "Back to the treetops.", "Unpicked? Hard to overlook me, but okay.", "I'll be easy to find. I'm tall."]),
+'hippo': (
+ ["Hrrmph! Happy hrrmph!", "Picked! Hip hip hooray!", "Hi! Big yawn, bigger heart.",
+  "You picked me? I'm hippo-noticed!", "Hello! Mud, naps and friendship.", "Splash! Best day in the river.", "Heavyweight happiness!"],
+ ["Hrrmph. Sad hrrmph.", "Back to the mud to wallow.", "I'll just sink under the water a bit.",
+  "Big yawn. Bigger sigh.", "That's a heavy blow. I'm heavy too.", "Fine. More river for me."]),
+'lobster': (
+ ["Clack clack! Picked!", "I'm red with joy! Always red, but still.", "Hi! Claws for celebration!",
+  "You picked me? Shell-ebration time!", "Hello! Armed and adorable.", "Snap! Best day on the sea floor.", "Pinch me, I'm picked!"],
+ ["Clack. Sad clack.", "Back to the bottom of the sea.", "That pinched. Emotionally.",
+  "I'll go hide under a rock.", "Fine. I'll go be crusty somewhere else.", "Shell-shocked, honestly."]),
+'squirrel': (
+ ["Chitter! I'm nuts about this!", "Picked! Storing this moment forever.", "Hi! Fast, fluffy and ready.",
+  "You picked me? That's acorn-y but I love it.", "Hello! I've got snacks hidden everywhere.", "Woohoo! Tail flick of joy!", "Best day since that giant acorn."],
+ ["Aw, nuts.", "Back up the tree, I guess.", "I'll go bury my feelings. And a nut.",
+  "Chitter. Sad chitter.", "That's okay. Squirrel!", "I'll forget about this by winter."]),
+'snake': (
+ ["Hssss! Ssso happy!", "Picked! Ssssensational!", "Hi! No legs, all heart.",
+  "You picked me? Ssssweet!", "Hello! I'm sssmooth and sssupportive.", "Sssuper choice!", "Ssslithering with joy."],
+ ["Hiss. A sssad hiss.", "I'll just ssslither away.", "That ssstung a little.",
+  "Back under my rock. Sssigh.", "Ssseriously? Okay.", "I'll shed this feeling soon."]),
+'elf': (
+ ["Jingle! I'm elf-static!", "Picked! Best present ever!", "Hi! Toys, tinsel and trouble.",
+  "You picked me? Toy-tally amazing!", "Hello! I'm small but full of cheer.", "Hooray! Wrapping you in joy.", "Elf yeah! Let's go!"],
+ ["Jingle... sad jingle.", "Back to the workshop, then.", "I'll wrap up my feelings. With a bow.",
+  "Elf-esteem slightly dented.", "Off to make toys. Alone.", "That's okay. More cocoa for me."]),
+'reindeer': (
+ ["Jingle jangle! I'm in!", "Picked! I'm flying high!", "Hi! I pull sleighs and hearts.",
+  "You picked me? Deer-lightful!", "Hello! Antlers, bells and good vibes.", "Hoof-ray! Best night of the year.", "Up, up and a-yay!"],
+ ["Oh deer. Bye.", "Back to the stable.", "I'll pull a sad little sleigh.",
+  "Jingle... jangle... sniff.", "Rein in the tears. Okay.", "I'll go eat some moss about it."]),
+'gingerbread-man': (
+ ["You caught me! Fair enough!", "Picked! I'm one happy cookie.", "Hi! Sweet, spicy and speedy.",
+  "Oven-joyed to be picked!", "Hello! Please don't dunk me.", "Yay! Icing on the cake!", "Crunch! That's a happy crunch."],
+ ["Run, run, as fast as I can. Away.", "Oh. I'm crumbling a bit.", "That's the way the cookie crumbles.",
+  "Back to the cookie jar.", "I'm fine. Just a little half-baked.", "Snap. That was my heart."]),
+'polar-bear': (
+ ["Brrr! Warm fuzzy feelings!", "Picked! Ice to meet you!", "Hi! Big, white and huggable.",
+  "You picked me? Cool choice.", "Hello! Fluffy outside, soft inside.", "Snow way! Yay!", "Best day on the ice floe."],
+ ["Brrr. That was cold.", "Back to the ice. Alone.", "Cold shoulder. I can take it.",
+  "I'll go swim it off.", "Snow problem. Sniff.", "I'll be on my iceberg if you need me."]),
+'snowman': (
+ ["Brrr-illiant! I'm picked!", "Yay! I could melt with joy. Please don't let me.", "Hi! Carrot nose, cool attitude.",
+  "You picked me? Snow way!", "Hello! I'm the coolest pet here.", "Let it snow, let it snow!", "Chill vibes. Happy vibes."],
+ ["Oh. I'm melting. Emotionally.", "Back to the yard, then.", "Snow problem. I'm fine. Drip.",
+  "That gave me a chill.", "I'll just stand here. Frozen.", "Cool. Cool cool cool. Bye."]),
+}

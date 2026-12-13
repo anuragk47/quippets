@@ -78,5 +78,22 @@
   "grumble grumble",
   "hnnn?",
   "snore..."
+ ],
+ "hellos": [
+  "Mmm... picked? Nice. Can I nap on you?",
+  "Oh hi. Hug now, chat later.",
+  "Yawn... I'm so happy. Very sleepily happy.",
+  "Picked! I'll celebrate after my nap.",
+  "Hello. I'm a professional cuddler.",
+  "You picked me? Koala-ty choice.",
+  "Zzz... oh! Yes! Hi!"
+ ],
+ "byes": [
+  "Zzz... oh, unpicked? Okay. Zzz.",
+  "Back to my tree for a long nap.",
+  "I'll hug this branch instead.",
+  "That's fine. I was sleepy anyway.",
+  "Mmmph. Wake me if you change your mind.",
+  "Yawn. Bye."
  ]
 }

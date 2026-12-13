@@ -83,5 +83,22 @@
   "purrrrrr",
   "*slow blink*",
   "mrrrrr?"
+ ],
+ "hellos": [
+  "Oh, you picked me. Correct choice.",
+  "Fine. I'll allow it. Purr.",
+  "Mrrp! Lap reserved. Yours.",
+  "I accept your offer of snacks and warmth.",
+  "Hello, human. I'll be ignoring you lovingly.",
+  "You may pet me. Twice. Then we'll see.",
+  "Ah, a person with taste. Hi."
+ ],
+ "byes": [
+  "Rude. I'm pretending I didn't care.",
+  "Fine. I was going to nap anyway.",
+  "I'll knock something off a table about this.",
+  "Your loss. My nap.",
+  "Hmph. I'll be on the windowsill. Sulking.",
+  "Mrrow. I'll remember this. Briefly."
  ]
 }

@@ -80,5 +80,22 @@
   "tinkle tinkle",
   "hup!",
   "*bells*"
+ ],
+ "hellos": [
+  "Jingle! I'm elf-static!",
+  "Picked! Best present ever!",
+  "Hi! Toys, tinsel and trouble.",
+  "You picked me? Toy-tally amazing!",
+  "Hello! I'm small but full of cheer.",
+  "Hooray! Wrapping you in joy.",
+  "Elf yeah! Let's go!"
+ ],
+ "byes": [
+  "Jingle... sad jingle.",
+  "Back to the workshop, then.",
+  "I'll wrap up my feelings. With a bow.",
+  "Elf-esteem slightly dented.",
+  "Off to make toys. Alone.",
+  "That's okay. More cocoa for me."
  ]
 }

@@ -20,6 +20,8 @@ class Pet {
   final String sound;
   final String soundLine;
   final String hello;
+  final List<String> hellos; // said when picked: hello first, then variants
+  final List<String> byes; // said when un-picked
   final List<String> sounds; // soundLine first, then variants
   final List<String> puns;
   final List<String> facts;
@@ -38,6 +40,8 @@ class Pet {
     required this.sound,
     required this.soundLine,
     required this.hello,
+    required this.hellos,
+    required this.byes,
     required this.sounds,
     required this.puns,
     required this.facts,
@@ -74,6 +78,8 @@ class Pet {
       sound: (j['sound'] as String?) ?? 'pop',
       soundLine: (j['soundLine'] as String?) ?? 'hi!',
       hello: (j['hello'] as String?) ?? 'Hi! Nice to meet you.',
+      hellos: [(j['hello'] as String?) ?? 'Hi! Nice to meet you.', ...strs('hellos')],
+      byes: strs('byes'),
       sounds: [(j['soundLine'] as String?) ?? 'hi!', ...strs('sounds')],
       puns: strs('puns'),
       facts: strs('facts'),

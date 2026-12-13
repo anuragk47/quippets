@@ -78,5 +78,22 @@
   "quaaack?",
   "honk?",
   "quackle"
+ ],
+ "hellos": [
+  "Quack! Picked! Waddle-ful!",
+  "Hi! I'm calm on top, excited underneath.",
+  "You picked a duck. Bold. Correct.",
+  "Quack quack! Best pond day ever.",
+  "Hello! I've got waddles and wisdom.",
+  "Let's get our ducks in a row. Me first.",
+  "I'm quackers about this."
+ ],
+ "byes": [
+  "Quack. That was a sad quack.",
+  "I'll waddle back to the pond.",
+  "Water off a duck's back. Mostly.",
+  "Fine. I'll go bother some bread.",
+  "Duck and cover. My feelings.",
+  "Unpicked? Well, quack."
  ]
 }

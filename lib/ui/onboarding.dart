@@ -19,12 +19,24 @@ class PickScreen extends StatefulWidget {
   State<PickScreen> createState() => _PickScreenState();
 }
 
+/// Shared goodbyes, mixed in with each pet's own (see `Pet.byes`).
 const _byeLines = ['Fine. I\'ll nap.', 'Oh. Okay then.', 'I\'ll be right here...', 'Your loss! Kidding. Mostly.', 'No worries. Another time!', 'Sniff. That\'s fine.'];
 
 class _PickScreenState extends State<PickScreen> {
   final List<String> _picked = [];
   String _filter = 'all';
   final _rng = Random();
+  final Map<String, String> _lastLine = {}; // pet id + kind -> last line, so it never says the same thing twice in a row
+
+  /// A line from [options], never the one this pet just said for [kind].
+  String _fresh(Pet p, String kind, List<String> options) {
+    if (options.isEmpty) return p.soundLine;
+    final key = '$kind:${p.id}';
+    final pool = options.length > 1 ? options.where((l) => l != _lastLine[key]).toList() : options;
+    final line = pool[_rng.nextInt(pool.length)];
+    _lastLine[key] = line;
+    return line;
+  }
 
   // Pick reactions: who's talking in the speech strip, and what.
   Pet? _sayPet;
@@ -58,14 +70,14 @@ class _PickScreenState extends State<PickScreen> {
 
   bool _reduce = false; // set in build from the system setting
 
-  /// A random unpicked pet on screen hops and says its sound line.
+  /// A random unpicked pet on screen hops and says one of its sounds.
   void _chatter() {
     if (!mounted) return;
     final options = _shown.where((p) => !_picked.contains(p.id) && !_chat.containsKey(p.id)).toList();
     if (options.isEmpty) return;
     final p = options[_rng.nextInt(options.length)];
     setState(() {
-      _chat[p.id] = p.soundLine;
+      _chat[p.id] = p.sounds[_rng.nextInt(p.sounds.length)];
       if (!_reduce) _hops[p.id] = (_hops[p.id] ?? 0) + 1;
     });
     Timer(const Duration(milliseconds: 1700), () {
@@ -95,7 +107,9 @@ class _PickScreenState extends State<PickScreen> {
   void _toggle(Pet p) {
     if (_picked.contains(p.id)) {
       setState(() => _picked.remove(p.id));
-      _say(p, _byeLines[_rng.nextInt(_byeLines.length)]);
+      // Mostly the pet's own goodbyes, sometimes a shared one.
+      final own = p.byes.isNotEmpty && _rng.nextDouble() < 0.75;
+      _say(p, _fresh(p, 'bye', own ? p.byes : _byeLines));
       return;
     }
     if (_picked.length >= AppState.maxPets) {
@@ -108,7 +122,7 @@ class _PickScreenState extends State<PickScreen> {
     });
     Sfx.i.play(p.sound);
     Sfx.i.tick();
-    _say(p, p.hello);
+    _say(p, _fresh(p, 'hello', p.hellos));
   }
 
   /// The picked pet's line, floating just above its tile.

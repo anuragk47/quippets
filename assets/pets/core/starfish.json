@@ -78,5 +78,22 @@
   "*wiggle*",
   "blub?",
   "shoop"
+ ],
+ "hellos": [
+  "A star is picked!",
+  "Twinkle! I'm shining extra bright now.",
+  "Hi! Five arms, all for hugging.",
+  "Picked! I'm star-struck.",
+  "Hello! I'm a sea star. Very famous.",
+  "Best day on the rocks ever.",
+  "You picked a star. Naturally."
+ ],
+ "byes": [
+  "Oh. A falling star.",
+  "I'll just stick to my rock.",
+  "Twinkle... dimming slightly.",
+  "Five arms and none of them picked. Sigh.",
+  "Back to the tide pool.",
+  "That's okay. I'll regrow my confidence."
  ]
 }

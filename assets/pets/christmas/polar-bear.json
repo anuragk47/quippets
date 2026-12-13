@@ -82,5 +82,22 @@
   "snuffle",
   "*splash*",
   "rawr?"
+ ],
+ "hellos": [
+  "Brrr! Warm fuzzy feelings!",
+  "Picked! Ice to meet you!",
+  "Hi! Big, white and huggable.",
+  "You picked me? Cool choice.",
+  "Hello! Fluffy outside, soft inside.",
+  "Snow way! Yay!",
+  "Best day on the ice floe."
+ ],
+ "byes": [
+  "Brrr. That was cold.",
+  "Back to the ice. Alone.",
+  "Cold shoulder. I can take it.",
+  "I'll go swim it off.",
+  "Snow problem. Sniff.",
+  "I'll be on my iceberg if you need me."
  ]
 }

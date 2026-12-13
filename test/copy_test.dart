@@ -48,7 +48,7 @@ void main() {
     }
   });
 
-  test('every pet has its own puns and sounds', () {
+  test('every pet has its own puns, sounds, hellos and byes', () {
     final index = jsonDecode(File('assets/pets/index.json').readAsStringSync()) as Map<String, dynamic>;
     for (final c in index['collections'] as List) {
       for (final path in (c['pets'] as List).cast<String>()) {
@@ -57,6 +57,8 @@ void main() {
         expect(puns.length, greaterThanOrEqualTo(25), reason: path);
         expect(puns.toSet().length, puns.length, reason: '$path has duplicate puns');
         expect((pet['sounds'] as List? ?? const []).length, greaterThanOrEqualTo(4), reason: path);
+        expect((pet['hellos'] as List? ?? const []).length, greaterThanOrEqualTo(5), reason: path);
+        expect((pet['byes'] as List? ?? const []).length, greaterThanOrEqualTo(5), reason: path);
       }
     }
   });

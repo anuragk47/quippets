@@ -80,5 +80,22 @@
   "*shell knock*",
   "mmm",
   "slow eep"
+ ],
+ "hellos": [
+  "Eep! Me? Coming out of my shell!",
+  "Hi! Slow but very loyal.",
+  "Picked! Turtle-y wonderful.",
+  "Hello. I brought my house, if that's okay.",
+  "Shell yeah!",
+  "I'm so happy I might speed up. Slightly.",
+  "Oh! A friend. Hello, friend."
+ ],
+ "byes": [
+  "Eep. Back into the shell I go.",
+  "That's okay. I'm used to waiting.",
+  "I'll just hide for a bit.",
+  "Shell-shocked, honestly.",
+  "Slowly... walking... away.",
+  "No worries. I'll still be here in 100 years."
  ]
 }

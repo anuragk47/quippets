@@ -79,5 +79,22 @@
   "grunt",
   "oinkle",
   "snrrk"
+ ],
+ "hellos": [
+  "Oink! Best day ever!",
+  "Picked! I'm in hog heaven.",
+  "Hi! I love snacks. And now you.",
+  "Squee! Let's roll in happiness.",
+  "Hello! Pink, plump and pleased.",
+  "You picked me? That's sow sweet.",
+  "Oink oink! Hugs?"
+ ],
+ "byes": [
+  "Oink. That was a sad oink.",
+  "Back to the mud for a comfort roll.",
+  "I'm not upset. I'm just snorting.",
+  "Hogwash! Okay, fine.",
+  "I'll go eat my feelings. And some apples.",
+  "Squeal. A quiet, sad squeal."
  ]
 }

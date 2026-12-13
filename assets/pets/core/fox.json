@@ -79,5 +79,22 @@
   "yowl!",
   "kek kek",
   "heh heh"
+ ],
+ "hellos": [
+  "Yip! Clever choice. Very clever.",
+  "Picked! I outfoxed the others.",
+  "Hi! I'm quick, sly and all yours.",
+  "You picked the fox. Smart move.",
+  "Hello! I've got tricks and a fluffy tail.",
+  "Foxy news! I'm in.",
+  "Yip yip! Let's get into mischief."
+ ],
+ "byes": [
+  "Outfoxed. By you. Impressive.",
+  "Yip... I'll slink off now.",
+  "I had a plan for this. It didn't work.",
+  "Back to the den to plot.",
+  "Sly move. I respect it. I don't like it.",
+  "Fine. I'll pounce on some leaves."
  ]
 }
