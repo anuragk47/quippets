@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
 import '../core/models.dart';
+import '../core/sfx.dart';
 import '../core/tokens.dart';
 import 'kit.dart';
 
@@ -19,6 +21,49 @@ class AllScreen extends StatefulWidget {
 
 class _AllScreenState extends State<AllScreen> {
   String _filter = 'all';
+  final Map<String, int> _hops = {};
+  final Map<String, String> _chat = {};
+  final List<Timer> _timers = [];
+  int _wakeSeq = 0;
+
+  @override
+  void dispose() {
+    for (final t in _timers) {
+      t.cancel();
+    }
+    super.dispose();
+  }
+
+  /// Everyone on screen hops and pipes up, one after another.
+  void _wakeAll(List<Pet> pets) {
+    for (final t in _timers) {
+      t.cancel();
+    }
+    _timers.clear();
+    final seq = ++_wakeSeq;
+    final reduce = MediaQuery.of(context).disableAnimations;
+    var sounds = 0;
+    for (var i = 0; i < pets.length; i++) {
+      final p = pets[i];
+      _timers.add(Timer(Duration(milliseconds: i * 70), () {
+        if (!mounted || seq != _wakeSeq) return;
+        // A few voices, not a wall of noise.
+        if (i % 4 == 0 && sounds < 6) {
+          sounds++;
+          Sfx.i.play(p.sound, volume: .45);
+        }
+        setState(() {
+          if (!reduce) _hops[p.id] = (_hops[p.id] ?? 0) + 1;
+          _chat[p.id] = p.soundLine;
+        });
+        _timers.add(Timer(const Duration(milliseconds: 1700), () {
+          if (!mounted || seq != _wakeSeq) return;
+          setState(() => _chat.remove(p.id));
+        }));
+      }));
+    }
+    Sfx.i.tick();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +87,29 @@ class _AllScreenState extends State<AllScreen> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(pad, 8, pad, 0),
             sliver: SliverToBoxAdapter(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Expanded(child: Text('All pets', style: titleStyle(30))),
-                Text('${mine.length} of 3 adopted', style: px(14, color: C.mute)),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('All pets', style: titleStyle(30)),
+                    const SizedBox(height: 2),
+                    Text('${mine.length} of 3 adopted', style: px(14, color: C.mute)),
+                  ]),
+                ),
+                Semantics(
+                  button: true,
+                  child: Material(
+                    color: C.accent,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      onTap: () => _wakeAll(list),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                        child: Text('Wake everyone', style: px(14, w: 700, color: C.onAccent)),
+                      ),
+                    ),
+                  ),
+                ),
               ]),
             ),
           ),
@@ -73,7 +138,13 @@ class _AllScreenState extends State<AllScreen> {
                 mainAxisSpacing: 10,
               ),
               delegate: SliverChildBuilderDelegate(
-                (context, i) => PetCard(pet: list[i], mine: mine.contains(list[i].id), onTap: () => widget.onOpen(list[i].id)),
+                (context, i) => PetCard(
+                  pet: list[i],
+                  mine: mine.contains(list[i].id),
+                  onTap: () => widget.onOpen(list[i].id),
+                  hopSeq: _hops[list[i].id] ?? 0,
+                  chat: _chat[list[i].id],
+                ),
                 childCount: list.length,
               ),
             ),
