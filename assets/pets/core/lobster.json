@@ -44,11 +44,55 @@
   "I'm a little shell-fish with my boops.",
   "Red-y when you are.",
   "Sea-sational!",
-  "Get your claws on me."
+  "Get your claws on me.",
+  "I'm a lobster. I'm basically a sea bug with confidence.",
+  "Claw-ver than I look.",
+  "I'm a little crusty. Crustacean crusty.",
+  "Lobster-tively awesome.",
+  "I'm shell-shocked. You're back!",
+  "I'm a big pincher. In a cute way.",
+  "Lobster love: we pick one and stick with it. Or so they say.",
+  "I'm reddy for anything.",
+  "Pinch, please.",
+  "My antennae are tingling. That means boop.",
+  "I'm not mean. I'm just well-armed.",
+  "I'm a bottom-dweller with top-shelf jokes.",
+  "Sea-riously, you're the best.",
+  "I keep growing. My puns too.",
+  "Clawsome boop.",
+  "I'm shell-ebrating this moment.",
+  "I tried yoga. My claws got in the way.",
+  "Lobster-lutely.",
+  "Claw-ver girl, claw-ver boy, claw-ver you.",
+  "I'm armed and adorable."
  ],
  "facts": [
   "Lobsters taste with tiny sensors on their legs.",
   "Lobsters keep growing throughout their lives.",
   "Most lobsters are greenish-brown until they're cooked."
+ ],
+ "sounds": [
+  "snip snap",
+  "click!",
+  "skrrt",
+  "pinch pinch",
+  "clickety-clack"
+ ],
+ "hellos": [
+  "Clack clack! Picked!",
+  "I'm red with joy! Always red, but still.",
+  "Hi! Claws for celebration!",
+  "You picked me? Shell-ebration time!",
+  "Hello! Armed and adorable.",
+  "Snap! Best day on the sea floor.",
+  "Pinch me, I'm picked!"
+ ],
+ "byes": [
+  "Clack. Sad clack.",
+  "Back to the bottom of the sea.",
+  "That pinched. Emotionally.",
+  "I'll go hide under a rock.",
+  "Fine. I'll go be crusty somewhere else.",
+  "Shell-shocked, honestly."
  ]
 }

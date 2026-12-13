@@ -46,11 +46,57 @@
   "Leap of faith? Leap of fun.",
   "Don't croak on me now.",
   "I'm un-frog-ettable.",
-  "Lily-pad life, baby."
+  "Lily-pad life, baby.",
+  "I'm a bit of a hopeless romantic. Mostly hopeful though.",
+  "I ate a fly. Then another. It's a buzzing diet.",
+  "My skin is moist. That's not a compliment, it's just a fact.",
+  "I'm green with envy. Also just green.",
+  "I'm un-frog-gettable. Mostly because of the croaking.",
+  "Hop on over!",
+  "I've got a frog in my throat. Oh wait, that's me.",
+  "Tad-pole position: first place in cuteness.",
+  "I'm toad-ally into you.",
+  "My dream? A lily pad with Wi-Fi.",
+  "I used to be a tadpole. I've grown legs since.",
+  "Frog-et about it.",
+  "Being green isn't easy. But it's free.",
+  "I'm a big frog in a small pond. It's a puddle actually.",
+  "Kiss me and I turn into... still a frog. Sorry.",
+  "Jump to conclusions? It's my cardio.",
+  "I'm hopping mad about how cute you are.",
+  "Pond-er this: boop me again.",
+  "I'm the king of the pond. The pond has no other frogs.",
+  "Wart's up?"
  ],
  "facts": [
   "Many frogs drink water through their skin instead of their mouths.",
   "Wood frogs can freeze solid in winter and thaw out alive in spring.",
   "A group of frogs is sometimes called an army."
+ ],
+ "sounds": [
+  "ribbit ribbit",
+  "croak!",
+  "brrrup",
+  "rrribbit?",
+  "gribbit",
+  "boing!",
+  "croooak"
+ ],
+ "hellos": [
+  "Ribbit! I'm hopping with joy!",
+  "You picked me? Toad-ally awesome!",
+  "Hi! Let's leap into this.",
+  "Croak! Best lily pad in town is yours now.",
+  "Hello! I'm green, keen and a little damp.",
+  "Picked! That's a ribbiting turn of events.",
+  "Boing! New friend unlocked."
+ ],
+ "byes": [
+  "Croak. I'll hop back to my pond.",
+  "Oh, unpicked? That's a leap backwards.",
+  "I'm toad-ally fine. Totally.",
+  "Back to catching flies, I guess.",
+  "Ribbit... that was a sad ribbit.",
+  "Fine. I'll go sit on a rock and think."
  ]
 }

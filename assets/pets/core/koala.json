@@ -44,11 +44,56 @@
   "Leaf me alone. Kidding. Boop.",
   "Nap, snack, repeat.",
   "I'm a bear-y sleepy not-bear.",
-  "Hang in there."
+  "Hang in there.",
+  "I sleep about 20 hours a day. I'm a koala-fied napper.",
+  "Eucalyptus is my whole personality.",
+  "I'm not lazy. I'm energy efficient.",
+  "Koala-ty time with you.",
+  "I'm the koala-fication you need.",
+  "I'm a hugger. Trees, mostly. You, now.",
+  "Fur-ever sleepy.",
+  "I don't bear any resemblance to bears. Despite the name.",
+  "I'm a slow mover and a deep thinker. Mostly about leaves.",
+  "Gum tree, my favourite tree.",
+  "Can't talk, napping.",
+  "I'm koala-fied to give hugs.",
+  "My fingerprints are almost like yours. I could frame you.",
+  "I'm a marsupial. Big words for a sleepy guy.",
+  "Wake me up when it's snack time.",
+  "Clinging to happiness. And this branch.",
+  "I'm the real teddy bear. Not a bear though.",
+  "I'm top koala-ty.",
+  "Let's not rush. Let's koala-t it a day.",
+  "Down Under? I'm down for anything."
  ],
  "facts": [
   "Koalas can sleep up to about 20 hours a day.",
   "Koalas have fingerprints very like human ones.",
   "Koalas get most of their water from eucalyptus leaves."
+ ],
+ "sounds": [
+  "yawwwn",
+  "mmmph",
+  "zzzz",
+  "grumble grumble",
+  "hnnn?",
+  "snore..."
+ ],
+ "hellos": [
+  "Mmm... picked? Nice. Can I nap on you?",
+  "Oh hi. Hug now, chat later.",
+  "Yawn... I'm so happy. Very sleepily happy.",
+  "Picked! I'll celebrate after my nap.",
+  "Hello. I'm a professional cuddler.",
+  "You picked me? Koala-ty choice.",
+  "Zzz... oh! Yes! Hi!"
+ ],
+ "byes": [
+  "Zzz... oh, unpicked? Okay. Zzz.",
+  "Back to my tree for a long nap.",
+  "I'll hug this branch instead.",
+  "That's fine. I was sleepy anyway.",
+  "Mmmph. Wake me if you change your mind.",
+  "Yawn. Bye."
  ]
 }

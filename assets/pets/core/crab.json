@@ -44,11 +44,55 @@
   "Sea-riously, thanks.",
   "I'm feeling crab-ulous.",
   "Shore thing!",
-  "Let's get this shell on the road."
+  "Let's get this shell on the road.",
+  "I walk sideways. I'm not lost, I'm just avoiding eye contact.",
+  "I'm a little crabby before coffee.",
+  "Claws for applause!",
+  "I'm shellfish, but only with snacks.",
+  "Sea-riously good boop.",
+  "Shore thing, boop again.",
+  "I'm moving sideways in life. It's still progress.",
+  "I'm crabsolutely delighted.",
+  "My exoskeleton is my armour. And my wardrobe.",
+  "I'm not grumpy. I just look like this.",
+  "Crab-tivating, aren't I?",
+  "I'm pinching myself. It hurts. Bad idea.",
+  "I'd hug you, but I've got scissors for hands.",
+  "Life's a beach and I'm the crab.",
+  "I'm the sand-sational one.",
+  "Snip-snap, that's a wrap.",
+  "I'm sea-sick of being called crabby.",
+  "I'm a hermit at heart. I'm not a hermit crab though.",
+  "Let's tide up: boop me."
  ],
  "facts": [
   "Crabs walk sideways because of the way their leg joints bend.",
   "Many crabs can regrow lost claws.",
   "A group of crabs is sometimes called a cast."
+ ],
+ "sounds": [
+  "click click",
+  "snip!",
+  "clack!",
+  "skitter skitter",
+  "pinch?",
+  "clickety"
+ ],
+ "hellos": [
+  "Snip snap! I'm in!",
+  "Picked! I'm doing a sideways happy dance.",
+  "Hi! I've got claws but I'm a hugger.",
+  "Clack clack! Best tide of my life.",
+  "Hello! Crabby? Never with you.",
+  "You picked me? Shore thing!",
+  "Let's scuttle into friendship."
+ ],
+ "byes": [
+  "Now I'm crabby.",
+  "I'll scuttle away sideways. Dramatically.",
+  "Snip. That's my heart. Kidding.",
+  "Back to my rock, then.",
+  "That pinched a little.",
+  "Fine. I'll go dig in the sand."
  ]
 }

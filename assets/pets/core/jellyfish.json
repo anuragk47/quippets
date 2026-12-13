@@ -45,11 +45,54 @@
   "Sting-ing your praises.",
   "Peanut butter? Never met her.",
   "I'm translucent-ly honest.",
-  "Drifting by to say hi."
+  "Drifting by to say hi.",
+  "I have no brain and no heart, but I'm full of feelings.",
+  "I'm a bit wobbly today. And every day.",
+  "Jelly? Me? Of you? Never.",
+  "I'm not a fish. Long story.",
+  "I'm glowing. I'm literally glowing.",
+  "Go with the flow. That's my only setting.",
+  "I'm translucent. I have nothing to hide.",
+  "Tentacle-ly speaking, you're great.",
+  "I'm a little stingy with my secrets.",
+  "Wobble on over.",
+  "I'm not spineless, I'm boneless. There's a difference.",
+  "I don't swim, I drift with purpose.",
+  "Peanut butter and me? Not that kind of jelly.",
+  "I'm a free spirit. Really free. No skeleton.",
+  "Jellyfish don't age the same way. I'm basically forever.",
+  "Float like a jellyfish, sting like... also a jellyfish.",
+  "I'm squishy, and I'm proud.",
+  "I'm all heart. Well, I have no heart. All squish.",
+  "Glow with it."
  ],
  "facts": [
   "Jellyfish have been around for more than 500 million years.",
   "Jellyfish have no brain, heart or bones.",
   "One kind of jellyfish can turn itself back into a younger stage."
+ ],
+ "sounds": [
+  "glow!",
+  "wobble wobble",
+  "shloop",
+  "*pulse*",
+  "jiggle"
+ ],
+ "hellos": [
+  "Bloop! I'm wobbling with joy!",
+  "Picked! I'm glowing. Literally.",
+  "Hi! Squishy, glowy and chill.",
+  "You picked me? That's jelly-cious.",
+  "Hello! I go with the flow. Your flow now.",
+  "Wobble wobble! Hi!",
+  "No brain, but so much happiness."
+ ],
+ "byes": [
+  "Bloop. I'll drift away.",
+  "Wobbling sadly now.",
+  "I'm not jelly. I'm fine. Okay, a bit jelly.",
+  "Back to floating around aimlessly.",
+  "Glow dimmed slightly.",
+  "Going with the flow. Away."
  ]
 }

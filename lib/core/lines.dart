@@ -21,7 +21,7 @@ const catMeta = <Cat, CatMeta>{
   Cat.random: CatMeta('Random', 'A bit of everything', 'random', Color(0xFFF4EFFC)),
   Cat.sound: CatMeta('Sounds', 'Just their noises', 'sound', Color(0xFFA79FC4)),
   Cat.fortune: CatMeta('Fortune cookie', 'Little predictions', 'fortune', Color(0xFFE0533D)),
-  Cat.pun: CatMeta('Puns', 'About themselves', 'pun', Color(0xFFFFCF4A)),
+  Cat.pun: CatMeta('Puns', 'Wordplay about everything', 'pun', Color(0xFFFFCF4A)),
   Cat.quote: CatMeta('Quotes', 'Small wise lines', 'quote', Color(0xFFD9C8FF)),
   Cat.pep: CatMeta('Pep talks', 'Tiny doses of motivation', 'pep talk', Color(0xFF9BE7FF)),
   Cat.roast: CatMeta('Gentle roasts', 'Teasing, always kind', 'gentle roast', Color(0xFFFF5C8A)),
@@ -75,7 +75,7 @@ class LineLibrary {
   }
 
   static Future<LineLibrary> load() async {
-    const cats = [Cat.fortune, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact];
+    const cats = [Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact];
     final names = [...cats.map((c) => c.name), 'riddle', 'word', 'day'];
     final all = await Future.wait(names.map(_read)); // all files at once
     final plain = <Cat, List<String>>{for (var i = 0; i < cats.length; i++) cats[i]: all[i]};
@@ -133,11 +133,17 @@ class LinePicker {
       Line(tag ?? catMeta[c]!.tag, catMeta[c]!.dot, text, answer: answer, cat: c);
 
   /// Shuffle bag: every index once before any repeats, and a new bag never
-  /// starts with the one just shown.
+  /// starts with the one just shown. If the list grew since the bag was made
+  /// (an app update added lines), the new lines are shuffled into the current
+  /// bag so they show up soon instead of after the old bag runs out.
   int _draw(String key, int n) {
     if (n <= 1) return 0;
     var bag = s.bags[key];
-    if (bag == null || bag.isEmpty || bag.any((i) => i >= n)) {
+    final built = s.bagN[key];
+    if (bag != null && bag.isNotEmpty && built != null && built < n && !bag.any((i) => i >= n)) {
+      bag = [...bag, for (var i = built; i < n; i++) i]..shuffle(_rng);
+    } else if (bag == null || bag.isEmpty || bag.any((i) => i >= n) || built == null || built > n) {
+      // (built == null: a bag saved before sizes were tracked, so rebuild it once.)
       bag = List<int>.generate(n, (i) => i)..shuffle(_rng);
       if (bag.last == s.lastIdx[key]) {
         final t = bag.removeLast();
@@ -146,6 +152,7 @@ class LinePicker {
     }
     final v = bag.removeLast();
     s.bags[key] = bag;
+    s.bagN[key] = n;
     s.lastIdx[key] = v;
     return v;
   }
@@ -158,8 +165,8 @@ class LinePicker {
         if (x.name == s.lastCat[pet.id]) return false;
         if (x == Cat.word && s.shownOn['word:${pet.id}'] == today) return false;
         if (x == Cat.day && s.shownOn['day:${pet.id}'] == today) return false;
-        if (x == Cat.pun && pet.puns.isEmpty) return false;
-        return x == Cat.pun || lib.count(x) > 0;
+        if (x == Cat.pun) return pet.puns.isNotEmpty || lib.count(x) > 0;
+        return lib.count(x) > 0;
       }).toList();
       c = pool.isEmpty ? Cat.sound : pool[_rng.nextInt(pool.length)];
       s.lastCat[pet.id] = c.name;
@@ -173,10 +180,19 @@ class LinePicker {
 
   Line _pick(Pet pet, Cat c, String displayName) {
     final fallback = _line(Cat.sound, pet.soundLine);
-    if (c == Cat.sound || c == Cat.random) return fallback;
+    if (c == Cat.sound || c == Cat.random) {
+      if (pet.sounds.length < 2) return fallback;
+      return _line(Cat.sound, pet.sounds[_draw('sound:${pet.id}', pet.sounds.length)]);
+    }
     if (c == Cat.pun) {
-      if (pet.puns.isEmpty) return fallback;
-      return _line(c, pet.puns[_draw('pun:${pet.id}', pet.puns.length)]);
+      // About 40% the pet's own puns (about itself, often at its own expense),
+      // the rest from the shared pool of wordplay about everything else.
+      final general = lib.plain[Cat.pun] ?? const <String>[];
+      if (pet.puns.isNotEmpty && (general.isEmpty || _rng.nextDouble() < 0.4)) {
+        return _line(c, pet.puns[_draw('pun:${pet.id}', pet.puns.length)]);
+      }
+      if (general.isEmpty) return fallback;
+      return _line(c, general[_draw('pun', general.length)]);
     }
     if (c == Cat.fact) {
       final general = lib.plain[Cat.fact] ?? const <String>[];
@@ -204,7 +220,10 @@ class LinePicker {
     if (list.isEmpty) return fallback;
     var text = list[_draw(c.name, list.length)];
     if (c == Cat.roast) {
-      text = text.replaceAll('{boops}', '${s.todayBoops(pet.id)}').replaceAll('{pet}', displayName);
+      text = text
+          .replaceAll('{boops}', '${s.todayBoops(pet.id)}')
+          .replaceAll('{total}', '${s.boops[pet.id] ?? 0}')
+          .replaceAll('{pet}', displayName);
     }
     return _line(c, text);
   }

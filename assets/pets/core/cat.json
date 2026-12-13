@@ -46,11 +46,59 @@
   "I'm a purr-son of few words.",
   "Have you cat-ched up on sleep? I have. Three times.",
   "I knead you to boop me again.",
-  "This is pawsitively the best day."
+  "This is pawsitively the best day.",
+  "I knocked your mug off the table. It was a purr-fectly calculated risk.",
+  "My nine lives? I've spent six on naps.",
+  "I'm not ignoring you. I'm just litter-ally busy.",
+  "I tried to be a morning cat. It was a cat-astrophe.",
+  "I'm a big deal. A cat-egorical big deal.",
+  "My resume? Professional napper, amateur knocker-over-of-things.",
+  "Don't hiss-understand me, I love you. From a distance.",
+  "I'm feline a bit extra today.",
+  "Claw-some to see you again.",
+  "Whisker me away somewhere sunny.",
+  "Sorry about the hairball. It was a fur-midable effort.",
+  "I lick myself clean. You lick spoons. We're not so different.",
+  "I meow-st admit, you're alright.",
+  "The red dot got away again. It's my nemesis. My dot-tagonist.",
+  "I fit, therefore I sit. And I'm a 16-pixel cat, so I fit everywhere.",
+  "I have cattitude, and I'm not sorry.",
+  "My ears are mew-sic to my ears.",
+  "Purr-suing my dreams. They're mostly about tuna.",
+  "Stop making me look cute. It's purr-sonal.",
+  "I'm the cat's pyjamas. I don't actually own pyjamas.",
+  "I sat on your keyboard. Now your email says 'mmmmmmmmmmmmm'. You're welcome."
  ],
  "facts": [
   "Cats spend around two-thirds of their lives asleep.",
   "Cats can't taste sweetness at all.",
   "A cat's purr usually sits somewhere between 25 and 150 hertz."
+ ],
+ "sounds": [
+  "mrrp?",
+  "meeeow",
+  "prrrrrt",
+  "mew.",
+  "mrow!",
+  "purrrrrr",
+  "*slow blink*",
+  "mrrrrr?"
+ ],
+ "hellos": [
+  "Oh, you picked me. Correct choice.",
+  "Fine. I'll allow it. Purr.",
+  "Mrrp! Lap reserved. Yours.",
+  "I accept your offer of snacks and warmth.",
+  "Hello, human. I'll be ignoring you lovingly.",
+  "You may pet me. Twice. Then we'll see.",
+  "Ah, a person with taste. Hi."
+ ],
+ "byes": [
+  "Rude. I'm pretending I didn't care.",
+  "Fine. I was going to nap anyway.",
+  "I'll knock something off a table about this.",
+  "Your loss. My nap.",
+  "Hmph. I'll be on the windowsill. Sulking.",
+  "Mrrow. I'll remember this. Briefly."
  ]
 }

@@ -46,11 +46,57 @@
   "That boop was egg-cellent.",
   "Wing it. Works for me.",
   "I'm on cloud nine. Literally, I flew there.",
-  "Owl be honest, I'm a robin."
+  "Owl be honest, I'm a robin.",
+  "I'm a robin, not a thief. Despite the name.",
+  "My red breast? It's just blushing because you're here.",
+  "I sing at dawn. Sorry. I'm a real early tweeter.",
+  "I'm feeling a bit beak today.",
+  "Seed you later!",
+  "I'd fly south for the winter, but I like it here.",
+  "I'm just a little birdbrain with big feelings.",
+  "I'd tell you a bird joke, but it might go over your head.",
+  "Nest things first: let's have fun.",
+  "I'm a tweet-heart, really.",
+  "I wing it every day. It hasn't gone wrong yet. Mostly.",
+  "My worm-ups take ages.",
+  "I'm a little bit of a jay-walker. Kidding, I'm a robin.",
+  "Fly me to the moon? I'm more of a fence-post bird.",
+  "That boop got me in a flap.",
+  "I'm feather-ly sure you're great.",
+  "Bird is the word. Robin is the name.",
+  "My singing voice? Tweet as honey.",
+  "I'd fight that cat, but I'm all feathers and no plan.",
+  "Owl tell you a secret: robins are cooler."
  ],
  "facts": [
   "Robins sometimes sing at night near bright streetlights.",
   "Both male and female European robins sing.",
   "Robins often follow gardeners around to grab worms from freshly dug soil."
+ ],
+ "sounds": [
+  "tweet tweet",
+  "chirp!",
+  "cheep?",
+  "tsip tsip",
+  "trrrill",
+  "chirrup!",
+  "tweedle-dee"
+ ],
+ "hellos": [
+  "Tweet tweet! Best news all morning!",
+  "Chirp! I'll sing about this at dawn.",
+  "Hi! I'm a robin. Red, round, ready.",
+  "Picked! I'm flying high. Well, low. But happy.",
+  "Cheep! Let's wing it together.",
+  "Hello! I've got songs and gossip.",
+  "You picked me? Tweet-heart."
+ ],
+ "byes": [
+  "Cheep... I'll fly off and sulk on a fence.",
+  "Okay. I'll go sing a sad song.",
+  "Feathers ruffled, but I'll live.",
+  "Back to the bird feeder, then.",
+  "Fly away? Fine. Flying away.",
+  "Tweet. That was a sad tweet."
  ]
 }

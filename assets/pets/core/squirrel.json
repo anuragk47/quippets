@@ -45,11 +45,56 @@
   "I'm going nuts for boops.",
   "Squirrel-y good day.",
   "Hoarding happiness.",
-  "Branching out today."
+  "Branching out today.",
+  "I buried a nut. Now I can't find it. Third time today.",
+  "I'm a little squirrelly. Okay, a lot.",
+  "Tail me about your day.",
+  "I'm nuts. Officially.",
+  "Hazelnut? Haze-love-nut.",
+  "I'm a busy tail. I mean busy body. Bushy body.",
+  "I'm planting trees by forgetting things. Eco-friendly.",
+  "Acorn I keep you?",
+  "Nut-thing can stop me.",
+  "I'm a total tree-hugger.",
+  "Branch out. It's my thing.",
+  "I stash snacks. Like a pro. A forgetful pro.",
+  "Squirrel-ly the best boop.",
+  "I'm the nut-ural choice.",
+  "Cheeks full, heart full.",
+  "I'm a nut-ritionist. I mostly recommend nuts.",
+  "Crack me up, buttercup.",
+  "My tail is bigger than my brain. Fluffier too.",
+  "Winter prep? I'm always nuts about it.",
+  "I'm squirrelling away this moment."
  ],
  "facts": [
   "Squirrels forget where they buried some nuts, which helps plant new trees.",
   "A squirrel's front teeth never stop growing.",
   "Squirrels can turn their back feet around to climb down trees head first."
+ ],
+ "sounds": [
+  "chitter chitter",
+  "chk chk chk!",
+  "squeak!",
+  "kuk kuk",
+  "*tail flick*",
+  "nom nom"
+ ],
+ "hellos": [
+  "Chitter! I'm nuts about this!",
+  "Picked! Storing this moment forever.",
+  "Hi! Fast, fluffy and ready.",
+  "You picked me? That's acorn-y but I love it.",
+  "Hello! I've got snacks hidden everywhere.",
+  "Woohoo! Tail flick of joy!",
+  "Best day since that giant acorn."
+ ],
+ "byes": [
+  "Aw, nuts.",
+  "Back up the tree, I guess.",
+  "I'll go bury my feelings. And a nut.",
+  "Chitter. Sad chitter.",
+  "That's okay. Squirrel!",
+  "I'll forget about this by winter."
  ]
 }

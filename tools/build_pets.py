@@ -1,6 +1,7 @@
 import json,os,sys
 sys.path.insert(0, os.path.dirname(__file__))
 from petdata import CORE,XMAS,HELLO
+from petcopy import EXTRA, GREET  # more puns + sound variants, pick-screen hellos and byes
 icons={i['slug']:i for i in json.load(open(os.path.join(os.path.dirname(__file__), 'icons.json')))}
 out=os.path.join(os.path.dirname(__file__), '..', 'assets', 'pets')
 os.makedirs(out+'/core',exist_ok=True);os.makedirs(out+'/christmas',exist_ok=True)
@@ -8,8 +9,14 @@ def write(folder,slug,v):
     name,hab,moves,fx,snd,line,puns,facts=v
     ic=icons[slug]
     assert len(puns)==10 and len(facts)==3,slug
+    ex=EXTRA.get(slug,{})
+    puns=puns+[p for p in ex.get('puns',[]) if p not in puns]
     d={'id':slug,'name':name,'habitat':hab,'moves':moves,'particles':fx,'sound':snd,'soundLine':line,
        'hello':HELLO[slug],'palette':ic['color']['palette'],'grid':ic['color']['grid'],'puns':puns,'facts':facts}
+    if ex.get('sounds'): d['sounds']=[x for x in ex['sounds'] if x!=line]
+    hs,bs=GREET.get(slug,([],[]))
+    if hs: d['hellos']=[h for h in hs if h!=HELLO[slug]]
+    if bs: d['byes']=bs
     json.dump(d,open(f'{out}/{folder}/{slug}.json','w'),indent=1,ensure_ascii=False)
     return f'{folder}/{slug}.json'
 core=[write('core',k,v) for k,v in CORE.items()]

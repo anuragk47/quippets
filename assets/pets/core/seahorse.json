@@ -45,11 +45,55 @@
   "Gallop through the waves!",
   "I'm a little horse-y today.",
   "Current mood: happy.",
-  "Reef-ly good to see you."
+  "Reef-ly good to see you.",
+  "I'm a horse. Of the sea. I can't gallop. I bob.",
+  "Seahorses are bad swimmers. I'm just here for the look.",
+  "I'm the dad who carries the eggs. Progressive.",
+  "I'm a little tail-ented.",
+  "Hay there! Sea hay. Seaweed.",
+  "I'm feeling buoyant.",
+  "Neigh-ver give up.",
+  "I'm a mane attraction.",
+  "Let's ride the waves. Slowly.",
+  "I'm a sea-rious contender for cutest.",
+  "I wrap my tail around things. Clingy? Me? Yes.",
+  "Gallop? More like bob-up.",
+  "I'm not a fish. Fine, I am. Surprise.",
+  "I'm a whimsical creature. Sea-whimsical.",
+  "Saddle up. Underwater.",
+  "Horsing around is my hobby.",
+  "Sea-riously, thanks for the boop.",
+  "I'm the knight of the sea. I look like a chess piece.",
+  "Stable relationship? With you, yes."
  ],
  "facts": [
   "Male seahorses carry the babies.",
   "Seahorses swim upright and are slow swimmers.",
   "A seahorse can move each eye on its own."
+ ],
+ "sounds": [
+  "pop!",
+  "click click",
+  "*tail curl*",
+  "blub",
+  "neigh? (underwater)",
+  "bloop"
+ ],
+ "hellos": [
+  "Whee! Gallop of joy! Well, a bob.",
+  "Picked! I'm on cloud nine. Underwater.",
+  "Hi! Part horse, part fish, all yours.",
+  "Hold your seahorses: I'm picked!",
+  "Hello! I'm small but very stable.",
+  "Neigh-ver been happier.",
+  "Bob bob! Hi!"
+ ],
+ "byes": [
+  "Oh. I'll bob away now.",
+  "Neigh. I mean, no. I mean, bye.",
+  "Back to my seaweed to hold on tight.",
+  "That's a bit of a tail-spin.",
+  "I'll curl up my tail and sulk.",
+  "Hay, it's okay. Sea hay."
  ]
 }

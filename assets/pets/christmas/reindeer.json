@@ -49,11 +49,56 @@
   "I'm the deer-est of them all.",
   "Got the jingle jitters.",
   "Snow-body boops like you.",
-  "Up, up and a-sleigh!"
+  "Up, up and a-sleigh!",
+  "I pull a sleigh across the world in one night. I need a nap.",
+  "Rein-deer to me.",
+  "The one with the shiny nose gets all the attention. I'm not bitter. Okay, a little.",
+  "I'm a little sleigh-zy today.",
+  "Antlers make great hat racks.",
+  "Hoof-ing it to you.",
+  "I'm a deer with a day job.",
+  "Up on the rooftop, click click click. That's me. My knees.",
+  "I rein supreme.",
+  "Fly-day is my favourite day.",
+  "I'm deer-ly devoted to this boop.",
+  "Snow day, every day.",
+  "I've got a red nose. It's just cold.",
+  "Sleigh what you want, I'm great.",
+  "Reindeer games? I'm a professional player.",
+  "Moss is my favourite snack. Very glam.",
+  "I'm a little hoof-y when I'm tired.",
+  "Prancer, Dancer, Boop-er.",
+  "Jingle all the way to you.",
+  "Antler-mazing!"
  ],
  "facts": [
   "Reindeer eyes change from gold in summer to blue in winter.",
   "Reindeer knees make a clicking sound when they walk.",
   "Both male and female reindeer grow antlers."
+ ],
+ "sounds": [
+  "snort!",
+  "jingle jangle!",
+  "grunt",
+  "*hoof clop*",
+  "hrrrm",
+  "click click"
+ ],
+ "hellos": [
+  "Jingle jangle! I'm in!",
+  "Picked! I'm flying high!",
+  "Hi! I pull sleighs and hearts.",
+  "You picked me? Deer-lightful!",
+  "Hello! Antlers, bells and good vibes.",
+  "Hoof-ray! Best night of the year.",
+  "Up, up and a-yay!"
+ ],
+ "byes": [
+  "Oh deer. Bye.",
+  "Back to the stable.",
+  "I'll pull a sad little sleigh.",
+  "Jingle... jangle... sniff.",
+  "Rein in the tears. Okay.",
+  "I'll go eat some moss about it."
  ]
 }

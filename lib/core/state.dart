@@ -31,6 +31,7 @@ class AppState extends ChangeNotifier {
   // Line memory, shared by everything that picks lines.
   Map<String, List<int>> bags = {};
   Map<String, int> lastIdx = {};
+  Map<String, int> bagN = {}; // list size each bag was built for, so new lines join old bags
   Map<String, String> lastCat = {}; // pet id -> last category shown in Random
   Map<String, String> shownOn = {}; // 'word:pet' / 'day:pet' -> day shown
 
@@ -65,6 +66,7 @@ class AppState extends ChangeNotifier {
     sawGetApp = (j['sawGetApp'] as bool?) ?? false;
     bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
     lastIdx = m<int>('lastIdx');
+    bagN = m<int>('bagN');
     lastCat = m<String>('lastCat');
     shownOn = m<String>('shownOn');
   }
@@ -83,6 +85,7 @@ class AppState extends ChangeNotifier {
         'sawGetApp': sawGetApp,
         'bags': bags,
         'lastIdx': lastIdx,
+        'bagN': bagN,
         'lastCat': lastCat,
         'shownOn': shownOn,
       };
@@ -200,6 +203,7 @@ class AppState extends ChangeNotifier {
     sawGetApp = false;
     bags = {};
     lastIdx = {};
+    bagN = {};
     lastCat = {};
     shownOn = {};
     notifyListeners();
