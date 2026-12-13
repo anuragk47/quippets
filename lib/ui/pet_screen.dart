@@ -6,6 +6,7 @@ import '../core/models.dart';
 import '../core/tokens.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
+import 'widget_ui.dart';
 
 /// A pet's page. [viewMode] = not adopted yet (opened from All pets):
 /// you can boop it and change what it says, then adopt or swap.
@@ -277,9 +278,9 @@ class _Cta extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Pp.state;
     if (!viewMode) {
-      // "Get the app" lives in the header. In the Flutter app this spot will
-      // hold "Add to home screen", hidden once the widget is placed.
-      return const SizedBox.shrink();
+      // Web: nothing here ("Get the app" is in the header). Android app:
+      // "Add to home screen", hidden once a widget shows this pet.
+      return AddToHomeButton(pet: pet);
     }
     if (!s.full) {
       return PrimaryButton('Adopt ${pet.name}', onTap: () {

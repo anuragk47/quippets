@@ -6,7 +6,7 @@ import 'package:web/web.dart' as web;
 bool get backupSupported => true;
 
 /// Downloads [text] as a file called [name].
-Future<void> saveTextFile(String name, String text) async {
+Future<bool> saveTextFile(String name, String text) async {
   final blob = web.Blob([text.toJS].toJS, web.BlobPropertyBag(type: 'application/json'));
   final url = web.URL.createObjectURL(blob);
   final a = web.HTMLAnchorElement()
@@ -17,6 +17,7 @@ Future<void> saveTextFile(String name, String text) async {
   a.click();
   a.remove();
   Timer(const Duration(seconds: 2), () => web.URL.revokeObjectURL(url));
+  return true;
 }
 
 /// Opens the file picker and returns the chosen file's text, or null if the

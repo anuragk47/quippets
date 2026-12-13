@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'core/sfx.dart';
 import 'core/state.dart';
 import 'core/tokens.dart';
 import 'core/web_ready.dart';
+import 'core/widget_sync.dart';
 import 'ui/onboarding.dart';
 import 'ui/shell.dart';
 
@@ -70,6 +72,8 @@ class _BootState extends State<Boot> {
 
     sync();
     Pp.state.addListener(sync);
+    // Android: feed the home-screen widgets (no-op on web).
+    unawaited(WidgetSync.i.start());
     // Hide the web page's pixel loader once the first real screen has drawn.
     WidgetsBinding.instance.addPostFrameCallback((_) => signalReady());
   }

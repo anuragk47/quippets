@@ -6,6 +6,8 @@ import '../core/app.dart';
 import '../core/backup_file.dart';
 import '../core/tokens.dart';
 import 'kit.dart';
+import 'widget_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 /// Keep in step with pubspec.yaml `version`.
 const appVersion = '0.1.0';
@@ -60,7 +62,7 @@ class SettingsScreen extends StatelessWidget {
             card([
               link('Change my pets', onChangePets),
               div,
-              link('Get the app (widgets!)', () => showGetApp(context)),
+              kIsWeb ? link('Get the app (widgets!)', () => showGetApp(context)) : link('Add a widget', () => addAWidget(context)),
             ]),
             const SizedBox(height: 22),
             Text('Your data', style: px(14, color: C.ink)),
@@ -190,9 +192,9 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 14),
             Center(
               child: Column(children: [
-                Text('Quippets  \u00b7  Version $appVersion (web)', style: px(12, w: 600, color: C.mute)),
+                Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
                 const SizedBox(height: 2),
-                Text('Your pets are saved in this browser. Save a backup to keep them safe.', style: px(11, color: C.mute)),
+                Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
               ]),
             ),
           ],
@@ -209,8 +211,8 @@ class SettingsScreen extends StatelessWidget {
     final d = DateTime.now();
     final name = 'quippets-backup-${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}.json';
     try {
-      await saveTextFile(name, Pp.state.exportJson());
-      if (context.mounted) toast(context, 'Saved $name');
+      final saved = await saveTextFile(name, Pp.state.exportJson());
+      if (saved && context.mounted) toast(context, 'Saved $name');
     } catch (_) {
       if (context.mounted) toast(context, 'Couldn\'t save the file. Try again?');
     }

@@ -1,6 +1,15 @@
-/// Not wired up outside the web yet.
-bool get backupSupported => false;
+import 'widget_bridge.dart';
 
-Future<void> saveTextFile(String name, String text) async => throw UnsupportedError('Backups need the web app for now.');
+/// Android: the system save and open screens, through the app's channel.
+bool get backupSupported => WidgetBridge.supported;
 
-Future<String?> pickTextFile() async => throw UnsupportedError('Backups need the web app for now.');
+/// Returns false if the person cancelled.
+Future<bool> saveTextFile(String name, String text) async {
+  if (!WidgetBridge.supported) throw UnsupportedError('Backups are not available here yet.');
+  return WidgetBridge.saveFile(name, text);
+}
+
+Future<String?> pickTextFile() async {
+  if (!WidgetBridge.supported) throw UnsupportedError('Backups are not available here yet.');
+  return WidgetBridge.openFile();
+}

@@ -1,15 +1,18 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
 import '../core/models.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
+import '../core/widget_bridge.dart';
 import 'all_screen.dart';
 import 'kit.dart';
 import 'pet_screen.dart';
 import 'settings_screen.dart';
+import 'widget_ui.dart';
 
 enum NavTab { pet, all, settings }
 
@@ -35,6 +38,30 @@ class _ShellState extends State<Shell> {
     final s = Pp.state;
     _petId = s.lastPet != null && s.isAdopted(s.lastPet!) ? s.lastPet : (s.adopted.isEmpty ? null : s.adopted.first);
     if (_petId == null) _tab = NavTab.all;
+    WidgetBridge.link.addListener(_onLink);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onLink());
+  }
+
+  @override
+  void dispose() {
+    WidgetBridge.link.removeListener(_onLink);
+    super.dispose();
+  }
+
+  /// Taps on a home-screen widget open quippets://pet/<id> or
+  /// quippets://customise/<widgetId>.
+  void _onLink() {
+    final u = WidgetBridge.link.value;
+    if (u == null || !mounted) return;
+    WidgetBridge.link.value = null;
+    final parts = [u.host, ...u.pathSegments].where((p) => p.isNotEmpty).toList();
+    if (parts.length < 2) return;
+    if (parts[0] == 'pet') {
+      _openFromAll(parts[1]);
+    } else if (parts[0] == 'customise') {
+      final id = int.tryParse(parts[1]);
+      if (id != null) showWidgetCustomise(context, id);
+    }
   }
 
   void _openPet(String id) {
@@ -149,7 +176,10 @@ class _Header extends StatelessWidget {
       child: Row(children: [
         if (!wide) Text('Quippets', style: titleStyle(22)),
         const Spacer(),
-        if (wide) ...[
+        // The app has no "get the app" buttons.
+        if (!kIsWeb)
+          const SizedBox(height: 34)
+        else if (wide) ...[
           Text('Widgets live in the app', style: px(13, color: C.mute)),
           const SizedBox(width: 12),
           const StoreButtons(compact: true),

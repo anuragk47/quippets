@@ -10,6 +10,8 @@ import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
+import '../core/widget_bridge.dart';
+import '../core/widget_sync.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
@@ -315,6 +317,7 @@ class GetAppScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final first = Pp.state.adopted.isEmpty ? null : Pp.reg.byId(Pp.state.adopted.first);
+    final app = WidgetBridge.supported;
     final name = first == null ? 'your pet' : Pp.state.nameOf(first.id, first.name);
     return Scaffold(
       body: SafeArea(
@@ -324,16 +327,32 @@ class GetAppScreen extends StatelessWidget {
             child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 24), children: [
               Text('Step 2 of 2', style: px(13, color: C.mute)),
               const SizedBox(height: 6),
-              Text('Take them with you', style: titleStyle(36)),
+              Text(app ? 'Keep a pet close' : 'Take them with you', style: titleStyle(36)),
               const SizedBox(height: 8),
-              Text('In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything. Try it below.',
+              Text(
+                  app
+                      ? 'Put $name on your home screen. Tap it there to boop, no need to open the app. Try it below.'
+                      : 'In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything. Try it below.',
                   style: px(15, color: C.mute, height: 1.4)),
               const SizedBox(height: 20),
               if (first != null) _WidgetPreview(pet: first),
               const SizedBox(height: 20),
-              const StoreButtons(stacked: true),
-              const SizedBox(height: 12),
-              PrimaryButton('Continue on web', icon: const PxIcon('globe', size: 16, color: C.onAccent), leading: true, onTap: Pp.state.finishGetApp),
+              if (app) ...[
+                if (first != null)
+                  PrimaryButton('Add $name to home screen', icon: const PxIcon('plus', size: 14, color: C.onAccent), leading: true, onTap: () async {
+                    final ok = await WidgetSync.i.addToHomeScreen(first);
+                    if (!ok && context.mounted) {
+                      toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
+                    }
+                    Pp.state.finishGetApp();
+                  }),
+                const SizedBox(height: 10),
+                SecondaryButton('Maybe later', onTap: Pp.state.finishGetApp),
+              ] else ...[
+                const StoreButtons(stacked: true),
+                const SizedBox(height: 12),
+                PrimaryButton('Continue on web', icon: const PxIcon('globe', size: 16, color: C.onAccent), leading: true, onTap: Pp.state.finishGetApp),
+              ],
             ]),
           ),
         ),

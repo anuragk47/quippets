@@ -1,0 +1,103 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+/// Talks to the native home-screen widget (Android for now) over one channel.
+///
+/// Data contract, all strings in the app's "quippets_widget" preferences:
+/// - `state`: JSON of adopted pets, nicknames, what each pet says, last pet,
+///   sound and haptics (written by the app).
+/// - `queue.<petId>.<category>`: JSON list of upcoming lines (written by the
+///   app, popped by the widget). Each line is {tag, dot, text, answer?}.
+/// - `cfg.<widgetId>`: JSON {pet, says?, sound, bubble} for one widget.
+/// - `boops.<petId>`: boops made on widgets, merged into the app and reset.
+class WidgetBridge {
+  static const _ch = MethodChannel('quippets/widget');
+
+  /// Home-screen widgets exist only in the Android app for now.
+  static bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  /// Bumped whenever widgets may have changed (added, removed, configured),
+  /// so screens that show "Add to home screen" can rebuild.
+  static final ValueNotifier<int> changes = ValueNotifier(0);
+
+  /// Links opened from a widget (quippets://pet/<id>, quippets://customise/<widgetId>).
+  static final ValueNotifier<Uri?> link = ValueNotifier(null);
+
+  static bool _listening = false;
+
+  static Future<void> init() async {
+    if (!supported || _listening) return;
+    _listening = true;
+    _ch.setMethodCallHandler((call) async {
+      switch (call.method) {
+        case 'link':
+          final s = call.arguments as String?;
+          if (s != null) link.value = Uri.tryParse(s);
+          break;
+        case 'widgetsChanged':
+          changes.value++;
+          break;
+      }
+      return null;
+    });
+    final first = await _safe(() => _ch.invokeMethod<String>('initialLink'));
+    if (first != null) link.value = Uri.tryParse(first);
+  }
+
+  static Future<T?> _safe<T>(Future<T?> Function() f) async {
+    try {
+      return await f();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> put(Map<String, String> values) async {
+    if (!supported) return;
+    await _safe(() => _ch.invokeMethod<void>('put', values));
+  }
+
+  static Future<String?> get(String key) async {
+    if (!supported) return null;
+    return _safe(() => _ch.invokeMethod<String>('get', key));
+  }
+
+  /// Redraw every widget with the latest data.
+  static Future<void> refresh() async {
+    if (!supported) return;
+    await _safe(() => _ch.invokeMethod<void>('refresh'));
+  }
+
+  static Future<bool> pinSupported() async {
+    if (!supported) return false;
+    return (await _safe(() => _ch.invokeMethod<bool>('pinSupported'))) ?? false;
+  }
+
+  /// Asks the launcher to add a Wide widget showing [petId].
+  static Future<bool> requestPin(String petId) async {
+    if (!supported) return false;
+    return (await _safe(() => _ch.invokeMethod<bool>('requestPin', petId))) ?? false;
+  }
+
+  /// The widgets on the home screen and the pet each one shows.
+  static Future<List<({int id, String? pet})>> widgets() async {
+    if (!supported) return const [];
+    final raw = await _safe(() => _ch.invokeMethod<List<Object?>>('widgets')) ?? const [];
+    return raw.whereType<Map>().map((m) => (id: (m['id'] as num).toInt(), pet: m['pet'] as String?)).toList();
+  }
+
+  /// Boops made on widgets since the last call (and resets them).
+  static Future<Map<String, int>> takeBoops() async {
+    if (!supported) return const {};
+    final raw = await _safe(() => _ch.invokeMethod<Map<Object?, Object?>>('takeBoops')) ?? const {};
+    return raw.map((k, v) => MapEntry(k as String, (v as num).toInt()));
+  }
+
+  /// Opens the system "save file" screen for a backup.
+  static Future<bool> saveFile(String name, String text) async {
+    return (await _ch.invokeMethod<bool>('saveFile', {'name': name, 'text': text})) ?? false;
+  }
+
+  /// Opens the system file picker; returns the file's text or null.
+  static Future<String?> openFile() => _ch.invokeMethod<String>('openFile');
+}

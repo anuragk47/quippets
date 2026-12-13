@@ -1,8 +1,10 @@
 name: Android app
 
-# Builds the Android app on every push to main (and on demand), runs it on an
-# emulator, renders the home-screen widget in all its states and saves
-# screenshots plus the APK as downloadable artifacts.
+# Builds the Android app on every push to main (and on demand):
+# - a release APK (signed with the debug key, for sideloading),
+# - a debug APK that runs on an emulator, where the widget is rendered in all
+#   its states, a real widget is hosted and tapped, and the app is opened.
+# Screenshots and the APK are saved as downloadable artifacts.
 on:
   push:
     branches: [main]
@@ -11,6 +13,7 @@ on:
       - 'lib/**'
       - 'assets/**'
       - 'pubspec.yaml'
+      - 'tools/android_ci.sh'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -37,12 +40,60 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
-      - name: Build APK (release, signed with the debug key for sideloading)
-        run: flutter build apk --release
+      - name: Analyze (errors fail the build)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Upload APK
+      - name: Build APKs
+        run: |
+          flutter build apk --release
+          flutter build apk --debug
+
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
           name: quippets-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quippets-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: quippets-debug-apk
+          path: build/app/outputs/flutter-apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/android_ci.sh
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: shots/
+          retention-days: 14

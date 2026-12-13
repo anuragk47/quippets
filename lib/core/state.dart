@@ -166,6 +166,14 @@ class AppState extends ChangeNotifier {
     return boopsToday[id] ?? 0;
   }
 
+  /// Boops made somewhere else (a home-screen widget).
+  void addBoops(String id, int n) {
+    _rollDay();
+    boops[id] = (boops[id] ?? 0) + n;
+    boopsToday[id] = (boopsToday[id] ?? 0) + n;
+    touch();
+  }
+
   void boop(String id) {
     _rollDay();
     boops[id] = (boops[id] ?? 0) + 1;
