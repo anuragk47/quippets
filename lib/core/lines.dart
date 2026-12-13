@@ -205,7 +205,7 @@ class LinePicker {
     if (c == Cat.riddle) {
       if (lib.riddles.isEmpty) return fallback;
       final r = lib.riddles[_draw('riddle', lib.riddles.length)];
-      return _line(c, r[0], answer: r.length > 1 ? r[1] : '', tag: 'riddle · tap for the answer');
+      return _line(c, r[0], answer: r.length > 1 ? r[1] : '');
     }
     if (c == Cat.word) {
       if (lib.words.isEmpty) return fallback;
