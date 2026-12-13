@@ -258,7 +258,7 @@ class PetCard extends StatelessWidget {
               ]),
             ),
           ),
-          if (mine && showMineTag)
+          if (mine && showMineTag && chat == null)
             Positioned(top: 6, right: 6, child: _tag('Mine')),
           if (!mine && badge != null && chat == null)
             Positioned(top: 6, right: 6, child: _tag(badge)),
