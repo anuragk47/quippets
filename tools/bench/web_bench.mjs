@@ -35,9 +35,16 @@ async function once(browser, i) {
     window.__stopFrames = () => { const f = window.__frames; window.__frames = null; return f; };
     // When the pixel loader goes away, the first real screen has drawn.
     const t0 = performance.now();
-    new MutationObserver(() => {
-      if (!window.__ready && !document.getElementById('loader')) window.__ready = performance.now() - t0;
-    }).observe(document.documentElement, { childList: true, subtree: true });
+    // The app calls window.ppReady() once its first real screen has drawn.
+    let hooked = false;
+    const hook = () => {
+      if (hooked || typeof window.ppReady !== 'function') return;
+      hooked = true;
+      const orig = window.ppReady;
+      window.ppReady = function () { if (!window.__ready) window.__ready = performance.now() - t0; return orig.apply(this, arguments); };
+    };
+    new MutationObserver(hook).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', hook);
   }, state);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
