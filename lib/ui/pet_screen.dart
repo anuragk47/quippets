@@ -227,12 +227,20 @@ class _SaysRow extends StatelessWidget {
         height: 56,
         color: C.surface,
         semanticLabel: 'They say: $label. Change',
+        // "They say" on top, the choice below, so long names like
+        // "This week in history" fit (and end in "…" if they ever don't).
         child: Row(children: [
-          Text('They say', style: px(15, color: C.mute)),
-          const Spacer(),
-          Container(width: 6, height: 6, color: dot),
-          const SizedBox(width: 6),
-          Text(label, style: px(15, w: 600)),
+          Expanded(
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('They say', style: px(12, color: C.mute, height: 1.1)),
+              const SizedBox(height: 3),
+              Row(children: [
+                Container(width: 6, height: 6, color: dot),
+                const SizedBox(width: 6),
+                Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(15, w: 600, height: 1.15))),
+              ]),
+            ]),
+          ),
           const SizedBox(width: 8),
           const PxIcon('chevron', size: 12, color: C.mute),
         ]),
