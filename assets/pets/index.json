@@ -10,12 +10,10 @@
    "hideOutsideWindow": true,
    "badge": "Limited",
    "pets": [
-    "christmas/santa.json",
     "christmas/elf.json",
     "christmas/reindeer.json",
     "christmas/gingerbread-man.json",
     "christmas/polar-bear.json",
-    "christmas/nutcracker.json",
     "christmas/snowman.json"
    ]
   },

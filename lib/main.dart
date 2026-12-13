@@ -60,6 +60,7 @@ class _BootState extends State<Boot> {
     Pp.state = await stateF;
     Pp.reg = await regF;
     Pp.lib = await libF;
+    Pp.state.dropMissing((id) => Pp.reg.byId(id) != null);
     Pp.picker = LinePicker(Pp.lib, Pp.state);
     Sfx.i.init();
     void sync() {

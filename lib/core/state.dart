@@ -96,6 +96,16 @@ class AppState extends ChangeNotifier {
     if (notify) notifyListeners();
   }
 
+  /// Forgets adopted pets that were removed from the app.
+  void dropMissing(bool Function(String id) exists) {
+    final kept = adopted.where(exists).toList();
+    if (kept.length == adopted.length) return;
+    adopted = kept;
+    if (lastPet != null && !exists(lastPet!)) lastPet = adopted.isEmpty ? null : adopted.first;
+    if (adopted.isEmpty) pickedPets = false;
+    touch(notify: false);
+  }
+
   String nameOf(String id, String fallback) => nicknames[id] ?? fallback;
   bool isAdopted(String id) => adopted.contains(id);
   bool get full => adopted.length >= maxPets;

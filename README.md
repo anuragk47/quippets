@@ -81,7 +81,7 @@ lib/
 assets/
   pets/index.json        collections and their pet files
   pets/core/*.json       the 30 core pets
-  pets/christmas/*.json  7 Christmas specials (1 Dec to 6 Jan)
+  pets/christmas/*.json  5 Christmas specials (1 Dec to 6 Jan)
   lines/*.txt            all the copy, one line each
   sounds/*.wav           synthesised sound effects
   fonts/                 Pixelify Sans (OFL)

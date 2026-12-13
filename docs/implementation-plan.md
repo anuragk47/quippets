@@ -29,7 +29,7 @@ Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the 
 
 - Each pet is one JSON file in `assets/pets/<collection>/`: sprite grid, 3 moves (signature first), particles, sound, sound line, puns, facts.
 - `assets/pets/index.json` lists collections. A collection can be **showcased** at the top of All pets during a **date window** (MM-DD, can wrap over New Year) and **hidden outside it** unless already adopted. Pets can also carry a "New" badge.
-- v0 ships 30 core pets and 7 **Christmas specials** (Santa, Elf, Reindeer, Gingerbread man, Polar bear, Nutcracker, Snowman), live 1 Dec to 6 Jan with a "Limited" badge.
+- v0 ships 30 core pets and 5 **Christmas specials** (Elf, Reindeer, Gingerbread man, Polar bear, Snowman), live 1 Dec to 6 Jan with a "Limited" badge.
 - Adding pets later = add JSON files + list them in a collection. The README has the steps; `tools/build_pets.py` builds pet files from Pixbits' `icons.json`.
 
 ## Shared data

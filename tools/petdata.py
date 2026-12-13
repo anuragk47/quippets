@@ -123,10 +123,6 @@ CORE = {
  ["Snakes smell with their tongues.","Snakes don't have eyelids.","Some snakes can go months without eating."]),
 }
 XMAS = {
-'santa': ('Santa','snow',['shake','hop','wiggle'],'snow','hoho','ho ho ho!',
- ["Yule love this boop.","I'm feeling very merry. And bright.","Sleigh my name, sleigh my name.","Season's eatings!","You're on the nice list. Obviously.",
-  "Ho ho hold on, boop me again.","I'm Claus-trophobic in that chimney.","Rein it in? Never.","Elf-ward situation, sorry.","Snow way, you again? Yay!"],
- ["The first Christmas cards were sold in London in 1843.","Norway has given London a Christmas tree for Trafalgar Square every year since 1947.","In 1965 two astronauts played Jingle Bells in space."]),
 'elf': ('Elf','snow',['jump','spin','hop'],'star','jingle','jingle!',
  ["Elf yeah!","I'm elf-taught.","Take care of your elf.","I'm feeling elf-ervescent.","Shelf-ish? Never.",
   "Wrapping up some fun.","Toy-tally excited.","I'm short on height, long on cheer.","Elf-ie time!","Jingle all the way!"],
@@ -143,10 +139,6 @@ XMAS = {
  ["Ice to meet you.","I'm polar-izing. Kidding, everyone loves me.","Brrr-illiant!","Chill vibes only.","Snow way!",
   "I'm a cool cat. Bear. Cool bear.","Let it snow, let it boop.","Freeze! You're cute.","Bear-ly contain my joy.","Igloo-ve you."],
  ["Polar bear fur isn't really white; each hair is see-through.","Polar bears have black skin under their fur.","Polar bears can swim for days without resting."]),
-'nutcracker': ('Nutcracker','snow',['waddle','stretch','shake'],'star','click','crack!',
- ["I'm cracking up.","Tough nut? Me? Never.","Standing at attention for you.","Crack-ing good boop.","I'm in mint condition.",
-  "Ballet? I'm more of a march guy.","Nuts about you.","Shell-ebration time!","I've got a wooden heart of gold.","Sugar plum? Sweet!"],
- ["Tchaikovsky's The Nutcracker first played in 1892.","Wooden nutcracker figures come from Germany's Ore Mountains.","The Nutcracker wasn't a hit when it first opened."]),
 'snowman': ('Snowman','snow',['wiggle','shrink','sway'],'snow','pop','brrr-illiant',
  ["Snow problem!","I'm a little flaky.","Chill out with me.","Ice ice baby.","I'm melting. In a good way.",
   "There's snow place like home.","Have an ice day!","Cool story, bro.","Carrot I say, you're great.","Frosty the show-man."],
