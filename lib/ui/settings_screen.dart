@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -132,19 +131,29 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ]),
               ),
+              div,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Credits', style: px(16)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'The pets are drawn from Pixbits, a lovely pixel icon set by Jahanvi Singh, '
+                    'shared under the MIT licence. The font is Pixelify Sans, under the SIL Open Font Licence. '
+                    'Big thanks to both for making them free to use.',
+                    style: px(14, color: C.mute, height: 1.5),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(spacing: 8, runSpacing: 8, children: const [
+                    _LinkChip('Pixbits icons', 'https://pixbits.iamjahanvi.com'),
+                    _LinkChip('Pixbits on GitHub', 'https://github.com/iamjahanvi/pixel-icon-generator'),
+                    _LinkChip('Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
+                  ]),
+                ]),
+              ),
             ]),
-            const SizedBox(height: 18),
-            Text.rich(
-              TextSpan(style: px(12, color: C.mute, height: 1.6), children: [
-                const TextSpan(text: 'Creature icons from '),
-                _link('Pixbits', 'https://pixbits.iamjahanvi.com'),
-                const TextSpan(text: ' by Jahanvi Singh ('),
-                _link('MIT', 'https://github.com/iamjahanvi/pixel-icon-generator'),
-                const TextSpan(text: '). Font: Pixelify Sans ('),
-                _link('OFL', 'https://fonts.google.com/specimen/Pixelify+Sans/license'),
-                const TextSpan(text: ').\nQuippets v0.1 (web). Your pets are saved in this browser.'),
-              ]),
-            ),
+            const SizedBox(height: 14),
+            Text('Quippets v0.1 (web). Your pets are saved in this browser.', style: px(12, color: C.mute, height: 1.6)),
             const SizedBox(height: 22),
             Align(
               alignment: Alignment.centerLeft,
@@ -179,12 +188,6 @@ class SettingsScreen extends StatelessWidget {
 
 void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
-TextSpan _link(String label, String url) => TextSpan(
-      text: label,
-      style: px(12, color: C.ink, height: 1.6).copyWith(decoration: TextDecoration.underline, decorationColor: C.mute),
-      recognizer: TapGestureRecognizer()..onTap = () => _open(url),
-      mouseCursor: SystemMouseCursors.click,
-    );
 
 class _LinkChip extends StatelessWidget {
   final String label;
