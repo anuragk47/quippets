@@ -21,7 +21,7 @@ class SaysGrid extends StatelessWidget {
           final on = c == current;
           return SizedBox(
             width: (box.maxWidth - 8 * (cols - 1)) / cols,
-            height: 74,
+            height: 80,
             child: Pressable(
               onTap: () => onPick(c),
               selected: on,

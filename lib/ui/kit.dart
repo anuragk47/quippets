@@ -369,6 +369,9 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
+    // Tall sheets stop below the status bar and scroll inside.
+    useSafeArea: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * .9),
     backgroundColor: C.bg,
     barrierColor: C.scrim,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
