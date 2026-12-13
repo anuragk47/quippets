@@ -7,6 +7,13 @@ PKG=com.anuragk.quippets
 mkdir -p shots
 shot() { adb exec-out screencap -p > "shots/$1.png"; echo "shot $1"; }
 
+# Let the emulator settle, and keep system "not responding" dialogs away.
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 30
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 adb shell appwidget grantbind --package $PKG --user 0 || true
 adb shell settings put system screen_off_timeout 1800000 || true
@@ -34,6 +41,14 @@ adb shell am force-stop $PKG
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 sleep 25
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
 shot app-start
+# Pick three pets (Elf, Reindeer, Goldfish), adopt, and see step 2.
+adb shell input tap 205 850; sleep 1.5
+adb shell input tap 540 850; sleep 1.5
+adb shell input tap 205 1500; sleep 2
+shot app-picked
+adb shell input tap 745 2215; sleep 6
+shot app-step2
 adb logcat -d -s flutter:* AndroidRuntime:E > shots/logcat-app.txt
 exit 0

@@ -4,7 +4,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
 import java.util.Calendar
 import kotlin.math.cos
 import kotlin.math.floor
@@ -97,7 +96,7 @@ object Scene {
      * Paints the scene into [w] x [h] pixels. [u] is the pixel-art unit in
      * pixels, [floorTop] the floor line.
      */
-    fun paint(cv: Canvas, w: Float, h: Float, u: Float, floorTop: Float, hab0: String, d0: Float) {
+    fun paint(cv: Canvas, w: Float, h: Float, u: Float, floorTop: Float, hab0: String, d0: Float, sunX: Float = .82f) {
         val hab = if (night.containsKey(hab0)) hab0 else "land"
         val lay = layouts.getOrPut(hab) { Layout(hab) }
         val d = d0.coerceIn(0f, 1f)
@@ -190,7 +189,7 @@ object Scene {
 
         // Sun or moon.
         if (hab != "sea" && hab != "space") {
-            val cx = w * .82f
+            val cx = w * sunX
             val cy = floorTop * .24f
             val r = max(4, (floorTop * .07f / u).roundToInt())
             if (d > .02f) {
@@ -356,6 +355,5 @@ object Scene {
                 mask(shapes["bubble"]!!, br.nextFloat() * w, floorTop * (.25f + br.nextFloat() * .55f), alpha(c(0xFFBFE8FF), .45f))
             }
         }
-        @Suppress("UNUSED_VARIABLE") val unused = RectF()
     }
 }

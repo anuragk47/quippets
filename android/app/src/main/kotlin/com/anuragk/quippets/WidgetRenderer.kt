@@ -121,7 +121,8 @@ object WidgetRenderer {
         val u = max(2f, floor(h / 90f))
         val floorTop = ((h * .72f) / u).roundToInt() * u
 
-        Scene.paint(cv, w.toFloat(), h.toFloat(), u, floorTop, pet?.habitat ?: "land", daylight)
+        // Sun and moon sit left of the corner icons.
+        Scene.paint(cv, w.toFloat(), h.toFloat(), u, floorTop, pet?.habitat ?: "land", daylight, sunX = .6f)
 
         val p = Paint().apply { isAntiAlias = false }
 
