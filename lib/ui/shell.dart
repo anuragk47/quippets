@@ -241,7 +241,7 @@ class _BottomNav extends StatelessWidget {
         child: Center(
           heightFactor: 1,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
+            constraints: const BoxConstraints(maxWidth: 640),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
