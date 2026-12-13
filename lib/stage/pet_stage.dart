@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -64,6 +65,34 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   late final Ticker _ticker;
   final _rng = Random();
   Duration _last = Duration.zero;
+
+  // Frame pacing: the ticker runs only while something is moving. When the
+  // stage is calm it stops, and a timer wakes it for the next ambient frame
+  // (20fps for gentle motion, 10fps for a still scene). Every running ticker
+  // frame makes Flutter composite the whole screen, so this is the big win.
+  final Stopwatch _clock = Stopwatch()..start();
+  Duration _lastClock = Duration.zero;
+  Timer? _ambient;
+
+  void _wake() {
+    _ambient?.cancel();
+    _ambient = null;
+    if (!_ticker.isActive && mounted) _ticker.start();
+  }
+
+  /// 2 = every frame, 1 = 20fps, 0 = 10fps.
+  int get _activity {
+    if (_move != null || _burst != null || _flying || _dragging || _petting || _returnFrom != null) return 2;
+    if ((_lean - _leanTarget).abs() > .05 || _dragTilt.abs() > .05) return 2;
+    if (_line != null && _now - _lineT0 < 220) return 2;
+    var level = _scene.activity;
+    for (final p in _parts) {
+      if (p.kind != 'z') return 2;
+      level = 1;
+    }
+    if (_sleeping) level = max(level, 1);
+    return level;
+  }
   double _now = 0;
   Size _size = Size.zero;
   bool _reduce = false;
@@ -159,6 +188,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   @override
   void didUpdateWidget(PetStage old) {
     super.didUpdateWidget(old);
+    _wake();
     if (old.pet.id != widget.pet.id) {
       _move = null;
       _parts.clear();
@@ -179,6 +209,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   @override
   void dispose() {
+    _ambient?.cancel();
     WidgetBridge.openedLine.removeListener(_takeOpenedLine);
     _ticker.dispose();
     _frame.dispose();
@@ -203,10 +234,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   // ---------- loop ----------
   void _tick(Duration e) {
-    final raw = (e - _last).inMicroseconds / 1000.0;
+    final nowClock = _clock.elapsed;
+    final raw = (nowClock - _lastClock).inMicroseconds / 1000.0;
+    _lastClock = nowClock;
     _last = e;
     if (raw <= 0 || _size == Size.zero) return;
-    final dt = min(raw, 50.0);
+    // Ambient frames are up to 100ms apart; keep time honest but cap jumps.
+    final dt = min(raw, 120.0);
     _now += dt;
     final k = dt / 16.7;
     if (_now - _lastDaylight > 30000) {
@@ -302,6 +336,23 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
     if (!mounted) return;
     _frame.value++;
+    // Calm stage: stop ticking and come back for the next ambient frame.
+    final level = _activity;
+    if (level < 2 && !_reduce) {
+      _ticker.stop();
+      _ambient?.cancel();
+      _ambient = Timer(Duration(milliseconds: level == 1 ? 50 : 100), () {
+        _ambient = null;
+        if (mounted && !_ticker.isActive) _ticker.start();
+      });
+    } else if (_reduce && level < 2) {
+      _ticker.stop();
+      _ambient?.cancel();
+      _ambient = Timer(const Duration(milliseconds: 500), () {
+        _ambient = null;
+        if (mounted && !_ticker.isActive) _ticker.start();
+      });
+    }
     // Rebuild widgets only when the overlay (bubble pop-in, badge, sleep
     // note, cursor) actually changes, not 60 times a second.
     final lt = _now - _lineT0;
@@ -362,6 +413,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   // ---------- actions ----------
   void _interact() {
+    _wake();
     _lastInteract = _now;
     _nextFidget = max(_nextFidget, _now + 5000);
   }
@@ -379,6 +431,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   void _show(Line l) {
+    _wake();
     _line = l;
     widget.onLine?.call(l);
     _lineT0 = _now;
@@ -552,6 +605,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
           hint: 'Hold to pet, drag to toss',
           child: MouseRegion(
             onHover: (e) {
+              _wake();
               if (_size.width > 0) _leanTarget = ((e.localPosition.dx - _size.width / 2) / (_size.width / 2)).clamp(-1.0, 1.0) * 7;
             },
             onExit: (_) => _leanTarget = 0,

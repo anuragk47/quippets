@@ -150,6 +150,16 @@ class SceneFx {
 
   double _rr(double a, double b) => a + _rng.nextDouble() * (b - a);
 
+  /// How lively the scene is right now: 2 = reacting (needs every frame),
+  /// 1 = gentle ambient motion (falling snow, rising bubbles), 0 = still.
+  int get activity {
+    if (rustle > 0 || _cloudKick > 0 || _shoots.isNotEmpty || _now - _rainbowT0 < 2800 || _now - _auroraT0 < 4000) return 2;
+    for (final m in _motes) {
+      if (m.kind != 'flake' && m.kind != 'bubble') return 2;
+    }
+    return _motes.isEmpty ? 0 : 1;
+  }
+
   void reset() {
     _motes.clear();
     _shoots.clear();

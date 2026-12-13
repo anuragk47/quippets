@@ -408,6 +408,8 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
 
   final SceneFx _scene = SceneFx();
   final ValueNotifier<double> _clock = ValueNotifier(0);
+  final Stopwatch _sw = Stopwatch()..start();
+  Timer? _idle;
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   Size _sceneSize = Size.zero;
@@ -417,6 +419,7 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
 
   @override
   void dispose() {
+    _idle?.cancel();
     _ticker.dispose();
     _clock.dispose();
     super.dispose();
@@ -426,12 +429,23 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
   void initState() {
     super.initState();
     _ticker = createTicker((e) {
-      final dt = _last == Duration.zero ? 16.7 : min(50.0, (e - _last).inMicroseconds / 1000);
-      _last = e;
+      final nowE = _sw.elapsed;
+      final dt = _last == Duration.zero ? 16.7 : min(120.0, (nowE - _last).inMicroseconds / 1000);
+      _last = nowE;
       if (!mounted) return;
       final reduce = MediaQuery.of(context).disableAnimations;
       _scene.step(dt, _clock.value + dt, _sceneSize, pet.habitat, .72, reduce, _daylight);
       _clock.value += dt;
+      // Same pacing as the pet stage: full speed only while reacting.
+      final level = _scene.activity;
+      if (level < 2) {
+        _ticker.stop();
+        _idle?.cancel();
+        _idle = Timer(Duration(milliseconds: reduce ? 500 : (level == 1 ? 50 : 100)), () {
+          _idle = null;
+          if (mounted && !_ticker.isActive) _ticker.start();
+        });
+      }
     })
       ..start();
     _line = pet.puns.isNotEmpty
@@ -443,6 +457,8 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
     Sfx.i.play(pet.sound);
     Sfx.i.tick();
     Pp.state.boop(pet.id);
+    _idle?.cancel();
+    if (!_ticker.isActive) _ticker.start();
     final feet = Offset(16 + 48, _sceneSize.height - 14);
     if ((_taps + 1) % 10 == 0) {
       _scene.combo(feet, _daylight);
