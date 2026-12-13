@@ -13,7 +13,7 @@ void main() {
   test('every category has plenty of copy and no duplicates', () {
     const minimums = {
       'pun': 300, 'fortune': 300, 'quote': 250, 'pep': 250, 'roast': 200,
-      'take': 300, 'cheesy': 250, 'fact': 250, 'riddle': 250, 'word': 366, 'day': 200,
+      'take': 300, 'cheesy': 250, 'fact': 250, 'riddle': 250, 'word': 366, 'day': 300,
     };
     minimums.forEach((name, min) {
       final l = _lines(name);
@@ -36,6 +36,20 @@ void main() {
       final date = DateTime(2001, md[0], md[1]);
       expect(date.month == md[0] && date.day == md[1], isTrue, reason: d);
       expect(int.tryParse(p[1]), isNotNull, reason: d);
+    }
+  });
+
+  test('every week of the year has plenty of history', () {
+    final doys = _lines('day').map((d) {
+      final md = d.split('|').first.trim().split('-').map(int.parse).toList();
+      return DateTime(2001, md[0], md[1]).difference(DateTime(2001, 1, 1)).inDays;
+    }).toList();
+    for (var day = 0; day < 365; day++) {
+      final n = doys.where((e) {
+        final raw = (e - day).abs();
+        return (raw < 365 - raw ? raw : 365 - raw) <= 7;
+      }).length;
+      expect(n, greaterThanOrEqualTo(6), reason: 'day $day of the year');
     }
   });
 

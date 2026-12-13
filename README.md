@@ -46,7 +46,7 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
   - hover (desktop): it leans towards your pointer
   - leave it alone: it fidgets now and then, and falls asleep after 30 seconds (tap to wake it)
   - keyboard: Tab to the stage, Enter or Space to boop
-- **They say:** Random (default) or one of 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, Word of the day, On this day, Riddles (two taps: question, then answer).
+- **They say:** Random (default) or one of 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, Word of the day, This week in history, Riddles (two taps: question, then answer).
 - **All pets:** showcased collections on top (Christmas specials right now), filters, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound, haptics, change my pets, get the app, credits, start over.
 - **Header:** "Get the app" with Android and iOS buttons (placeholders until the stores are live).
@@ -136,13 +136,13 @@ To launch a new batch of pets, add a collection with `showcase: true` and a wind
 
 ## Add more copy
 
-Every category is a plain text file in `assets/lines/`, one line each (`#` starts a comment). Riddles are `question || answer`. Words of the day are `word | meaning`, picked by day of year. On this day is `MM-DD | year | event`. Roasts can use `{boops}` (today's boops), `{total}` (all-time boops for this pet) and `{pet}` (the pet's name). `pun.txt` holds puns about everything; each pet's own puns, sounds and facts live in its JSON file.
+Every category is a plain text file in `assets/lines/`, one line each (`#` starts a comment). Riddles are `question || answer`. Words of the day are `word | meaning`, picked by day of year. This week in history is `MM-DD | year | event`; a pet picks from every entry within 7 days of today. Roasts can use `{boops}` (today's boops), `{total}` (all-time boops for this pet) and `{pet}` (the pet's name). `pun.txt` holds puns about everything; each pet's own puns, sounds and facts live in its JSON file.
 
 For the built-in pets, edit `tools/petdata.py` (base copy) or `tools/petcopy.py` (extra puns and sounds) and run `python3 tools/build_pets.py` to regenerate the JSON files.
 
 Lines never repeat until every line in that category has been shown (a shuffle bag per category, shared by all pets). When an update adds lines, they are shuffled into the current bag, so new copy shows up straight away.
 
-Rules for each category are on the "What pets say" board of the design canvas. Check fun facts and "On this day" entries against a reliable source before release.
+Rules for each category are on the "What pets say" board of the design canvas. Check fun facts and "This week in history" entries against a reliable source before release.
 
 ## Credits
 
