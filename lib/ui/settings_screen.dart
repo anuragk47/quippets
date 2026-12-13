@@ -99,6 +99,39 @@ class SettingsScreen extends StatelessWidget {
                   ]),
                 ]),
               ),
+              div,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Free and open source', style: px(16)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Quippets is free, with no ads and no tracking. The whole thing is open source: '
+                    'peek at the code, add a pet, write funnier lines, or make your own version.',
+                    style: px(14, color: C.mute, height: 1.5),
+                  ),
+                  const SizedBox(height: 12),
+                  Semantics(
+                    link: true,
+                    child: Material(
+                      color: C.accent,
+                      borderRadius: BorderRadius.circular(12),
+                      child: InkWell(
+                        onTap: () => _open('https://github.com/anuragk47/quippets'),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Text('View source on GitHub', style: px(14, w: 700, color: C.onAccent)),
+                            const SizedBox(width: 8),
+                            const PxIcon('chevron', size: 11, color: C.onAccent),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
             ]),
             const SizedBox(height: 18),
             Text.rich(
@@ -109,9 +142,7 @@ class SettingsScreen extends StatelessWidget {
                 _link('MIT', 'https://github.com/iamjahanvi/pixel-icon-generator'),
                 const TextSpan(text: '). Font: Pixelify Sans ('),
                 _link('OFL', 'https://fonts.google.com/specimen/Pixelify+Sans/license'),
-                const TextSpan(text: ').\nQuippets v0.1 (web). '),
-                _link('Source on GitHub', 'https://github.com/anuragk47/quippets'),
-                const TextSpan(text: '. Your pets are saved in this browser.'),
+                const TextSpan(text: ').\nQuippets v0.1 (web). Your pets are saved in this browser.'),
               ]),
             ),
             const SizedBox(height: 22),
