@@ -37,7 +37,7 @@ class PetScreen extends StatelessWidget {
           nextLine: () => Pp.picker.next(pet, catFromName(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
           cheesyLine: () => Pp.picker.cheesy(pet),
           onBoop: () {
-            if (Pp.state.isAdopted(pet.id)) Pp.state.boop(pet.id);
+            Pp.state.boop(pet.id);
           },
         );
         final stage = KeyedSubtree(key: stageKey, child: stageWidget);
@@ -177,8 +177,7 @@ class _Header extends StatelessWidget {
           ),
         ]),
       ),
-      if (!viewMode)
-        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text('$boops', style: px(26, w: 700, color: C.accent, height: 1)),
           Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
         ]),

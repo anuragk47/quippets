@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app.dart';
+import '../core/backup_file.dart';
 import '../core/tokens.dart';
 import 'kit.dart';
 
@@ -60,6 +61,34 @@ class SettingsScreen extends StatelessWidget {
               link('Change my pets', onChangePets),
               div,
               link('Get the app (widgets!)', () => showGetApp(context)),
+            ]),
+            const SizedBox(height: 22),
+            Text('Your data', style: px(14, color: C.ink)),
+            const SizedBox(height: 8),
+            card([
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
+                child: Text.rich(
+                  TextSpan(style: px(15, color: C.mute, height: 1.4), children: [
+                    const TextSpan(text: 'You have booped '),
+                    TextSpan(text: '${s.petsBooped} ${s.petsBooped == 1 ? 'pet' : 'pets'}', style: px(15, w: 700, color: C.ink)),
+                    const TextSpan(text: ' '),
+                    TextSpan(text: '${s.totalBoops} ${s.totalBoops == 1 ? 'time' : 'times'}', style: px(15, w: 700, color: C.accent)),
+                    const TextSpan(text: '.'),
+                  ]),
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                child: Text('Save a backup file to keep your pets, names and boops safe, or to move them to another device or the app.',
+                    style: px(13, color: C.mute, height: 1.4)),
+              ),
+              div,
+              link('Save my data', () => _save(context)),
+              div,
+              link('Load from a backup file', () => _load(context)),
             ]),
             const SizedBox(height: 22),
             Text('About', style: px(14, color: C.ink)),
@@ -163,12 +192,65 @@ class SettingsScreen extends StatelessWidget {
               child: Column(children: [
                 Text('Quippets  \u00b7  Version $appVersion (web)', style: px(12, w: 600, color: C.mute)),
                 const SizedBox(height: 2),
-                Text('Your pets are saved in this browser.', style: px(11, color: C.mute)),
+                Text('Your pets are saved in this browser. Save a backup to keep them safe.', style: px(11, color: C.mute)),
               ]),
             ),
           ],
         );
       },
+    );
+  }
+
+  Future<void> _save(BuildContext context) async {
+    if (!backupSupported) {
+      toast(context, 'Backups work on the web for now. Coming to the app soon.');
+      return;
+    }
+    final d = DateTime.now();
+    final name = 'quippets-backup-${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}.json';
+    try {
+      await saveTextFile(name, Pp.state.exportJson());
+      if (context.mounted) toast(context, 'Saved $name');
+    } catch (_) {
+      if (context.mounted) toast(context, 'Couldn\'t save the file. Try again?');
+    }
+  }
+
+  Future<void> _load(BuildContext context) async {
+    if (!backupSupported) {
+      toast(context, 'Backups work on the web for now. Coming to the app soon.');
+      return;
+    }
+    String? text;
+    try {
+      text = await pickTextFile();
+    } catch (_) {
+      if (context.mounted) toast(context, 'Couldn\'t read that file.');
+      return;
+    }
+    if (text == null || !context.mounted) return;
+    final file = text;
+    showPxSheet<void>(
+      context,
+      title: 'Load this backup?',
+      body: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('Your pets, nicknames, boops and settings here will be replaced with the ones in the file.',
+            style: px(15, color: C.mute, height: 1.4)),
+        const SizedBox(height: 16),
+        PrimaryButton('Load backup', onTap: () {
+          Navigator.of(ctx).pop();
+          try {
+            Pp.state.importJson(file);
+            Pp.state.dropMissing((id) => Pp.reg.byId(id) != null);
+            final n = Pp.state.adopted.length;
+            toast(context, 'Welcome back! $n ${n == 1 ? 'pet is' : 'pets are'} home.');
+          } on FormatException catch (e) {
+            toast(context, e.message);
+          }
+        }),
+        const SizedBox(height: 10),
+        SecondaryButton('Cancel', onTap: () => Navigator.of(ctx).pop()),
+      ]),
     );
   }
 

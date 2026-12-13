@@ -109,6 +109,46 @@ class AppState extends ChangeNotifier {
     touch(notify: false);
   }
 
+  /// How many different pets have been booped, and how many boops in all.
+  int get petsBooped => boops.values.where((n) => n > 0).length;
+  int get totalBoops => boops.values.fold(0, (a, b) => a + b);
+
+  // ---------- backup ----------
+
+  static const backupFormat = 'quippets-backup';
+
+  /// Everything needed to bring your pets back on another device or app.
+  String exportJson() => const JsonEncoder.withIndent(' ').convert({
+        'format': backupFormat,
+        'version': 1,
+        'exportedAt': DateTime.now().toUtc().toIso8601String(),
+        'data': _toJson(),
+      });
+
+  /// Replaces everything with a backup. Throws [FormatException] if the file
+  /// isn't a Quippets backup; nothing changes in that case.
+  void importJson(String text) {
+    final Object? root;
+    try {
+      root = jsonDecode(text);
+    } catch (_) {
+      throw const FormatException('That file isn\'t a Quippets backup.');
+    }
+    if (root is! Map || root['format'] != backupFormat || root['data'] is! Map) {
+      throw const FormatException('That file isn\'t a Quippets backup.');
+    }
+    final next = AppState._(_prefs);
+    try {
+      next._fromJson(Map<String, dynamic>.from(root['data'] as Map));
+    } catch (_) {
+      throw const FormatException('That backup looks damaged.');
+    }
+    _fromJson(next._toJson());
+    _saveTimer?.cancel();
+    _prefs.setString(_key, jsonEncode(_toJson()));
+    notifyListeners();
+  }
+
   String nameOf(String id, String fallback) => nicknames[id] ?? fallback;
   bool isAdopted(String id) => adopted.contains(id);
   bool get full => adopted.length >= maxPets;
