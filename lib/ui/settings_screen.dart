@@ -139,18 +139,10 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Credits', style: px(16)),
-                  const SizedBox(height: 6),
-                  Text(
-                    'The pets are drawn from Pixbits, a lovely pixel icon set by Jahanvi Singh, '
-                    'shared under the MIT licence. The font is Pixelify Sans, under the SIL Open Font Licence. '
-                    'Big thanks to both for making them free to use.',
-                    style: px(14, color: C.mute, height: 1.5),
-                  ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Wrap(spacing: 8, runSpacing: 8, children: const [
-                    _LinkChip('Pixbits icons', 'https://pixbits.iamjahanvi.com'),
-                    _LinkChip('Pixbits on GitHub', 'https://github.com/iamjahanvi/pixel-icon-generator'),
-                    _LinkChip('Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
+                    _LinkChip('Icons: Pixbits by Jahanvi Singh', 'https://pixbits.iamjahanvi.com'),
+                    _LinkChip('Font: Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
                   ]),
                 ]),
               ),
