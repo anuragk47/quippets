@@ -144,6 +144,10 @@ Lines never repeat until every line in that category has been shown (a shuffle b
 
 Rules for each category are on the "What pets say" board of the design canvas. Check fun facts and "This week in history" entries against a reliable source before release.
 
+## Licence
+
+Quippets is free and open source under the [MIT licence](LICENSE), © 2026 Anurag Kumar.
+
 ## Credits
 
 Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`).

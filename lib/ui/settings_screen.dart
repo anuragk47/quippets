@@ -87,7 +87,7 @@ class SettingsScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Made by Anurag', style: px(16)),
+                  Text('About the developer', style: px(16)),
                   const SizedBox(height: 6),
                   Text(
                     'Hi! I\'m Anurag, a product designer in Bangalore. I built Quippets, the website and the apps, '
