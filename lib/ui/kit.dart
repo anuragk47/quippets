@@ -107,7 +107,7 @@ class PrimaryButton extends StatelessWidget {
       pressedColor: const Color(0xFFF0BD34),
       padding: EdgeInsets.symmetric(horizontal: leading ? 18 : 16),
       child: Row(mainAxisSize: leading ? MainAxisSize.max : MainAxisSize.min, children: [
-        if (icon != null) ...[icon!, const SizedBox(width: 12)],
+        if (icon != null) ...[icon!, SizedBox(width: leading ? 12 : 8)],
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: px(17, w: 700, color: on ? C.onAccent : C.onDisabled))),
       ]),
     );

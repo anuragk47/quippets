@@ -320,14 +320,22 @@ class _Tail extends CustomPainter {
 }
 
 /// Step 2 on the web: the app is where widgets live.
-class GetAppScreen extends StatelessWidget {
+class GetAppScreen extends StatefulWidget {
   const GetAppScreen({super.key});
 
   @override
+  State<GetAppScreen> createState() => _GetAppScreenState();
+}
+
+class _GetAppScreenState extends State<GetAppScreen> {
+  String? _petId; // which adopted pet the preview (and the widget) shows
+
+  @override
   Widget build(BuildContext context) {
-    final first = Pp.state.adopted.isEmpty ? null : Pp.reg.byId(Pp.state.adopted.first);
+    final mine = Pp.state.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
+    final pet = mine.where((p) => p.id == _petId).firstOrNull ?? (mine.isEmpty ? null : mine.first);
     final app = WidgetBridge.supported;
-    final name = first == null ? 'your pet' : Pp.state.nameOf(first.id, first.name);
+    final name = pet == null ? 'your pet' : Pp.state.nameOf(pet.id, pet.name);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -343,13 +351,24 @@ class GetAppScreen extends StatelessWidget {
                       ? 'Put $name on your home screen. Tap it there to boop, no need to open the app. Try it below.'
                       : 'In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything. Try it below.',
                   style: px(15, color: C.mute, height: 1.4)),
-              const SizedBox(height: 20),
-              if (first != null) _WidgetPreview(pet: first),
+              if (mine.length > 1) ...[
+                const SizedBox(height: 18),
+                Text(app ? 'Who goes on your home screen?' : 'Preview a widget for', style: px(14, color: C.mute)),
+                const SizedBox(height: 8),
+                Row(children: [
+                  for (var i = 0; i < mine.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    Expanded(child: _PetChoice(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
+                  ],
+                ]),
+              ],
+              const SizedBox(height: 16),
+              if (pet != null) _WidgetPreview(key: ValueKey(pet.id), pet: pet),
               const SizedBox(height: 20),
               if (app) ...[
-                if (first != null)
-                  PrimaryButton('Add $name to home screen', icon: const PxIcon('plus', size: 14, color: C.onAccent), leading: true, onTap: () async {
-                    final ok = await WidgetSync.i.addToHomeScreen(first);
+                if (pet != null)
+                  PrimaryButton('Add to home screen', icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
+                    final ok = await WidgetSync.i.addToHomeScreen(pet);
                     if (!ok && context.mounted) {
                       toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
                     }
@@ -370,9 +389,36 @@ class GetAppScreen extends StatelessWidget {
   }
 }
 
+/// One of your pets, to pick for the widget on step 2.
+class _PetChoice extends StatelessWidget {
+  final Pet pet;
+  final bool selected;
+  final VoidCallback onTap;
+  const _PetChoice({required this.pet, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        selected: selected,
+        button: true,
+        child: Pressable(
+          onTap: onTap,
+          selected: selected,
+          radius: 12,
+          color: selected ? C.raised : C.surface,
+          border: Border.all(color: selected ? C.accent : C.surface, width: 2),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            PetSprite(pet, size: 40),
+            const SizedBox(height: 4),
+            Text(Pp.state.nameOf(pet.id, pet.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13, w: selected ? 700 : 400)),
+          ]),
+        ),
+      );
+}
+
 class _WidgetPreview extends StatefulWidget {
   final Pet pet;
-  const _WidgetPreview({required this.pet});
+  const _WidgetPreview({super.key, required this.pet});
 
   @override
   State<_WidgetPreview> createState() => _WidgetPreviewState();
