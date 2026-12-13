@@ -91,3 +91,140 @@
 12-25 | 1642 | Isaac Newton was born (by the calendar used in England then).
 12-26 | 1898 | Marie and Pierre Curie announced the discovery of radium.
 12-27 | 1831 | Charles Darwin set sail on HMS Beagle.
+01-01 | 2019 | NASA's New Horizons flew past Arrokoth, the most distant object ever visited by a spacecraft.
+01-02 | 1959 | The Soviet probe Luna 1 launched, the first spacecraft to reach the Moon's vicinity.
+01-03 | 1892 | J. R. R. Tolkien, author of The Hobbit, was born.
+01-04 | 1809 | Louis Braille, inventor of the reading system for blind people, was born.
+01-07 | 1927 | The first commercial transatlantic telephone call was made, between New York and London.
+01-08 | 1942 | Physicist Stephen Hawking was born.
+01-11 | 1922 | Insulin was first given to a patient with diabetes, in Toronto.
+01-14 | 2005 | The Huygens probe landed on Titan, Saturn's largest moon.
+01-18 | 1882 | A. A. Milne, the author of Winnie-the-Pooh, was born.
+01-21 | 1976 | Concorde began its first passenger flights.
+01-23 | 1960 | The bathyscaphe Trieste reached the bottom of the Challenger Deep, the deepest point in the ocean.
+01-24 | 1848 | Gold was found at Sutter's Mill, starting the California Gold Rush.
+01-24 | 1986 | Voyager 2 made the first and only flyby of Uranus.
+01-26 | 1926 | John Logie Baird gave the first public demonstration of television, in London.
+01-27 | 1832 | Lewis Carroll, author of Alice's Adventures in Wonderland, was born.
+01-29 | 1886 | Karl Benz applied for a patent on his motor car, often called the first true car.
+01-31 | 1958 | Explorer 1, the first American satellite, launched.
+02-08 | 1828 | Jules Verne, author of Twenty Thousand Leagues Under the Seas, was born.
+02-10 | 1996 | The computer Deep Blue beat world chess champion Garry Kasparov in a game for the first time.
+02-16 | 1923 | Howard Carter opened the sealed burial chamber of Tutankhamun.
+02-18 | 2021 | NASA's Perseverance rover landed on Mars.
+02-19 | 1473 | Astronomer Nicolaus Copernicus was born.
+02-22 | 1857 | Heinrich Hertz, who first proved radio waves exist, was born.
+02-26 | 1802 | Victor Hugo, author of Les Misérables, was born.
+02-28 | 1928 | C. V. Raman announced the Raman effect, now celebrated as India's National Science Day.
+03-01 | 1872 | Yellowstone became the world's first national park.
+03-02 | 1904 | Theodor Seuss Geisel, better known as Dr. Seuss, was born.
+03-05 | 1979 | Voyager 1 made its closest approach to Jupiter.
+03-06 | 1475 | Artist Michelangelo was born.
+03-09 | 1934 | Yuri Gagarin, the first human in space, was born.
+03-12 | 1989 | Tim Berners-Lee wrote his proposal for what became the World Wide Web.
+03-16 | 1926 | Robert Goddard launched the first liquid-fuelled rocket.
+03-19 | 1932 | The Sydney Harbour Bridge opened.
+03-24 | 1882 | Robert Koch announced he had found the bacterium that causes tuberculosis.
+03-27 | 1845 | Wilhelm Röntgen, discoverer of X-rays, was born.
+03-30 | 1853 | Painter Vincent van Gogh was born.
+04-02 | 1805 | Hans Christian Andersen, the fairy-tale writer, was born.
+04-03 | 1934 | Primatologist Jane Goodall was born.
+04-10 | 2019 | Scientists revealed the first ever image of a black hole.
+04-12 | 1981 | The first Space Shuttle, Columbia, launched.
+04-16 | 1867 | Wilbur Wright, one of the first to fly a powered aeroplane, was born.
+04-19 | 1975 | India's first satellite, Aryabhata, launched.
+04-19 | 2021 | The helicopter Ingenuity made the first powered flight on another planet, Mars.
+04-21 | 1816 | Novelist Charlotte Brontë was born.
+04-23 | 1858 | Physicist Max Planck, a founder of quantum theory, was born.
+04-25 | 1874 | Guglielmo Marconi, a pioneer of radio, was born.
+04-30 | 1777 | Mathematician Carl Friedrich Gauss was born.
+04-30 | 1993 | CERN made the World Wide Web free for everyone to use.
+05-01 | 1851 | The Great Exhibition opened in London's Crystal Palace.
+05-05 | 1961 | Alan Shepard became the first American in space.
+05-06 | 1840 | The Penny Black, the world's first adhesive postage stamp, became valid for use.
+05-07 | 1840 | Composer Pyotr Ilyich Tchaikovsky was born.
+05-11 | 1918 | Physicist Richard Feynman was born.
+05-11 | 1997 | Deep Blue won a full chess match against world champion Garry Kasparov.
+05-12 | 1820 | Florence Nightingale, a founder of modern nursing, was born.
+05-14 | 1796 | Edward Jenner gave the first smallpox vaccination.
+05-20 | 1873 | Levi Strauss and Jacob Davis got a patent for riveted work trousers: the first blue jeans.
+05-22 | 1859 | Arthur Conan Doyle, creator of Sherlock Holmes, was born.
+05-23 | 1707 | Carl Linnaeus, who gave living things their two-part scientific names, was born.
+05-24 | 1883 | The Brooklyn Bridge opened in New York.
+05-27 | 1907 | Rachel Carson, marine biologist and nature writer, was born.
+05-27 | 1937 | The Golden Gate Bridge opened to walkers.
+05-31 | 1859 | The Great Clock of Westminster, home of Big Ben, started keeping time.
+06-02 | 1966 | Surveyor 1 made the first American soft landing on the Moon.
+06-03 | 1965 | Ed White made the first American spacewalk.
+06-13 | 1831 | Physicist James Clerk Maxwell was born.
+06-13 | 2010 | Japan's Hayabusa brought the first samples from an asteroid back to Earth.
+06-23 | 1912 | Alan Turing, a founder of computer science, was born.
+06-26 | 1974 | The first product was scanned with a barcode at a shop checkout.
+07-01 | 1646 | Mathematician Gottfried Wilhelm Leibniz was born.
+07-01 | 2004 | The Cassini spacecraft went into orbit around Saturn.
+07-04 | 2005 | NASA's Deep Impact probe hit comet Tempel 1 to see what was inside.
+07-06 | 1885 | Louis Pasteur gave the first rabies vaccine, to a boy named Joseph Meister.
+07-12 | 2022 | The James Webb Space Telescope's first full-colour images were released.
+07-22 | 2019 | India's Chandrayaan-2 mission launched to the Moon.
+07-24 | 1897 | Aviator Amelia Earhart was born.
+07-25 | 1920 | Rosalind Franklin, whose X-ray images revealed DNA's shape, was born.
+07-25 | 1978 | Louise Brown, the first baby born through IVF, was born.
+07-28 | 1866 | Beatrix Potter, creator of Peter Rabbit, was born.
+08-05 | 1930 | Neil Armstrong, the first person to walk on the Moon, was born.
+08-06 | 1991 | The first website went live for the public.
+08-12 | 1887 | Physicist Erwin Schrödinger was born.
+08-12 | 1919 | Vikram Sarabhai, father of India's space programme, was born.
+08-19 | 1871 | Orville Wright, one of the first to fly a powered aeroplane, was born.
+08-20 | 1977 | Voyager 2 launched.
+08-23 | 2023 | India's Chandrayaan-3 landed near the Moon's south pole, a world first.
+08-25 | 1989 | Voyager 2 flew past Neptune.
+08-30 | 1797 | Mary Shelley, author of Frankenstein, was born.
+09-01 | 1979 | Pioneer 11 became the first spacecraft to fly past Saturn.
+09-09 | 1947 | Engineers found a real moth in a Harvard computer and taped it in the logbook as the first 'bug'.
+09-10 | 2008 | The Large Hadron Collider sent its first beam around its 27-kilometre ring.
+09-13 | 1916 | Roald Dahl, author of Matilda and The BFG, was born.
+09-15 | 1861 | Engineer M. Visvesvaraya was born; India celebrates Engineers' Day on his birthday.
+09-16 | 1987 | The Montreal Protocol to protect the ozone layer was signed.
+09-21 | 1866 | H. G. Wells, author of The War of the Worlds, was born.
+09-22 | 1791 | Michael Faraday, a pioneer of electricity, was born.
+09-24 | 2014 | India's Mangalyaan entered orbit around Mars on its very first try.
+10-02 | 1925 | John Logie Baird first transmitted a television picture of a human face.
+10-07 | 1885 | Physicist Niels Bohr was born.
+10-07 | 1959 | Luna 3 sent back the first photos of the far side of the Moon.
+10-15 | 1931 | A. P. J. Abdul Kalam, scientist and former President of India, was born.
+10-15 | 1997 | The Cassini spacecraft launched towards Saturn.
+10-16 | 1854 | Writer Oscar Wilde was born.
+10-21 | 1833 | Alfred Nobel, who founded the Nobel Prizes, was born.
+10-22 | 2008 | India's first Moon mission, Chandrayaan-1, launched.
+10-27 | 1904 | The New York City Subway opened.
+11-04 | 1922 | Howard Carter's team found the first step leading to Tutankhamun's tomb.
+11-05 | 2013 | India launched its Mars Orbiter Mission, Mangalyaan.
+11-07 | 1867 | Marie Curie, the first person to win two Nobel Prizes, was born.
+11-07 | 1888 | Physicist C. V. Raman was born.
+11-09 | 1934 | Astronomer and science communicator Carl Sagan was born.
+11-12 | 1980 | Voyager 1 made its closest approach to Saturn.
+11-12 | 2014 | The Philae lander touched down on a comet, a first.
+11-13 | 1850 | Robert Louis Stevenson, author of Treasure Island, was born.
+11-14 | 1889 | Journalist Nellie Bly set off to travel around the world in under 80 days. She did it in 72.
+11-17 | 1869 | The Suez Canal opened.
+11-17 | 1970 | Lunokhod 1, the first robotic rover on another world, landed on the Moon.
+11-20 | 1889 | Astronomer Edwin Hubble was born.
+11-20 | 1998 | Zarya, the first module of the International Space Station, launched.
+11-29 | 1898 | C. S. Lewis, author of the Narnia books, was born.
+11-30 | 1835 | Mark Twain, author of Tom Sawyer, was born.
+12-03 | 1992 | The first text message was sent. It said 'Merry Christmas'.
+12-05 | 1901 | Physicist Werner Heisenberg was born.
+12-07 | 1972 | Apollo 17's crew took the 'Blue Marble' photo of the whole Earth.
+12-07 | 1995 | The Galileo spacecraft arrived at Jupiter.
+12-09 | 1906 | Computer pioneer Grace Hopper was born.
+12-10 | 1815 | Ada Lovelace, often called the first computer programmer, was born.
+12-14 | 1962 | Mariner 2 became the first spacecraft to fly past another planet, Venus.
+12-15 | 1970 | Venera 7 made the first successful landing on another planet, Venus.
+12-16 | 1775 | Novelist Jane Austen was born.
+12-17 | 1770 | Ludwig van Beethoven was baptised in Bonn.
+12-21 | 1913 | The first crossword puzzle was published, in a New York newspaper.
+12-22 | 1887 | Mathematician Srinivasa Ramanujan was born; India marks National Mathematics Day on his birthday.
+12-23 | 1947 | The transistor was first demonstrated at Bell Labs.
+12-25 | 2021 | The James Webb Space Telescope launched.
+12-27 | 1822 | Louis Pasteur, pioneer of vaccines and pasteurisation, was born.
+12-28 | 1895 | The Lumière brothers held the first public paid film screening, in Paris.

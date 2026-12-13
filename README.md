@@ -105,7 +105,8 @@ tools/                   scripts that rebuild pets and sounds
   "new": true,
   "palette": { "K": "#000000", "a": "#8b5a2b" },
   "grid": ["................", "...16 rows of 16 characters..."],
-  "puns": ["Ten puns about the pet..."],
+  "sounds": ["snuffle", "sniff sniff?"],
+  "puns": ["Puns about the pet, many at its own expense..."],
   "facts": ["Three true, checked facts..."]
 }
 ```
@@ -115,6 +116,8 @@ tools/                   scripts that rebuild pets and sounds
 - `sound`: any file name in `assets/sounds` (without `.wav`).
 - `habitat`: land, sea, sky, space or snow (sets the floor colour and the filter).
 - `"new": true` shows a "New" badge on its card.
+- `sounds` (optional): extra noises for the Sounds category, on top of `soundLine`.
+- `puns`: about 30 per pet. In Puns mode a pet says one of its own about 40% of the time and a line from the shared `assets/lines/pun.txt` the rest.
 - The sprite grid uses the Pixbits format; `tools/build_pets.py` builds pet files straight from Pixbits' `icons.json`.
 
 2. Add the file to a collection in `assets/pets/index.json`. If it's in a new folder, add that folder under `assets:` in `pubspec.yaml`.
@@ -132,7 +135,11 @@ To launch a new batch of pets, add a collection with `showcase: true` and a wind
 
 ## Add more copy
 
-Every category is a plain text file in `assets/lines/`, one line each (`#` starts a comment). Riddles are `question || answer`. Words of the day are `word | meaning`, picked by day of year. On this day is `MM-DD | year | event`. Roasts can use `{boops}` (today's boops) and `{pet}` (the pet's name). Each pet's puns and facts live in its own JSON file.
+Every category is a plain text file in `assets/lines/`, one line each (`#` starts a comment). Riddles are `question || answer`. Words of the day are `word | meaning`, picked by day of year. On this day is `MM-DD | year | event`. Roasts can use `{boops}` (today's boops), `{total}` (all-time boops for this pet) and `{pet}` (the pet's name). `pun.txt` holds puns about everything; each pet's own puns, sounds and facts live in its JSON file.
+
+For the built-in pets, edit `tools/petdata.py` (base copy) or `tools/petcopy.py` (extra puns and sounds) and run `python3 tools/build_pets.py` to regenerate the JSON files.
+
+Lines never repeat until every line in that category has been shown (a shuffle bag per category, shared by all pets). When an update adds lines, they are shuffled into the current bag, so new copy shows up straight away.
 
 Rules for each category are on the "What pets say" board of the design canvas. Check fun facts and "On this day" entries against a reliable source before release.
 

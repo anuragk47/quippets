@@ -111,3 +111,181 @@ Carrots used to be mostly purple.
 A bolt of lightning lasts only a fraction of a second.
 Wombats can run surprisingly fast, around 40 kilometres an hour.
 Owls have three eyelids on each eye.
+A group of hedgehogs is called an array.
+A group of jellyfish is called a smack.
+A group of porcupines is called a prickle.
+A baby puffin is called a puffling.
+A group of ferrets is called a business.
+Cows have best friends and can get stressed when separated.
+Sea otters have the densest fur of any animal.
+Elephants are pregnant for about 22 months.
+The smallest hummingbirds weigh less than a small coin.
+Giant and colossal squids have the biggest eyes in the animal kingdom.
+Goldfish can see more colours than humans can.
+Axolotls can regrow parts of their heart, brain and limbs.
+A starfish has an eye at the tip of each arm.
+Male platypuses have venomous spurs on their back legs.
+A group of zebras is called a dazzle.
+Sloths only climb down from their trees about once a week.
+Dolphins give each other signature whistles that work a bit like names.
+Some kinds of jellyfish can turn back into a younger stage of life.
+An elephant's trunk has tens of thousands of muscles.
+Camels store fat in their humps, not water.
+Kangaroos can't easily walk backwards.
+A group of kangaroos is called a mob.
+Dogs' sense of smell is tens of thousands of times better than ours.
+Bees have five eyes.
+Ladybirds can eat around 50 aphids a day.
+Octopuses have blue blood.
+Frogs use their eyes to help push food down their throats.
+A crocodile can't stick its tongue out.
+Squirrels can find food buried under a foot of snow.
+Butterflies can't fly if their body temperature is too low.
+Pandas spend around 12 hours a day eating bamboo.
+Snow leopards can't roar.
+Puffins can carry more than ten fish in their beaks at once.
+Owls are farsighted and can't see things very close to their eyes clearly.
+Penguins can drink seawater; a gland removes the extra salt.
+Arctic foxes change their fur from brown in summer to white in winter.
+A flea can jump around 100 times its own body length.
+Earthworms have five pairs of heart-like organs called aortic arches.
+Tree frogs can change colour slightly to match their surroundings.
+Sharks don't have bones; their skeletons are made of cartilage.
+A blue whale calf drinks hundreds of litres of milk a day.
+Some species of bamboo flower only once every few decades.
+The Amazon rainforest makes a large share of its own rain.
+A sunflower head is made of up to two thousand tiny flowers.
+Venus flytraps count touches before snapping shut.
+Coffee beans are actually seeds from a fruit called a coffee cherry.
+Vanilla comes from the pod of an orchid.
+The oldest known living individual tree is a bristlecone pine in California.
+Cashews grow hanging below a fruit called a cashew apple.
+Rhubarb is a vegetable, but it's usually cooked like a fruit.
+Broccoli, cabbage, cauliflower and kale are all the same species of plant.
+Pineapple contains an enzyme that breaks down protein, which is why it can tingle.
+Tomatoes are fruits, botanically speaking.
+Chocolate was used as money by the Aztecs. Well, cacao beans were.
+Honey bees have to visit about two million flowers to make 500 grams of honey.
+Popcorn pops because water inside the kernel turns to steam.
+Almonds are seeds of a fruit related to peaches.
+Peppers are spicy because of a chemical called capsaicin.
+Cinnamon comes from the inner bark of a tree.
+Saffron is the dried stigmas of a crocus flower.
+Apples, pears and roses are all in the same plant family.
+A strawberry carries around 200 seeds on its outside.
+India grows more bananas than any other country.
+Neptune has the fastest winds in the solar system.
+Jupiter's Great Red Spot is a storm larger than Earth.
+One day on Mars is only about 40 minutes longer than a day on Earth.
+Saturn has more known moons than any other planet.
+Olympus Mons on Mars is about two and a half times as tall as Mount Everest.
+The Sun makes up more than 99 percent of the mass of the solar system.
+Footprints on the Moon could last for millions of years because there's no wind.
+Uranus spins on its side.
+Mercury has almost no atmosphere, so its nights are freezing.
+The Milky Way and the Andromeda galaxy are heading towards each other.
+Light from the Moon takes just over a second to reach Earth.
+A neutron star is so dense that a teaspoon of it would weigh billions of tonnes.
+The International Space Station circles Earth about every 90 minutes.
+Astronauts on the ISS see around 16 sunrises a day.
+Astronauts can grow a few centimetres taller in space.
+There's a planet where it may rain glass: HD 189733b.
+Halley's Comet comes back roughly every 76 years.
+Pluto is smaller than Earth's Moon.
+Venus is the hottest planet, even though Mercury is closer to the Sun.
+The Moon has quakes, called moonquakes.
+Earth isn't perfectly round; it bulges at the equator.
+Mount Everest grows by a few millimetres every year.
+The Pacific Ocean is wider than the Moon.
+The Dead Sea is so salty that people float in it easily.
+Antarctica is the largest desert in the world.
+The deepest part of the ocean is nearly 11 kilometres down.
+More than half of Earth's oxygen comes from the ocean.
+Lightning can strike the same place twice. Tall buildings get hit many times a year.
+Earth's inner core is about as hot as the surface of the Sun.
+Earth's rotation is very slowly slowing down.
+Hot water can sometimes freeze faster than cold water, though scientists still debate why.
+Glass is made mostly from sand.
+Diamonds and pencil graphite are both made of carbon.
+Sound travels about four times faster in water than in air.
+Bananas are slightly radioactive. Harmlessly so.
+A teaspoon of soil can contain more living things than there are people on Earth.
+Your nose can tell apart a huge number of different smells.
+Babies are born with more bones than adults; some fuse as they grow.
+The smallest bone in the human body is in the ear.
+Your heart beats around 100,000 times a day.
+Fingernails grow faster than toenails.
+Humans are the only animals known to blush.
+Your sense of smell is strongly linked to memory.
+You blink around 15 to 20 times a minute.
+The human eye can tell apart around a million colours.
+Your brain uses about a fifth of your body's energy.
+Laughing is contagious; we're more likely to laugh with others around.
+You're slightly taller in the morning than at night.
+Sneezes can travel several metres.
+The word 'alphabet' comes from the first two Greek letters, alpha and beta.
+'Goodbye' comes from 'God be with ye'.
+The longest English word without a true vowel is 'rhythms'.
+The word 'nerd' first appeared in a Dr. Seuss book.
+'Bookkeeper' has three double letters in a row.
+The '#' symbol is called an octothorpe.
+The ampersand '&' started as a joined-up way of writing 'et', Latin for 'and'.
+'Set' has one of the longest dictionary entries in English.
+A pangram uses every letter of the alphabet at least once.
+Shakespeare is credited with inventing or first recording hundreds of English words.
+In 1947, engineers found a real moth stuck in a computer and taped it into their logbook.
+The first webcam watched a coffee pot at Cambridge University.
+The QWERTY keyboard layout was designed for typewriters.
+The first text message said 'Merry Christmas'.
+Velcro was inspired by burrs sticking to a dog's fur.
+Bubble wrap was first invented as a textured wallpaper.
+The microwave oven was invented after a scientist noticed a chocolate bar melting near radar equipment.
+The Slinky was invented by accident when a spring fell off a shelf.
+Post-it notes came from a glue that was 'too weak'.
+Play-Doh was first sold as a wallpaper cleaner.
+The first alarm clock could only ring at 4am.
+Chess originated in India, from a game called chaturanga.
+The number zero as we use it was developed by mathematicians in India.
+Snakes and ladders started in ancient India as a game called moksha patam.
+Buttons were used as decoration long before they were used to fasten clothes.
+Ancient Egyptians used toothpaste made from crushed eggshells and ashes, among other things.
+Toothbrushes with bristles were first made in China.
+The Great Pyramid of Giza was the tallest human-made structure for around 3,800 years.
+Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.
+Oxford University is older than the Aztec Empire.
+The Eiffel Tower was supposed to be temporary.
+The Statue of Liberty was originally a dull copper colour before turning green.
+The world's oldest known musical instruments are flutes made of bone and ivory.
+Paper money was first used in China.
+Some of the earliest ice skates were made from animal bones.
+There's a town in Norway called Hell, and it freezes over most winters.
+Scotland's national animal is the unicorn.
+Canada has more lakes than the rest of the world combined.
+Russia spans 11 time zones.
+Australia is wider than the Moon.
+There are more possible chess games than atoms in the observable universe.
+A 'googol' is 1 followed by 100 zeros.
+If you shuffle a deck of cards well, that order has very likely never existed before.
+In a room of 23 people, there's about a 50 percent chance two share a birthday.
+Honeycomb cells are hexagons because that shape uses the least wax.
+111,111,111 times 111,111,111 equals 12,345,678,987,654,321.
+The word 'hundred' originally meant 120 in Old Norse.
+A 'moment' was once a medieval unit of time, about 90 seconds.
+Pi has been calculated to trillions of digits, and no pattern has ever been found.
+Rainbows are actually full circles; we usually only see half from the ground.
+A rainbow can appear at night. It's called a moonbow.
+Thunder is the sound of air expanding very quickly from lightning's heat.
+The coldest temperature ever recorded on Earth was in Antarctica, around minus 89 degrees Celsius.
+The hottest place on Earth's surface was measured in Iran's Lut Desert.
+Hail can be bigger than a grapefruit.
+Some deserts get snow.
+The smell after rain comes partly from a chemical made by soil bacteria.
+The Sahara was once green, with lakes and grasslands.
+Cats have a third eyelid.
+A cat's nose print is unique.
+Dogs dream, just like people.
+Horses sleep both lying down and standing up.
+Rabbits' teeth never stop growing.
+Guinea pigs jump in the air when they're happy. It's called popcorning.
+Parrots can learn to name colours and shapes.
+Tortoises can live for well over 100 years.

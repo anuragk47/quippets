@@ -20,6 +20,7 @@ class Pet {
   final String sound;
   final String soundLine;
   final String hello;
+  final List<String> sounds; // soundLine first, then variants
   final List<String> puns;
   final List<String> facts;
   final String collectionId;
@@ -37,6 +38,7 @@ class Pet {
     required this.sound,
     required this.soundLine,
     required this.hello,
+    required this.sounds,
     required this.puns,
     required this.facts,
     required this.collectionId,
@@ -72,6 +74,7 @@ class Pet {
       sound: (j['sound'] as String?) ?? 'pop',
       soundLine: (j['soundLine'] as String?) ?? 'hi!',
       hello: (j['hello'] as String?) ?? 'Hi! Nice to meet you.',
+      sounds: [(j['soundLine'] as String?) ?? 'hi!', ...strs('sounds')],
       puns: strs('puns'),
       facts: strs('facts'),
       collectionId: collectionId,

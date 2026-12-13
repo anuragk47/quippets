@@ -45,11 +45,39 @@
   "Fox-tastic!",
   "No tricks, just treats.",
   "I'm tail-ored for fun.",
-  "Pounce first, think later."
+  "Pounce first, think later.",
+  "I'm a fox. I'm legally required to be clever.",
+  "I pounced on the snow. There was nothing there. Very embarrassing.",
+  "I'm sly. Sly-ghtly obsessed with you.",
+  "Foxy and I know it.",
+  "My tail? Tail-ored to perfection.",
+  "I know three barks. I'm basically bilingual.",
+  "Out-fox-ed? Never.",
+  "I'm burrowing into your heart.",
+  "Don't call me a dog. I'm a fox-trot expert.",
+  "I'm the fur-st to say it: you're great.",
+  "I'm a den-ger to your productivity.",
+  "Red is my colour. Also my name.",
+  "I'm not sneaky, I'm stealthy-shy.",
+  "Fox-cus! Boop me again!",
+  "My plans are clever. Executing them? Mixed results.",
+  "Fur-ever yours.",
+  "Night prowling? I'm a fox-turnal creature.",
+  "I'm sharp as a fox. Which is a regular fox.",
+  "I've got a fox-y sense of humour.",
+  "I'm outfoxing everyone today. Except myself."
  ],
  "facts": [
   "Red foxes may use Earth's magnetic field to aim their pounces.",
   "A fox's bushy tail helps it balance and keeps it warm.",
   "Foxes make dozens of different sounds, including a startling scream."
+ ],
+ "sounds": [
+  "yip yip!",
+  "ack ack ack",
+  "whine?",
+  "yowl!",
+  "kek kek",
+  "heh heh"
  ]
 }
