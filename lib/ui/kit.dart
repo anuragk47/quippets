@@ -256,6 +256,7 @@ class PxIcon extends StatelessWidget {
     'phone': ['.XXXXXX.', '.X....X.', '.X....X.', '.X....X.', '.X....X.', '.X....X.', '.XXXXXX.', '.XXX.XX.'],
     'download': ['...XX...', '...XX...', '...XX...', '.XXXXXX.', '..XXXX..', '...XX...', 'X......X', 'XXXXXXXX'],
     'globe': ['..XXXX..', '.XX..XX.', 'X.X..X.X', 'XXXXXXXX', 'X.X..X.X', 'XXXXXXXX', '.XX..XX.', '..XXXX..'],
+    'restart': ['..XXXX.X', '.X....XX', 'X....XXX', 'X.......', 'X.......', 'X......X', '.X....X.', '..XXXX..'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 

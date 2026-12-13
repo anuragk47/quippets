@@ -5,6 +5,9 @@ import '../core/app.dart';
 import '../core/tokens.dart';
 import 'kit.dart';
 
+/// Keep in step with pubspec.yaml `version`.
+const appVersion = '0.1.0';
+
 class SettingsScreen extends StatelessWidget {
   final VoidCallback onChangePets;
   final bool wide;
@@ -152,15 +155,27 @@ class SettingsScreen extends StatelessWidget {
                 ]),
               ),
             ]),
-            const SizedBox(height: 14),
-            Text('Quippets v0.1 (web). Your pets are saved in this browser.', style: px(12, color: C.mute, height: 1.6)),
-            const SizedBox(height: 22),
+            const SizedBox(height: 18),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
                 onPressed: () => _confirmReset(context),
-                child: Text('Start over', style: px(15, color: const Color(0xFFFF8FB1))),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const PxIcon('restart', size: 14, color: Color(0xFFFF8FB1)),
+                  const SizedBox(width: 8),
+                  Text('Start over', style: px(15, color: const Color(0xFFFF8FB1))),
+                ]),
               ),
+            ),
+            const SizedBox(height: 28),
+            const Divider(height: 1, thickness: 1, color: C.raised),
+            const SizedBox(height: 14),
+            Center(
+              child: Column(children: [
+                Text('Quippets  \u00b7  Version $appVersion (web)', style: px(12, w: 600, color: C.mute)),
+                const SizedBox(height: 2),
+                Text('Your pets are saved in this browser.', style: px(11, color: C.mute)),
+              ]),
             ),
           ],
         );
