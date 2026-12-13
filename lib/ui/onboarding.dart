@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
+import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/state.dart';
@@ -309,7 +310,7 @@ class GetAppScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text('Take them with you', style: titleStyle(36)),
               const SizedBox(height: 8),
-              Text('In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything.',
+              Text('In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything. Try it below.',
                   style: px(15, color: C.mute, height: 1.4)),
               const SizedBox(height: 20),
               if (first != null) _WidgetPreview(pet: first),
@@ -325,55 +326,151 @@ class GetAppScreen extends StatelessWidget {
   }
 }
 
-class _WidgetPreview extends StatelessWidget {
+class _WidgetPreview extends StatefulWidget {
   final Pet pet;
   const _WidgetPreview({required this.pet});
 
   @override
+  State<_WidgetPreview> createState() => _WidgetPreviewState();
+}
+
+/// Works like the home-screen widget will: tap to boop, the pet hops and
+/// says a fresh Random line. Riddles reveal their answer on the next tap.
+class _WidgetPreviewState extends State<_WidgetPreview> {
+  late Line _line;
+  bool _showAnswer = false;
+  int _hop = 0;
+  int _taps = 0;
+
+  Pet get pet => widget.pet;
+
+  @override
+  void initState() {
+    super.initState();
+    _line = pet.puns.isNotEmpty
+        ? Line(catMeta[Cat.pun]!.tag, catMeta[Cat.pun]!.dot, pet.puns.first, cat: Cat.pun)
+        : Line(catMeta[Cat.sound]!.tag, catMeta[Cat.sound]!.dot, pet.soundLine, cat: Cat.sound);
+  }
+
+  void _tap() {
+    Sfx.i.play(pet.sound);
+    Sfx.i.tick();
+    Pp.state.boop(pet.id);
+    setState(() {
+      _hop++;
+      _taps++;
+      if (_line.answer != null && !_showAnswer) {
+        _showAnswer = true;
+      } else {
+        _showAnswer = false;
+        _line = Pp.picker.next(pet, Cat.random, Pp.state.nameOf(pet.id, pet.name));
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final line = pet.puns.isNotEmpty ? pet.puns.first : pet.soundLine;
-    return Container(
-      height: 230,
-      decoration: BoxDecoration(color: const Color(0xFF0E2238), borderRadius: BorderRadius.circular(22)),
-      padding: const EdgeInsets.all(16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('9:41', style: px(28, color: const Color(0xFFE2E9F4))),
-        const Spacer(),
-        Container(
-          height: 150,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: LinearGradient(
-              begin: Alignment.bottomCenter,
-              end: Alignment.topCenter,
-              colors: [habitatColor(pet.habitat), habitatColor(pet.habitat), C.surface, C.surface],
-              stops: const [0, .28, .28, 1],
-            ),
-          ),
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            PetSprite(pet, size: 96),
-            const SizedBox(width: 10),
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 18),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-                  decoration: BoxDecoration(color: C.bubble, borderRadius: BorderRadius.circular(10), boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))]),
-                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(mainAxisSize: MainAxisSize.min, children: [
-                      Container(width: 6, height: 6, color: C.accent),
-                      const SizedBox(width: 5),
-                      Text('pun', style: px(11, w: 700, color: C.onBubbleMute)),
-                    ]),
-                    Text(line, maxLines: 3, overflow: TextOverflow.ellipsis, style: px(14, w: 600, color: C.onBubble, height: 1.3)),
-                  ]),
-                ),
+    final reduce = MediaQuery.of(context).disableAnimations;
+    final name = Pp.state.nameOf(pet.id, pet.name);
+    final text = _showAnswer ? _line.answer! : _line.text;
+    return Semantics(
+      button: true,
+      label: 'Widget preview. Tap to boop $name. $name says: $text',
+      child: Container(
+        decoration: BoxDecoration(color: const Color(0xFF0E2238), borderRadius: BorderRadius.circular(22)),
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Text('9:41', style: px(28, color: const Color(0xFFE2E9F4))),
+            const Spacer(),
+            AnimatedOpacity(
+              opacity: _taps == 0 ? 1 : 0,
+              duration: const Duration(milliseconds: 300),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
+                child: Text('Try it: tap the widget', style: px(12, w: 700, color: C.onAccent)),
               ),
             ),
           ]),
-        ),
-      ]),
+          const SizedBox(height: 14),
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _tap,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 150),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [habitatColor(pet.habitat), habitatColor(pet.habitat), C.surface, C.surface],
+                    stops: const [0, .28, .28, 1],
+                  ),
+                ),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  _hopper(PetSprite(pet, size: 96), reduce),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: AnimatedSwitcher(
+                        duration: Duration(milliseconds: reduce ? 0 : 220),
+                        transitionBuilder: (c, a) => ScaleTransition(
+                          scale: Tween(begin: .85, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)),
+                          alignment: Alignment.bottomLeft,
+                          child: FadeTransition(opacity: a, child: c),
+                        ),
+                        child: _bubble(text, key: ValueKey('$_taps')),
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _bubble(String text, {Key? key}) => Container(
+        key: key,
+        padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
+        decoration: BoxDecoration(color: C.bubble, borderRadius: BorderRadius.circular(10), boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))]),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 6, height: 6, color: _line.dot),
+            const SizedBox(width: 5),
+            Text(_showAnswer ? 'answer' : _line.tag, style: px(11, w: 700, color: C.onBubbleMute)),
+          ]),
+          Text(text, maxLines: 4, overflow: TextOverflow.ellipsis, style: px(14, w: 600, color: C.onBubble, height: 1.3)),
+          if (_line.answer != null && !_showAnswer)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text('Tap again for the answer', style: px(11, color: C.onBubbleMute)),
+            ),
+        ]),
+      );
+
+  Widget _hopper(Widget child, bool reduce) {
+    if (_hop == 0 || reduce) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(_hop),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      child: child,
+      builder: (context, t, c) {
+        final lift = t < .7 ? sin(t / .7 * pi) * 18 : 0.0;
+        final squash = t >= .7 ? sin((t - .7) / .3 * pi) * .14 : 0.0;
+        return Transform.translate(
+          offset: Offset(0, -lift),
+          child: Transform.scale(scaleX: 1 + squash, scaleY: 1 - squash, alignment: Alignment.bottomCenter, child: c),
+        );
+      },
     );
   }
 }
