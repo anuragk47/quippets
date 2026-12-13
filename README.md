@@ -15,7 +15,7 @@ Playful pixel pets you can boop, pet and toss around. They say the funniest thin
   <img src="docs/readme/shot-penguin.png" alt="Penguin underwater sharing a hot take about moon-watching" width="195">
 </p>
 
-**Android:** until Quippets is on the Play Store, install the latest build as an APK. On your phone, tap **Download APK** above (or get it from the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest)), open `quippets.apk`, and allow installs from your browser if Android asks. It's rebuilt from `main` on every change.
+**Android:** until Quippets is on the Play Store, install the latest build as an APK. On your phone, tap **Download APK** above (or get it from the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest)), open `quippets.apk` (about 19 MB), and allow installs from your browser if Android asks. Older 32-bit-only phones need `quippets-32bit.apk` from the release page. It's rebuilt from `main` on every change.
 
 One Flutter codebase for the web app (live now), Android and iOS. Home-screen widgets come in v1 (Android) and v2 (iOS); see [docs/implementation-plan.md](docs/implementation-plan.md).
 

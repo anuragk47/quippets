@@ -74,14 +74,15 @@ jobs:
       # than the last (Android won't install an older or unnumbered update).
       - name: Build APKs
         run: |
-          flutter build apk --release --build-number=${{ github.run_number }}
+          # One APK per CPU type instead of one with all three (51 MB -> ~19 MB).
+          flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
           flutter build apk --debug --build-number=${{ github.run_number }}
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
           name: quippets-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-*-release.apk
           retention-days: 30
 
       # A rolling pre-release, so the latest APK is one tap away on a phone:
@@ -91,14 +92,22 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk quippets.apk
+          # quippets.apk: 64-bit phones (almost every phone since ~2017).
+          # quippets-32bit.apk: older 32-bit-only phones.
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk quippets.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk quippets-32bit.apk
           VERSION="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//') (build ${{ github.run_number }})"
-          NOTES="Quippets for Android $VERSION, from ${GITHUB_SHA::7}. Install: open this page on your phone, tap quippets.apk, allow installs from your browser if asked. Newer builds install over this one and keep your pets."
+          if [ -f android/key.properties ]; then
+            UPDATE="Newer builds install over this one and keep your pets."
+          else
+            UPDATE="Test build: to update, uninstall the previous build first (your pets reset)."
+          fi
+          NOTES="Quippets for Android $VERSION, from ${GITHUB_SHA::7}. Install: open this page on your phone, tap quippets.apk, allow installs from your browser if asked. If it says the app isn't compatible with your phone, use quippets-32bit.apk. $UPDATE"
           if gh release view android-latest >/dev/null 2>&1; then
-            gh release upload android-latest quippets.apk --clobber
+            gh release upload android-latest quippets.apk quippets-32bit.apk --clobber
             gh release edit android-latest --notes "$NOTES" --target "$GITHUB_SHA"
           else
-            gh release create android-latest quippets.apk --prerelease --title "Quippets for Android (latest build)" --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release create android-latest quippets.apk quippets-32bit.apk --prerelease --title "Quippets for Android (latest build)" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
 
       - name: Upload debug APK
