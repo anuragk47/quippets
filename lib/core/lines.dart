@@ -28,7 +28,7 @@ const catMeta = <Cat, CatMeta>{
   Cat.take: CatMeta('Hot takes', 'Silly strong opinions', 'hot take', Color(0xFFFF9F43)),
   Cat.cheesy: CatMeta('Cheesy lines', 'Sweet things about you', 'cheesy line', Color(0xFFFFB3D1)),
   Cat.fact: CatMeta('Fun facts', 'Real, checked facts', 'fun fact', Color(0xFF7CD4FF)),
-  Cat.word: CatMeta('Word of the day', 'One new word a day', 'word of the day', Color(0xFF6EE7B7)),
+  Cat.word: CatMeta('New words', 'A new word on every boop', 'new word', Color(0xFF6EE7B7)),
   Cat.day: CatMeta('This week in history', 'History from around today', 'this week in history', Color(0xFFD6B98C)),
   Cat.riddle: CatMeta('Riddles', 'Tap again for the answer', 'riddle', Color(0xFFC9A9FF)),
 };
@@ -163,7 +163,6 @@ class LinePicker {
     if (c == Cat.random) {
       final pool = _randomPool.where((x) {
         if (x.name == s.lastCat[pet.id]) return false;
-        if (x == Cat.word && s.shownOn['word:${pet.id}'] == today) return false;
         if (x == Cat.day && s.shownOn['day:${pet.id}'] == today) return false;
         if (x == Cat.pun) return pet.puns.isNotEmpty || lib.count(x) > 0;
         return lib.count(x) > 0;
@@ -172,7 +171,6 @@ class LinePicker {
       s.lastCat[pet.id] = c.name;
     }
     final line = _pick(pet, c, displayName);
-    if (c == Cat.word) s.shownOn['word:${pet.id}'] = today;
     if (c == Cat.day) s.shownOn['day:${pet.id}'] = today;
     s.touch(notify: false);
     return line;
@@ -209,9 +207,8 @@ class LinePicker {
     }
     if (c == Cat.word) {
       if (lib.words.isEmpty) return fallback;
-      final now = DateTime.now();
-      final doy = now.difference(DateTime(now.year, 1, 1)).inDays;
-      final w = lib.words[doy % lib.words.length];
+      // Shuffle bag: a different word on every boop, no repeats until all have been shown.
+      final w = lib.words[_draw('word', lib.words.length)];
       final word = w[0].isEmpty ? w[0] : '${w[0][0].toUpperCase()}${w[0].substring(1)}';
       return _line(c, '$word: ${w.length > 1 ? w[1] : ''}.');
     }

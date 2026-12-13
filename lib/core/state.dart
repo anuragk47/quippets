@@ -33,7 +33,7 @@ class AppState extends ChangeNotifier {
   Map<String, int> lastIdx = {};
   Map<String, int> bagN = {}; // list size each bag was built for, so new lines join old bags
   Map<String, String> lastCat = {}; // pet id -> last category shown in Random
-  Map<String, String> shownOn = {}; // 'word:pet' / 'day:pet' -> day shown
+  Map<String, String> shownOn = {}; // 'day:pet' -> day shown
 
   AppState._(this._prefs);
 

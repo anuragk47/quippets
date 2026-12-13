@@ -9,7 +9,7 @@ import 'models.dart';
 import 'widget_bridge.dart';
 
 /// Keeps the home-screen widgets fed. The app owns every line-picking rule
-/// (Random, shuffle bags, riddles, word of the day); it writes the next lines
+/// (Random, shuffle bags, riddles, new words); it writes the next lines
 /// for each pet into a queue that the widget simply pops.
 class WidgetSync with WidgetsBindingObserver {
   WidgetSync._();

@@ -48,7 +48,7 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 ## What pets say
 
 - Copy lives in plain text files in `assets/lines/` (one line each), plus each pet's own puns, sounds, hellos, goodbyes and facts in its JSON file. Easy to grow without code changes.
-- Counts: puns 400+ shared plus ~30 per pet (about 1,450 in all); fortunes 352; quotes 299; pep talks 280; roasts 257; hot takes 333; cheesy lines 274; fun facts 289 plus 3 per pet; riddles 284; words of the day 429; This week in history 357 entries on 262 dates; sounds 6–9 per pet.
+- Counts: puns 400+ shared plus ~30 per pet (about 1,450 in all); fortunes 352; quotes 299; pep talks 280; roasts 257; hot takes 333; cheesy lines 274; fun facts 289 plus 3 per pet; riddles 284; new words 429; This week in history 357 entries on 262 dates; sounds 6–9 per pet.
 - **This week in history** (was "On this day"; `assets/lines/day.txt`, category id still `day`): a pet picks from every entry within 7 days either side of today. Every window has at least 8 entries (usually ~15); a test enforces this. Bubbles show the exact date. Random mode shows it at most once per pet per day.
 - **Pick screen:** ~8 hellos per pet when picked; when un-picked, one of the pet's own 6 goodbyes (75%) or one of 6 shared ones. No line repeats back to back for the same pet. Unpicked pets chatter using their sound variants.
 - **Puns** mix the pet's own puns (~40%, many self-roasts) with the shared pool of wordplay about everything else.
@@ -61,7 +61,7 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 
 - Keys follow the App logic board: `adopted`, `nicknames`, `boops`, `says` (per pet), `lastPet`, `sound`, `haptics`, `bags`, `bagN`, `widgets[appWidgetId]`. Stored under `quippets.v1`.
 - Storage: localStorage on web (v0, via shared_preferences); SharedPreferences on Android and an App Group on iOS (v1+), so widgets can read it.
-- **Line queue instead of logic in three languages (v1+):** the Flutter app owns all line-picking rules (Random, shuffle bags, Word of the day / This week in history limits, riddle answers). It writes the next ~20 lines per widget into shared storage; widgets just pop the next one. The app refills queues on open. Android can also refill in the background; iOS may only refill when the app is opened.
+- **Line queue instead of logic in three languages (v1+):** the Flutter app owns all line-picking rules (Random, shuffle bags, This week in history limits, riddle answers). It writes the next ~20 lines per widget into shared storage; widgets just pop the next one. The app refills queues on open. Android can also refill in the background; iOS may only refill when the app is opened.
 
 ## Assets
 
@@ -86,7 +86,7 @@ Scope (built):
   - hover lean on desktop
   - idle fidgets, falls asleep after 30 s, tap to wake
   - keyboard boop (Enter or Space)
-- "They say" picker per pet: Random (default) + 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, Word of the day, This week in history, Riddles. Category tag on every bubble; two-tap riddles.
+- "They say" picker per pet: Random (default) + 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, New words, This week in history, Riddles. Category tag on every bubble; two-tap riddles.
 - Nickname. All pets with filters (Everyone, Mine, seasonal tab, habitats) and "Wake everyone" (each pet does its signature move, particles, sound and a speech bubble, 110 ms apart). Non-adopted pets open in a page that slides in from the right; swipe right to go back. "Adopt <pet>" (asks who goes back when you already have 3).
 - Settings: pixel-style switches for sound and haptics, change my pets, get the app, About (about the app, about the developer with links, free and open source, credits), start over, version footer.
 - **Header on every page: "Get the app" with Android and iOS buttons.** Placeholders ("Coming soon") until `StoreLinks` in `lib/core/config.dart` is filled in.

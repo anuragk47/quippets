@@ -1,4 +1,4 @@
-# Word of the day: word | short meaning. Picked by day of year (line 1 = 1 January).
+# New words: word | short meaning. A shuffle bag, so every boop shows a word not seen yet.
 serendipity | finding something good without looking for it
 petrichor | the pleasant smell of rain on dry earth
 sonder | the feeling that every passer-by has a life as rich as yours
