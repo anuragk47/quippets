@@ -181,11 +181,11 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
         }).toList();
         final pad = widget.wide ? 32.0 : 20.0;
 
-        final scroll = CustomScrollView(clipBehavior: Clip.none, slivers: [
-          SliverPadding(
+        // Title row and tabs stay put; only the grid scrolls.
+        final header = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
             padding: EdgeInsets.fromLTRB(pad, 8, pad, 0),
-            sliver: SliverToBoxAdapter(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('All pets', style: pageTitleStyle()),
@@ -209,18 +209,18 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
                   ),
                 ),
               ]),
-            ),
           ),
-          SliverPadding(
-            padding: EdgeInsets.fromLTRB(pad, 16, pad, 12),
-            sliver: SliverToBoxAdapter(
-              child: PxTabs(
+          Padding(
+            padding: EdgeInsets.fromLTRB(pad, 16, pad, 0),
+            child: PxTabs(
                 tabs: [('all', 'Everyone'), ('mine', 'Mine'), ...habTabs],
                 selected: _filter,
                 onSelect: (k) => setState(() => _filter = k),
               ),
-            ),
           ),
+        ]);
+        final scroll = CustomScrollView(clipBehavior: Clip.none, slivers: [
+          const SliverToBoxAdapter(child: SizedBox(height: 14)),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(pad, 0, pad, 24),
             sliver: SliverGrid(
@@ -255,7 +255,12 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
             ),
         ]);
         return Stack(children: [
-          Positioned.fill(child: ClipRect(child: scroll)),
+          Positioned.fill(
+            child: Column(children: [
+              header,
+              Expanded(child: ClipRect(child: scroll)),
+            ]),
+          ),
           Positioned.fill(
             child: IgnorePointer(
               child: ClipRect(child: CustomPaint(key: _fxKey, painter: _FxPainter(_parts, _booms, _frame))),
