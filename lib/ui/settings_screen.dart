@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -89,8 +90,8 @@ class SettingsScreen extends StatelessWidget {
                   Text('Made by Anurag', style: px(16)),
                   const SizedBox(height: 6),
                   Text(
-                    'Hi! I\'m Anurag, a product designer in Bangalore. I made Quippets for fun, and to give '
-                    'these pixel critters something to say. Come say hi, the pets would approve.',
+                    'Hi! I\'m Anurag, a product designer in Bangalore. I built Quippets, the website and the apps, '
+                    'for fun, and to give these pixel critters something to say. Come say hi, the pets would approve.',
                     style: px(14, color: C.mute, height: 1.5),
                   ),
                   const SizedBox(height: 12),
@@ -122,9 +123,20 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Credits', style: px(16)),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 6),
+                  Text.rich(
+                    TextSpan(style: px(14, color: C.mute, height: 1.5), children: [
+                      const TextSpan(text: 'Pet art from Pixbits by Jahanvi Singh ('),
+                      _link('MIT licence', 'https://github.com/anuragk47/quippets/blob/main/THIRD_PARTY_LICENSE_PIXBITS.txt'),
+                      const TextSpan(text: ').\nFont is Pixelify Sans by Stefie Justprince ('),
+                      _link('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL.txt'),
+                      const TextSpan(text: ').'),
+                    ]),
+                  ),
+                  const SizedBox(height: 12),
                   Wrap(spacing: 8, runSpacing: 8, children: const [
-                    _LinkChip('Icons: Pixbits by Jahanvi Singh', 'https://pixbits.iamjahanvi.com'),
+                    _LinkChip('Icons: Pixbits', 'https://pixbits.iamjahanvi.com'),
+                    _LinkChip('Add your own pets', 'https://github.com/iamjahanvi/pixel-icon-generator'),
                     _LinkChip('Font: Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
                   ]),
                 ]),
@@ -178,6 +190,13 @@ class SettingsScreen extends StatelessWidget {
 
 void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
+
+TextSpan _link(String label, String url) => TextSpan(
+      text: label,
+      style: px(14, color: C.ink, height: 1.5).copyWith(decoration: TextDecoration.underline, decorationColor: C.mute),
+      recognizer: TapGestureRecognizer()..onTap = () => _open(url),
+      mouseCursor: SystemMouseCursors.click,
+    );
 
 class _LinkChip extends StatelessWidget {
   final String label;
