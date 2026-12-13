@@ -397,13 +397,13 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
       if (d.dx > 10 && d.dx > d.dy.abs() * 1.2) {
         _tracking = true;
         _c.stop();
-        _grabDx = d.dx;
+        _grabDx = 0; // follow the finger from where it went down
         _grabValue = _c.value;
       }
       if (!_tracking) return;
     }
-    final dt = (e.timeStamp - _lastT).inMicroseconds / 1000;
-    if (dt > 0) _vel = .7 * _vel + .3 * ((d.dx - _lastDx) / dt);
+    final dt = max(1.0, (e.timeStamp - _lastT).inMicroseconds / 1000);
+    _vel = .7 * _vel + .3 * ((d.dx - _lastDx) / dt);
     _lastDx = d.dx;
     _lastT = e.timeStamp;
     _c.value = (_grabValue - max(0.0, d.dx - _grabDx) / _width).clamp(0.0, 1.0);
