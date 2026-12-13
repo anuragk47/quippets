@@ -645,8 +645,11 @@ class _StagePainter extends CustomPainter {
       }
     } else {
       canvas.save();
-      canvas.translate(pivot.dx + dx, pivot.dy + dy);
+      // Rotate around the sprite's middle (rolls and spins stay above the
+      // floor), but squash and stretch from the feet.
+      canvas.translate(pivot.dx + dx, pivot.dy + dy - h / 2);
       canvas.rotate(rot);
+      canvas.translate(0, h / 2);
       canvas.scale(sx, sy);
       final left = -w / 2;
       final top = -h;
