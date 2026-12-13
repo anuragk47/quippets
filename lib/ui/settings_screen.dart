@@ -113,25 +113,7 @@ class SettingsScreen extends StatelessWidget {
                     style: px(14, color: C.mute, height: 1.5),
                   ),
                   const SizedBox(height: 12),
-                  Semantics(
-                    link: true,
-                    child: Material(
-                      color: C.accent,
-                      borderRadius: BorderRadius.circular(12),
-                      child: InkWell(
-                        onTap: () => _open('https://github.com/anuragk47/quippets'),
-                        borderRadius: BorderRadius.circular(12),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Text('View source on GitHub', style: px(14, w: 700, color: C.onAccent)),
-                            const SizedBox(width: 8),
-                            const PxIcon('chevron', size: 11, color: C.onAccent),
-                          ]),
-                        ),
-                      ),
-                    ),
-                  ),
+                  const _LinkChip('View source on GitHub', 'https://github.com/anuragk47/quippets'),
                 ]),
               ),
               div,
