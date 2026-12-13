@@ -13,27 +13,28 @@ class Sfx {
   bool enabled = true;
   bool haptics = true;
 
-  Future<void> init() async {
+  /// Creates the players without waiting on them: in browsers, audio
+  /// setup can stay pending until the first tap, and boot must not wait.
+  void init() {
+    if (_pool.isNotEmpty) return;
     for (var k = 0; k < 6; k++) {
       final p = AudioPlayer();
-      try {
-        await p.setReleaseMode(ReleaseMode.stop);
-      } catch (_) {}
       _pool.add(p);
+      _safe(p.setReleaseMode(ReleaseMode.stop));
     }
   }
 
   void play(String name, {double volume = 0.7}) {
-    if (!enabled || _pool.isEmpty) return;
+    if (!enabled) return;
+    if (_pool.isEmpty) init();
     final p = _pool[_next % _pool.length];
     _next++;
-    _go(p, name, volume);
+    _safe(p.play(AssetSource('sounds/$name.wav'), volume: volume));
   }
 
-  Future<void> _go(AudioPlayer p, String name, double v) async {
+  static Future<void> _safe(Future<void> f) async {
     try {
-      await p.stop();
-      await p.play(AssetSource('sounds/$name.wav'), volume: v);
+      await f;
     } catch (_) {
       // A missing or blocked sound should never break a boop.
     }

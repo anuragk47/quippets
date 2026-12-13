@@ -57,7 +57,7 @@ class _BootState extends State<Boot> {
     Pp.reg = await PetRegistry.load();
     Pp.lib = await LineLibrary.load();
     Pp.picker = LinePicker(Pp.lib, Pp.state);
-    await Sfx.i.init();
+    Sfx.i.init();
     void sync() {
       Sfx.i.enabled = Pp.state.sound;
       Sfx.i.haptics = Pp.state.haptics;
