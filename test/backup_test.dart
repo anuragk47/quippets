@@ -7,7 +7,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final a = await AppState.load();
     a.finishPick(['cat', 'fish']);
-    a.setNick('cat', 'Mochi');
+    a.setNick('cat', 'Mochi', 'Ginger cat');
     a.boop('cat');
     a.boop('cat');
     a.boop('owl'); // not adopted, still counts
