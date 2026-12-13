@@ -557,14 +557,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final l = _line;
     if (l == null) return const SizedBox.shrink();
     final t = _now - _lineT0;
-    if (t < 0 || t > _lineDur + 350) return const SizedBox.shrink();
+    // The last line stays up until the next tap replaces it.
+    if (t < 0) return const SizedBox.shrink();
     double s = 1, o = 1;
     if (t < 200) {
       final step = (t / 200 * 3).floor() / 3;
       s = .6 + .4 * step;
       o = step.clamp(.2, 1.0).toDouble();
-    } else if (t > _lineDur) {
-      o = 1 - ((t - _lineDur) / 350 * 3).floor() / 3;
     }
     final big = _size.width > 420;
     return Positioned(
@@ -597,7 +596,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                         children: [
                           Container(width: 6, height: 6, color: l.dot == C.bubble ? C.mute : l.dot),
                           const SizedBox(width: 5),
-                          Flexible(child: Text(l.tag, style: px(11, w: 700, color: C.onBubbleMute))),
+                          Flexible(child: Text(l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag, style: px(11, w: 700, color: C.onBubbleMute))),
                         ],
                       ),
                       const SizedBox(height: 2),

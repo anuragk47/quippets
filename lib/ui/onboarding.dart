@@ -180,7 +180,7 @@ class _PickScreenState extends State<PickScreen> {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final pets = Pp.reg.visible(now, const <String>{});
-    final habs = habitats.keys.where((h) => pets.any((p) => p.habitat == h)).toList();
+    final habTabs = habitatTabs(pets, now);
     final list = pets.where((p) => _filter == 'all' || p.habitat == _filter).toList();
     _shown = list;
     _reduce = MediaQuery.of(context).disableAnimations;
@@ -212,7 +212,7 @@ class _PickScreenState extends State<PickScreen> {
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
                     sliver: SliverToBoxAdapter(
                       child: PxTabs(
-                        tabs: [('all', 'Everyone'), for (final h in habs) (h, habitats[h]!)],
+                        tabs: [('all', 'Everyone'), ...habTabs],
                         selected: _filter,
                         onSelect: (k) => setState(() => _filter = k),
                       ),
@@ -445,10 +445,11 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
               behavior: HitTestBehavior.opaque,
               onTap: _tap,
               child: Container(
-                constraints: const BoxConstraints(minHeight: 150),
+                // Fixed size like a real widget: long lines end in "…".
+                height: 150,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(24), color: habitatColor(pet.habitat)),
-                child: Stack(children: [
+                child: Stack(fit: StackFit.expand, children: [
                   Positioned.fill(
                     child: LayoutBuilder(builder: (context, box) {
                       _sceneSize = Size(box.maxWidth, box.maxHeight);
@@ -501,14 +502,16 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
           Row(mainAxisSize: MainAxisSize.min, children: [
             Container(width: 6, height: 6, color: _line.dot),
             const SizedBox(width: 5),
-            Text(_showAnswer ? 'answer' : _line.tag, style: px(11, w: 700, color: C.onBubbleMute)),
-          ]),
-          Text(text, maxLines: 4, overflow: TextOverflow.ellipsis, style: px(14, w: 600, color: C.onBubble, height: 1.3)),
-          if (_line.answer != null && !_showAnswer)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text('Tap again for the answer', style: px(11, color: C.onBubbleMute)),
+            Flexible(
+              child: Text(
+                _showAnswer ? 'answer' : (_line.answer != null ? '${_line.tag} · tap to answer' : _line.tag),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: px(11, w: 700, color: C.onBubbleMute),
+              ),
             ),
+          ]),
+          Text(text, maxLines: 3, overflow: TextOverflow.ellipsis, style: px(14, w: 600, color: C.onBubble, height: 1.3)),
         ]),
       );
 

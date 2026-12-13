@@ -71,7 +71,7 @@ class SettingsScreen extends StatelessWidget {
                   Row(children: [
                     if (Pp.reg.byId('cat') != null) PetSprite(Pp.reg.byId('cat')!, size: 28),
                     const SizedBox(width: 10),
-                    Text('What is this?', style: px(16)),
+                    Text('About the app', style: px(16)),
                   ]),
                   const SizedBox(height: 8),
                   Text(

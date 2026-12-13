@@ -337,11 +337,16 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
   double _lastDx = 0;
   Duration _lastT = Duration.zero;
   double _vel = 0; // px per ms
+  double _grabDx = 0; // finger offset when the drag took over
+  double _grabValue = 1; // controller value when the drag took over
 
   @override
   void initState() {
     super.initState();
-    _c.forward();
+    // The controller value IS the position (1 = fully in); curves are applied
+    // by the animations themselves, never again in build, so a drag can take
+    // over or let go without a jump.
+    _c.animateTo(1, duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
   }
 
   @override
@@ -359,7 +364,8 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
       widget.onDismissed();
       return;
     }
-    _c.animateBack(0, duration: Duration(milliseconds: (220 * _c.value).round().clamp(80, 220)), curve: Curves.easeInCubic).whenComplete(() {
+    final ms = (240 * _c.value).round().clamp(90, 240);
+    _c.animateTo(0, duration: Duration(milliseconds: ms), curve: _tracking ? Curves.easeOutCubic : Curves.easeInCubic).whenComplete(() {
       if (mounted) widget.onDismissed();
     });
   }
@@ -388,14 +394,19 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
         _ignore = true; // a scroll, not a swipe
         return;
       }
-      if (d.dx > 10 && d.dx > d.dy.abs() * 1.2) _tracking = true;
+      if (d.dx > 10 && d.dx > d.dy.abs() * 1.2) {
+        _tracking = true;
+        _c.stop();
+        _grabDx = d.dx;
+        _grabValue = _c.value;
+      }
       if (!_tracking) return;
     }
     final dt = (e.timeStamp - _lastT).inMicroseconds / 1000;
     if (dt > 0) _vel = .7 * _vel + .3 * ((d.dx - _lastDx) / dt);
     _lastDx = d.dx;
     _lastT = e.timeStamp;
-    _c.value = (1 - max(0.0, d.dx) / _width).clamp(0.0, 1.0);
+    _c.value = (_grabValue - max(0.0, d.dx - _grabDx) / _width).clamp(0.0, 1.0);
   }
 
   void _up(PointerEvent e) {
@@ -403,7 +414,7 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
       if (_c.value < .7 || _vel > .5) {
         dismiss();
       } else {
-        _c.animateTo(1, duration: const Duration(milliseconds: 180), curve: Curves.easeOutCubic);
+        _c.animateTo(1, duration: const Duration(milliseconds: 200), curve: Curves.easeOutCubic);
       }
     }
     _tracking = false;
@@ -422,16 +433,18 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
         onPointerCancel: _up,
         child: AnimatedBuilder(
           animation: _c,
-          child: Container(
+          // Its own layer, so sliding moves pixels instead of repainting.
+          child: RepaintBoundary(
+            child: Container(
             decoration: const BoxDecoration(
               color: C.bg,
               boxShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(-6, 0))],
             ),
             child: widget.child,
           ),
+          ),
           builder: (context, child) {
-            final t = Curves.easeOutCubic.transform(_c.value);
-            final v = _tracking ? _c.value : t;
+            final v = _c.value;
             return Stack(children: [
               Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color.fromARGB((90 * v).round(), 0, 0, 0)))),
               Transform.translate(offset: Offset((1 - v) * _width, 0), child: child),

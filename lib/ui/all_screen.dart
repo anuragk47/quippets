@@ -12,7 +12,7 @@ import '../stage/moves.dart';
 import '../stage/particles.dart';
 import 'kit.dart';
 
-/// All pets: showcases (e.g. Christmas specials) on top, filters, grid.
+/// All pets: filters (a seasonal tab like Christmas sits right after Mine), grid.
 class AllScreen extends StatefulWidget {
   final ValueChanged<String> onOpen;
   final bool wide;
@@ -173,13 +173,12 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
         final s = Pp.state;
         final mine = s.adopted.toSet();
         final visible = Pp.reg.visible(now, mine);
-        final habs = habitats.keys.where((h) => visible.any((p) => p.habitat == h)).toList();
+        final habTabs = habitatTabs(visible, now);
         final list = visible.where((p) {
           if (_filter == 'all') return true;
           if (_filter == 'mine') return mine.contains(p.id);
           return p.habitat == _filter;
         }).toList();
-        final showcases = Pp.reg.activeShowcases(now);
         final pad = widget.wide ? 32.0 : 20.0;
 
         final scroll = CustomScrollView(clipBehavior: Clip.none, slivers: [
@@ -212,16 +211,11 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
               ]),
             ),
           ),
-          for (final c in showcases)
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(pad, 16, pad, 0),
-              sliver: SliverToBoxAdapter(child: _Showcase(collection: c, onOpen: widget.onOpen)),
-            ),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(pad, 16, pad, 12),
             sliver: SliverToBoxAdapter(
               child: PxTabs(
-                tabs: [('all', 'Everyone'), ('mine', 'Mine'), for (final h in habs) (h, habitats[h]!)],
+                tabs: [('all', 'Everyone'), ('mine', 'Mine'), ...habTabs],
                 selected: _filter,
                 onSelect: (k) => setState(() => _filter = k),
               ),
@@ -611,4 +605,24 @@ Widget collectionTag(String t, {Color? bg, String? icon, double size = 11}) {
       Text(t, style: px(size, w: 700, color: fg)),
     ]),
   );
+}
+
+/// Habitat filter tabs. A habitat whose pets all belong to an active showcase
+/// collection (Snow during Christmas) is shown under that collection's name
+/// and moved to the front.
+List<(String, String)> habitatTabs(Iterable<Pet> pets, DateTime now) {
+  final seasonal = <(String, String)>[];
+  final rest = <(String, String)>[];
+  final shows = Pp.reg.activeShowcases(now);
+  for (final h in habitats.keys) {
+    final inHab = pets.where((p) => p.habitat == h).toList();
+    if (inHab.isEmpty) continue;
+    final c = shows.where((c) => inHab.every((p) => c.petIds.contains(p.id))).firstOrNull;
+    if (c != null) {
+      seasonal.add((h, c.name.split(' ').first));
+    } else {
+      rest.add((h, habitats[h]!));
+    }
+  }
+  return [...seasonal, ...rest];
 }

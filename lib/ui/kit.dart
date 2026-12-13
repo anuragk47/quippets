@@ -426,21 +426,60 @@ class SwitchRow extends StatelessWidget {
               ]),
             ),
             const SizedBox(width: 12),
-            Semantics(
-              toggled: value,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 120),
-                width: 48,
-                height: 28,
-                decoration: BoxDecoration(color: value ? C.accent : C.line, borderRadius: BorderRadius.circular(14)),
-                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-                padding: const EdgeInsets.all(4),
-                child: Container(width: 20, height: 20, decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(6))),
-              ),
-            ),
+            Semantics(toggled: value, child: PxSwitch(value: value)),
           ]),
         ),
       ),
     );
   }
+}
+
+/// A pixel-art toggle: a stepped-corner track and a square knob that hops
+/// across in pixel steps.
+class PxSwitch extends StatelessWidget {
+  final bool value;
+  const PxSwitch({super.key, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.of(context).disableAnimations;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: value ? 1 : 0),
+      duration: Duration(milliseconds: reduce ? 0 : 140),
+      builder: (context, t, _) => CustomPaint(size: const Size(52, 28), painter: _PxSwitchPainter(t)),
+    );
+  }
+}
+
+class _PxSwitchPainter extends CustomPainter {
+  final double t;
+  _PxSwitchPainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const u = 4.0; // 13 x 7 cells
+    final p = Paint()..isAntiAlias = false;
+    void cell(double x, double y, double w, double h, Color c) {
+      p.color = c;
+      canvas.drawRect(Rect.fromLTWH(x * u, y * u, w * u, h * u), p);
+    }
+
+    final on = Color.lerp(C.line, C.accent, t)!;
+    final edge = Color.lerp(const Color(0xFF231C44), const Color(0xFFB8892A), t)!;
+    // Track with stepped corners and a darker pixel outline.
+    cell(1, 0, 11, 1, edge);
+    cell(1, 6, 11, 1, edge);
+    cell(0, 1, 1, 5, edge);
+    cell(12, 1, 1, 5, edge);
+    cell(1, 1, 11, 5, on);
+    // Knob: 5x5 with stepped corners, moving in whole cells.
+    final kx = 1 + (t * 6).round().toDouble();
+    cell(kx + 1, 1, 3, 5, C.ink);
+    cell(kx, 2, 5, 3, C.ink);
+    cell(kx + 1, 5, 3, 1, const Color(0xFFBDB4DC)); // shade
+    cell(kx + 1, 2, 1, 1, const Color(0xFFFFFFFF)); // shine
+  }
+
+  @override
+  bool shouldRepaint(covariant _PxSwitchPainter old) => old.t != t;
 }

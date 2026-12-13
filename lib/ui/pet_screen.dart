@@ -99,6 +99,7 @@ class PetScreen extends StatelessWidget {
           final on = c == current;
           return SizedBox(
             width: (box.maxWidth - 8 * (cols - 1)) / cols,
+            height: 74,
             child: Pressable(
               onTap: () {
                 Pp.state.setSays(pet.id, c.name);
@@ -107,16 +108,17 @@ class PetScreen extends StatelessWidget {
               selected: on,
               radius: 12,
               color: on ? C.raised : C.surface,
-              border: on ? Border.all(color: C.accent, width: 2) : null,
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              // Same border width on every tile so content never shifts.
+              border: Border.all(color: on ? C.accent : C.surface, width: 2),
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
                 Row(children: [
                   Container(width: 6, height: 6, color: m.dot),
                   const SizedBox(width: 6),
                   Flexible(child: Text(m.label, overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
                 ]),
                 const SizedBox(height: 2),
-                Text(m.desc, style: px(12, color: C.mute)),
+                Text(m.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(12, color: C.mute, height: 1.3)),
               ]),
             ),
           );
@@ -276,7 +278,9 @@ class _Cta extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Pp.state;
     if (!viewMode) {
-      return SecondaryButton('Get the app for home-screen widgets', icon: const PxIcon('phone', size: 14), onTap: () => showGetApp(context));
+      // "Get the app" lives in the header. In the Flutter app this spot will
+      // hold "Add to home screen", hidden once the widget is placed.
+      return const SizedBox.shrink();
     }
     if (!s.full) {
       return PrimaryButton('Adopt ${pet.name}', onTap: () {
