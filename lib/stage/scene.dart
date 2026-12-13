@@ -93,9 +93,9 @@ class _Layout {
       specks.add([r.nextDouble(), rr(.15, .95), r.nextDouble()]);
     }
     trees.addAll([
-      [rr(.06, .14), rr(15, 19).roundToDouble()],
-      [rr(.2, .27), rr(10, 13).roundToDouble()],
-      [rr(.8, .9), rr(16, 21).roundToDouble()],
+      [rr(.06, .12), rr(15, 19).roundToDouble()],
+      [rr(.2, .26), rr(10, 13).roundToDouble()],
+      [rr(.84, .92), rr(16, 21).roundToDouble()],
     ]);
     for (var i = 0; i < 5; i++) {
       craters.add([(i + rr(.15, .85)) / 5, rr(.25, .8), rr(4, 8).roundToDouble()]);
@@ -601,7 +601,7 @@ class SceneFx {
         final cx = (tr[0] * w / u).round() * u;
         final th = tr[1].toInt();
         for (var k = 0; k < th; k++) {
-          final half = (k * .42).floor() - (k % 4 == 3 ? 1 : 0);
+          final half = (k * .62).floor() - (k % 4 == 3 ? 2 : 0);
           final y = floorTop - (th + 2 - k) * u;
           px(cx - half * u, y, (2 * half + 1) * u, u, pal.far);
           if (k % 4 == 0 && k > 0) {
@@ -625,9 +625,12 @@ class SceneFx {
 
     // Cloud-top floor (sky) and snow drifts.
     if (hab == 'sky' || hab == 'snow') {
+      // Soft rounded mounds: a light rim, then the body one pixel lower.
       for (final b in lay.bumps) {
-        disk(b[0] * w, floorTop + u, b[1].toInt(), pal.floor);
-        px(b[0] * w - (b[1] - 1) * u, floorTop + u - b[1] * u, (b[1] * 2 - 1) * u, u, pal.edge);
+        disk(b[0] * w, floorTop + u * 2, b[1].toInt(), pal.edge);
+      }
+      for (final b in lay.bumps) {
+        disk(b[0] * w, floorTop + u * 3, b[1].toInt(), pal.floor);
       }
       if (hab == 'snow') {
         for (var i = 0; i < lay.specks.length; i += 3) {
