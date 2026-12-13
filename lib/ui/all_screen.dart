@@ -24,6 +24,9 @@ class AllScreen extends StatefulWidget {
 
 class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMixin {
   String _filter = 'all';
+  // One page per tab, so the grid can be swiped between tabs.
+  PageController? _pages;
+  String? _goingTo; // set while a tab tap animates across several pages
   final Map<String, int> _moveSeq = {};
   final Map<String, String> _moveName = {};
   final Map<String, int> _saySeq = {};
@@ -52,10 +55,38 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
     }
     _ticker.dispose();
     _frame.dispose();
+    _pages?.dispose();
     super.dispose();
   }
 
-  GlobalKey _spriteKey(String id) => _spriteKeys.putIfAbsent(id, () => GlobalKey());
+  // Neighbouring pages are built while swiping and can show the same pet,
+  // so sprite keys are per tab. Effects always target the current tab.
+  GlobalKey _spriteKey(String id, [String? filter]) =>
+      _spriteKeys.putIfAbsent('${filter ?? _filter}|$id', () => GlobalKey());
+
+  void _selectTab(List<(String, String)> tabs, String key) {
+    final i = tabs.indexWhere((t) => t.$1 == key);
+    if (i < 0 || key == _filter) return;
+    setState(() {
+      _filter = key;
+      _goingTo = key;
+    });
+    final c = _pages;
+    if (c == null || !c.hasClients) return;
+    if (MediaQuery.of(context).disableAnimations) {
+      c.jumpToPage(i);
+      _goingTo = null;
+    } else {
+      c.animateToPage(i, duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic).whenComplete(() {
+        if (mounted && _goingTo == key) _goingTo = null;
+      });
+    }
+  }
+
+  void _onPageChanged(List<(String, String)> tabs, int i) {
+    if (_goingTo != null) return; // a tab tap is animating; it has already set the tab
+    if (i < tabs.length && tabs[i].$1 != _filter) setState(() => _filter = tabs[i].$1);
+  }
 
   /// The sprite's rect in the effects layer's coordinates.
   Rect? _spriteRect(String id) {
@@ -174,11 +205,15 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
         final mine = s.adopted.toSet();
         final visible = Pp.reg.visible(now, mine);
         final habTabs = habitatTabs(visible, now);
-        final list = visible.where((p) {
-          if (_filter == 'all') return true;
-          if (_filter == 'mine') return mine.contains(p.id);
-          return p.habitat == _filter;
-        }).toList();
+        final tabs = [('all', 'Everyone'), ('mine', 'Mine'), ...habTabs];
+        if (!tabs.any((t) => t.$1 == _filter)) _filter = 'all';
+        _pages ??= PageController(initialPage: tabs.indexWhere((t) => t.$1 == _filter));
+        List<Pet> petsFor(String f) => visible.where((p) {
+              if (f == 'all') return true;
+              if (f == 'mine') return mine.contains(p.id);
+              return p.habitat == f;
+            }).toList();
+        final list = petsFor(_filter);
         final pad = widget.wide ? 32.0 : 20.0;
 
         // Title row and tabs stay put; only the grid scrolls.
@@ -213,52 +248,64 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
           Padding(
             padding: EdgeInsets.fromLTRB(pad, 16, pad, 0),
             child: PxTabs(
-                tabs: [('all', 'Everyone'), ('mine', 'Mine'), ...habTabs],
+                tabs: tabs,
                 selected: _filter,
-                onSelect: (k) => setState(() => _filter = k),
+                onSelect: (k) => _selectTab(tabs, k),
               ),
           ),
         ]);
-        final scroll = CustomScrollView(clipBehavior: Clip.none, slivers: [
-          const SliverToBoxAdapter(child: SizedBox(height: 14)),
-          SliverPadding(
-            padding: EdgeInsets.fromLTRB(pad, 0, pad, 24),
-            sliver: SliverGrid(
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 132,
-                mainAxisExtent: 116,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-              ),
-              delegate: SliverChildBuilderDelegate(
-                (context, i) => PetCard(
-                  pet: list[i],
-                  mine: mine.contains(list[i].id),
-                  onTap: () => widget.onOpen(list[i].id),
-                  hopSeq: _moveSeq[list[i].id] ?? 0,
-                  move: _moveName[list[i].id],
-                  spriteKey: _spriteKey(list[i].id),
-                  hideSprite: _hidden.contains(list[i].id),
-                  say: _say[list[i].id],
-                  saySeq: _saySeq[list[i].id] ?? 0,
+        Widget grid(String f) {
+          final list = petsFor(f);
+          return CustomScrollView(key: PageStorageKey('all-$f'), clipBehavior: Clip.none, slivers: [
+            const SliverToBoxAdapter(child: SizedBox(height: 14)),
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(pad, 0, pad, 24),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 132,
+                  mainAxisExtent: 116,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
                 ),
-                childCount: list.length,
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) => PetCard(
+                    pet: list[i],
+                    mine: mine.contains(list[i].id),
+                    onTap: () => widget.onOpen(list[i].id),
+                    hopSeq: _moveSeq[list[i].id] ?? 0,
+                    move: _moveName[list[i].id],
+                    spriteKey: _spriteKey(list[i].id, f),
+                    hideSprite: _hidden.contains(list[i].id),
+                    say: _say[list[i].id],
+                    saySeq: _saySeq[list[i].id] ?? 0,
+                  ),
+                  childCount: list.length,
+                ),
               ),
             ),
-          ),
-          if (list.isEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text('No pets here yet.', textAlign: TextAlign.center, style: px(15, color: C.mute)),
+            if (list.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text('No pets here yet.', textAlign: TextAlign.center, style: px(15, color: C.mute)),
+                ),
               ),
-            ),
-        ]);
+          ]);
+        }
+
         return Stack(children: [
           Positioned.fill(
             child: Column(children: [
               header,
-              Expanded(child: ClipRect(child: scroll)),
+              Expanded(
+                child: ClipRect(
+                  child: PageView(
+                    controller: _pages,
+                    onPageChanged: (i) => _onPageChanged(tabs, i),
+                    children: [for (final (f, _) in tabs) grid(f)],
+                  ),
+                ),
+              ),
             ]),
           ),
           Positioned.fill(

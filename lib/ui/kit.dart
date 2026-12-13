@@ -163,25 +163,52 @@ class PxChip extends StatelessWidget {
 
 /// Horizontal tabs with a pixel underline; scrolls sideways when there
 /// are more tabs than fit.
-class PxTabs extends StatelessWidget {
+class PxTabs extends StatefulWidget {
   final List<(String, String)> tabs; // (key, label)
   final String selected;
   final ValueChanged<String> onSelect;
   const PxTabs({super.key, required this.tabs, required this.selected, required this.onSelect});
 
   @override
+  State<PxTabs> createState() => _PxTabsState();
+}
+
+class _PxTabsState extends State<PxTabs> {
+  final Map<String, GlobalKey> _keys = {};
+
+  @override
+  void didUpdateWidget(PxTabs old) {
+    super.didUpdateWidget(old);
+    // Swiping can select a tab that's scrolled out of view; bring it in.
+    if (old.selected != widget.selected) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _keys[widget.selected]?.currentContext;
+        if (ctx == null || !mounted) return;
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.5,
+          duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+        );
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final selected = widget.selected;
     return Container(
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.raised, width: 2))),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(children: [
-          for (final (key, label) in tabs)
+          for (final (key, label) in widget.tabs)
             Semantics(
+              key: _keys.putIfAbsent(key, () => GlobalKey()),
               selected: key == selected,
               button: true,
               child: InkWell(
-                onTap: () => onSelect(key),
+                onTap: () => widget.onSelect(key),
                 borderRadius: BorderRadius.circular(8),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
