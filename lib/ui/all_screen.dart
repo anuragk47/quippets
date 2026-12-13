@@ -264,7 +264,7 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
           Positioned.fill(child: ClipRect(child: scroll)),
           Positioned.fill(
             child: IgnorePointer(
-              child: CustomPaint(key: _fxKey, painter: _FxPainter(_parts, _booms, _frame)),
+              child: ClipRect(child: CustomPaint(key: _fxKey, painter: _FxPainter(_parts, _booms, _frame))),
             ),
           ),
         ]);
