@@ -117,7 +117,8 @@ class SettingsScreen extends StatelessWidget {
                 ]),
               ),
               div,
-              Padding(
+              Container(
+                width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Credits', style: px(16)),
