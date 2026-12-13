@@ -38,6 +38,18 @@ jobs:
       - name: Build
         run: flutter build web --release --base-href /${{ github.event.repository.name }}/
 
+      # Experimental: the same app built for WebAssembly (dart2wasm + skwasm,
+      # with an automatic JS fallback), served at /quippets/wasm/ so the
+      # performance benchmark can compare the two before we switch.
+      - name: Build WebAssembly variant
+        run: |
+          cp -r build/web /tmp/web-js
+          flutter build web --release --wasm --base-href /${{ github.event.repository.name }}/wasm/ -o /tmp/web-wasm || flutter build web --release --wasm --base-href /${{ github.event.repository.name }}/wasm/
+          if [ -d /tmp/web-wasm ]; then WASM=/tmp/web-wasm; else WASM=build/web; fi
+          rm -rf /tmp/site && cp -r /tmp/web-js /tmp/site && cp -r "$WASM" /tmp/site/wasm
+          rm -rf build/web && cp -r /tmp/site build/web
+          ls build/web | head; ls build/web/wasm | head -30
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
