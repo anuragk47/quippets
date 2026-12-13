@@ -353,19 +353,17 @@ class _Showcase extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF2A2350),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: C.accent.withAlpha(90), width: 2),
+        border: Border.all(color: (collection.color ?? C.accent).withAlpha(collection.color == null ? 90 : 150), width: 2),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(
           padding: const EdgeInsets.only(right: 16),
           child: Row(children: [
-            Expanded(child: Text(collection.name, style: px(22, w: 700, color: C.accent))),
-            if (collection.badge != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
-                child: Text(collection.badge!, style: px(12, w: 700, color: C.onAccent)),
-              ),
+            Expanded(
+              child: Text(collection.name,
+                  style: px(22, w: 700, color: collection.color == null ? C.accent : Color.lerp(collection.color, const Color(0xFFFFFFFF), .3))),
+            ),
+            if (collection.badge != null) collectionTag(collection.badge!, bg: collection.color, icon: collection.icon, size: 12),
           ]),
         ),
         if (collection.blurb.isNotEmpty)
@@ -424,6 +422,7 @@ class PetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final badge = hideBadge ? null : Pp.reg.badgeFor(pet, DateTime.now());
+    final badgeCol = hideBadge ? null : Pp.reg.badgeCollection(pet, DateTime.now());
     final name = Pp.state.nameOf(pet.id, pet.name);
     return Semantics(
       button: true,
@@ -457,7 +456,11 @@ class PetCard extends StatelessWidget {
           if (mine && showMineTag && chat == null && say == null)
             Positioned(top: 6, right: 6, child: _tag('Mine')),
           if (!mine && badge != null && chat == null && say == null)
-            Positioned(top: 6, right: 6, child: _tag(badge)),
+            Positioned(
+              top: 6,
+              right: 6,
+              child: badge == 'New' ? _tag(badge, bg: C.sky) : _tag(badge, bg: badgeCol?.color, icon: badgeCol?.icon),
+            ),
           if (chat != null)
             Positioned(
               top: 5,
@@ -531,11 +534,7 @@ class PetCard extends StatelessWidget {
     );
   }
 
-  Widget _tag(String t) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(6)),
-        child: Text(t, style: px(11, w: 700, color: C.onAccent)),
-      );
+  Widget _tag(String t, {Color? bg, String? icon}) => collectionTag(t, bg: bg, icon: icon, size: 11);
 }
 
 /// The prototype's speech bubble: pops in over 0.2s in three steps, holds
@@ -596,4 +595,21 @@ class _TailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// A small pill: yellow by default ("Mine"), or a collection's own colour
+/// with cream text and an optional pixel icon ("Limited").
+Widget collectionTag(String t, {Color? bg, String? icon, double size = 11}) {
+  final fg = bg == null ? C.onAccent : (bg == C.sky ? const Color(0xFF10213A) : const Color(0xFFFFF3DC));
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: size > 11 ? 8 : 6, vertical: size > 11 ? 3 : 2),
+    decoration: BoxDecoration(color: bg ?? C.accent, borderRadius: BorderRadius.circular(size > 11 ? 8 : 6)),
+    child: Row(mainAxisSize: MainAxisSize.min, children: [
+      if (icon != null) ...[
+        PxIcon(icon, size: size - 2, color: fg),
+        const SizedBox(width: 4),
+      ],
+      Text(t, style: px(size, w: 700, color: fg)),
+    ]),
+  );
 }

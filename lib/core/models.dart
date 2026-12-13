@@ -103,6 +103,8 @@ class PetCollection {
   final String? to; // MM-DD
   final bool hideOutsideWindow;
   final String? badge;
+  final Color? color; // badge + showcase accent
+  final String? icon; // PxIcon name shown in the badge
   final List<String> petIds;
 
   PetCollection({
@@ -114,6 +116,8 @@ class PetCollection {
     required this.to,
     required this.hideOutsideWindow,
     required this.badge,
+    this.color,
+    this.icon,
     required this.petIds,
   });
 

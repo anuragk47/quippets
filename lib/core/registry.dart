@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show Color;
 
 import 'package:flutter/services.dart';
 
@@ -36,6 +37,8 @@ class PetRegistry {
         to: c['to'] as String?,
         hideOutsideWindow: (c['hideOutsideWindow'] as bool?) ?? false,
         badge: c['badge'] as String?,
+        color: _hex(c['badgeColor'] as String?),
+        icon: c['badgeIcon'] as String?,
         petIds: ids,
       ));
     }
@@ -60,9 +63,22 @@ class PetRegistry {
       collections.where((c) => c.showcase && c.isActive(now)).toList();
 
   /// Badge for a pet card: the collection's badge while showcased, or 'New'.
+  /// The showcase collection whose badge this pet wears right now, if any.
+  PetCollection? badgeCollection(Pet p, DateTime now) {
+    final c = collectionOf(p);
+    return c.showcase && c.isActive(now) && c.badge != null ? c : null;
+  }
+
   String? badgeFor(Pet p, DateTime now) {
     final c = collectionOf(p);
     if (c.showcase && c.isActive(now) && c.badge != null) return c.badge;
     return p.isNew ? 'New' : null;
   }
+}
+
+Color? _hex(String? h) {
+  if (h == null) return null;
+  final v = int.tryParse(h.replaceFirst('#', ''), radix: 16);
+  if (v == null) return null;
+  return Color(h.length <= 7 ? 0xFF000000 | v : v);
 }

@@ -15,7 +15,9 @@
     "christmas/gingerbread-man.json",
     "christmas/polar-bear.json",
     "christmas/snowman.json"
-   ]
+   ],
+   "badgeColor": "#E0533D",
+   "badgeIcon": "flake"
   },
   {
    "id": "core",
