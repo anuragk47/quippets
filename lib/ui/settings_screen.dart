@@ -39,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(wide ? 32 : 20, 8, wide ? 32 : 20, 24),
           children: [
-            Text('Settings', style: titleStyle(30)),
+            Text('Settings', style: pageTitleStyle()),
             const SizedBox(height: 18),
             card([
               SwitchRow(label: 'Sound', help: 'Every boop, purr and fanfare', value: s.sound, onChanged: s.setSound),

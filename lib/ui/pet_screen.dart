@@ -154,7 +154,7 @@ class _Header extends StatelessWidget {
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Flexible(child: Text(name, overflow: TextOverflow.ellipsis, style: px(28, w: 700, height: 1.05))),
+            Flexible(child: Text(name, overflow: TextOverflow.ellipsis, style: pageTitleStyle())),
             if (!viewMode)
               IconButton(
                 tooltip: 'Give a nickname',

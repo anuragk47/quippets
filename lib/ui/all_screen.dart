@@ -189,7 +189,7 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
               child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('All pets', style: titleStyle(30)),
+                    Text('All pets', style: pageTitleStyle()),
                     const SizedBox(height: 2),
                     Text('${mine.length} of 3 adopted', style: px(14, color: C.mute)),
                   ]),

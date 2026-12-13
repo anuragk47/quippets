@@ -66,6 +66,11 @@ TextStyle px(double size, {double w = 400, Color color = C.ink, double? height})
   );
 }
 
+/// Page headings ("All pets", "Settings", a pet's name): plain white, so
+/// only the Quippets wordmark wears the yellow and the drop shadow.
+TextStyle pageTitleStyle([double size = 28]) => px(size, w: 700, height: 1.05);
+
+/// The Quippets wordmark and the onboarding hero titles.
 TextStyle titleStyle(double size) => px(size, w: 700, color: C.accent, height: 1.05).copyWith(
       shadows: const [Shadow(color: C.titleShadow, offset: Offset(3, 3))],
     );
