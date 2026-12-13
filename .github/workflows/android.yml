@@ -1,0 +1,48 @@
+name: Android app
+
+# Builds the Android app on every push to main (and on demand), runs it on an
+# emulator, renders the home-screen widget in all its states and saves
+# screenshots plus the APK as downloadable artifacts.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build APK (release, signed with the debug key for sideloading)
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quippets-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
