@@ -47,12 +47,25 @@ async function once(browser, i) {
     document.addEventListener('DOMContentLoaded', hook);
   }, state);
   const page = await ctx.newPage();
+  const consoleLines = [];
+  page.on('console', (m) => consoleLines.push(`[${m.type()}] ${m.text()}`));
+  page.on('pageerror', (e) => consoleLines.push(`[pageerror] ${e.message}`));
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 
   const nav0 = Date.now();
   await page.goto(url + (url.includes('?') ? '&' : '?') + 'time=day', { waitUntil: 'load' });
-  await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
+  try {
+    await page.waitForFunction(() => {
+      const l = document.getElementById('pp-loader');
+      if (!window.__ready && (!l || l.classList.contains('gone'))) window.__ready = performance.now();
+      return window.__ready;
+    }, null, { timeout: 90000, polling: 100 });
+  } catch (e) {
+    await page.screenshot({ path: `results/${label}-timeout.png` });
+    fs.writeFileSync(`results/${label}-console.txt`, consoleLines.join('\n'));
+    throw e;
+  }
   const ready = await page.evaluate(() => window.__ready);
   const loadMs = Date.now() - nav0;
   await page.waitForTimeout(2500);

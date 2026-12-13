@@ -35,6 +35,7 @@ jobs:
         working-directory: tools/bench
         run: node web_bench.mjs "${{ inputs.url }}" "${{ inputs.label }}" 3
       - name: Push results to ci/perf
+        if: always()
         run: |
           git fetch origin ci/perf:ci/perf 2>/dev/null || true
           mkdir -p /tmp/perf && cd /tmp/perf
