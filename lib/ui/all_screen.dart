@@ -353,7 +353,7 @@ class _Showcase extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF2A2350),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: (collection.color ?? C.accent).withAlpha(collection.color == null ? 90 : 150), width: 2),
+        border: Border.all(color: C.accent.withAlpha(90), width: 2),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(

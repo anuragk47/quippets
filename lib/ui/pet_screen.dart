@@ -16,7 +16,9 @@ class PetScreen extends StatelessWidget {
   final VoidCallback? onBack;
   final ValueChanged<String>? onAdopted;
 
-  const PetScreen({super.key, required this.petId, this.viewMode = false, this.wide = false, this.onBack, this.onAdopted});
+  /// Wraps the stage so a parent can tell gestures on it (toss) from swipes.
+  final GlobalKey? stageKey;
+  const PetScreen({super.key, required this.petId, this.viewMode = false, this.wide = false, this.onBack, this.onAdopted, this.stageKey});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class PetScreen extends StatelessWidget {
         final s = Pp.state;
         final name = s.nameOf(pet.id, pet.name);
         final mode = catFromName(s.says[pet.id]);
-        final stage = PetStage(
+        final stageWidget = PetStage(
           key: ValueKey('stage-${pet.id}'),
           pet: pet,
           displayName: name,
@@ -38,6 +40,7 @@ class PetScreen extends StatelessWidget {
             if (Pp.state.isAdopted(pet.id)) Pp.state.boop(pet.id);
           },
         );
+        final stage = KeyedSubtree(key: stageKey, child: stageWidget);
         final header = _Header(pet: pet, name: name, viewMode: viewMode);
         final says = _SaysRow(label: catMeta[mode]!.label, dot: catMeta[mode]!.dot, onTap: () => _openSays(context, pet, name));
         final cta = _Cta(pet: pet, viewMode: viewMode, onAdopted: onAdopted);
@@ -135,7 +138,11 @@ class _BackLink extends StatelessWidget {
           onPressed: onBack,
           icon: const PxIcon('back', size: 14, color: C.mute),
           label: Text('All pets', style: px(15, color: C.mute)),
-          style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(44, 44),
+            padding: const EdgeInsets.only(right: 10),
+            alignment: Alignment.centerLeft,
+          ),
         ),
       );
 }
@@ -279,7 +286,7 @@ class _Cta extends StatelessWidget {
       });
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      PrimaryButton('Swap for ${pet.name}', onTap: () => _swap(context)),
+      PrimaryButton('Adopt ${pet.name}', onTap: () => _swap(context)),
       const SizedBox(height: 6),
       Text('You have 3 pets. One goes back to All pets.', textAlign: TextAlign.center, style: px(13, color: C.mute)),
     ]);

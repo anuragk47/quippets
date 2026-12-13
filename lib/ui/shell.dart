@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/app.dart';
@@ -24,6 +26,8 @@ class _ShellState extends State<Shell> {
   NavTab _tab = NavTab.pet;
   String? _petId;
   String? _viewing; // a not-adopted pet opened from All pets
+  final GlobalKey<_SlideOverState> _slideKey = GlobalKey();
+  final GlobalKey _stageKey = GlobalKey();
 
   @override
   void initState() {
@@ -108,17 +112,26 @@ class _ShellState extends State<Shell> {
       return SettingsScreen(wide: wide, onChangePets: _goAll);
     }
     final v = _viewing;
-    if (v != null) {
-      return PetScreen(
-        key: ValueKey('view-$v'),
-        petId: v,
-        viewMode: true,
-        wide: wide,
-        onBack: () => setState(() => _viewing = null),
-        onAdopted: _openPet,
-      );
-    }
-    return AllScreen(wide: wide, onOpen: _openFromAll);
+    return Stack(children: [
+      Positioned.fill(child: AllScreen(wide: wide, onOpen: _openFromAll)),
+      if (v != null)
+        Positioned.fill(
+          child: _SlideOver(
+            key: _slideKey,
+            stageKey: _stageKey,
+            onDismissed: () => setState(() => _viewing = null),
+            child: PetScreen(
+              key: ValueKey('view-$v'),
+              petId: v,
+              viewMode: true,
+              wide: wide,
+              stageKey: _stageKey,
+              onBack: () => _slideKey.currentState?.dismiss(),
+              onAdopted: _openPet,
+            ),
+          ),
+        ),
+    ]);
   }
 }
 
@@ -298,5 +311,134 @@ class _SideRail extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// A page that slides in from the right over All pets, and slides away on a
+/// left-to-right swipe (or the back link). Swipes that start on the pet's
+/// stage are left alone so tossing the pet still works.
+class _SlideOver extends StatefulWidget {
+  final Widget child;
+  final VoidCallback onDismissed;
+  final GlobalKey stageKey;
+  const _SlideOver({super.key, required this.child, required this.onDismissed, required this.stageKey});
+
+  @override
+  State<_SlideOver> createState() => _SlideOverState();
+}
+
+class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 280));
+  bool _closing = false;
+  Offset? _start;
+  bool _tracking = false;
+  bool _ignore = false;
+  double _width = 1;
+  double _lastDx = 0;
+  Duration _lastT = Duration.zero;
+  double _vel = 0; // px per ms
+
+  @override
+  void initState() {
+    super.initState();
+    _c.forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  bool get _reduce => MediaQuery.of(context).disableAnimations;
+
+  void dismiss() {
+    if (_closing) return;
+    _closing = true;
+    if (_reduce) {
+      widget.onDismissed();
+      return;
+    }
+    _c.animateBack(0, duration: Duration(milliseconds: (220 * _c.value).round().clamp(80, 220)), curve: Curves.easeInCubic).whenComplete(() {
+      if (mounted) widget.onDismissed();
+    });
+  }
+
+  bool _onStage(Offset global) {
+    final box = widget.stageKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached) return false;
+    return (box.localToGlobal(Offset.zero) & box.size).contains(global);
+  }
+
+  void _down(PointerDownEvent e) {
+    _start = e.position;
+    _tracking = false;
+    _ignore = _onStage(e.position) || _closing;
+    _vel = 0;
+    _lastDx = 0;
+    _lastT = e.timeStamp;
+  }
+
+  void _move(PointerMoveEvent e) {
+    final s = _start;
+    if (s == null || _ignore) return;
+    final d = e.position - s;
+    if (!_tracking) {
+      if (d.dy.abs() > 10 && d.dy.abs() > d.dx.abs()) {
+        _ignore = true; // a scroll, not a swipe
+        return;
+      }
+      if (d.dx > 10 && d.dx > d.dy.abs() * 1.2) _tracking = true;
+      if (!_tracking) return;
+    }
+    final dt = (e.timeStamp - _lastT).inMicroseconds / 1000;
+    if (dt > 0) _vel = .7 * _vel + .3 * ((d.dx - _lastDx) / dt);
+    _lastDx = d.dx;
+    _lastT = e.timeStamp;
+    _c.value = (1 - max(0.0, d.dx) / _width).clamp(0.0, 1.0);
+  }
+
+  void _up(PointerEvent e) {
+    if (_tracking) {
+      if (_c.value < .7 || _vel > .5) {
+        dismiss();
+      } else {
+        _c.animateTo(1, duration: const Duration(milliseconds: 180), curve: Curves.easeOutCubic);
+      }
+    }
+    _tracking = false;
+    _start = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_reduce && !_closing) _c.value = 1;
+    return LayoutBuilder(builder: (context, box) {
+      _width = max(1.0, box.maxWidth);
+      return Listener(
+        onPointerDown: _down,
+        onPointerMove: _move,
+        onPointerUp: _up,
+        onPointerCancel: _up,
+        child: AnimatedBuilder(
+          animation: _c,
+          child: Container(
+            decoration: const BoxDecoration(
+              color: C.bg,
+              boxShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(-6, 0))],
+            ),
+            child: widget.child,
+          ),
+          builder: (context, child) {
+            final t = Curves.easeOutCubic.transform(_c.value);
+            final v = _tracking ? _c.value : t;
+            return Stack(children: [
+              Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color.fromARGB((90 * v).round(), 0, 0, 0)))),
+              Transform.translate(offset: Offset((1 - v) * _width, 0), child: child),
+            ]);
+          },
+        ),
+      );
+    });
   }
 }
