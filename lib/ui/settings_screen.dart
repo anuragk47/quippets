@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app.dart';
 import '../core/tokens.dart';
@@ -41,8 +43,9 @@ class SettingsScreen extends StatelessWidget {
               div,
               SwitchRow(label: 'Haptics', help: 'A light tick on every boop, where supported', value: s.haptics, onChanged: s.setHaptics),
               div,
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Animations', style: px(16)),
                   Text('Follow your device or browser\'s reduce-motion setting.', style: px(13, color: C.mute)),
@@ -57,9 +60,60 @@ class SettingsScreen extends StatelessWidget {
             ]),
             const SizedBox(height: 22),
             Text('About', style: px(14, color: C.ink)),
-            const SizedBox(height: 6),
-            Text('Creature icons from Pixbits by Jahanvi Singh, MIT licence.\nFont: Pixelify Sans, SIL Open Font Licence.\nQuippets v0.1 (web). Your pets are saved in this browser.',
-                style: px(13, color: C.mute, height: 1.5)),
+            const SizedBox(height: 8),
+            card([
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    if (Pp.reg.byId('cat') != null) PetSprite(Pp.reg.byId('cat')!, size: 28),
+                    const SizedBox(width: 10),
+                    Text('What is this?', style: px(16)),
+                  ]),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Quippets are tiny pixel pets with big opinions. Boop one and it says something: '
+                    'a pun, a fortune, a fun fact, a riddle, or a roast you probably earned. '
+                    'Pick up to three, give them silly names, and visit when your day needs a little nonsense. '
+                    'No feeding, no guilt. They just like being booped.',
+                    style: px(14, color: C.mute, height: 1.5),
+                  ),
+                ]),
+              ),
+              div,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Made by Anurag', style: px(16)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Hi! I\'m Anurag, a product designer in Bangalore. I made Quippets for fun, and to give '
+                    'these pixel critters something to say. Come say hi, the pets would approve.',
+                    style: px(14, color: C.mute, height: 1.5),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(spacing: 8, runSpacing: 8, children: const [
+                    _LinkChip('Twitter / X', 'https://x.com/anurag_kumar380'),
+                    _LinkChip('LinkedIn', 'https://www.linkedin.com/in/anuragkumac3e9/'),
+                    _LinkChip('Portfolio', 'https://anuragk.framer.website'),
+                  ]),
+                ]),
+              ),
+            ]),
+            const SizedBox(height: 18),
+            Text.rich(
+              TextSpan(style: px(12, color: C.mute, height: 1.6), children: [
+                const TextSpan(text: 'Creature icons from '),
+                _link('Pixbits', 'https://pixbits.iamjahanvi.com'),
+                const TextSpan(text: ' by Jahanvi Singh ('),
+                _link('MIT', 'https://github.com/iamjahanvi/pixel-icon-generator'),
+                const TextSpan(text: '). Font: Pixelify Sans ('),
+                _link('OFL', 'https://fonts.google.com/specimen/Pixelify+Sans/license'),
+                const TextSpan(text: ').\nQuippets v0.1 (web). '),
+                _link('Source on GitHub', 'https://github.com/anuragk47/quippets'),
+                const TextSpan(text: '. Your pets are saved in this browser.'),
+              ]),
+            ),
             const SizedBox(height: 22),
             Align(
               alignment: Alignment.centerLeft,
@@ -90,4 +144,40 @@ class SettingsScreen extends StatelessWidget {
       ]),
     );
   }
+}
+
+void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+TextSpan _link(String label, String url) => TextSpan(
+      text: label,
+      style: px(12, color: C.ink, height: 1.6).copyWith(decoration: TextDecoration.underline, decorationColor: C.mute),
+      recognizer: TapGestureRecognizer()..onTap = () => _open(url),
+      mouseCursor: SystemMouseCursors.click,
+    );
+
+class _LinkChip extends StatelessWidget {
+  final String label;
+  final String url;
+  const _LinkChip(this.label, this.url);
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        link: true,
+        child: Material(
+          color: C.raised,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
+            onTap: () => _open(url),
+            borderRadius: BorderRadius.circular(10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(label, style: px(13, w: 600)),
+                const SizedBox(width: 6),
+                const PxIcon('chevron', size: 10, color: C.mute),
+              ]),
+            ),
+          ),
+        ),
+      );
 }
