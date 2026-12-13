@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title>Quippets</title>
   <style>
     html, body { margin: 0; height: 100%; background: #15112a; }
@@ -66,13 +68,20 @@
         'Untangling the snake...', 'Polishing every pixel...', 'Hiding riddles under rocks...', 'Brewing fresh hot takes...',
         'Warming up the purr...', 'Almost there. Probably.'];
       var i = 0, el = document.getElementById('pp-msg');
-      var t = setInterval(function () { i = (i + 1) % msgs.length; el.textContent = msgs[i]; }, 1400);
-      window.addEventListener('flutter-first-frame', function () {
+      var t = setInterval(function () { i = (i + 1) % msgs.length; el.textContent = msgs[i]; }, 1100);
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
         clearInterval(t);
         var l = document.getElementById('pp-loader');
         l.classList.add('gone');
         setTimeout(function () { l.remove(); }, 400);
-      });
+      }
+      // The app calls this once its pets and lines are loaded.
+      window.ppReady = hide;
+      // Safety net: never leave the loader up for good.
+      window.addEventListener('flutter-first-frame', function () { setTimeout(hide, 15000); });
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>

@@ -54,11 +54,11 @@ class _AllScreenState extends State<AllScreen> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(pad, 16, pad, 12),
             sliver: SliverToBoxAdapter(
-              child: Wrap(spacing: 8, runSpacing: 8, children: [
-                PxChip('Everyone', selected: _filter == 'all', onTap: () => setState(() => _filter = 'all')),
-                PxChip('Mine', selected: _filter == 'mine', onTap: () => setState(() => _filter = 'mine')),
-                for (final h in habs) PxChip(habitats[h]!, selected: _filter == h, onTap: () => setState(() => _filter = h)),
-              ]),
+              child: PxTabs(
+                tabs: [('all', 'Everyone'), ('mine', 'Mine'), for (final h in habs) (h, habitats[h]!)],
+                selected: _filter,
+                onSelect: (k) => setState(() => _filter = k),
+              ),
             ),
           ),
           SliverPadding(

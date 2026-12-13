@@ -159,6 +159,48 @@ class PxChip extends StatelessWidget {
   }
 }
 
+/// Horizontal tabs with a pixel underline; scrolls sideways when there
+/// are more tabs than fit.
+class PxTabs extends StatelessWidget {
+  final List<(String, String)> tabs; // (key, label)
+  final String selected;
+  final ValueChanged<String> onSelect;
+  const PxTabs({super.key, required this.tabs, required this.selected, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.raised, width: 2))),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(children: [
+          for (final (key, label) in tabs)
+            Semantics(
+              selected: key == selected,
+              button: true,
+              child: InkWell(
+                onTap: () => onSelect(key),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+                  child: IntrinsicWidth(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                      Text(label,
+                          textAlign: TextAlign.center,
+                          style: px(15, w: key == selected ? 700 : 500, color: key == selected ? C.accent : C.mute)),
+                      const SizedBox(height: 8),
+                      Container(height: 3, color: key == selected ? C.accent : Colors.transparent),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
 /// Draws a pet's 16x16 grid with hard pixels at a whole-number scale.
 class PetSprite extends StatelessWidget {
   final Pet pet;

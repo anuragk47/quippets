@@ -75,20 +75,20 @@ class LineLibrary {
   }
 
   static Future<LineLibrary> load() async {
-    final plain = <Cat, List<String>>{};
-    for (final c in [Cat.fortune, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact]) {
-      plain[c] = await _read(c.name);
-    }
-    final riddles = (await _read('riddle'))
+    const cats = [Cat.fortune, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact];
+    final names = [...cats.map((c) => c.name), 'riddle', 'word', 'day'];
+    final all = await Future.wait(names.map(_read)); // all files at once
+    final plain = <Cat, List<String>>{for (var i = 0; i < cats.length; i++) cats[i]: all[i]};
+    final riddles = all[cats.length]
         .where((l) => l.contains('||'))
         .map((l) => l.split('||').map((s) => s.trim()).toList())
         .toList();
-    final words = (await _read('word'))
+    final words = all[cats.length + 1]
         .where((l) => l.contains('|'))
         .map((l) => l.split('|').map((s) => s.trim()).toList())
         .toList();
     final days = <_DayEntry>[];
-    for (final l in await _read('day')) {
+    for (final l in all[cats.length + 2]) {
       final p = l.split('|').map((s) => s.trim()).toList();
       if (p.length < 3) continue;
       final md = p[0].split('-');

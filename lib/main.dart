@@ -8,6 +8,7 @@ import 'core/registry.dart';
 import 'core/sfx.dart';
 import 'core/state.dart';
 import 'core/tokens.dart';
+import 'core/web_ready.dart';
 import 'ui/onboarding.dart';
 import 'ui/shell.dart';
 
@@ -52,10 +53,13 @@ class _BootState extends State<Boot> {
   late final Future<void> _ready = _load();
 
   Future<void> _load() async {
-    final started = DateTime.now();
-    Pp.state = await AppState.load();
-    Pp.reg = await PetRegistry.load();
-    Pp.lib = await LineLibrary.load();
+    // Start all three loads at once.
+    final stateF = AppState.load();
+    final regF = PetRegistry.load();
+    final libF = LineLibrary.load();
+    Pp.state = await stateF;
+    Pp.reg = await regF;
+    Pp.lib = await libF;
     Pp.picker = LinePicker(Pp.lib, Pp.state);
     Sfx.i.init();
     void sync() {
@@ -65,9 +69,8 @@ class _BootState extends State<Boot> {
 
     sync();
     Pp.state.addListener(sync);
-    // Keep the loader up long enough to be seen, never so long it annoys.
-    final spent = DateTime.now().difference(started).inMilliseconds;
-    if (spent < 500) await Future<void>.delayed(Duration(milliseconds: 500 - spent));
+    // Hide the web page's pixel loader once the first real screen has drawn.
+    WidgetsBinding.instance.addPostFrameCallback((_) => signalReady());
   }
 
   @override
@@ -112,7 +115,7 @@ class LoadingScreen extends StatefulWidget {
 class _LoadingScreenState extends State<LoadingScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat();
   static const _msgs = ['Waking up the pets...', 'Fluffing the frog...', 'Counting whale bubbles...', 'Untangling the snake...', 'Polishing pixels...'];
-  late final String _msg = _msgs[Random().nextInt(_msgs.length)];
+  final int _start = Random().nextInt(_msgs.length);
 
   @override
   void dispose() {
@@ -145,7 +148,13 @@ class _LoadingScreenState extends State<LoadingScreen> with SingleTickerProvider
           const SizedBox(height: 22),
           Text('Quippets', style: titleStyle(30)),
           const SizedBox(height: 8),
-          Text(_msg, style: px(14, color: C.mute)),
+          AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) => Text(
+              _msgs[(_start + DateTime.now().millisecondsSinceEpoch ~/ 1100) % _msgs.length],
+              style: px(14, color: C.mute),
+            ),
+          ),
         ]),
       ),
     );

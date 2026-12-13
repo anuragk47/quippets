@@ -63,10 +63,11 @@ class _PickScreenState extends State<PickScreen> {
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
                     sliver: SliverToBoxAdapter(
-                      child: Wrap(spacing: 8, runSpacing: 8, children: [
-                        PxChip('Everyone', selected: _filter == 'all', onTap: () => setState(() => _filter = 'all')),
-                        for (final h in habs) PxChip(habitats[h]!, selected: _filter == h, onTap: () => setState(() => _filter = h)),
-                      ]),
+                      child: PxTabs(
+                        tabs: [('all', 'Everyone'), for (final h in habs) (h, habitats[h]!)],
+                        selected: _filter,
+                        onSelect: (k) => setState(() => _filter = k),
+                      ),
                     ),
                   ),
                   SliverPadding(

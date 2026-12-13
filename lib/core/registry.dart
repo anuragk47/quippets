@@ -15,12 +15,15 @@ class PetRegistry {
     final idx = jsonDecode(await rootBundle.loadString('assets/pets/index.json')) as Map<String, dynamic>;
     final cols = <PetCollection>[];
     final pets = <String, Pet>{};
-    for (final c in (idx['collections'] as List).cast<Map<String, dynamic>>()) {
-      final files = (c['pets'] as List).cast<String>();
+    final rawCols = (idx['collections'] as List).cast<Map<String, dynamic>>();
+    // Fetch every pet file at once: one round trip instead of one per pet.
+    final files = [for (final c in rawCols) ...(c['pets'] as List).cast<String>()];
+    final loaded = await Future.wait(files.map((f) => rootBundle.loadString('assets/pets/$f')));
+    final byFile = Map.fromIterables(files, loaded);
+    for (final c in rawCols) {
       final ids = <String>[];
-      for (final f in files) {
-        final j = jsonDecode(await rootBundle.loadString('assets/pets/$f')) as Map<String, dynamic>;
-        final p = Pet.fromJson(j, c['id'] as String);
+      for (final f in (c['pets'] as List).cast<String>()) {
+        final p = Pet.fromJson(jsonDecode(byFile[f]!) as Map<String, dynamic>, c['id'] as String);
         pets[p.id] = p;
         ids.add(p.id);
       }
