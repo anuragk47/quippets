@@ -11,8 +11,8 @@ Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the 
 
 ## Backlog (agreed 13 Dec 2026, in this order)
 
-1. **Settings: save and import data** (export your pets, nicknames, boops and settings to a file; import it back) so pets are never lost.
-2. **Remember boops for pets you haven't adopted** (today only adopted pets count).
+1. ~~Settings: save and import data~~ Done 13 Dec on web: "Save my data" downloads `quippets-backup-YYYY-MM-DD.json` (format `quippets-backup`, version 1, the whole saved state); "Load from a backup file" replaces everything after a confirm. The same file must load in the Android and iOS apps: wire `lib/core/backup_file_*.dart` to a share/save sheet and file picker in v1/v2 (today it shows "coming soon" outside the web).
+2. ~~Remember boops for pets you haven't adopted~~ Done 13 Dec. Settings shows "You have booped X pets Y times".
 3. **Build the Android app and test the Wide widget** on a real phone (v1).
 4. When all of the above is done: **build the iOS app and test it, especially the widget** (v2).
 5. **More widget sizes** (Solo, Trio; v3).
