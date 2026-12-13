@@ -1,0 +1,54 @@
+{
+ "id": "duck",
+ "name": "Duck",
+ "habitat": "sky",
+ "moves": [
+  "waddle",
+  "flutter",
+  "wiggle"
+ ],
+ "particles": "note",
+ "sound": "quack",
+ "soundLine": "quack",
+ "palette": {
+  "K": "#000000",
+  "w": "#ffffff",
+  "s": "#d6dbe4",
+  "o": "#f2862e"
+ },
+ "grid": [
+  "................",
+  "....KKKK........",
+  "...KwwwwK.......",
+  "..KKwKwwK.......",
+  ".KoowwwwK.......",
+  ".KKKwwwwK.......",
+  "....KwwwK.....KK",
+  "...KwwwwKKKKKKwK",
+  "..KwwwwwwwwwwwwK",
+  "..KwwwKKKKKwwwsK",
+  "..KwwwssssswwwsK",
+  "...KssssssssssK.",
+  "....KKKKKKKKKK..",
+  "......KoK.KoK...",
+  ".......K...K....",
+  "................"
+ ],
+ "puns": [
+  "Get your ducks in a row.",
+  "I'm just winging it.",
+  "Quackers, isn't it?",
+  "Water off a duck's back.",
+  "Duck, duck, boop!",
+  "You quack me up.",
+  "I'm not just any duck, I'm a fan-quack-tastic duck.",
+  "Bill me for the fun.",
+  "I'm feather-ly impressed.",
+  "Puddle party!"
+ ],
+ "facts": [
+  "An oil gland near a duck's tail keeps its feathers waterproof.",
+  "Ducklings can swim within hours of hatching.",
+  "A duck's quack does echo."
+ ]
+}

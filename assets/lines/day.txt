@@ -1,0 +1,93 @@
+# On this day: MM-DD | year | event. Cheerful science, culture and discovery only.
+# Days with no entry fall back to the nearest entry and say 'This week in history'.
+# Check every entry against a reliable source before release.
+01-01 | 1801 | Astronomer Giuseppe Piazzi discovered Ceres, the first asteroid ever found.
+01-04 | 2004 | NASA's Spirit rover landed on Mars.
+01-07 | 1610 | Galileo first spotted the moons of Jupiter.
+01-10 | 1863 | The London Underground opened, the world's first underground railway.
+01-15 | 2001 | Wikipedia went online.
+01-17 | 1706 | Benjamin Franklin was born.
+01-19 | 2006 | The New Horizons spacecraft launched towards Pluto.
+01-25 | 1924 | The first Winter Olympics opened in Chamonix, France.
+01-27 | 1756 | Wolfgang Amadeus Mozart was born.
+01-27 | 1880 | Thomas Edison was granted a patent for his electric lamp.
+01-28 | 1754 | Horace Walpole invented the word 'serendipity' in a letter.
+02-03 | 1966 | The Soviet Luna 9 made the first soft landing on the Moon.
+02-07 | 1812 | Charles Dickens was born.
+02-11 | 1847 | Thomas Edison was born.
+02-12 | 1809 | Charles Darwin was born.
+02-14 | 1990 | Voyager 1 took the 'Pale Blue Dot' photo of Earth from billions of kilometres away.
+02-15 | 1564 | Galileo Galilei was born.
+02-18 | 1930 | Clyde Tombaugh discovered Pluto.
+02-20 | 1962 | John Glenn became the first American to orbit Earth.
+03-02 | 1969 | Concorde made its first flight.
+03-03 | 1847 | Alexander Graham Bell was born.
+03-07 | 1876 | Alexander Graham Bell was granted his patent for the telephone.
+03-10 | 1876 | Bell made the first telephone call: 'Mr Watson, come here.'
+03-13 | 1781 | William Herschel discovered the planet Uranus.
+03-14 | 1879 | Albert Einstein was born.
+03-18 | 1965 | Alexei Leonov made the first ever spacewalk.
+03-31 | 1889 | The Eiffel Tower was inaugurated in Paris.
+04-03 | 1973 | The first call from a handheld mobile phone was made in New York.
+04-06 | 1896 | The first modern Olympic Games opened in Athens.
+04-12 | 1961 | Yuri Gagarin became the first human in space.
+04-14 | 2003 | The Human Genome Project was declared complete.
+04-15 | 1452 | Leonardo da Vinci was born.
+04-22 | 1970 | The first Earth Day was celebrated.
+04-24 | 1990 | The Hubble Space Telescope was launched.
+04-25 | 1953 | Watson and Crick published the double-helix structure of DNA.
+04-26 | 1564 | William Shakespeare was baptised.
+05-06 | 1954 | Roger Bannister ran the first mile in under four minutes.
+05-10 | 1869 | The first transcontinental railroad in the USA was completed.
+05-21 | 1927 | Charles Lindbergh landed in Paris after the first solo nonstop flight across the Atlantic.
+05-24 | 1844 | Samuel Morse sent the first long-distance telegraph message.
+05-29 | 1953 | Edmund Hillary and Tenzing Norgay reached the top of Mount Everest.
+06-04 | 1783 | The Montgolfier brothers gave the first public demonstration of a hot-air balloon.
+06-16 | 1963 | Valentina Tereshkova became the first woman in space.
+06-18 | 1983 | Sally Ride became the first American woman in space.
+07-01 | 1858 | Darwin and Wallace's ideas on evolution were first presented in London.
+07-04 | 1997 | NASA's Pathfinder landed on Mars.
+07-05 | 1996 | Dolly the sheep, the first cloned mammal, was born.
+07-10 | 1856 | Nikola Tesla was born.
+07-14 | 2015 | New Horizons flew past Pluto and sent back the first close-up pictures.
+07-16 | 1969 | Apollo 11 launched for the Moon.
+07-20 | 1969 | Apollo 11 landed on the Moon.
+07-24 | 1911 | Explorer Hiram Bingham reached the ruins of Machu Picchu.
+07-29 | 1958 | NASA was created.
+08-01 | 1774 | Joseph Priestley isolated oxygen.
+08-06 | 2012 | NASA's Curiosity rover landed on Mars.
+08-15 | 1914 | The Panama Canal opened.
+08-18 | 1868 | Astronomers spotted a mystery yellow line in sunlight during an eclipse: it was helium.
+08-24 | 2006 | Pluto was reclassified as a dwarf planet.
+08-25 | 2012 | Voyager 1 crossed into interstellar space.
+09-03 | 1928 | Alexander Fleming noticed the mould that led to penicillin.
+09-05 | 1977 | Voyager 1 launched.
+09-12 | 1940 | Teenagers discovered the ancient cave paintings at Lascaux, France.
+09-14 | 2015 | Scientists detected gravitational waves for the first time.
+09-23 | 1846 | Astronomers first saw Neptune through a telescope.
+09-27 | 1825 | The world's first public steam railway opened in England.
+10-01 | 1958 | NASA opened for business.
+10-04 | 1957 | Sputnik 1 became the first artificial satellite.
+10-14 | 1926 | Winnie-the-Pooh was first published.
+10-14 | 1947 | Chuck Yeager flew faster than the speed of sound.
+10-24 | 1946 | A camera on a rocket took the first photo of Earth from space.
+10-28 | 1886 | The Statue of Liberty was dedicated in New York.
+10-29 | 1969 | The first message was sent over ARPANET, the internet's ancestor.
+11-02 | 2000 | The first crew moved into the International Space Station.
+11-08 | 1895 | Wilhelm Röntgen discovered X-rays.
+11-10 | 1871 | Henry Stanley found David Livingstone: 'Dr Livingstone, I presume?'
+11-19 | 1969 | Apollo 12 astronauts walked on the Moon.
+11-21 | 1783 | The first crewed hot-air balloon flight took off in Paris.
+11-24 | 1859 | Darwin's On the Origin of Species was published.
+11-26 | 1922 | Howard Carter first peered into Tutankhamun's tomb: 'Yes, wonderful things!'
+11-28 | 1967 | Jocelyn Bell Burnell first spotted signals from a pulsar.
+12-09 | 1968 | Douglas Engelbart demonstrated the first computer mouse.
+12-10 | 1901 | The first Nobel Prizes were awarded.
+12-12 | 1901 | Marconi received the first radio signal sent across the Atlantic.
+12-14 | 1911 | Roald Amundsen's team became the first to reach the South Pole.
+12-17 | 1903 | The Wright brothers made the first powered aeroplane flight.
+12-21 | 1968 | Apollo 8 launched, the first crewed mission to orbit the Moon.
+12-24 | 1968 | Apollo 8's crew took the famous 'Earthrise' photo.
+12-25 | 1642 | Isaac Newton was born (by the calendar used in England then).
+12-26 | 1898 | Marie and Pierre Curie announced the discovery of radium.
+12-27 | 1831 | Charles Darwin set sail on HMS Beagle.

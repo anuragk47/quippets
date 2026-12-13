@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Quippets: playful pixel pets you can boop, pet and toss around. They say the funniest things.">
+  <meta name="theme-color" content="#15112a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Quippets">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Quippets</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #15112a; }
+    #pp-loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 22px; background: #15112a; color: #f4effc; z-index: 10;
+      font: 600 16px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      transition: opacity .35s steps(4);
+    }
+    #pp-loader.gone { opacity: 0; pointer-events: none; }
+    .pp-row { display: flex; gap: 22px; align-items: flex-end; height: 120px; }
+    .pp-pet { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .pp-pet canvas { width: 72px; height: 72px; image-rendering: pixelated; animation: pp-hop 1.2s steps(1) infinite; }
+    .pp-pet:nth-child(2) canvas { animation-delay: .4s; }
+    .pp-pet:nth-child(3) canvas { animation-delay: .8s; }
+    .pp-pet::after { content: ""; width: 48px; height: 8px; border-radius: 50%; background: #00000066; margin-top: 4px; }
+    @keyframes pp-hop {
+      0% { transform: translateY(0) scale(1.12, .88); }
+      12% { transform: translateY(-26px) scale(.94, 1.08); }
+      25% { transform: translateY(-6px); }
+      33% { transform: translateY(0) scale(1.06, .94); }
+      45%, 100% { transform: none; }
+    }
+    .pp-title { font-size: 34px; font-weight: 800; color: #ffcf4a; text-shadow: 3px 3px 0 #5b2a86; letter-spacing: 1px; }
+    .pp-msg { color: #a79fc4; min-height: 22px; }
+    .pp-bar { width: 220px; height: 10px; background: #2f2752; border-radius: 3px; overflow: hidden; }
+    .pp-bar i { display: block; height: 100%; width: 30%; background: #ffcf4a; animation: pp-bar 1.4s steps(10) infinite; }
+    @keyframes pp-bar { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+    @media (prefers-reduced-motion: reduce) { .pp-pet canvas, .pp-bar i { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="pp-loader" role="status" aria-live="polite">
+    <div class="pp-row" aria-hidden="true">
+      <div class="pp-pet"><canvas width="16" height="16" data-pet="cat"></canvas></div>
+      <div class="pp-pet"><canvas width="16" height="16" data-pet="frog"></canvas></div>
+      <div class="pp-pet"><canvas width="16" height="16" data-pet="whale"></canvas></div>
+    </div>
+    <div class="pp-title">Quippets</div>
+    <div class="pp-bar" aria-hidden="true"><i></i></div>
+    <div class="pp-msg" id="pp-msg">Waking up the pets...</div>
+  </div>
+  <script>
+    (function () {
+      var S = {"cat":{"p":{"K":"#000000","o":"#f29a3a","d":"#c96a16","p":"#f7a1b5","w":"#fff4e6"},"g":["................","..KK........KK..",".KooK......KooK.",".KopoKKKKKKopoK.",".KoppooooooppoK.","KooooodoodoooooK","KooooooddooooooK","KoowKooooooKwooK","KooKKooooooKKooK","KooooowppwoooooK","KoooowwwwwwooooK","KooowwKwwKwwoooK",".KoowwwKKwwwooK.","..KooowwwwoooK..","...KKooooooKK...",".....KKKKKK....."]},"frog":{"p":{"K":"#000000","g":"#5cbf3a","h":"#3a8f2a","l":"#c8e88a","w":"#ffffff"},"g":["................","..KKKK....KKKK..",".KwwwwK..KwwwwK.",".KwKKwKKKKwKKwK.","KgKKKKggggKKKKgK","KggggggggggggggK","KgKggggggggggKgK","KggKKKKKKKKKKggK","KgggllllllllghhK","KgggllllllllghhK","KgggllllllllghhK",".KgggllllllghhK.","KggggKKKKKKgghhK",".KKKK......KKKK.","................","................"]},"whale":{"p":{"K":"#000000","b":"#3b8fe0","d":"#2a65b0","l":"#cfe8ff"},"g":["................","................","...KK..KK.......","..KllKKllK......","...KKllKK.......",".....KlK...KK.KK","...KKKKKKKKKbKbK","..KbbbbbbbbbbbbK",".KbbbbbbbbbbbbK.","KbbKbbbbbbbbbK..","KbbbbbbbbbbbbK..","KKKllllllllldK..","..KlllllllldK...","...KKKKKKKKK....","................","................"]}};
+      document.querySelectorAll('#pp-loader canvas').forEach(function (c) {
+        var s = S[c.dataset.pet], x = c.getContext('2d');
+        s.g.forEach(function (row, y) { for (var i = 0; i < row.length; i++) { var col = s.p[row[i]]; if (row[i] !== '.' && col) { x.fillStyle = col; x.fillRect(i, y, 1, 1); } } });
+      });
+      var msgs = ['Waking up the pets...', 'Fluffing the frog...', 'Counting whale bubbles...', 'Teaching the cat a new pun...',
+        'Untangling the snake...', 'Polishing every pixel...', 'Hiding riddles under rocks...', 'Brewing fresh hot takes...',
+        'Warming up the purr...', 'Almost there. Probably.'];
+      var i = 0, el = document.getElementById('pp-msg');
+      var t = setInterval(function () { i = (i + 1) % msgs.length; el.textContent = msgs[i]; }, 1400);
+      window.addEventListener('flutter-first-frame', function () {
+        clearInterval(t);
+        var l = document.getElementById('pp-loader');
+        l.classList.add('gone');
+        setTimeout(function () { l.remove(); }, 400);
+      });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

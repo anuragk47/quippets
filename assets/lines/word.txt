@@ -1,0 +1,430 @@
+# Word of the day: word | short meaning. Picked by day of year (line 1 = 1 January).
+serendipity | finding something good without looking for it
+petrichor | the pleasant smell of rain on dry earth
+sonder | the feeling that every passer-by has a life as rich as yours
+hygge | a cosy, contented feeling of warmth and comfort
+mellifluous | sweet and smooth to listen to
+ephemeral | lasting a very short time
+luminous | full of light; glowing
+quixotic | hopefully idealistic, even if not very practical
+bumbershoot | an old, fun word for an umbrella
+snickersnee | a large knife, from old comic stories
+gobbledygook | language that is meaningless or hard to understand
+kerfuffle | a fuss or commotion
+lollygag | to spend time aimlessly
+brouhaha | a noisy and overexcited reaction
+flibbertigibbet | a silly, flighty person who talks a lot
+cattywampus | askew; not lined up properly
+discombobulate | to confuse or disconcert
+hullabaloo | a commotion or fuss
+skedaddle | to run away quickly
+whippersnapper | a young person who seems overconfident
+ruckus | a noisy disturbance
+nincompoop | a foolish person, said playfully
+rigmarole | a long, complicated process
+shenanigans | silly or mischievous activity
+codswallop | nonsense
+hodgepodge | a confused mixture
+balderdash | senseless talk or writing
+fiddle-faddle | trivial nonsense
+mumbo jumbo | confusing or meaningless language
+higgledy-piggledy | in confusion or disorder
+wanderlust | a strong desire to travel
+halcyon | calm, peaceful and happy, often about the past
+effervescent | bubbly and lively
+ebullient | cheerful and full of energy
+sanguine | optimistic, especially in a hard situation
+zephyr | a soft, gentle breeze
+susurrus | a whispering or rustling sound
+gossamer | very light, thin and delicate
+lagniappe | a small bonus gift
+elixir | a magical or medicinal potion
+felicity | intense happiness
+jubilant | feeling or showing great joy
+resplendent | dazzling and impressive in appearance
+effulgent | shining brightly
+incandescent | glowing with heat; or full of strong emotion
+iridescent | showing shimmering rainbow colours
+scintillating | sparkling; brilliantly clever
+vivacious | lively and full of spirit
+whimsical | playfully quaint or fanciful
+zany | amusingly unconventional
+blithe | happy and carefree
+jocund | cheerful and light-hearted
+mirthful | full of laughter and fun
+gleeful | full of delight
+buoyant | able to float; cheerful and optimistic
+dulcet | sweet and soothing, usually about sound
+euphoria | a feeling of intense happiness
+panacea | a cure for all problems
+paragon | a perfect example of a quality
+quintessential | the most perfect example of something
+aplomb | self-confidence in a tricky situation
+gumption | shrewd initiative and resourcefulness
+moxie | courage and determination
+pluck | spirited courage
+tenacity | the quality of not giving up
+alacrity | brisk and cheerful readiness
+verve | energy, enthusiasm and spirit
+panache | flamboyant confidence of style
+gusto | enjoyment and enthusiasm
+zest | great enthusiasm and energy
+élan | energetic style and enthusiasm
+pizzazz | an attractive mix of energy and style
+razzmatazz | noisy, showy activity
+gallivant | to go around seeking fun
+meander | to wander slowly without a set path
+saunter | to walk in a slow, relaxed way
+amble | to walk at a leisurely pace
+mosey | to walk or move in a leisurely way
+dawdle | to waste time; to move slowly
+tarry | to stay longer than intended
+frolic | to play and move about cheerfully
+gambol | to run or jump about playfully
+cavort | to jump or dance around excitedly
+caper | a playful skipping movement; or a fun scheme
+romp | to play roughly and energetically
+scamper | to run with quick, light steps
+scurry | to move hurriedly with short quick steps
+flit | to move swiftly and lightly
+waddle | to walk with short steps, swaying side to side
+wiggle | to move with short quick movements side to side
+wobble | to move unsteadily from side to side
+jiggle | to move up and down or side to side quickly
+snuggle | to settle into a warm, comfortable position
+nuzzle | to rub or push gently with the nose
+cuddle | to hold close in your arms as a sign of love
+cosset | to care for and protect in an overly indulgent way
+pamper | to give someone lots of care and attention
+coddle | to treat in an overprotective way
+dote | to be extremely fond of someone
+fathom | to understand after much thought
+ponder | to think about something carefully
+mull | to think about something deeply over time
+muse | to be absorbed in thought
+cogitate | to think deeply
+ruminate | to think deeply about something; also, to chew the cud
+contemplate | to look at or think about thoughtfully
+reverie | a state of being lost in pleasant thoughts
+daydream | a series of pleasant thoughts that distract you
+woolgathering | indulging in aimless thought or dreamy imagining
+somnambulist | a sleepwalker
+crepuscular | relating to twilight; active at dawn and dusk
+vespertine | relating to or active in the evening
+matutinal | relating to or happening in the morning
+nocturnal | active at night
+diurnal | active in the daytime
+aestivate | to spend a hot or dry period in a dormant state
+hibernate | to spend the winter in a dormant state
+apricity | the warmth of the sun in winter
+nudiustertian | the day before yesterday
+yestreen | an old word for yesterday evening
+fortnight | a period of two weeks
+sesquipedalian | using long words; long-worded
+loquacious | talkative
+garrulous | excessively talkative, especially about trivia
+taciturn | saying very little
+laconic | using very few words
+pithy | short and full of meaning
+verbose | using more words than needed
+grandiloquent | pompous or extravagant in language
+bombastic | high-sounding but with little meaning
+eloquent | fluent and persuasive in speaking
+articulate | able to express ideas clearly
+cacophony | a harsh mix of sounds
+euphony | a pleasing combination of sounds
+onomatopoeia | a word that sounds like what it describes, like 'buzz'
+palindrome | a word that reads the same backwards, like 'level'
+anagram | a word made by rearranging another word's letters
+portmanteau | a word blending two others, like 'brunch'
+neologism | a newly invented word
+idiom | a phrase whose meaning isn't obvious from its words
+malapropism | the mistaken use of a word that sounds like the right one
+spoonerism | swapping the first sounds of two words, like 'tease my ears'
+mondegreen | a misheard song lyric or phrase
+oxymoron | a phrase with contradictory words, like 'jumbo shrimp'
+paradox | a statement that seems to contradict itself but may be true
+hyperbole | exaggeration for effect
+euphemism | a mild word used instead of a harsh one
+pun | a joke playing on words with more than one meaning
+limerick | a funny five-line poem
+haiku | a three-line poem of 5, 7 and 5 syllables
+sonnet | a fourteen-line poem
+ballad | a poem or song telling a story
+ode | a poem praising something
+epiphany | a sudden realisation
+eureka | a cry of joy at a discovery
+aha | an exclamation of sudden understanding
+gestalt | a whole that is more than the sum of its parts
+zeitgeist | the spirit or mood of a particular time
+fernweh | a longing for faraway places
+gemütlichkeit | a feeling of warmth, friendliness and cosiness
+wabi-sabi | finding beauty in imperfection
+ikigai | a reason for being; what gets you up in the morning
+komorebi | sunlight filtering through tree leaves
+tsundoku | buying books and letting them pile up unread
+lagom | not too much, not too little; just right
+fika | a Swedish break for coffee and a treat with others
+sisu | Finnish grit and determination
+gezellig | Dutch word for a cosy, convivial atmosphere
+saudade | a deep longing for something absent
+flâneur | someone who strolls around observing life
+raconteur | a person who tells stories well
+bon vivant | someone who enjoys the good things in life
+connoisseur | an expert judge of taste
+aficionado | an enthusiastic fan of something
+dilettante | someone with a casual interest in the arts
+polymath | a person with wide knowledge in many subjects
+autodidact | a self-taught person
+bibliophile | a lover of books
+logophile | a lover of words
+cynophile | a lover of dogs
+ailurophile | a lover of cats
+hippophile | a lover of horses
+pluviophile | a lover of rain
+selenophile | a lover of the moon
+heliophile | a lover of sunlight
+nyctophile | a lover of the night or darkness
+astrophile | a lover of stars and astronomy
+thalassophile | a lover of the sea
+anthophile | a lover of flowers
+dendrophile | a lover of trees
+chionophile | a lover of snow
+philomath | a lover of learning
+cynosure | a person or thing that is the centre of attention
+apogee | the highest point
+zenith | the highest point; the point directly overhead in the sky
+nadir | the lowest point
+pinnacle | the highest point of achievement
+acme | the peak or highest point
+crescendo | a gradual increase in loudness
+denouement | the final part of a story where things are resolved
+finale | the last part of a performance
+encore | a repeat performance demanded by the audience
+ovation | a long, enthusiastic round of applause
+accolade | an award or expression of praise
+kudos | praise and honour for an achievement
+plaudit | an expression of praise
+laurels | honour won for achievement
+tour de force | a remarkable achievement
+magnum opus | a large and important work of art
+opus | a musical or artistic work
+masterpiece | a work of outstanding skill
+oeuvre | the whole body of work of an artist
+juxtaposition | placing things side by side for contrast
+chiaroscuro | strong contrast between light and dark in art
+trompe l'oeil | art that tricks the eye into seeing 3D
+pointillism | painting with tiny dots of colour
+silhouette | a dark outline against a lighter background
+palimpsest | something reused but still bearing traces of earlier versions
+ephemera | things that last only a short time, like tickets and flyers
+memorabilia | objects kept for their connection to events or people
+miscellany | a mixture of various things
+potpourri | a mixture of dried petals; or a mixed collection
+smorgasbord | a buffet of many dishes; a wide range
+cornucopia | a horn of plenty; an abundant supply
+plethora | a large amount of something
+myriad | countless or extremely great in number
+copious | abundant in supply
+bountiful | large in quantity; generous
+replete | filled or well supplied
+sated | satisfied to the full
+umami | a savoury taste, one of the five basic tastes
+piquant | pleasantly sharp or spicy
+toothsome | tasty
+scrumptious | delicious
+delectable | delicious and delightful
+ambrosial | exceptionally pleasing to taste or smell
+nectarous | sweet like nectar
+redolent | fragrant; strongly reminiscent of something
+fragrant | having a pleasant smell
+aroma | a distinctive, usually pleasant smell
+bouquet | a bunch of flowers; or the scent of wine
+verdant | green with plants
+sylvan | relating to woods or forests
+bucolic | relating to the pleasant countryside
+pastoral | relating to the countryside and rural life
+idyllic | extremely happy, peaceful and picturesque
+arcadian | relating to an ideal rural paradise
+utopia | an imagined perfect place
+shangri-la | an imaginary paradise on Earth
+nirvana | a state of perfect happiness
+elysian | relating to paradise; blissful
+empyrean | the highest heaven; the sky
+firmament | the sky or heavens
+celestial | relating to the sky or heaven
+stellar | relating to stars; or exceptionally good
+lunar | relating to the moon
+solar | relating to the sun
+aurora | natural lights in the polar sky
+nebula | a cloud of gas and dust in space
+galaxy | a huge system of stars
+cosmos | the universe as an ordered whole
+quasar | a very bright, distant object powered by a black hole
+supernova | the explosion of a star
+meteor | a streak of light from space debris burning in the air
+comet | an icy body that grows a glowing tail near the sun
+eclipse | when one body in space hides another
+equinox | when day and night are about equal in length
+solstice | the longest or shortest day of the year
+gloaming | twilight; dusk
+dusk | the darker part of twilight
+aubade | a poem or song about lovers parting at dawn
+dawn | the first light of day
+daybreak | the time in the morning when light appears
+twilight | the soft light after sunset
+moonbeam | a ray of moonlight
+starlight | the light of the stars
+snowdrift | a bank of deep snow heaped by the wind
+frost | a thin layer of ice crystals
+rime | frost formed on cold objects by freezing fog
+hoarfrost | a feathery white frost
+icicle | a hanging spike of ice
+blizzard | a severe snowstorm with strong winds
+flurry | a small swirl of snow; or a burst of activity
+sleet | rain mixed with snow or ice
+drizzle | light, fine rain
+deluge | a heavy downpour; a flood
+monsoon | a seasonal wind bringing heavy rain
+squall | a sudden violent gust of wind
+gale | a very strong wind
+breeze | a gentle wind
+mistral | a strong cold wind in southern France
+sirocco | a hot wind blowing from North Africa
+nimbus | a rain cloud; or a halo of light
+cumulus | a fluffy, heaped cloud
+cirrus | a thin, wispy cloud high in the sky
+stratus | a low, flat layer of cloud
+fogbow | a faint rainbow made in fog
+rainbow | an arc of colours in the sky
+prism | a glass shape that splits light into colours
+spectrum | a band of colours; a range
+kaleidoscope | a tube of mirrors showing changing patterns
+mosaic | a picture made of small pieces
+tapestry | a woven picture; something rich and varied
+filigree | delicate ornamental metalwork
+origami | the art of folding paper into shapes
+calligraphy | decorative handwriting
+doodle | a scribble drawn absent-mindedly
+squiggle | a short, wavy line
+scribble | to write or draw carelessly
+zigzag | a line with sharp turns
+spiral | a curve winding around a centre
+labyrinth | a complicated maze
+conundrum | a confusing problem
+enigma | something mysterious
+riddle | a puzzling question
+puzzle | a game or problem to solve
+quandary | a state of uncertainty about what to do
+dilemma | a difficult choice
+predicament | a difficult or awkward situation
+pickle | a tricky situation; or a preserved cucumber
+hubbub | a confused noise of a crowd
+pandemonium | wild and noisy disorder
+tumult | a loud confused noise
+commotion | a state of noisy confusion
+fracas | a noisy disturbance or quarrel
+fiasco | a complete failure, often a funny one
+debacle | a sudden, embarrassing failure
+snafu | a confused or chaotic situation
+mishmash | a confused mixture
+jamboree | a large celebration or party
+shindig | a lively party
+soirée | an evening party
+fiesta | a festival or celebration
+gala | a festive social occasion
+carnival | a public festival with music and fun
+festoon | to decorate with chains of flowers or ribbons
+confetti | small pieces of coloured paper thrown at celebrations
+bunting | decorative flags strung in a line
+pinata | a decorated container filled with treats, broken open at parties
+cupcake | a small cake baked in a paper cup
+macaron | a small, sweet French meringue biscuit
+croissant | a flaky, crescent-shaped pastry
+snickerdoodle | a cinnamon-sugar cookie
+marzipan | a sweet almond paste
+nougat | a chewy sweet made with sugar or honey and nuts
+butterscotch | a sweet made from butter and brown sugar
+gingersnap | a crisp ginger biscuit
+pumpernickel | a dark, dense rye bread
+dumpling | a small ball of dough, often filled
+spork | a spoon and fork in one
+widget | a small gadget or mechanical device
+gizmo | a gadget, especially one whose name you don't know
+thingamajig | a word for something whose name you've forgotten
+whatchamacallit | another word for something you can't name
+doohickey | a small object you can't remember the name of
+smidgen | a tiny amount
+iota | an extremely small amount
+modicum | a small quantity
+jot | a very small amount
+tad | a little bit
+oodles | a very great number or amount
+gazillion | a very large, unspecified number
+umpteen | a lot of, but an unspecified number
+googol | the number 1 followed by 100 zeros
+infinity | something without any limit
+eon | an extremely long period of time
+millennium | a period of a thousand years
+epoch | a particular period of time in history
+anon | soon; shortly
+erstwhile | former; previous
+heretofore | until now
+henceforth | from now on
+forthwith | immediately
+posthaste | with great speed
+pronto | quickly; right away
+lickety-split | very quickly
+helter-skelter | in disorderly haste
+willy-nilly | without direction or planning
+topsy-turvy | upside down; in confusion
+hunky-dory | fine; going well
+okey-dokey | a cheerful way to say okay
+easy-peasy | very easy
+copacetic | in excellent order
+tickety-boo | in good order, all fine
+nifty | particularly good or skilful
+spiffy | smart in appearance
+snazzy | stylish and attractive
+dapper | neat and trim in dress
+natty | smart and fashionable
+swanky | stylishly luxurious
+posh | elegant or stylishly luxurious
+grandiose | impressive and imposing; or more complicated than needed
+opulent | rich and luxurious
+lavish | very rich and elaborate
+sumptuous | splendid and expensive-looking
+plush | richly luxurious and expensive
+cushy | easy and comfortable
+snug | comfortable, warm and cosy
+toasty | comfortably warm
+balmy | pleasantly warm, about weather
+temperate | mild in temperature
+tranquil | free from disturbance; calm
+serene | calm, peaceful and untroubled
+placid | not easily upset; calm
+equanimity | calmness in difficult situations
+nonchalant | casually calm and relaxed
+insouciant | showing a casual lack of concern
+debonair | confident, stylish and charming
+gallant | brave; or polite and attentive
+chivalrous | courteous and kind
+benevolent | well-meaning and kindly
+magnanimous | generous and forgiving
+altruistic | caring about others more than yourself
+philanthropy | the desire to help others, often with donations
+empathy | the ability to understand another's feelings
+compassion | concern for the suffering of others
+camaraderie | trust and friendship among a group
+kinship | a feeling of closeness with others
+rapport | a friendly understanding between people
+amity | friendly relations
+fellowship | friendly company
+bonhomie | cheerful friendliness
+conviviality | the quality of being friendly and lively
+affable | friendly and easy to talk to
+amiable | having a friendly, pleasant manner
+genial | friendly and cheerful
+cordial | warm and friendly
+gregarious | fond of company; sociable
+jovial | cheerful and friendly

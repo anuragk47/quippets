@@ -1,0 +1,55 @@
+{
+ "id": "bird",
+ "name": "Robin",
+ "habitat": "sky",
+ "moves": [
+  "flutter",
+  "hop",
+  "tilt"
+ ],
+ "particles": "note",
+ "sound": "chirp",
+ "soundLine": "tweet!",
+ "palette": {
+  "K": "#000000",
+  "b": "#8a5a3a",
+  "c": "#5e3b22",
+  "o": "#f27a2b",
+  "y": "#ffc93c"
+ },
+ "grid": [
+  "................",
+  "................",
+  "......KKKK......",
+  "....KKbbbbKK....",
+  "...KbbbbbbbbK...",
+  "..KbbbbbbbbbbK..",
+  "..KbbbbbbKbbbKK.",
+  ".KbbbbbbbboooyyK",
+  ".KbccccbboooooK.",
+  "KbbcccccboooooK.",
+  "KbbbccccooooooK.",
+  ".KKKbbooooooKK..",
+  "....KKooooKK....",
+  "......KKKKK.....",
+  "......KK.KK.....",
+  "................"
+ ],
+ "puns": [
+  "You're tweet-ally awesome.",
+  "Tweet yourself today.",
+  "I'm not stealing worms, I'm robin them.",
+  "Early bird gets the boop.",
+  "Toucan play at this game.",
+  "I'm feeling a little flighty.",
+  "That boop was egg-cellent.",
+  "Wing it. Works for me.",
+  "I'm on cloud nine. Literally, I flew there.",
+  "Owl be honest, I'm a robin."
+ ],
+ "facts": [
+  "Robins sometimes sing at night near bright streetlights.",
+  "Both male and female European robins sing.",
+  "Robins often follow gardeners around to grab worms from freshly dug soil."
+ ]
+}

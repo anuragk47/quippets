@@ -1,0 +1,61 @@
+{
+ "collections": [
+  {
+   "id": "christmas",
+   "name": "Christmas specials",
+   "blurb": "Here for the holidays. Adopt one before they head home.",
+   "showcase": true,
+   "from": "12-01",
+   "to": "01-06",
+   "hideOutsideWindow": true,
+   "badge": "Limited",
+   "pets": [
+    "christmas/santa.json",
+    "christmas/elf.json",
+    "christmas/reindeer.json",
+    "christmas/gingerbread-man.json",
+    "christmas/polar-bear.json",
+    "christmas/nutcracker.json",
+    "christmas/snowman.json"
+   ]
+  },
+  {
+   "id": "core",
+   "name": "Everyone",
+   "blurb": "",
+   "showcase": false,
+   "pets": [
+    "core/cat.json",
+    "core/fish.json",
+    "core/snail.json",
+    "core/bird.json",
+    "core/dog.json",
+    "core/frog.json",
+    "core/bee.json",
+    "core/butterfly.json",
+    "core/penguin.json",
+    "core/owl.json",
+    "core/ladybug.json",
+    "core/turtle.json",
+    "core/fox.json",
+    "core/pig.json",
+    "core/crab.json",
+    "core/whale.json",
+    "core/duck.json",
+    "core/bear.json",
+    "core/starfish.json",
+    "core/koala.json",
+    "core/jellyfish.json",
+    "core/seahorse.json",
+    "core/cow.json",
+    "core/deer.json",
+    "core/alien.json",
+    "core/giraffe.json",
+    "core/hippo.json",
+    "core/lobster.json",
+    "core/squirrel.json",
+    "core/snake.json"
+   ]
+  }
+ ]
+}

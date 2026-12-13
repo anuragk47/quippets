@@ -1,0 +1,53 @@
+{
+ "id": "deer",
+ "name": "Deer",
+ "habitat": "land",
+ "moves": [
+  "hop",
+  "jump",
+  "tilt"
+ ],
+ "particles": "spark",
+ "sound": "pop",
+ "soundLine": "boing",
+ "palette": {
+  "K": "#000000",
+  "b": "#b07a4a",
+  "c": "#f0dcb0"
+ },
+ "grid": [
+  "................",
+  "................",
+  "K.K..........K.K",
+  ".KK..........KK.",
+  "..KK........KK..",
+  "...KKKKKKKKKK...",
+  "KKKKbbbbbbbbKKKK",
+  "KcbKbKbbbbKbKbcK",
+  "KKKKbbbbbbbbKKKK",
+  "...KbbbbbbbbK...",
+  "....KbcKKcbK....",
+  ".....KccccK.....",
+  "......KKKK......",
+  "................",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Oh deer.",
+  "You're a deer friend.",
+  "Fawn-tastic!",
+  "Doe-n't stop booping.",
+  "I'm antler-ly delighted.",
+  "Deer diary: best boop ever.",
+  "I'm a little doe-eyed.",
+  "Hoofing it over to say hi.",
+  "Buck up, buttercup.",
+  "Stag-geringly cute, you."
+ ],
+ "facts": [
+  "Male deer grow a new set of antlers every year.",
+  "Deer can't tell red and orange apart from green very well.",
+  "A baby deer is called a fawn."
+ ]
+}

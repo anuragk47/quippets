@@ -1,0 +1,57 @@
+{
+ "id": "nutcracker",
+ "name": "Nutcracker",
+ "habitat": "snow",
+ "moves": [
+  "waddle",
+  "stretch",
+  "shake"
+ ],
+ "particles": "star",
+ "sound": "click",
+ "soundLine": "crack!",
+ "palette": {
+  "K": "#000000",
+  "h": "#2a3a8a",
+  "y": "#fdd815",
+  "s": "#ffbb95",
+  "w": "#ffffff",
+  "j": "#fa3f3f",
+  "d": "#d30000"
+ },
+ "grid": [
+  ".....KKKKKK.....",
+  "....KhhhhhhK....",
+  "....KhhhhhhK....",
+  "....KyyyyyyK....",
+  "....KssssssK....",
+  "....KsKssKsK....",
+  "....KwwwwwwK....",
+  "....KwKKKKwK....",
+  "....KwwwwwwK....",
+  "...KjjjyyjjdK...",
+  "...KjjjjjjjdK...",
+  "...KjjjyyjjdK...",
+  "...KKKKyyKKKK...",
+  "....KhhKKhhK....",
+  "....KhhKKhhK....",
+  "....KKKKKKKK...."
+ ],
+ "puns": [
+  "I'm cracking up.",
+  "Tough nut? Me? Never.",
+  "Standing at attention for you.",
+  "Crack-ing good boop.",
+  "I'm in mint condition.",
+  "Ballet? I'm more of a march guy.",
+  "Nuts about you.",
+  "Shell-ebration time!",
+  "I've got a wooden heart of gold.",
+  "Sugar plum? Sweet!"
+ ],
+ "facts": [
+  "Tchaikovsky's The Nutcracker first played in 1892.",
+  "Wooden nutcracker figures come from Germany's Ore Mountains.",
+  "The Nutcracker wasn't a hit when it first opened."
+ ]
+}

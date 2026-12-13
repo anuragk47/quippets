@@ -1,0 +1,56 @@
+{
+ "id": "owl",
+ "name": "Owl",
+ "habitat": "sky",
+ "moves": [
+  "tilt",
+  "spin",
+  "flutter"
+ ],
+ "particles": "note",
+ "sound": "hoot",
+ "soundLine": "hoo hoo",
+ "palette": {
+  "K": "#000000",
+  "b": "#9a6a3a",
+  "d": "#6e4a22",
+  "c": "#f0dcb0",
+  "w": "#ffffff",
+  "o": "#f2a62e"
+ },
+ "grid": [
+  "..KK........KK..",
+  "..KbKKKKKKKKbK..",
+  "..KbbbbbbbbbbK..",
+  "..KbwwwbbwwwbK..",
+  "..KbwKwbbwKwbK..",
+  "..KbwwwoowwwbK..",
+  "..KbbbboobbbbK..",
+  ".KbbccccccccbdK.",
+  ".KbbccccccccbdK.",
+  ".KbbcdccccdcbdK.",
+  ".KbbccccccccbdK.",
+  ".KbbccdccdccbdK.",
+  "..KbbccccccbdK..",
+  "...KddddddddK...",
+  "....KoKKKKoK....",
+  ".....K....K....."
+ ],
+ "puns": [
+  "Owl always be here for you.",
+  "Whooo boops at this hour?",
+  "That's a hoot.",
+  "I give a hoot about you.",
+  "Owl-right, owl-right, owl-right.",
+  "You're owl-some.",
+  "I'm a night owl and a day owl.",
+  "Owl be seeing you.",
+  "Wise up and boop again.",
+  "Hoo's a good human?"
+ ],
+ "facts": [
+  "Owls can turn their heads about 270 degrees.",
+  "Many owls have one ear set higher than the other to pinpoint sounds.",
+  "An owl's eyes are tube-shaped and can't move in their sockets."
+ ]
+}

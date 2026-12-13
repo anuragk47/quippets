@@ -1,0 +1,55 @@
+{
+ "id": "bee",
+ "name": "Bee",
+ "habitat": "sky",
+ "moves": [
+  "flutter",
+  "wiggle",
+  "spin"
+ ],
+ "particles": "spark",
+ "sound": "buzz",
+ "soundLine": "bzzz",
+ "palette": {
+  "K": "#000000",
+  "y": "#ffd23f",
+  "o": "#e0a42a",
+  "w": "#ffffff",
+  "l": "#cfe8ff"
+ },
+ "grid": [
+  "................",
+  "................",
+  "...KKK.KKK......",
+  "..KwllKwllK.....",
+  "..KlllKlllK..K..",
+  "...KllKllK..K...",
+  "...KKKKKKKKKK...",
+  "..KyyKKyyKKyyK..",
+  ".KyyyKKyyKKyKyK.",
+  ".KyyyKKyyKKyyyK.",
+  "KKyyyKKyyKKyyyK.",
+  ".KoooKKooKKoooK.",
+  "..KooKKooKKooK..",
+  "...KKKKKKKKKK...",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Bee yourself.",
+  "You're un-bee-lievable.",
+  "Bee mine?",
+  "Buzz off. Kidding! Stay.",
+  "I'm having a honey of a day.",
+  "Let it bee.",
+  "I'm buzzing with joy.",
+  "Hive got a crush on you.",
+  "To bee or not to bee? Bee.",
+  "Sweet as honey, that boop."
+ ],
+ "facts": [
+  "Honeybees dance to tell each other where the flowers are.",
+  "A honeybee can visit dozens of flowers on a single trip.",
+  "Properly stored honey can stay edible for a very long time."
+ ]
+}

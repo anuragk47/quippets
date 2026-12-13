@@ -1,0 +1,53 @@
+{
+ "id": "snake",
+ "name": "Snake",
+ "habitat": "land",
+ "moves": [
+  "wiggle",
+  "slide",
+  "sway"
+ ],
+ "particles": "spark",
+ "sound": "hiss",
+ "soundLine": "hssss",
+ "palette": {
+  "K": "#000000",
+  "g": "#5cbf3a",
+  "h": "#3a8f2a"
+ },
+ "grid": [
+  "..........KKKK..",
+  ".....KKKKKggggKK",
+  "....KggggggKggK.",
+  "...KghhhhhhhhhKK",
+  "..KggKKKKKKKKKK.",
+  "..KggK..........",
+  "..KggKKKKKKKK...",
+  "..KggggggggggK..",
+  "..KhhhhhhhhhggK.",
+  "...KKKKKKKKKggK.",
+  "...........KggK.",
+  "..KKKKKKKKKKggK.",
+  ".KggggggggggggK.",
+  ".KhhhhhhhhhhhK..",
+  "..KKKKKKKKKKK...",
+  "................"
+ ],
+ "puns": [
+  "You're sssspecial.",
+  "Hiss-terical!",
+  "Sssso nice to meet you.",
+  "Ssssay that again?",
+  "I'm not sneaky, I'm just sssshy.",
+  "Sssseriously, thanks.",
+  "I'm a little rattled. In a good way.",
+  "Let's ssssnuggle.",
+  "You're ssssuper.",
+  "Scale of one to ten? Eleven."
+ ],
+ "facts": [
+  "Snakes smell with their tongues.",
+  "Snakes don't have eyelids.",
+  "Some snakes can go months without eating."
+ ]
+}

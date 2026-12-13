@@ -1,0 +1,54 @@
+{
+ "id": "jellyfish",
+ "name": "Jellyfish",
+ "habitat": "sea",
+ "moves": [
+  "float",
+  "wiggle",
+  "sway"
+ ],
+ "particles": "bubble",
+ "sound": "bloop",
+ "soundLine": "bloop",
+ "palette": {
+  "K": "#000000",
+  "p": "#ff9ad0",
+  "q": "#d86aa8",
+  "w": "#ffffff"
+ },
+ "grid": [
+  "................",
+  ".....KKKKKK.....",
+  "...KKwpppppKK...",
+  "..KwppppppppqK..",
+  ".KwppppppppppqK.",
+  ".KpppppppppppqK.",
+  ".KKKKKKKKKKKKKK.",
+  "..KqK.KqK.KqK...",
+  "..KqK.KqK.KqK...",
+  "...KqK.KqK.KqK..",
+  "...KqK.KqK.KqK..",
+  "..KqK.KqK.KqK...",
+  "..KqK.KqK.KqK...",
+  "...K...K...K....",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Don't be jelly.",
+  "No brain, no pain.",
+  "Just going with the flow.",
+  "I'm 95% water and 5% vibes.",
+  "Wobbly but well.",
+  "I'm feeling jelly good.",
+  "Sting-ing your praises.",
+  "Peanut butter? Never met her.",
+  "I'm translucent-ly honest.",
+  "Drifting by to say hi."
+ ],
+ "facts": [
+  "Jellyfish have been around for more than 500 million years.",
+  "Jellyfish have no brain, heart or bones.",
+  "One kind of jellyfish can turn itself back into a younger stage."
+ ]
+}

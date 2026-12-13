@@ -1,0 +1,55 @@
+{
+ "id": "gingerbread-man",
+ "name": "Gingerbread man",
+ "habitat": "snow",
+ "moves": [
+  "hop",
+  "spin",
+  "wiggle"
+ ],
+ "particles": "spark",
+ "sound": "squeak",
+ "soundLine": "can't catch me!",
+ "palette": {
+  "K": "#000000",
+  "b": "#c8793a",
+  "d": "#9c4d20",
+  "w": "#ffffff",
+  "r": "#fa3f3f"
+ },
+ "grid": [
+  ".....KKKKKK.....",
+  "....KbbbbbbK....",
+  "....KbKbbKbK....",
+  "....KbwbbwdK....",
+  "....KbbwwbdK....",
+  ".....KbbbbK.....",
+  "..KKKbbbbbbKKK..",
+  ".KbwbbbrrbbbwbK.",
+  ".KbwbbbbbbbbwdK.",
+  "..KKKbbrrbdKKK..",
+  "....KbbbbbdK....",
+  "....KbbbbbdK....",
+  "...KbbbKKbbdK...",
+  "..KbwbK..KbwdK..",
+  "..KbbdK..KbbdK..",
+  "...KKK....KKK..."
+ ],
+ "puns": [
+  "Oh snap!",
+  "I'm one smart cookie.",
+  "Crumbs, you're nice.",
+  "Don't be crumby, boop again.",
+  "I'm ginger-ly happy.",
+  "Bake my day.",
+  "I'm a little crispy round the edges.",
+  "Icing on the cake, that boop.",
+  "Sugar, spice, all nice.",
+  "Run, run, as fast as you can!"
+ ],
+ "facts": [
+  "The world's largest gingerbread house was built in Texas in 2013.",
+  "Gingerbread houses became popular in Germany around the time of Hansel and Gretel.",
+  "Queen Elizabeth I is said to have had gingerbread figures made to look like her guests."
+ ]
+}

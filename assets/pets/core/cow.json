@@ -1,0 +1,55 @@
+{
+ "id": "cow",
+ "name": "Cow",
+ "habitat": "land",
+ "moves": [
+  "squash",
+  "hop",
+  "waddle"
+ ],
+ "particles": "note",
+ "sound": "moo",
+ "soundLine": "moooo",
+ "palette": {
+  "K": "#000000",
+  "w": "#ffffff",
+  "d": "#a3abb8",
+  "c": "#f0e6d0",
+  "p": "#ffb0c4"
+ },
+ "grid": [
+  "................",
+  "................",
+  "...KK......KK...",
+  "...KcK....KcK...",
+  "....KKKKKKKK....",
+  "KKKKwddwwwwwKKKK",
+  "KwwKwddwwwwwKwwK",
+  "KKKKwKwwwwKwKKKK",
+  "...KwwwwwwddK...",
+  "...KwppppppwK...",
+  "...KppKppKppK...",
+  "...KppppppppK...",
+  "....KppppppK....",
+  ".....KKKKKK.....",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Moo-ve over!",
+  "Udderly delighted.",
+  "No bull, that was a great boop.",
+  "I'm in a good moo-d.",
+  "Cow you doing?",
+  "Dairy-ly devoted to you.",
+  "Moo-sic to my ears.",
+  "I herd you like boops.",
+  "Legen-dairy.",
+  "Cream of the crop, that's you."
+ ],
+ "facts": [
+  "Cows can form close bonds with favourite herd mates.",
+  "A cow's stomach has four compartments.",
+  "Cows can spend around eight hours a day eating."
+ ]
+}

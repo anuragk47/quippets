@@ -1,0 +1,53 @@
+{
+ "id": "crab",
+ "name": "Crab",
+ "habitat": "sea",
+ "moves": [
+  "scuttle",
+  "shake",
+  "hop"
+ ],
+ "particles": "bubble",
+ "sound": "click",
+ "soundLine": "snip snap",
+ "palette": {
+  "K": "#000000",
+  "r": "#e8433c",
+  "q": "#b02a24"
+ },
+ "grid": [
+  "................",
+  ".KK.KK....KK.KK.",
+  "KrrKrrK..KrrKrrK",
+  "KrrrrrK..KrrrrrK",
+  ".KrrrK....KrrrK.",
+  "..KrK......KrK..",
+  "..KrKKKKKKKKrK..",
+  ".KrrrrrrrrrrrqK.",
+  "KrrrrKrrrrKrrrqK",
+  "KrrrrrrrrrrrrrqK",
+  "KrrrrrKrrKrrrrqK",
+  ".KrrrrrKKrrrrqK.",
+  ".KqqqqqqqqqqqqK.",
+  ".KKKKKKKKKKKKKK.",
+  "K.K.K......K.K.K",
+  "................"
+ ],
+ "puns": [
+  "Don't be shellfish, boop again.",
+  "Feeling a little crabby.",
+  "I'm sideways about this.",
+  "Snip snap, that's a wrap.",
+  "Pinch me, I'm dreaming.",
+  "I'm claw-some.",
+  "Sea-riously, thanks.",
+  "I'm feeling crab-ulous.",
+  "Shore thing!",
+  "Let's get this shell on the road."
+ ],
+ "facts": [
+  "Crabs walk sideways because of the way their leg joints bend.",
+  "Many crabs can regrow lost claws.",
+  "A group of crabs is sometimes called a cast."
+ ]
+}

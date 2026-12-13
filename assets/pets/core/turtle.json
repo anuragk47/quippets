@@ -1,0 +1,55 @@
+{
+ "id": "turtle",
+ "name": "Turtle",
+ "habitat": "sea",
+ "moves": [
+  "shrink",
+  "slide",
+  "tilt"
+ ],
+ "particles": "star",
+ "sound": "pop",
+ "soundLine": "eep!",
+ "palette": {
+  "K": "#000000",
+  "g": "#6aa84f",
+  "h": "#3f7a34",
+  "l": "#a8d86a",
+  "m": "#7cb048"
+ },
+ "grid": [
+  "................",
+  "................",
+  "................",
+  "...KKKKKK.......",
+  "..KgghhggK......",
+  ".KghggggghK.KKK.",
+  "KghgggggghgKllK.",
+  "KhhhhhhhhhhKlKlK",
+  "KKKKKKKKKKKKlllK",
+  ".KllK..KllKKmmK.",
+  ".KmmK..KmmK.KK..",
+  "..KK....KK......",
+  "................",
+  "................",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Shell we dance?",
+  "I'm a little shell-shocked.",
+  "No rush. I brought my house.",
+  "You're turtle-y awesome.",
+  "Slow down. Enjoy the shell-ter.",
+  "I'm coming out of my shell.",
+  "Shell-o there!",
+  "Turtle power, at turtle speed.",
+  "I'm totes shell-ebrating.",
+  "Life's a beach."
+ ],
+ "facts": [
+  "A turtle's shell is part of its skeleton.",
+  "Resting sea turtles can hold their breath for hours.",
+  "Some turtles can take in oxygen through their bums."
+ ]
+}

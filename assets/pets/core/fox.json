@@ -1,0 +1,54 @@
+{
+ "id": "fox",
+ "name": "Fox",
+ "habitat": "land",
+ "moves": [
+  "pounce",
+  "spin",
+  "wiggle"
+ ],
+ "particles": "star",
+ "sound": "yip",
+ "soundLine": "yip!",
+ "palette": {
+  "K": "#000000",
+  "o": "#f2862e",
+  "q": "#c45a1a",
+  "w": "#ffffff"
+ },
+ "grid": [
+  "................",
+  ".KK..........KK.",
+  ".KoKK......KKoK.",
+  ".KowoKKKKKKowoK.",
+  ".KoooooooooooqK.",
+  "KoooooooooooooqK",
+  "KooKooooooooKoqK",
+  "KwoKooooooooKoqK",
+  "KwwoooooooooowwK",
+  ".KwwwooooooowwK.",
+  "..KwwwwKKwwwwK..",
+  "...KwwwwwwwwK...",
+  "....KKwwwwKK....",
+  "......KKKK......",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Stay foxy.",
+  "Outfoxed again.",
+  "What does the fox say? Thanks for the boop.",
+  "I'm feeling fan-tail-stic.",
+  "Clever as a fox, because I am one.",
+  "I'm a little sly about how much I like you.",
+  "Fox-tastic!",
+  "No tricks, just treats.",
+  "I'm tail-ored for fun.",
+  "Pounce first, think later."
+ ],
+ "facts": [
+  "Red foxes may use Earth's magnetic field to aim their pounces.",
+  "A fox's bushy tail helps it balance and keeps it warm.",
+  "Foxes make dozens of different sounds, including a startling scream."
+ ]
+}

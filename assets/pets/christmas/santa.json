@@ -1,0 +1,57 @@
+{
+ "id": "santa",
+ "name": "Santa",
+ "habitat": "snow",
+ "moves": [
+  "shake",
+  "hop",
+  "wiggle"
+ ],
+ "particles": "snow",
+ "sound": "hoho",
+ "soundLine": "ho ho ho!",
+ "palette": {
+  "K": "#000000",
+  "a": "#fa3f3f",
+  "b": "#d30000",
+  "w": "#ffffff",
+  "g": "#c9c3bb",
+  "s": "#ffbb95",
+  "p": "#f58a7a"
+ },
+ "grid": [
+  ".......KK.......",
+  "......KwwK......",
+  "......KwgK......",
+  ".....KaaabK.....",
+  "....KaaaaabK....",
+  "...KaaaaaaabK...",
+  "..KwwwwwwwwwwK..",
+  "..KggggggggggK..",
+  "..KssKssssKssK..",
+  "..KspssssssspK..",
+  "..KwwwwwwwwwwK..",
+  ".KwwwwwKKwwwwwK.",
+  ".KwwwwwwwwwwwgK.",
+  "..KwwwwwwwwwgK..",
+  "...KwwwwwwwgK...",
+  "....KKKKKKKK...."
+ ],
+ "puns": [
+  "Yule love this boop.",
+  "I'm feeling very merry. And bright.",
+  "Sleigh my name, sleigh my name.",
+  "Season's eatings!",
+  "You're on the nice list. Obviously.",
+  "Ho ho hold on, boop me again.",
+  "I'm Claus-trophobic in that chimney.",
+  "Rein it in? Never.",
+  "Elf-ward situation, sorry.",
+  "Snow way, you again? Yay!"
+ ],
+ "facts": [
+  "The first Christmas cards were sold in London in 1843.",
+  "Norway has given London a Christmas tree for Trafalgar Square every year since 1947.",
+  "In 1965 two astronauts played Jingle Bells in space."
+ ]
+}

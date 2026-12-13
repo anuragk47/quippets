@@ -1,0 +1,54 @@
+{
+ "id": "giraffe",
+ "name": "Giraffe",
+ "habitat": "land",
+ "moves": [
+  "stretch",
+  "sway",
+  "tilt"
+ ],
+ "particles": "heart",
+ "sound": "pop",
+ "soundLine": "hi down there",
+ "palette": {
+  "K": "#000000",
+  "y": "#f2c45a",
+  "b": "#b0703a",
+  "c": "#f8e4a8"
+ },
+ "grid": [
+  ".....K..K.......",
+  "....KbKKbK......",
+  "....KyKKyK......",
+  "...KKyyyyyKKKKK.",
+  "..KyyyKyyyyyyccK",
+  ".KyyyyyyyyyyKKK.",
+  ".KcccyyyyybyK...",
+  ".KcKcyyyyyyyK...",
+  "..KKKKyyybyyK...",
+  "......KybyyyK...",
+  "......KyyyybK...",
+  "......KbyyyyK...",
+  "......KyyybyK...",
+  "......KyyyyyK...",
+  "......KybyyyK...",
+  "......KKKKKKK..."
+ ],
+ "puns": [
+  "Long time no see.",
+  "Hi from up here!",
+  "I stick my neck out for friends.",
+  "That's neck-st level.",
+  "I'm head and shoulders above it all.",
+  "I'm a tall order.",
+  "Spot the difference: I'm taller.",
+  "Looking up to you? Can't. Looking down. Lovingly.",
+  "High five! Very high.",
+  "My head's in the clouds."
+ ],
+ "facts": [
+  "A giraffe's tongue can be about 50 centimetres long.",
+  "Giraffes have seven neck bones, the same number as humans.",
+  "Giraffes need only a few hours of sleep a day."
+ ]
+}

@@ -1,0 +1,197 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+String dayKey(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Everything the person owns, saved locally (localStorage on web).
+/// Keys follow the App logic board on the design canvas.
+class AppState extends ChangeNotifier {
+  static const _key = 'quippets.v1';
+  static const maxPets = 3;
+
+  final SharedPreferences _prefs;
+  Timer? _saveTimer;
+
+  List<String> adopted = [];
+  Map<String, String> nicknames = {};
+  Map<String, int> boops = {};
+  Map<String, int> boopsToday = {};
+  String boopsDay = '';
+  Map<String, String> says = {}; // pet id -> category name
+  String? lastPet;
+  bool sound = true;
+  bool haptics = true;
+  bool pickedPets = false;
+  bool sawGetApp = false;
+
+  // Line memory, shared by everything that picks lines.
+  Map<String, List<int>> bags = {};
+  Map<String, int> lastIdx = {};
+  Map<String, String> lastCat = {}; // pet id -> last category shown in Random
+  Map<String, String> shownOn = {}; // 'word:pet' / 'day:pet' -> day shown
+
+  AppState._(this._prefs);
+
+  static Future<AppState> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final s = AppState._(prefs);
+    final raw = prefs.getString(_key);
+    if (raw != null) {
+      try {
+        s._fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      } catch (_) {
+        // Corrupt or old data: start fresh rather than crash.
+      }
+    }
+    return s;
+  }
+
+  void _fromJson(Map<String, dynamic> j) {
+    Map<String, T> m<T>(String k) => ((j[k] as Map?) ?? {}).map((a, b) => MapEntry(a as String, b as T));
+    adopted = ((j['adopted'] as List?) ?? []).cast<String>();
+    nicknames = m<String>('nicknames');
+    boops = m<int>('boops');
+    boopsToday = m<int>('boopsToday');
+    boopsDay = (j['boopsDay'] as String?) ?? '';
+    says = m<String>('says');
+    lastPet = j['lastPet'] as String?;
+    sound = (j['sound'] as bool?) ?? true;
+    haptics = (j['haptics'] as bool?) ?? true;
+    pickedPets = (j['pickedPets'] as bool?) ?? adopted.isNotEmpty;
+    sawGetApp = (j['sawGetApp'] as bool?) ?? false;
+    bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
+    lastIdx = m<int>('lastIdx');
+    lastCat = m<String>('lastCat');
+    shownOn = m<String>('shownOn');
+  }
+
+  Map<String, dynamic> _toJson() => {
+        'adopted': adopted,
+        'nicknames': nicknames,
+        'boops': boops,
+        'boopsToday': boopsToday,
+        'boopsDay': boopsDay,
+        'says': says,
+        'lastPet': lastPet,
+        'sound': sound,
+        'haptics': haptics,
+        'pickedPets': pickedPets,
+        'sawGetApp': sawGetApp,
+        'bags': bags,
+        'lastIdx': lastIdx,
+        'lastCat': lastCat,
+        'shownOn': shownOn,
+      };
+
+  /// Saves soon, batching rapid changes (boops come fast).
+  void touch({bool notify = true}) {
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 400), () {
+      _prefs.setString(_key, jsonEncode(_toJson()));
+    });
+    if (notify) notifyListeners();
+  }
+
+  String nameOf(String id, String fallback) => nicknames[id] ?? fallback;
+  bool isAdopted(String id) => adopted.contains(id);
+  bool get full => adopted.length >= maxPets;
+
+  void _rollDay() {
+    final today = dayKey(DateTime.now());
+    if (boopsDay != today) {
+      boopsDay = today;
+      boopsToday = {};
+    }
+  }
+
+  int todayBoops(String id) {
+    _rollDay();
+    return boopsToday[id] ?? 0;
+  }
+
+  void boop(String id) {
+    _rollDay();
+    boops[id] = (boops[id] ?? 0) + 1;
+    boopsToday[id] = (boopsToday[id] ?? 0) + 1;
+    touch();
+  }
+
+  void finishPick(List<String> ids) {
+    adopted = ids.take(maxPets).toList();
+    pickedPets = true;
+    lastPet = adopted.isEmpty ? null : adopted.first;
+    touch();
+  }
+
+  void finishGetApp() {
+    sawGetApp = true;
+    touch();
+  }
+
+  void adopt(String id) {
+    if (full || adopted.contains(id)) return;
+    adopted = [...adopted, id];
+    lastPet = id;
+    touch();
+  }
+
+  /// The new pet takes the swapped-out pet's slot in the nav.
+  void swap(String outId, String inId) {
+    final i = adopted.indexOf(outId);
+    if (i < 0) return;
+    adopted = [...adopted]..[i] = inId;
+    lastPet = inId;
+    touch();
+  }
+
+  void setNick(String id, String nick, String speciesName) {
+    final t = nick.trim();
+    if (t.isEmpty || t == speciesName) {
+      nicknames.remove(id);
+    } else {
+      nicknames[id] = t;
+    }
+    touch();
+  }
+
+  void setSays(String id, String cat) {
+    says[id] = cat;
+    touch();
+  }
+
+  void setLastPet(String id) {
+    lastPet = id;
+    touch(notify: false);
+  }
+
+  void setSound(bool v) {
+    sound = v;
+    touch();
+  }
+
+  void setHaptics(bool v) {
+    haptics = v;
+    touch();
+  }
+
+  Future<void> reset() async {
+    await _prefs.remove(_key);
+    adopted = [];
+    nicknames = {};
+    boops = {};
+    boopsToday = {};
+    says = {};
+    lastPet = null;
+    pickedPets = false;
+    sawGetApp = false;
+    bags = {};
+    lastIdx = {};
+    lastCat = {};
+    shownOn = {};
+    notifyListeners();
+  }
+}

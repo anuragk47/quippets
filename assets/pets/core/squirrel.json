@@ -1,0 +1,54 @@
+{
+ "id": "squirrel",
+ "name": "Squirrel",
+ "habitat": "land",
+ "moves": [
+  "spin",
+  "hop",
+  "pounce"
+ ],
+ "particles": "star",
+ "sound": "yip",
+ "soundLine": "chitter!",
+ "palette": {
+  "K": "#000000",
+  "o": "#c9772e",
+  "q": "#96521e",
+  "c": "#f0dcb0"
+ },
+ "grid": [
+  "..........KKKK..",
+  ".........KooooK.",
+  "...K....KoooqooK",
+  "..KoK...KooqoooK",
+  ".KooKKK..KqooooK",
+  "KoKooooK..KooooK",
+  "KooooooKKKKooooK",
+  ".KcoooooooKoooqK",
+  "..KcooooooKoooqK",
+  "..KccoooooKoooK.",
+  "..KcccoooooKKK..",
+  "..KcccooooooK...",
+  "...KccoooooqK...",
+  "...KoKKKKKoqK...",
+  "...KKK...KKK....",
+  "................"
+ ],
+ "puns": [
+  "I'm nuts about you.",
+  "Aw, nuts.",
+  "Saving this moment for winter.",
+  "Tail me more.",
+  "I'm acorn-y, I know.",
+  "Nut-ting compares to you.",
+  "I'm going nuts for boops.",
+  "Squirrel-y good day.",
+  "Hoarding happiness.",
+  "Branching out today."
+ ],
+ "facts": [
+  "Squirrels forget where they buried some nuts, which helps plant new trees.",
+  "A squirrel's front teeth never stop growing.",
+  "Squirrels can turn their back feet around to climb down trees head first."
+ ]
+}

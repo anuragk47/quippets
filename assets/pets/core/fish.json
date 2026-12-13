@@ -1,0 +1,56 @@
+{
+ "id": "fish",
+ "name": "Goldfish",
+ "habitat": "sea",
+ "moves": [
+  "dive",
+  "wiggle",
+  "float"
+ ],
+ "particles": "bubble",
+ "sound": "bloop",
+ "soundLine": "blub blub",
+ "palette": {
+  "K": "#000000",
+  "o": "#f5861f",
+  "d": "#c9600e",
+  "w": "#ffffff",
+  "y": "#ffc370",
+  "t": "#f0a040"
+ },
+ "grid": [
+  "................",
+  "................",
+  "................",
+  "....KKKK........",
+  "...KddddK....KK.",
+  "..KooooooK..KttK",
+  ".KooooooooKKtttK",
+  "KowKooooooottttK",
+  ".KoooooooootttK.",
+  "KoooooooooottttK",
+  ".KoyyyyyyoKKtttK",
+  "..KooooooK..KttK",
+  "...KddddK....KK.",
+  "....KKKK........",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Water you doing later?",
+  "Something smells fishy. Oh wait, it's me.",
+  "I'm totally hooked on you.",
+  "Let minnow if you need anything.",
+  "Just keep swimming. Or don't. I'm not your boss.",
+  "I'm feeling a bit gill-ty for staring.",
+  "You're o-fish-ally my favourite.",
+  "Don't be koi, boop again.",
+  "I'm having a fin-tastic day.",
+  "Sea you in a bit."
+ ],
+ "facts": [
+  "Goldfish can remember things for months, not just three seconds.",
+  "Goldfish don't have a stomach.",
+  "Goldfish can see ultraviolet light."
+ ]
+}

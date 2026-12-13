@@ -1,0 +1,58 @@
+{
+ "id": "reindeer",
+ "name": "Reindeer",
+ "habitat": "snow",
+ "moves": [
+  "hop",
+  "jump",
+  "tilt"
+ ],
+ "particles": "snow",
+ "sound": "jingle",
+ "soundLine": "jingle jangle",
+ "palette": {
+  "K": "#000000",
+  "t": "#c8925a",
+  "f": "#a0622d",
+  "d": "#7a4520",
+  "e": "#e0b07a",
+  "m": "#e0b07a",
+  "r": "#fa3f3f",
+  "w": "#ffffff"
+ },
+ "grid": [
+  "..K...K..K...K..",
+  ".KtK.KtKKtK.KtK.",
+  ".KttKttKKttKttK.",
+  "..KtttK..KtttK..",
+  "...KtKKKKKKtK...",
+  "..KKffffffffKK..",
+  ".KeKfffffffdKeK.",
+  "..KKfffffffdKK..",
+  "...KfKffffKdK...",
+  "...KfffffffdK...",
+  "...KfmmmmmmdK...",
+  "...KmmmwrmmmK...",
+  "...KmmmrrmmmK...",
+  "....KmmmmmmK....",
+  ".....KmmmmK.....",
+  "......KKKK......"
+ ],
+ "puns": [
+  "I'm feeling rein-vigorated.",
+  "Deer me, what a boop.",
+  "Hoof-ray!",
+  "Rein, rein, go away? No, stay.",
+  "Antler-ly amazing.",
+  "Sleigh it again!",
+  "I'm the deer-est of them all.",
+  "Got the jingle jitters.",
+  "Snow-body boops like you.",
+  "Up, up and a-sleigh!"
+ ],
+ "facts": [
+  "Reindeer eyes change from gold in summer to blue in winter.",
+  "Reindeer knees make a clicking sound when they walk.",
+  "Both male and female reindeer grow antlers."
+ ]
+}

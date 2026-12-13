@@ -1,0 +1,54 @@
+{
+ "id": "bear",
+ "name": "Bear",
+ "habitat": "land",
+ "moves": [
+  "shake",
+  "stretch",
+  "roll"
+ ],
+ "particles": "star",
+ "sound": "growl",
+ "soundLine": "rawr!",
+ "palette": {
+  "K": "#000000",
+  "b": "#9a6a3a",
+  "d": "#6e4a22",
+  "c": "#e0c090"
+ },
+ "grid": [
+  "................",
+  ".KKKK......KKKK.",
+  "KbbbbK....KbbbbK",
+  "KbccbKKKKKKbccbK",
+  ".KbbbbbbbbbbbbK.",
+  ".KbbbbbbbbbbbdK.",
+  ".KbbbKbbbbKbbdK.",
+  ".KbbbKbbbbKbbdK.",
+  ".KbbbbccccbbbdK.",
+  ".KbbbccKKccbbdK.",
+  ".KbbbccKKccbbdK.",
+  ".KbbbbccccbbbdK.",
+  "..KbbbbbbbbbdK..",
+  "...KKKKKKKKKK...",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Bear with me.",
+  "I can't bear how nice that was.",
+  "Bear hugs available.",
+  "I'm unbearably happy.",
+  "Grin and bear it.",
+  "I'm paws-itively beaming.",
+  "Honey, I'm home.",
+  "Fur real, thanks.",
+  "I'm a big softie.",
+  "Beary nice to see you."
+ ],
+ "facts": [
+  "A bear's sense of smell is better than a dog's.",
+  "Brown bears can sprint at around 50 kilometres an hour.",
+  "Black bear cubs are born tiny, often under half a kilo."
+ ]
+}

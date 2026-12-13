@@ -1,0 +1,53 @@
+{
+ "id": "lobster",
+ "name": "Lobster",
+ "habitat": "sea",
+ "moves": [
+  "scuttle",
+  "wiggle",
+  "shake"
+ ],
+ "particles": "bubble",
+ "sound": "click",
+ "soundLine": "clack clack",
+ "palette": {
+  "K": "#000000",
+  "r": "#e8433c",
+  "q": "#b02a24"
+ },
+ "grid": [
+  ".K............K.",
+  ".KK.KK....KK.KK.",
+  "KrrKrrK..KrrKrrK",
+  "KrrrrrK..KrrrrrK",
+  ".KrrrK....KrrrK.",
+  "..KrK.K..K.KrK..",
+  "..KrKKKKKKKKrK..",
+  "...KKrrrrrrKK...",
+  "....KrKrrKrK....",
+  "....KrrrrrrK....",
+  "...KKqqqqqqKK...",
+  "....KrrrrrrK....",
+  "...KKqqqqqqKK...",
+  ".....KrrrrK.....",
+  "....KrKrrKrK....",
+  "....KKKKKKKK...."
+ ],
+ "puns": [
+  "Claws for celebration!",
+  "I'm a crust-acean of good vibes.",
+  "Pinch me!",
+  "Shell-ebrate good times.",
+  "I'm feeling claw-some.",
+  "Lobster-ly lovely to see you.",
+  "I'm a little shell-fish with my boops.",
+  "Red-y when you are.",
+  "Sea-sational!",
+  "Get your claws on me."
+ ],
+ "facts": [
+  "Lobsters taste with tiny sensors on their legs.",
+  "Lobsters keep growing throughout their lives.",
+  "Most lobsters are greenish-brown until they're cooked."
+ ]
+}

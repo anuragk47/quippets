@@ -1,0 +1,56 @@
+{
+ "id": "elf",
+ "name": "Elf",
+ "habitat": "snow",
+ "moves": [
+  "jump",
+  "spin",
+  "hop"
+ ],
+ "particles": "star",
+ "sound": "jingle",
+ "soundLine": "jingle!",
+ "palette": {
+  "K": "#000000",
+  "e": "#00c443",
+  "c": "#258747",
+  "h": "#ffbb95",
+  "m": "#fa3f3f",
+  "j": "#a34545"
+ },
+ "grid": [
+  ".......KK.......",
+  "......KecK......",
+  "......KecK......",
+  ".....KeeecK.....",
+  ".....KeeecK.....",
+  "....KeeeeecK....",
+  "...KKKKKKKKKK...",
+  ".KKKhhhhhhhhKKK.",
+  ".KhhhKhhhhKhhhK.",
+  "..KKhhhhhhhhKK..",
+  "...KhhhhhhhhK...",
+  "....KhhKKhhK....",
+  ".....KhhhhK.....",
+  "....KmKKKKmK....",
+  "...KmmmmmmmjK...",
+  "...KKKKKKKKKK..."
+ ],
+ "puns": [
+  "Elf yeah!",
+  "I'm elf-taught.",
+  "Take care of your elf.",
+  "I'm feeling elf-ervescent.",
+  "Shelf-ish? Never.",
+  "Wrapping up some fun.",
+  "Toy-tally excited.",
+  "I'm short on height, long on cheer.",
+  "Elf-ie time!",
+  "Jingle all the way!"
+ ],
+ "facts": [
+  "Iceland has 13 Yule Lads who visit one by one before Christmas.",
+  "Many Icelanders give books on Christmas Eve, a custom called the Christmas book flood.",
+  "Tinsel was first made from real silver."
+ ]
+}

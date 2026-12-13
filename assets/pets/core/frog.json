@@ -1,0 +1,55 @@
+{
+ "id": "frog",
+ "name": "Frog",
+ "habitat": "land",
+ "moves": [
+  "jump",
+  "squash",
+  "hop"
+ ],
+ "particles": "star",
+ "sound": "ribbit",
+ "soundLine": "ribbit",
+ "palette": {
+  "K": "#000000",
+  "g": "#5cbf3a",
+  "h": "#3a8f2a",
+  "l": "#c8e88a",
+  "w": "#ffffff"
+ },
+ "grid": [
+  "................",
+  "..KKKK....KKKK..",
+  ".KwwwwK..KwwwwK.",
+  ".KwKKwKKKKwKKwK.",
+  "KgKKKKggggKKKKgK",
+  "KggggggggggggggK",
+  "KgKggggggggggKgK",
+  "KggKKKKKKKKKKggK",
+  "KgggllllllllghhK",
+  "KgggllllllllghhK",
+  "KgggllllllllghhK",
+  ".KgggllllllghhK.",
+  "KggggKKKKKKgghhK",
+  ".KKKK......KKKK.",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Hop to it!",
+  "Time's fun when you're having flies.",
+  "I'm toad-ally fine.",
+  "That was a ribbiting boop.",
+  "Warts and all, you like me.",
+  "I'm feeling jumpy.",
+  "Leap of faith? Leap of fun.",
+  "Don't croak on me now.",
+  "I'm un-frog-ettable.",
+  "Lily-pad life, baby."
+ ],
+ "facts": [
+  "Many frogs drink water through their skin instead of their mouths.",
+  "Wood frogs can freeze solid in winter and thaw out alive in spring.",
+  "A group of frogs is sometimes called an army."
+ ]
+}

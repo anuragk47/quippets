@@ -1,0 +1,54 @@
+{
+ "id": "ladybug",
+ "name": "Ladybug",
+ "habitat": "sky",
+ "moves": [
+  "flutter",
+  "scuttle",
+  "spin"
+ ],
+ "particles": "spark",
+ "sound": "squeak",
+ "soundLine": "zip!",
+ "palette": {
+  "K": "#000000",
+  "r": "#e8243c",
+  "q": "#a8152a",
+  "w": "#ffffff"
+ },
+ "grid": [
+  ".....K....K.....",
+  "......KKKK......",
+  ".....KwKKwK.....",
+  "....KKKKKKKK....",
+  "...KrrrKKrrrK...",
+  "..KwrrrKKrrrqK..",
+  ".KKrKKrKKrKKqKK.",
+  "..KrKKrKKrKKqK..",
+  "..KrrrrKKrrrqK..",
+  ".KKrrrrKKrrrqKK.",
+  "..KrrrrKKrrrqK..",
+  "..KrKKrKKrKKqK..",
+  ".KKrKKrKKrKKqKK.",
+  "...KrrrKKrrqK...",
+  "....KqqKKqqK....",
+  ".....KKKKKK....."
+ ],
+ "puns": [
+  "Seven spots, zero worries.",
+  "Don't bug me. Okay, bug me a little.",
+  "Lady luck? Ladybug luck.",
+  "I'm spot-on today.",
+  "Spotted: someone awesome.",
+  "I'm a lucky charm with legs.",
+  "Bug hugs!",
+  "I've got spots and I'm not afraid to use them.",
+  "Feeling spot-tacular.",
+  "You're the aphid of my eye. Wait."
+ ],
+ "facts": [
+  "A single ladybug can eat thousands of aphids in its lifetime.",
+  "When threatened, ladybugs ooze a bad-tasting fluid from their legs.",
+  "Not all ladybugs are red; some are yellow, orange or black."
+ ]
+}

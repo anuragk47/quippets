@@ -1,0 +1,55 @@
+{
+ "id": "snail",
+ "name": "Snail",
+ "habitat": "land",
+ "moves": [
+  "slide",
+  "shrink",
+  "tilt"
+ ],
+ "particles": "spark",
+ "sound": "squeak",
+ "soundLine": "sloooow",
+ "palette": {
+  "K": "#000000",
+  "s": "#b0632a",
+  "t": "#e0a060",
+  "e": "#ecd3a8",
+  "f": "#c9a274"
+ },
+ "grid": [
+  "................",
+  "......K.........",
+  "....KKsKK.......",
+  "...KsssssK......",
+  "..KsttKKtsKK..K.",
+  ".KsttKttKtseKKeK",
+  ".KstKtKtKtseKKeK",
+  ".KstKtttKtsKeeK.",
+  ".KsttKKKttsKeeeK",
+  "..KstttttsKKeeeK",
+  ".KKKsssssKKKeeeK",
+  "KeeeeeeeeeeeeeeK",
+  "KffffffffffffffK",
+  ".KKKKKKKKKKKKKK.",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Sorry I'm late. I'm always late.",
+  "I take life one slime at a time.",
+  "Don't rush me, I'm on snail mail time.",
+  "I'd stay, but I have to shell-ebrate.",
+  "Slow and steady wins the... wait, what were we racing for?",
+  "I'm not slow, I'm savouring.",
+  "Home is where the shell is.",
+  "I've got a lot on my shell right now.",
+  "Fast food? Never heard of it.",
+  "Escar-go away? No, stay."
+ ],
+ "facts": [
+  "Snails have thousands of tiny teeth on a ribbon-like tongue called a radula.",
+  "Most land snails have both male and female parts.",
+  "A land snail's eyes sit on the tips of its long upper tentacles."
+ ]
+}

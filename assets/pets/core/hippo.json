@@ -1,0 +1,54 @@
+{
+ "id": "hippo",
+ "name": "Hippo",
+ "habitat": "sea",
+ "moves": [
+  "squash",
+  "roll",
+  "shake"
+ ],
+ "particles": "bubble",
+ "sound": "growl",
+ "soundLine": "hrrmph",
+ "palette": {
+  "K": "#000000",
+  "p": "#9a8ab0",
+  "q": "#76689a",
+  "s": "#c8b8d8"
+ },
+ "grid": [
+  "................",
+  "................",
+  "..KK........KK..",
+  ".KppK......KppK.",
+  ".KppKKKKKKKKppK.",
+  "..KKppppppppKK..",
+  "..KpKppppppKpK..",
+  "..KppppppppppK..",
+  ".KssssssssssssK.",
+  "KssKKssssssKKssK",
+  "KssssssssssssssK",
+  "KssssKKKKKKssssK",
+  ".KqssssssssssqK.",
+  "..KKKKKKKKKKKK..",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Hippo-thetically, I'm thrilled.",
+  "Hip hip hooray!",
+  "Big mouth, bigger heart.",
+  "I'm hippo-ing with joy.",
+  "Don't be a hippo-crite. Boop again.",
+  "I'm a mud-ern classic.",
+  "Wallow, world!",
+  "Hippo-potamus? Hippo-pot-a-must.",
+  "River you to me.",
+  "Heavyweight champion of cute."
+ ],
+ "facts": [
+  "Hippos can't really swim; they walk or bounce along riverbeds.",
+  "Hippos ooze a reddish fluid that works like sunscreen.",
+  "Hippos can hold their breath for around five minutes."
+ ]
+}

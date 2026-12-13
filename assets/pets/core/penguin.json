@@ -1,0 +1,55 @@
+{
+ "id": "penguin",
+ "name": "Penguin",
+ "habitat": "sea",
+ "moves": [
+  "waddle",
+  "slide",
+  "hop"
+ ],
+ "particles": "spark",
+ "sound": "pop",
+ "soundLine": "noot noot",
+ "palette": {
+  "K": "#000000",
+  "d": "#2e3440",
+  "w": "#ffffff",
+  "o": "#f2862e",
+  "s": "#c9ced8"
+ },
+ "grid": [
+  ".....KKKKKK.....",
+  "....KddddddK....",
+  "...KddddddddK...",
+  "...KdwwddwwdK...",
+  "...KdwKddKwdK...",
+  "...KdddooddddK..",
+  "..KddwwwwwwddK..",
+  ".KdddwwwwwwdddK.",
+  ".KdddwwwwwwdddK.",
+  ".KdddwwwwwwdddK.",
+  "..KddwwwwwwddK..",
+  "..KddwwwwwwddK..",
+  "..KddswwwwsddK..",
+  "...KddssssddK...",
+  "...KooKKKKooK...",
+  "...KKKK..KKKK..."
+ ],
+ "puns": [
+  "Chill out.",
+  "I'm having an ice day.",
+  "Let's break the ice.",
+  "Waddle we do today?",
+  "Formal wear, every single day.",
+  "I'm a cool customer.",
+  "Ice to meet you.",
+  "Flippin' good boop.",
+  "I'm waddle-y in love with this.",
+  "Snow problem at all."
+ ],
+ "facts": [
+  "Emperor penguins can dive deeper than 500 metres.",
+  "A penguin's black back and white belly help hide it while swimming.",
+  "Some penguins give pebbles to their partners."
+ ]
+}

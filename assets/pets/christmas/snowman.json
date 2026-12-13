@@ -1,0 +1,55 @@
+{
+ "id": "snowman",
+ "name": "Snowman",
+ "habitat": "snow",
+ "moves": [
+  "wiggle",
+  "shrink",
+  "sway"
+ ],
+ "particles": "snow",
+ "sound": "pop",
+ "soundLine": "brrr-illiant",
+ "palette": {
+  "K": "#000000",
+  "w": "#ffffff",
+  "s": "#d6dbe4",
+  "r": "#e8243c",
+  "o": "#f28c28"
+ },
+ "grid": [
+  "................",
+  "......KKKK......",
+  ".....KwwwsK.....",
+  "....KwKwKwsK....",
+  "....KwwwoosK....",
+  "....KswwwwsK....",
+  ".....KKKKKK.....",
+  "....KrrrrrrK....",
+  "....KKKKKrKK....",
+  "...KwwwwKrKsK...",
+  "...KwwwKwKwsK...",
+  "...KswwwwwwsK...",
+  "....KwwKwwsK....",
+  "....KssssssK....",
+  ".....KKKKKK.....",
+  "................"
+ ],
+ "puns": [
+  "Snow problem!",
+  "I'm a little flaky.",
+  "Chill out with me.",
+  "Ice ice baby.",
+  "I'm melting. In a good way.",
+  "There's snow place like home.",
+  "Have an ice day!",
+  "Cool story, bro.",
+  "Carrot I say, you're great.",
+  "Frosty the show-man."
+ ],
+ "facts": [
+  "Scientists think no two snowflakes are exactly alike.",
+  "Snow looks white because it scatters every colour of light.",
+  "The world's tallest snowman, built in Maine in 2008, was over 37 metres tall."
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "dog",
+ "name": "Dog",
+ "habitat": "land",
+ "moves": [
+  "hop",
+  "spin",
+  "waddle"
+ ],
+ "particles": "heart",
+ "sound": "woof",
+ "soundLine": "woof!",
+ "palette": {
+  "K": "#000000",
+  "t": "#d9a05a",
+  "d": "#8a5a2a",
+  "w": "#f4ead8"
+ },
+ "grid": [
+  "................",
+  "....KKKKKKKK....",
+  "..KKttttttttKK..",
+  ".KddttttttttddK.",
+  "KdddttttttttdddK",
+  "KdddtKttttKtdddK",
+  "KdddtKttttKtdddK",
+  "KdddttttttttdddK",
+  "KddKttwwwwttKddK",
+  ".KKKtwwKKwwtKKK.",
+  "...KtwKwwKwtK...",
+  "...KtwwKKwwtK...",
+  "....KttwwttK....",
+  ".....KKKKKK.....",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "I'm pawsitively thrilled.",
+  "Who's a good human? You are!",
+  "Doggone it, boop me again.",
+  "Bark less, wag more.",
+  "Ruff day? Not anymore.",
+  "I'm all fur this.",
+  "You had me at boop.",
+  "I'm a golden retriever of compliments.",
+  "Fetch me another boop.",
+  "I'm not begging. I'm requesting with my eyes."
+ ],
+ "facts": [
+  "A dog's nose print is unique, a bit like a fingerprint.",
+  "Dogs can sniff separately with each nostril.",
+  "Dogs sweat mainly through their paw pads."
+ ]
+}

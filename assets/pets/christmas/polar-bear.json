@@ -1,0 +1,57 @@
+{
+ "id": "polar-bear",
+ "name": "Polar bear",
+ "habitat": "snow",
+ "moves": [
+  "roll",
+  "shake",
+  "stretch"
+ ],
+ "particles": "snow",
+ "sound": "growl",
+ "soundLine": "brrr!",
+ "palette": {
+  "K": "#000000",
+  "w": "#ffffff",
+  "g": "#d9d4cc",
+  "p": "#f58a7a",
+  "m": "#efe6d2",
+  "s": "#fa3f3f",
+  "d": "#d30000"
+ },
+ "grid": [
+  "...KKK....KKK...",
+  "..KwpwKKKKwpwK..",
+  "..KwwwwwwwwwwK..",
+  ".KwwwwwwwwwwwwK.",
+  ".KwwwKwwwwKwwwK.",
+  ".KwwwwwwwwwwwgK.",
+  ".KwwwwmKKmwwwgK.",
+  ".KwwwmmmmmmwwgK.",
+  "..KwwmmmmmmwgK..",
+  "...KwwwwwwwgK...",
+  "..KssssssssssK..",
+  "..KsssssssssdK..",
+  "...KKKKKKKssK...",
+  ".........KwwK...",
+  ".........KsdK...",
+  "..........KK...."
+ ],
+ "puns": [
+  "Ice to meet you.",
+  "I'm polar-izing. Kidding, everyone loves me.",
+  "Brrr-illiant!",
+  "Chill vibes only.",
+  "Snow way!",
+  "I'm a cool cat. Bear. Cool bear.",
+  "Let it snow, let it boop.",
+  "Freeze! You're cute.",
+  "Bear-ly contain my joy.",
+  "Igloo-ve you."
+ ],
+ "facts": [
+  "Polar bear fur isn't really white; each hair is see-through.",
+  "Polar bears have black skin under their fur.",
+  "Polar bears can swim for days without resting."
+ ]
+}

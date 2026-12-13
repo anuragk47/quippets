@@ -1,0 +1,54 @@
+{
+ "id": "pig",
+ "name": "Pig",
+ "habitat": "land",
+ "moves": [
+  "roll",
+  "squash",
+  "hop"
+ ],
+ "particles": "heart",
+ "sound": "oink",
+ "soundLine": "oink",
+ "palette": {
+  "K": "#000000",
+  "p": "#ffb0c4",
+  "q": "#e88aa4",
+  "s": "#ff8fb0"
+ },
+ "grid": [
+  "................",
+  ".KK..........KK.",
+  ".KqKK......KKqK.",
+  ".KqpKKKKKKKKpqK.",
+  ".KppppppppppppK.",
+  "KpppppppppppppqK",
+  "KppKppppppppKpqK",
+  "KppKppppppppKpqK",
+  "KppppKKKKKKpppqK",
+  "KpppKssssssKppqK",
+  "KpppKsKssKsKppqK",
+  "KpppKssssssKppqK",
+  ".KppKKKKKKKKpqK.",
+  "..KpppppppppqK..",
+  "...KKKKKKKKKK...",
+  "................"
+ ],
+ "puns": [
+  "Hogs and kisses!",
+  "This boop is sow good.",
+  "I'm in hog heaven.",
+  "Swine and dine with me?",
+  "Go on, pig out on joy.",
+  "I'm hamming it up.",
+  "Oink if you love me.",
+  "I'm a little boar-ed. Boop me.",
+  "Snout of this world.",
+  "Pigs might fly. Today they boop."
+ ],
+ "facts": [
+  "Pigs are clever and can learn their own names.",
+  "Pigs roll in mud to stay cool because they barely sweat.",
+  "Pigs have such a good sense of smell that they're used to find truffles."
+ ]
+}

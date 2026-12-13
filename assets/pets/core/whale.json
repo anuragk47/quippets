@@ -1,0 +1,54 @@
+{
+ "id": "whale",
+ "name": "Whale",
+ "habitat": "sea",
+ "moves": [
+  "dive",
+  "float",
+  "roll"
+ ],
+ "particles": "drop",
+ "sound": "whale",
+ "soundLine": "fwoosh",
+ "palette": {
+  "K": "#000000",
+  "b": "#3b8fe0",
+  "d": "#2a65b0",
+  "l": "#cfe8ff"
+ },
+ "grid": [
+  "................",
+  "................",
+  "...KK..KK.......",
+  "..KllKKllK......",
+  "...KKllKK.......",
+  ".....KlK...KK.KK",
+  "...KKKKKKKKKbKbK",
+  "..KbbbbbbbbbbbbK",
+  ".KbbbbbbbbbbbbK.",
+  "KbbKbbbbbbbbbK..",
+  "KbbbbbbbbbbbbK..",
+  "KKKllllllllldK..",
+  "..KlllllllldK...",
+  "...KKKKKKKKK....",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Whale hello there!",
+  "Having a whale of a time?",
+  "I whaley like you.",
+  "That boop was blubber-ly great.",
+  "Sea you around.",
+  "I'm having a krill-iant day.",
+  "Orca-stra of joy over here.",
+  "You're fin-tastic.",
+  "Big mood. Literally.",
+  "I'm blow-ing you a kiss."
+ ],
+ "facts": [
+  "Blue whales are the largest animals known to have ever lived.",
+  "Humpback whales sing songs that they repeat for hours.",
+  "Whales are mammals, so they breathe air through blowholes."
+ ]
+}

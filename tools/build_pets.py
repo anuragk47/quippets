@@ -1,0 +1,21 @@
+import json,os,sys
+sys.path.insert(0, os.path.dirname(__file__))
+from petdata import CORE,XMAS
+icons={i['slug']:i for i in json.load(open(os.path.join(os.path.dirname(__file__), 'icons.json')))}
+out=os.path.join(os.path.dirname(__file__), '..', 'assets', 'pets')
+os.makedirs(out+'/core',exist_ok=True);os.makedirs(out+'/christmas',exist_ok=True)
+def write(folder,slug,v):
+    name,hab,moves,fx,snd,line,puns,facts=v
+    ic=icons[slug]
+    assert len(puns)==10 and len(facts)==3,slug
+    d={'id':slug,'name':name,'habitat':hab,'moves':moves,'particles':fx,'sound':snd,'soundLine':line,
+       'palette':ic['color']['palette'],'grid':ic['color']['grid'],'puns':puns,'facts':facts}
+    json.dump(d,open(f'{out}/{folder}/{slug}.json','w'),indent=1,ensure_ascii=False)
+    return f'{folder}/{slug}.json'
+core=[write('core',k,v) for k,v in CORE.items()]
+xm=[write('christmas',k,v) for k,v in XMAS.items()]
+idx={'collections':[
+ {'id':'christmas','name':'Christmas specials','blurb':'Here for the holidays. Adopt one before they head home.','showcase':True,'from':'12-01','to':'01-06','hideOutsideWindow':True,'badge':'Limited','pets':xm},
+ {'id':'core','name':'Everyone','blurb':'','showcase':False,'pets':core}]}
+json.dump(idx,open(out+'/index.json','w'),indent=1)
+print(len(core),len(xm))

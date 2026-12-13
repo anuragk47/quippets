@@ -1,0 +1,54 @@
+{
+ "id": "alien",
+ "name": "Alien",
+ "habitat": "space",
+ "moves": [
+  "teleport",
+  "float",
+  "spin"
+ ],
+ "particles": "star",
+ "sound": "warble",
+ "soundLine": "beep boop",
+ "palette": {
+  "K": "#000000",
+  "g": "#8ee05a",
+  "s": "#5cb03a",
+  "w": "#ffffff"
+ },
+ "grid": [
+  "................",
+  "....KKKKKKKK....",
+  "..KKggggggggKK..",
+  ".KggggggggggggK.",
+  "KggggggggggggggK",
+  "KgggggggggggggsK",
+  "KgKKKKggggKKKKsK",
+  "KgKwKKKggKKKwKsK",
+  ".KgKKKKggKKKKsK.",
+  ".KggKKggggKKgsK.",
+  "..KgggggggggsK..",
+  "...KgggggggsK...",
+  "....KggKKgsK....",
+  ".....KggggK.....",
+  "......KKKK......",
+  "................"
+ ],
+ "puns": [
+  "Take me to your booper.",
+  "I need my space.",
+  "This planet is out of this world.",
+  "I came in peace. I stayed for the boops.",
+  "Earthlings are so boop-able.",
+  "I'm over the moon.",
+  "Probe? No. Boop.",
+  "You're my favourite life form.",
+  "Beam me up. Actually, boop me again.",
+  "My UFO runs on compliments."
+ ],
+ "facts": [
+  "A day on Venus is longer than its year.",
+  "Space is silent because sound needs air to travel.",
+  "By most estimates there are more stars in the universe than grains of sand on Earth's beaches."
+ ]
+}

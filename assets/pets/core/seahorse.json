@@ -1,0 +1,54 @@
+{
+ "id": "seahorse",
+ "name": "Seahorse",
+ "habitat": "sea",
+ "moves": [
+  "float",
+  "spin",
+  "sway"
+ ],
+ "particles": "bubble",
+ "sound": "squeak",
+ "soundLine": "whee",
+ "palette": {
+  "K": "#000000",
+  "o": "#f2a62e",
+  "q": "#c47a1a",
+  "f": "#ffe08a"
+ },
+ "grid": [
+  ".......KKK......",
+  "......KoooK.....",
+  "...KKKoKooK.....",
+  "...KoooooqK.....",
+  "...KKKKooqK.....",
+  "......KooqKK....",
+  ".....KoooqfK....",
+  "....KqoooqfK....",
+  "....KoooooqK....",
+  "....KqoooqK.....",
+  ".....KoooqK.....",
+  "......KooqK.....",
+  ".......KoqK.....",
+  "....KKKKKoK.....",
+  "...KooooooK.....",
+  "....KKKKKK......"
+ ],
+ "puns": [
+  "Hold your seahorses!",
+  "Neigh-ther fish nor horse.",
+  "Seas the day.",
+  "Stop horsing around.",
+  "I'm sea-riously happy.",
+  "Tail me more.",
+  "Gallop through the waves!",
+  "I'm a little horse-y today.",
+  "Current mood: happy.",
+  "Reef-ly good to see you."
+ ],
+ "facts": [
+  "Male seahorses carry the babies.",
+  "Seahorses swim upright and are slow swimmers.",
+  "A seahorse can move each eye on its own."
+ ]
+}

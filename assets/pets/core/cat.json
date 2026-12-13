@@ -1,0 +1,55 @@
+{
+ "id": "cat",
+ "name": "Ginger cat",
+ "habitat": "land",
+ "moves": [
+  "stretch",
+  "roll",
+  "wiggle"
+ ],
+ "particles": "heart",
+ "sound": "meow",
+ "soundLine": "mrrrow",
+ "palette": {
+  "K": "#000000",
+  "o": "#f29a3a",
+  "d": "#c96a16",
+  "p": "#f7a1b5",
+  "w": "#fff4e6"
+ },
+ "grid": [
+  "................",
+  "..KK........KK..",
+  ".KooK......KooK.",
+  ".KopoKKKKKKopoK.",
+  ".KoppooooooppoK.",
+  "KooooodoodoooooK",
+  "KooooooddooooooK",
+  "KoowKooooooKwooK",
+  "KooKKooooooKKooK",
+  "KooooowppwoooooK",
+  "KoooowwwwwwooooK",
+  "KooowwKwwKwwoooK",
+  ".KoowwwKKwwwooK.",
+  "..KooowwwwoooK..",
+  "...KKooooooKK...",
+  ".....KKKKKK....."
+ ],
+ "puns": [
+  "I'm feline great, thanks for asking.",
+  "You've got to be kitten me.",
+  "Purr-haps we could be friends?",
+  "That boop was purr-fect.",
+  "I'm not lazy. I'm in power-saving meow-d.",
+  "Stop, you're making me blush under all this fur.",
+  "I'm a purr-son of few words.",
+  "Have you cat-ched up on sleep? I have. Three times.",
+  "I knead you to boop me again.",
+  "This is pawsitively the best day."
+ ],
+ "facts": [
+  "Cats spend around two-thirds of their lives asleep.",
+  "Cats can't taste sweetness at all.",
+  "A cat's purr usually sits somewhere between 25 and 150 hertz."
+ ]
+}

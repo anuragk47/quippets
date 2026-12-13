@@ -1,0 +1,54 @@
+{
+ "id": "starfish",
+ "name": "Starfish",
+ "habitat": "sea",
+ "moves": [
+  "spin",
+  "float",
+  "wiggle"
+ ],
+ "particles": "spark",
+ "sound": "twinkle",
+ "soundLine": "twinkle",
+ "palette": {
+  "K": "#000000",
+  "o": "#f2862e",
+  "q": "#c45a1a",
+  "y": "#ffc24a"
+ },
+ "grid": [
+  "................",
+  ".......KK.......",
+  "......KooK......",
+  "......KooK......",
+  ".....KooooK.....",
+  "KKKKKKooooKKKKKK",
+  "KooooooyoooooqqK",
+  ".KooooooooooqqK.",
+  "..KooyooooooqK..",
+  "...KooooooyqK...",
+  "...KooooooooK...",
+  "..KooooKKooqqK..",
+  "..KoooK..KooqK..",
+  ".KooKK....KKoqK.",
+  ".KKK........KKK.",
+  "................"
+ ],
+ "puns": [
+  "I'm a star. Fish? Not really.",
+  "Reach for the stars. I have five arms.",
+  "Starfished my way into your heart.",
+  "Twinkle, twinkle, little me.",
+  "I'm here for the star treatment.",
+  "Five-star boop.",
+  "I'm a shore-thing superstar.",
+  "Starry-eyed over here.",
+  "Arm in arm in arm in arm in arm.",
+  "I'm a reef celebrity."
+ ],
+ "facts": [
+  "Starfish have no brain and no blood.",
+  "Many starfish can regrow lost arms.",
+  "Starfish have a simple eye at the tip of each arm."
+ ]
+}

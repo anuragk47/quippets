@@ -1,0 +1,238 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'models.dart';
+import 'state.dart';
+
+/// What a pet can say. Order = order in the 'They say' picker.
+enum Cat { random, sound, fortune, pun, quote, pep, roast, take, cheesy, fact, word, day, riddle }
+
+class CatMeta {
+  final String label;
+  final String desc;
+  final String tag;
+  final Color dot;
+  const CatMeta(this.label, this.desc, this.tag, this.dot);
+}
+
+const catMeta = <Cat, CatMeta>{
+  Cat.random: CatMeta('Random', 'A bit of everything', 'random', Color(0xFFF4EFFC)),
+  Cat.sound: CatMeta('Sounds', 'Just their noises', 'sound', Color(0xFFA79FC4)),
+  Cat.fortune: CatMeta('Fortune cookie', 'Little predictions', 'fortune', Color(0xFFE0533D)),
+  Cat.pun: CatMeta('Puns', 'About themselves', 'pun', Color(0xFFFFCF4A)),
+  Cat.quote: CatMeta('Quotes', 'Small wise lines', 'quote', Color(0xFFD9C8FF)),
+  Cat.pep: CatMeta('Pep talks', 'Tiny doses of motivation', 'pep talk', Color(0xFF9BE7FF)),
+  Cat.roast: CatMeta('Gentle roasts', 'Teasing, always kind', 'gentle roast', Color(0xFFFF5C8A)),
+  Cat.take: CatMeta('Hot takes', 'Silly strong opinions', 'hot take', Color(0xFFFF9F43)),
+  Cat.cheesy: CatMeta('Cheesy lines', 'Sweet things about you', 'cheesy line', Color(0xFFFFB3D1)),
+  Cat.fact: CatMeta('Fun facts', 'Real, checked facts', 'fun fact', Color(0xFF7CD4FF)),
+  Cat.word: CatMeta('Word of the day', 'One new word a day', 'word of the day', Color(0xFF6EE7B7)),
+  Cat.day: CatMeta('On this day', 'A bit of history', 'on this day', Color(0xFFD6B98C)),
+  Cat.riddle: CatMeta('Riddles', 'Tap again for the answer', 'riddle', Color(0xFFC9A9FF)),
+};
+
+Cat catFromName(String? n) => Cat.values.firstWhere((c) => c.name == n, orElse: () => Cat.random);
+
+/// One line in a speech bubble, always with its category tag.
+class Line {
+  final String tag;
+  final Color dot;
+  final String text;
+  final String? answer; // riddles only
+  final Cat? cat;
+  const Line(this.tag, this.dot, this.text, {this.answer, this.cat});
+}
+
+class _DayEntry {
+  final int month;
+  final int day;
+  final int year;
+  final String text;
+  const _DayEntry(this.month, this.day, this.year, this.text);
+  int get doy => DateTime(2001, month, day).difference(DateTime(2001, 1, 1)).inDays;
+}
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// The copy, loaded from assets/lines/*.txt (one line each; # = comment).
+class LineLibrary {
+  final Map<Cat, List<String>> plain;
+  final List<List<String>> riddles; // [question, answer]
+  final List<List<String>> words; // [word, meaning]
+  final List<_DayEntry> days;
+
+  LineLibrary(this.plain, this.riddles, this.words, this.days);
+
+  static Future<List<String>> _read(String name) async {
+    final raw = await rootBundle.loadString('assets/lines/$name.txt');
+    return raw
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty && !l.startsWith('#'))
+        .toList();
+  }
+
+  static Future<LineLibrary> load() async {
+    final plain = <Cat, List<String>>{};
+    for (final c in [Cat.fortune, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact]) {
+      plain[c] = await _read(c.name);
+    }
+    final riddles = (await _read('riddle'))
+        .where((l) => l.contains('||'))
+        .map((l) => l.split('||').map((s) => s.trim()).toList())
+        .toList();
+    final words = (await _read('word'))
+        .where((l) => l.contains('|'))
+        .map((l) => l.split('|').map((s) => s.trim()).toList())
+        .toList();
+    final days = <_DayEntry>[];
+    for (final l in await _read('day')) {
+      final p = l.split('|').map((s) => s.trim()).toList();
+      if (p.length < 3) continue;
+      final md = p[0].split('-');
+      if (md.length != 2) continue;
+      final m = int.tryParse(md[0]);
+      final d = int.tryParse(md[1]);
+      final y = int.tryParse(p[1]);
+      if (m == null || d == null || y == null) continue;
+      days.add(_DayEntry(m, d, y, p.sublist(2).join(' | ')));
+    }
+    return LineLibrary(plain, riddles, words, days);
+  }
+
+  int count(Cat c) {
+    switch (c) {
+      case Cat.riddle:
+        return riddles.length;
+      case Cat.word:
+        return words.length;
+      case Cat.day:
+        return days.length;
+      default:
+        return plain[c]?.length ?? 0;
+    }
+  }
+}
+
+/// Picks lines. All the 'no repeats' rules live here and nowhere else.
+class LinePicker {
+  final LineLibrary lib;
+  final AppState s;
+  final Random _rng = Random();
+
+  LinePicker(this.lib, this.s);
+
+  static const _randomPool = [
+    Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy,
+    Cat.fact, Cat.word, Cat.day, Cat.riddle,
+  ];
+
+  Line _line(Cat c, String text, {String? answer, String? tag}) =>
+      Line(tag ?? catMeta[c]!.tag, catMeta[c]!.dot, text, answer: answer, cat: c);
+
+  /// Shuffle bag: every index once before any repeats, and a new bag never
+  /// starts with the one just shown.
+  int _draw(String key, int n) {
+    if (n <= 1) return 0;
+    var bag = s.bags[key];
+    if (bag == null || bag.isEmpty || bag.any((i) => i >= n)) {
+      bag = List<int>.generate(n, (i) => i)..shuffle(_rng);
+      if (bag.last == s.lastIdx[key]) {
+        final t = bag.removeLast();
+        bag.insert(0, t);
+      }
+    }
+    final v = bag.removeLast();
+    s.bags[key] = bag;
+    s.lastIdx[key] = v;
+    return v;
+  }
+
+  Line next(Pet pet, Cat mode, String displayName) {
+    final today = dayKey(DateTime.now());
+    var c = mode;
+    if (c == Cat.random) {
+      final pool = _randomPool.where((x) {
+        if (x.name == s.lastCat[pet.id]) return false;
+        if (x == Cat.word && s.shownOn['word:${pet.id}'] == today) return false;
+        if (x == Cat.day && s.shownOn['day:${pet.id}'] == today) return false;
+        if (x == Cat.pun && pet.puns.isEmpty) return false;
+        return x == Cat.pun || lib.count(x) > 0;
+      }).toList();
+      c = pool.isEmpty ? Cat.sound : pool[_rng.nextInt(pool.length)];
+      s.lastCat[pet.id] = c.name;
+    }
+    final line = _pick(pet, c, displayName);
+    if (c == Cat.word) s.shownOn['word:${pet.id}'] = today;
+    if (c == Cat.day) s.shownOn['day:${pet.id}'] = today;
+    s.touch(notify: false);
+    return line;
+  }
+
+  Line _pick(Pet pet, Cat c, String displayName) {
+    final fallback = _line(Cat.sound, pet.soundLine);
+    if (c == Cat.sound || c == Cat.random) return fallback;
+    if (c == Cat.pun) {
+      if (pet.puns.isEmpty) return fallback;
+      return _line(c, pet.puns[_draw('pun:${pet.id}', pet.puns.length)]);
+    }
+    if (c == Cat.fact) {
+      final general = lib.plain[Cat.fact] ?? const <String>[];
+      if (pet.facts.isNotEmpty && (general.isEmpty || _rng.nextDouble() < 0.3)) {
+        return _line(c, pet.facts[_draw('pfact:${pet.id}', pet.facts.length)]);
+      }
+      if (general.isEmpty) return fallback;
+      return _line(c, general[_draw('fact', general.length)]);
+    }
+    if (c == Cat.riddle) {
+      if (lib.riddles.isEmpty) return fallback;
+      final r = lib.riddles[_draw('riddle', lib.riddles.length)];
+      return _line(c, r[0], answer: r.length > 1 ? r[1] : '', tag: 'riddle · tap for the answer');
+    }
+    if (c == Cat.word) {
+      if (lib.words.isEmpty) return fallback;
+      final now = DateTime.now();
+      final doy = now.difference(DateTime(now.year, 1, 1)).inDays;
+      final w = lib.words[doy % lib.words.length];
+      final word = w[0].isEmpty ? w[0] : '${w[0][0].toUpperCase()}${w[0].substring(1)}';
+      return _line(c, '$word: ${w.length > 1 ? w[1] : ''}.');
+    }
+    if (c == Cat.day) return _onThisDay(pet);
+    final list = lib.plain[c] ?? const <String>[];
+    if (list.isEmpty) return fallback;
+    var text = list[_draw(c.name, list.length)];
+    if (c == Cat.roast) {
+      text = text.replaceAll('{boops}', '${s.todayBoops(pet.id)}').replaceAll('{pet}', displayName);
+    }
+    return _line(c, text);
+  }
+
+  Line _onThisDay(Pet pet) {
+    if (lib.days.isEmpty) return _line(Cat.sound, pet.soundLine);
+    final now = DateTime.now();
+    final exact = lib.days.where((d) => d.month == now.month && d.day == now.day).toList();
+    String fmt(_DayEntry e) => '${e.day} ${_months[e.month - 1]} ${e.year}: ${e.text}';
+    if (exact.isNotEmpty) {
+      final e = exact[_draw('day:${now.month}-${now.day}', exact.length)];
+      return _line(Cat.day, fmt(e));
+    }
+    final doy = DateTime(2001, now.month, now.day).difference(DateTime(2001, 1, 1)).inDays;
+    _DayEntry? best;
+    var bestD = 999;
+    for (final e in lib.days) {
+      final raw = (e.doy - doy).abs();
+      final d = min(raw, 365 - raw);
+      if (d < bestD) {
+        bestD = d;
+        best = e;
+      }
+    }
+    return _line(Cat.day, fmt(best!), tag: bestD <= 7 ? 'this week in history' : 'from the history books');
+  }
+
+  Line cheesy(Pet pet) => _pick(pet, Cat.cheesy, pet.name);
+
+  static Line special(String tag, String text, {Color dot = const Color(0xFFFFCF4A)}) => Line(tag, dot, text);
+}

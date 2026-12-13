@@ -1,0 +1,53 @@
+{
+ "id": "koala",
+ "name": "Koala",
+ "habitat": "land",
+ "moves": [
+  "tilt",
+  "shrink",
+  "sway"
+ ],
+ "particles": "z",
+ "sound": "yawn",
+ "soundLine": "zzz...",
+ "palette": {
+  "K": "#000000",
+  "g": "#a9b1bd",
+  "w": "#f4f5f8"
+ },
+ "grid": [
+  "................",
+  "................",
+  "KKKKK......KKKKK",
+  "KggggK....KggggK",
+  "KgwwgK....KgwwgK",
+  "KgwwgKKKKKKgwwgK",
+  "KgwwggggggggwwgK",
+  ".KggggggggggggK.",
+  ".KggKggggggKggK.",
+  ".KggggKKKKggggK.",
+  ".KggggKKKKggggK.",
+  ".KgggggKKgggggK.",
+  "..KggggggggggK..",
+  "...KKKKKKKKKK...",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "Koala-ty boops only.",
+  "I'm koala-fied to nap.",
+  "You're koala-ty company.",
+  "Eucalyp-tus me in, I'm sleepy.",
+  "Hug first, questions later.",
+  "I'm not lazy, I'm energy efficient.",
+  "Leaf me alone. Kidding. Boop.",
+  "Nap, snack, repeat.",
+  "I'm a bear-y sleepy not-bear.",
+  "Hang in there."
+ ],
+ "facts": [
+  "Koalas can sleep up to about 20 hours a day.",
+  "Koalas have fingerprints very like human ones.",
+  "Koalas get most of their water from eucalyptus leaves."
+ ]
+}

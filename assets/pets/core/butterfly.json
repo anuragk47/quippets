@@ -1,0 +1,53 @@
+{
+ "id": "butterfly",
+ "name": "Butterfly",
+ "habitat": "sky",
+ "moves": [
+  "flutter",
+  "float",
+  "sway"
+ ],
+ "particles": "spark",
+ "sound": "twinkle",
+ "soundLine": "flit flit",
+ "palette": {
+  "K": "#000000",
+  "o": "#f2862e",
+  "y": "#ffc24a"
+ },
+ "grid": [
+  "................",
+  "................",
+  ".....K....K.....",
+  ".KKKK.K..K.KKKK.",
+  "KooooKK..KKooooK",
+  "KoyyooKKKKooyyoK",
+  "KoyyoooKKoooyyoK",
+  "KooooooKKooooooK",
+  ".KooooKKKKooooK.",
+  "..KKKKKKKKKKKK..",
+  "..KoooKKKKoooK..",
+  "..KoyoKKKKoyoK..",
+  "...KooKKKKooK...",
+  "....KK.KK.KK....",
+  "................",
+  "................"
+ ],
+ "puns": [
+  "I'm just going through a phase.",
+  "I used to be a caterpillar. I've changed.",
+  "Wing it. It works for me.",
+  "You give me butterflies. Well, me.",
+  "I'm a social butterfly. Literally.",
+  "Flutter-ing to see you.",
+  "I'm wing-credibly happy.",
+  "Metamorphosis? More like metamorph-OMG-sis.",
+  "I float on good vibes.",
+  "Spread your wings, it's fun."
+ ],
+ "facts": [
+  "Butterflies taste with their feet.",
+  "Many butterflies can see ultraviolet patterns on flowers.",
+  "Monarch butterflies migrate thousands of kilometres every year."
+ ]
+}
