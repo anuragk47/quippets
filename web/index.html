@@ -15,13 +15,19 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The same font file Flutter loads later, so it is downloaded once and the loader matches the app. -->
+  <link rel="preload" href="assets/assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
   <title>Quippets</title>
   <style>
+    @font-face {
+      font-family: "Pixelify"; src: url("assets/assets/fonts/PixelifySans.ttf") format("truetype");
+      font-weight: 400 700; font-display: block;
+    }
     html, body { margin: 0; height: 100%; background: #15112a; }
     #pp-loader {
       position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 22px; background: #15112a; color: #f4effc; z-index: 10;
-      font: 600 16px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font: 400 16px/1.4 "Pixelify", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       transition: opacity .35s steps(4);
     }
     #pp-loader.gone { opacity: 0; pointer-events: none; }
@@ -38,7 +44,7 @@
       33% { transform: translateY(0) scale(1.06, .94); }
       45%, 100% { transform: none; }
     }
-    .pp-title { font-size: 34px; font-weight: 800; color: #ffcf4a; text-shadow: 3px 3px 0 #5b2a86; letter-spacing: 1px; }
+    .pp-title { font-size: 34px; font-weight: 700; line-height: 1.05; color: #ffcf4a; text-shadow: 3px 3px 0 #5b2a86; }
     .pp-msg { color: #a79fc4; min-height: 22px; }
     .pp-bar { width: 220px; height: 10px; background: #2f2752; border-radius: 3px; overflow: hidden; }
     .pp-bar i { display: block; height: 100%; width: 30%; background: #ffcf4a; animation: pp-bar 1.4s steps(10) infinite; }
