@@ -9,11 +9,12 @@ const url = process.argv[2] || 'https://anuragk47.github.io/quippets/';
 const label = process.argv[3] || 'run';
 const runs = Number(process.argv[4] || 3);
 const dsf = Number(process.argv[5] || 3); // phones are ~3x
+const sound = (process.argv[6] || 'on') === 'on';
 fs.mkdirSync('results', { recursive: true });
 
-const state = JSON.stringify(JSON.stringify({
+const stateFor = () => JSON.stringify(JSON.stringify({
   adopted: ['cat', 'fish', 'snowman'], nicknames: {}, boops: {}, boopsToday: {}, boopsDay: '',
-  says: {}, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true,
+  says: {}, lastPet: 'cat', sound, haptics: false, pickedPets: true, sawGetApp: true,
 }));
 
 function stats(deltas) {
@@ -46,7 +47,7 @@ async function once(browser, i) {
     };
     new MutationObserver(hook).observe(document.documentElement, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', hook);
-  }, state);
+  }, stateFor());
   const page = await ctx.newPage();
   const consoleLines = [];
   page.on('console', (m) => consoleLines.push(`[${m.type()}] ${m.text()}`));
