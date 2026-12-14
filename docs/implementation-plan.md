@@ -24,11 +24,12 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 
 **Delete these GitHub branches** (all merged or finished; on GitHub: Code → Branches → bin icon):
 - [ ] `more-copy`, `this-week-history` (merged via PR #1 and #2)
-- [ ] `expressions`, `widget-sharp`, `credits` (fully in `main`)
+- [ ] `expressions`, `widget-sharp`, `credits`, `credits-copy` (fully in `main`)
 - [ ] `swipe-check` (old test branch; its features are in `main`)
 - [ ] `material-ui` (merged 14 Dec)
 - [ ] `ci/android-shots-widget-sharp` (screenshots for the merged `widget-sharp`)
-- [ ] Once `step2-compact` is merged: `step2-compact` and `ci/android-shots-step2-compact`
+- [ ] `step2-compact` and `ci/android-shots-step2-compact` (merged 14 Dec)
+- [ ] `bundle-licences`, `open-source-licences` (merged via PR #3 and #4)
 
 Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screenshots and results there).
 
@@ -85,13 +86,21 @@ Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screensho
 - Fonts: Pixelify Sans for text; numbers use "Quippets Digits", a digits-only cut of Silkscreen (Pixelify's 5 reads as S). Both SIL OFL.
 - **Habitat scenes** (`lib/stage/scene.dart`): pixel backdrops for land, sea, sky, space and snow behind every pet page and the step 2 widget preview. They follow local time (day, dusk, night; `?time=day|dusk|night` to test) and react to boops, combos and landings. Use the same scenes in the real widgets later.
 
+## Onboarding step 2: "Move them in" (14 Dec 2026)
+
+Same screen on web and in the app (`GetAppScreen` in `lib/ui/onboarding.dart`), made compact and clearly about all your pets, not just one:
+- Title "Move them in". Text: app "Your pets want a spot on your home screen. You can add them as widgets and boop them whenever."; web "…Get the app to add them as widgets and boop them whenever." With one pet it names it ("Snail wants a spot…", "as a widget").
+- Order: text → tappable widget preview → small pet chips (sprite above name, names wrap to two lines, all chips the same height; only when 2–3 pets). No "Who goes on your home screen?" question.
+- Sticky footer like step 1. App: "+ Add <pet> to home screen" (follows the selected chip), "Maybe later". Web: Android and iOS buttons side by side (`StoreButtons(fill: true)`), then "Continue on web". The APK install note appears under the chips only after tapping the Android button.
+- Branch previews screenshot step 2 at 412px and with long names at 360px (`tools/bench/face_shots.mjs` → `ci/preview`).
+
 ## v0: Web
 
 Everything in the app except widgets, working on desktop and mobile browsers.
 
 Scope (built):
 - Pixel loading screen in `web/index.html` while Flutter starts (hopping pets, rotating messages), then a short in-app loader.
-- Onboarding: Pick your pets (max 3, filters, limit toast); picked pets say hello, un-picked pets say goodbye, the grid chatters. Step 2 on web is "Take them with you": a tappable widget preview (same scene, fixed size), Android and iOS buttons, "Continue on web". Shown once.
+- Onboarding: Pick your pets (max 3, filters, limit toast); picked pets say hello, un-picked pets say goodbye, the grid chatters. Step 2 is "Move them in" (see above): tappable widget preview, pet chips, Android and iOS buttons, "Continue on web". Shown once.
 - Up to 3 adopted pets, each with its own page. Interactions:
   - tap to boop (move, particles, sound, tagged line)
   - 5 fast taps: pixel burst and reassemble
@@ -104,6 +113,7 @@ Scope (built):
 - "They say" picker per pet: Random (default) + 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, New words, This week in history, Riddles. Category tag on every bubble; two-tap riddles.
 - Nickname. All pets with filters (Everyone, Mine, seasonal tab, habitats) and "Wake everyone" (each pet does its signature move, particles, sound and a speech bubble, 110 ms apart). Non-adopted pets open in a page that slides in from the right; swipe right to go back. "Adopt <pet>" (asks who goes back when you already have 3).
 - Settings: pixel-style switches for sound and haptics, change my pets, get the app, About (about the app, about the developer with links, free and open source, credits), start over, version footer.
+- Licences (PR #3, #4): the Pixbits MIT licence and both font OFL texts ship as assets and are registered with Flutter's LicenseRegistry; Settings → Credits has an "Open-source licences" row that opens Flutter's licence page.
 - **Header on every page: "Get the app" with Android and iOS buttons.** Placeholders ("Coming soon") until `StoreLinks` in `lib/core/config.dart` is filled in.
 - Layouts: below 1200px, a bottom nav (content capped at 720px); from 1200px, a side rail, the full header with both store buttons, a two-column pet page. Sheets become centred dialogs from 900px.
 
@@ -133,7 +143,7 @@ Still to check on real phones: tap latency after the app process has died, launc
 
 Scope:
 - The v0 codebase built for Android.
-- Onboarding step 2 goes back to "Keep a pet close" (adds a Wide widget).
+- Onboarding step 2 is "Move them in" with "Add <pet> to home screen" (adds a Wide widget); see the step 2 section above.
 - Pet pages get "Add to home screen" (hidden once the widget is added); Settings gets "Add a widget". The header download buttons are hidden in the app.
 - **Wide widget only (4×2):** tap the pet to boop (frames A→B→C, tagged bubble, sound, five-tap burst), sliders icon to customise (pet + what it says + sound + bubble), arrow icon to open the pet's page. Empty and "pet swapped out" states.
 
@@ -174,7 +184,7 @@ Needs: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
 - Trio (4×2): your 3 pets in nav order, each cell boops on its own, open icon goes to the last-tapped pet, customise changes only what they say.
 - Both platforms. Bring back the size row in the widget sheet and the "Trio locked" state (under 3 pets).
 
-## Facial expressions (branch `expressions`, 14 Dec 2026, not merged)
+## Facial expressions (merged to main 14 Dec 2026)
 
 - **Data:** `tools/petfaces.py` says where every pet's eyes and mouth are (cells to repaint, centre, glyph class), its cheeks, and which cells form a **head** that moves on its own (giraffe, duck, penguin, snowman, elf, gingerbread man, polar bear, seahorse, snake, squirrel, turtle, snail). `build_pets.py` writes it into each pet's JSON as `face` and the glyph table to `assets/pets/faces.json`. `tools/face_sheet.py` renders every pet × every mood to a PNG for checking.
 - **Glyphs** are drawn at half a sprite pixel, so 1-pixel eyes can still squint, sparkle and cry. Eye classes: dot (1×1), tall (1×2), sq (cat), alien, and white-eye classes for frog, owl and penguin. Mouths are generated per width; beaks only open.
