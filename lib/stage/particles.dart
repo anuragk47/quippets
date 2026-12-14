@@ -2,12 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'raster.dart';
+// Shared with the signs beside a pet's head (face.dart).
+const heartShape = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
+const noteShape = ['..XX', '..X.', '..X.', 'XXX.', 'XX..'];
 
 /// Pixel shapes for particles ('X' = filled).
 const shapes = <String, List<String>>{
-  'heart': ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'],
-  'note': ['..XX', '..X.', '..X.', 'XXX.', 'XX..'],
+  'heart': heartShape,
+  'note': noteShape,
   'bubble': ['.XX.', 'X..X', 'X..X', '.XX.'],
   'star': ['..X..', '.XXX.', 'XXXXX', '.XXX.', '..X..'],
   'spark': ['.X.', 'XXX', '.X.'],
@@ -107,17 +109,17 @@ List<Particle> spawn(String kind, Offset top, Offset center, Size stage, {bool b
   return out;
 }
 
-void paintParticle(RectBatch b, Particle p) {
+void paintParticle(Canvas c, Particle p, Paint paint) {
   if (p.age < 0) return;
   final sh = shapes[p.kind] ?? shapes['spark']!;
-  final col = p.color.withAlpha((p.opacity * 255).round());
+  paint.color = p.color.withAlpha((p.opacity * 255).round());
   final s = p.size;
   final h = sh.length;
   for (var y = 0; y < h; y++) {
     final row = sh[y];
     for (var x = 0; x < row.length; x++) {
       if (row[x] != 'X') continue;
-      b.add(Rect.fromLTWH((p.x + (x - row.length / 2) * s).roundToDouble(), (p.y + (y - h / 2) * s).roundToDouble(), s.ceilToDouble(), s.ceilToDouble()), col);
+      c.drawRect(Rect.fromLTWH((p.x + (x - row.length / 2) * s).roundToDouble(), (p.y + (y - h / 2) * s).roundToDouble(), s.ceilToDouble(), s.ceilToDouble()), paint);
     }
   }
 }

@@ -103,12 +103,10 @@
   <script>
     // Pixel art doesn't need 3x screens: render at most 2x and let the
     // browser scale up. On phones that's ~55% fewer pixels to draw per frame,
-    // which is most of the cost on mobile web. ?dpr=<n> overrides (testing).
+    // which is most of the cost on mobile web.
     (function () {
-      var real = window.devicePixelRatio || 1;
-      var q = parseFloat(new URLSearchParams(location.search).get('dpr'));
-      var cap = q > 0 ? q : 2;
-      if (real > cap) {
+      var cap = 2;
+      if ((window.devicePixelRatio || 1) > cap) {
         try {
           Object.defineProperty(window, 'devicePixelRatio', { get: function () { return cap; }, configurable: true });
         } catch (e) {}

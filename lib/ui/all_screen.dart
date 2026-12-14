@@ -10,7 +10,6 @@ import '../core/sfx.dart';
 import '../core/tokens.dart';
 import '../stage/moves.dart';
 import '../stage/particles.dart';
-import '../stage/raster.dart';
 import 'kit.dart';
 
 /// All pets: filters (a seasonal tab like Christmas sits right after Mine), grid.
@@ -368,19 +367,19 @@ class _FxPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final batch = RectBatch(canvas);
+    final paint = Paint()..isAntiAlias = false;
     for (final p in parts) {
-      paintParticle(batch, p);
+      paintParticle(canvas, p, paint);
     }
     for (final b in booms) {
       final cell = (b.rect.width / b.pet.gridW).floorToDouble().clamp(1.0, 100.0).toDouble();
       final ox = b.rect.left + ((b.rect.width - cell * b.pet.gridW) / 2).roundToDouble();
       final oy = b.rect.top + ((b.rect.height - cell * b.pet.gridH) / 2).roundToDouble();
       for (final d in b.px) {
-        batch.add(Rect.fromLTWH(ox + d.hx * cell + d.dx, oy + d.hy * cell + d.dy, cell, cell), d.c);
+        paint.color = d.c;
+        canvas.drawRect(Rect.fromLTWH(ox + d.hx * cell + d.dx, oy + d.hy * cell + d.dy, cell, cell), paint);
       }
     }
-    batch.flush();
   }
 
   @override

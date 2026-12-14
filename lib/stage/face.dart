@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../core/tokens.dart';
+import 'particles.dart' show heartShape, noteShape;
 
 /// Faces: eyes, mouths and feelings drawn over a pet's sprite.
 ///
@@ -328,9 +329,9 @@ const emoteShapes = <String, List<String>>{
   '?': ['.XXX.', 'X...X', '...X.', '..X..', '.....', '..X..'],
   'anger': ['.X.X.', 'XX.XX', '.....', 'XX.XX', '.X.X.'],
   'sweat': ['..X', '.XX', 'XXX', 'XXX', '.X.'],
-  'heart': ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'],
+  'heart': heartShape,
   'dots': ['X.X.X'],
-  'note': ['..XX', '..X.', '..X.', 'XXX.', 'XX..'],
+  'note': noteShape,
 };
 
 const emoteColors = <String, Color>{
