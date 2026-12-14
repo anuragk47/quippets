@@ -94,5 +94,64 @@
   "No hug? Okay. No hug.",
   "Rawr. That was a sad rawr.",
   "I'll go find some honey to cheer up."
- ]
+ ],
+ "face": {
+  "skin": "b",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      10,
+      6
+     ],
+     [
+      10,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    12
+   ],
+   "w": 6,
+   "erase": [],
+   "kind": "line",
+   "skin": "c"
+  },
+  "cheeks": [
+   [
+    3,
+    9
+   ],
+   [
+    12,
+    9
+   ]
+  ]
+ }
 }

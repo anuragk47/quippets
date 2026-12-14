@@ -100,5 +100,56 @@
   "Jingle... jangle... sniff.",
   "Rein in the tears. Okay.",
   "I'll go eat some moss about it."
- ]
+ ],
+ "face": {
+  "skin": "f",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      8
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    13.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line",
+   "skin": "m"
+  },
+  "cheeks": [
+   [
+    4,
+    9
+   ],
+   [
+    11,
+    9
+   ]
+  ]
+ }
 }

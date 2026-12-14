@@ -95,5 +95,37 @@
   "That's a bit of a tail-spin.",
   "I'll curl up my tail and sulk.",
   "Hay, it's okay. Sea hay."
- ]
+ ],
+ "face": {
+  "skin": "o",
+  "mirror": true,
+  "eyes": [
+   {
+    "at": [
+     7.5,
+     2.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      7,
+      2
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    8,
+    3
+   ]
+  ],
+  "head": [
+   3,
+   0,
+   10,
+   4
+  ],
+  "neck": "down"
+ }
 }

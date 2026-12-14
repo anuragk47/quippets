@@ -96,5 +96,81 @@
   "Big yawn. Bigger sigh.",
   "That's a heavy blow. I'm heavy too.",
   "Fine. More river for me."
- ]
+ ],
+ "face": {
+  "skin": "p",
+  "eyes": [
+   {
+    "at": [
+     4.5,
+     6.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "at": [
+     11.5,
+     6.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      11,
+      6
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    11.5
+   ],
+   "w": 12,
+   "erase": [
+    [
+     5,
+     11
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "kind": "line",
+   "skin": "s"
+  },
+  "cheeks": [
+   [
+    3,
+    7
+   ],
+   [
+    12,
+    7
+   ]
+  ]
+ }
 }

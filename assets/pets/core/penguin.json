@@ -98,5 +98,87 @@
   "Back to the iceberg, then.",
   "I'll slide off on my belly. Bye.",
   "Chilly reception. Fine."
- ]
+ ],
+ "face": {
+  "skin": "w",
+  "lid": "d",
+  "eyes": [
+   {
+    "at": [
+     6,
+     4
+    ],
+    "cls": "sclera4x4",
+    "erase": [
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   {
+    "at": [
+     10,
+     4
+    ],
+    "cls": "sclera4x4",
+    "erase": [
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    5.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "beak"
+  },
+  "cheeks": [
+   [
+    4,
+    6
+   ],
+   [
+    11,
+    6
+   ]
+  ],
+  "head": [
+   3,
+   0,
+   13,
+   5
+  ],
+  "neck": "down"
+ }
 }

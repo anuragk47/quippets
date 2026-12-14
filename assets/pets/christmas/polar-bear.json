@@ -99,5 +99,63 @@
   "I'll go swim it off.",
   "Snow problem. Sniff.",
   "I'll be on my iceberg if you need me."
- ]
+ ],
+ "face": {
+  "skin": "w",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     4.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     4.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      4
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    8
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line",
+   "skin": "m"
+  },
+  "cheeks": [
+   [
+    3,
+    6
+   ],
+   [
+    12,
+    6
+   ]
+  ],
+  "head": [
+   1,
+   0,
+   14,
+   9
+  ],
+  "neck": "down"
+ }
 }

@@ -95,5 +95,56 @@
   "Five arms and none of them picked. Sigh.",
   "Back to the tide pool.",
   "That's okay. I'll regrow my confidence."
- ]
+ ],
+ "face": {
+  "skin": "o",
+  "always": true,
+  "eyes": [
+   {
+    "at": [
+     6.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     9.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      9,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    9
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    4,
+    8
+   ],
+   [
+    11,
+    8
+   ]
+  ]
+ }
 }

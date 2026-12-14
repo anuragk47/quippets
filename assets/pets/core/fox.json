@@ -96,5 +96,64 @@
   "Back to the den to plot.",
   "Sly move. I respect it. I don't like it.",
   "Fine. I'll pounce on some leaves."
- ]
+ ],
+ "face": {
+  "skin": "o",
+  "eyes": [
+   {
+    "at": [
+     3.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     12.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      12,
+      6
+     ],
+     [
+      12,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    11.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line",
+   "skin": "w"
+  },
+  "cheeks": [
+   [
+    4,
+    8
+   ],
+   [
+    11,
+    8
+   ]
+  ]
+ }
 }

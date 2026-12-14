@@ -95,5 +95,29 @@
   "Wings drooping slightly. It's fine.",
   "Flit... that was a sad flit.",
   "I'll float away gracefully. Watch."
- ]
+ ],
+ "face": {
+  "skin": "K",
+  "ink": "#ffffff",
+  "always": true,
+  "eyes": [
+   {
+    "at": [
+     7,
+     5.5
+    ],
+    "cls": "dot",
+    "erase": []
+   },
+   {
+    "at": [
+     9,
+     5.5
+    ],
+    "cls": "dot",
+    "erase": []
+   }
+  ],
+  "cheeks": []
+ }
 }

@@ -97,5 +97,37 @@
   "Shell-shocked, honestly.",
   "Slowly... walking... away.",
   "No worries. I'll still be here in 100 years."
- ]
+ ],
+ "face": {
+  "skin": "l",
+  "eyes": [
+   {
+    "at": [
+     13.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      13,
+      7
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    14,
+    8
+   ]
+  ],
+  "head": [
+   12,
+   5,
+   15,
+   8
+  ],
+  "neck": "left",
+  "behind": true
+ }
 }

@@ -95,5 +95,39 @@
   "Back to the big blue.",
   "Big body, big feelings. Bye.",
   "Sea you around. I'm hard to miss."
- ]
+ ],
+ "face": {
+  "skin": "b",
+  "mirror": true,
+  "eyes": [
+   {
+    "at": [
+     3.5,
+     9.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      3,
+      9
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    4.5,
+    10.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    5,
+    10
+   ]
+  ]
+ }
 }

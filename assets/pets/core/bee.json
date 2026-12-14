@@ -97,5 +97,38 @@
   "No sting. Just a little sting in my heart.",
   "Fine. More flowers for me.",
   "Buzz off? Okay, buzzing off."
- ]
+ ],
+ "face": {
+  "skin": "y",
+  "eyes": [
+   {
+    "at": [
+     12.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      12,
+      8
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    12.5,
+    10
+   ],
+   "w": 2,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    13,
+    9
+   ]
+  ]
+ }
 }

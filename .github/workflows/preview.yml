@@ -1,0 +1,49 @@
+name: Branch preview
+
+# For branches other than main: analyze, test and build the web app, then
+# screenshot pets' faces with Playwright. The built site and the shots are
+# uploaded as workflow artifacts (nothing is deployed).
+on:
+  push:
+    branches-ignore: [main, 'ci/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create . --platforms=web --project-name quippets --org com.anuragk
+      - run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build web --release --base-href /
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Screenshots
+        working-directory: tools/bench
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          (cd ../../build/web && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
+          node face_shots.mjs http://localhost:8080/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: tools/bench/shots

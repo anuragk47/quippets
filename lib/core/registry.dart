@@ -3,6 +3,7 @@ import 'dart:ui' show Color;
 
 import 'package:flutter/services.dart';
 
+import '../stage/face.dart';
 import 'models.dart';
 
 /// Loads assets/pets/index.json and every pet file it lists.
@@ -19,8 +20,12 @@ class PetRegistry {
     final rawCols = (idx['collections'] as List).cast<Map<String, dynamic>>();
     // Fetch every pet file at once: one round trip instead of one per pet.
     final files = [for (final c in rawCols) ...(c['pets'] as List).cast<String>()];
-    final loaded = await Future.wait(files.map((f) => rootBundle.loadString('assets/pets/$f')));
-    final byFile = Map.fromIterables(files, loaded);
+    final loaded = await Future.wait([
+      ...files.map((f) => rootBundle.loadString('assets/pets/$f')),
+      rootBundle.loadString('assets/pets/faces.json'),
+    ]);
+    FaceGlyphs.load(jsonDecode(loaded.last) as Map<String, dynamic>);
+    final byFile = Map.fromIterables(files, loaded.sublist(0, files.length));
     for (final c in rawCols) {
       final ids = <String>[];
       for (final f in (c['pets'] as List).cast<String>()) {

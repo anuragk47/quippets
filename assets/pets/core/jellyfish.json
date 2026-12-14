@@ -94,5 +94,56 @@
   "Back to floating around aimlessly.",
   "Glow dimmed slightly.",
   "Going with the flow. Away."
- ]
+ ],
+ "face": {
+  "skin": "p",
+  "always": true,
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     4.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     4.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      4
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    7.5,
+    5.25
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    3,
+    5
+   ],
+   [
+    11,
+    5
+   ]
+  ]
+ }
 }

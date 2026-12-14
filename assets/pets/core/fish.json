@@ -99,5 +99,35 @@
   "Sea you later, I guess.",
   "I'm fine. These are just bubbles, not tears.",
   "Back to the castle ornament for me."
- ]
+ ],
+ "face": {
+  "skin": "o",
+  "mirror": true,
+  "always": true,
+  "eyes": [
+   {
+    "at": [
+     3,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    4,
+    9
+   ]
+  ]
+ }
 }

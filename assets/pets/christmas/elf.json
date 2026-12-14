@@ -97,5 +97,71 @@
   "Elf-esteem slightly dented.",
   "Off to make toys. Alone.",
   "That's okay. More cocoa for me."
- ]
+ ],
+ "face": {
+  "skin": "h",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      8
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    11.5
+   ],
+   "w": 4,
+   "erase": [
+    [
+     7,
+     11
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    4,
+    9
+   ],
+   [
+    11,
+    9
+   ]
+  ],
+  "head": [
+   1,
+   0,
+   14,
+   12
+  ],
+  "neck": "down"
+ }
 }

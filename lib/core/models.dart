@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../stage/face.dart';
 import 'tokens.dart';
 
 class PixelCell {
@@ -31,6 +32,9 @@ class Pet {
   final int gridW;
   final int gridH;
 
+  /// Eyes, mouth and how it shows feelings (null = no face rig).
+  final PetFace? face;
+
   Pet({
     required this.id,
     required this.name,
@@ -50,6 +54,7 @@ class Pet {
     required this.cells,
     required this.gridW,
     required this.gridH,
+    this.face,
   });
 
   String get signature => moves.isEmpty ? 'hop' : moves.first;
@@ -88,6 +93,7 @@ class Pet {
       cells: cells,
       gridW: w,
       gridH: grid.length,
+      face: PetFace.fromJson(j['face'] as Map<String, dynamic>?, palette),
     );
   }
 }

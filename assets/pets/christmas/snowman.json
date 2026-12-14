@@ -97,5 +97,63 @@
   "That gave me a chill.",
   "I'll just stand here. Frozen.",
   "Cool. Cool cool cool. Bye."
- ]
+ ],
+ "face": {
+  "skin": "w",
+  "always": true,
+  "eyes": [
+   {
+    "at": [
+     6,
+     3
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   {
+    "at": [
+     9,
+     3
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      8,
+      3
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    7.5,
+    5.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    5,
+    4
+   ],
+   [
+    10,
+    4
+   ]
+  ],
+  "head": [
+   4,
+   1,
+   11,
+   6
+  ],
+  "neck": "down"
+ }
 }

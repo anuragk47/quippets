@@ -98,5 +98,29 @@
   "Back to the bird feeder, then.",
   "Fly away? Fine. Flying away.",
   "Tweet. That was a sad tweet."
- ]
+ ],
+ "face": {
+  "skin": "b",
+  "eyes": [
+   {
+    "at": [
+     9.5,
+     6.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      9,
+      6
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    8,
+    7
+   ]
+  ]
+ }
 }

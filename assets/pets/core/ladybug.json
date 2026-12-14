@@ -96,5 +96,38 @@
   "Bug off? Fine, bugging off.",
   "My spots are drooping.",
   "That's okay. I'll be lucky for someone else."
- ]
+ ],
+ "face": {
+  "skin": "K",
+  "ink": "w",
+  "eyes": [
+   {
+    "at": [
+     6.5,
+     2.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      6,
+      2
+     ]
+    ]
+   },
+   {
+    "at": [
+     9.5,
+     2.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      9,
+      2
+     ]
+    ]
+   }
+  ],
+  "cheeks": []
+ }
 }

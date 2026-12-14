@@ -95,5 +95,36 @@
   "Back under my rock. Sssigh.",
   "Ssseriously? Okay.",
   "I'll shed this feeling soon."
- ]
+ ],
+ "face": {
+  "skin": "g",
+  "eyes": [
+   {
+    "at": [
+     11.5,
+     2.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      11,
+      2
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    12,
+    2
+   ]
+  ],
+  "head": [
+   9,
+   0,
+   15,
+   3
+  ],
+  "neck": "left"
+ }
 }

@@ -93,5 +93,56 @@
   "Back to the forest.",
   "That stung a little. Doe-n't worry.",
   "I'll be in the meadow if you need me."
- ]
+ ],
+ "face": {
+  "skin": "b",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    11.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line",
+   "skin": "c"
+  },
+  "cheeks": [
+   [
+    4,
+    8
+   ],
+   [
+    11,
+    8
+   ]
+  ]
+ }
 }

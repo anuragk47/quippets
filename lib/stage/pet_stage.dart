@@ -10,6 +10,7 @@ import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/tokens.dart';
+import 'face.dart';
 import 'moves.dart';
 import '../core/widget_bridge.dart';
 import 'particles.dart';
@@ -24,6 +25,12 @@ typedef LineSource = Line Function();
 /// then a cheesy line) · drag = pick up, release to toss (bounces) ·
 /// hover = leans towards the pointer · left alone it fidgets, then dozes
 /// off; a tap wakes it. Enter/Space boop when focused.
+///
+/// Feelings: the face (eyes, mouth, blush) and head react to everything —
+/// happy or laughing on boops (depending on what it says), love after
+/// petting, scared then thrilled when picked up, dizzy after a burst or a
+/// hard landing, bored and then sad when ignored. At rest it blinks and
+/// glances around, and follows the pointer on desktop.
 class PetStage extends StatefulWidget {
   final Pet pet;
   final String displayName;
@@ -91,6 +98,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       level = 1;
     }
     if (_sleeping) level = max(level, 1);
+    if (!_reduce && !_calmMoods.contains(_shown)) return 2;
+    if (_shown != Mood.neutral) level = max(level, 1);
     return level;
   }
   double _now = 0;
@@ -107,18 +116,28 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   // The pet's sprite recorded once per cell size (and seam padding), then
   // replayed every frame instead of ~150 separate rectangles.
   final Map<String, ui.Picture> _spritePics = {};
-  ui.Picture spritePicture(double cell, double pad) {
-    final key = '${widget.pet.id}|$cell|$pad';
+  /// [part]: 'all', or 'head' / 'body' for pets whose head moves on its own.
+  ui.Picture spritePicture(double cell, double pad, [String part = 'all']) {
+    final key = '${widget.pet.id}|$cell|$pad|$part';
+    final face = widget.pet.face;
     return _spritePics.putIfAbsent(key, () {
       final rec = ui.PictureRecorder();
       final c = Canvas(rec);
       final paint = Paint()..isAntiAlias = false;
       for (final px in widget.pet.cells) {
+        if (part != 'all' && face != null && face.inHead(px.x, px.y) != (part == 'head')) continue;
         paint.color = px.color;
         c.drawRect(Rect.fromLTWH(px.x * cell, px.y * cell, cell + pad, cell + pad), paint);
       }
       return rec.endRecording();
     });
+  }
+
+  /// The face for a mood, recorded once per mood and size.
+  ui.Picture? facePicture(String mood, double cell, double pad) {
+    final face = widget.pet.face;
+    if (face == null || !face.shows(mood)) return null;
+    return _spritePics.putIfAbsent('${widget.pet.id}|$cell|$pad|face:$mood', () => face.record(mood, cell, pad));
   }
 
   Move? _move;
@@ -160,6 +179,24 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   int _combo = 0;
   String? _badge;
   double _badgeT0 = -1e9;
+
+  // ---------- feelings ----------
+  // Moods with slow or no motion (don't need 60fps).
+  static const _calmMoods = {Mood.neutral, Mood.blink, Mood.bored, Mood.sad, Mood.sleepy, Mood.asleep};
+  String _mood = Mood.neutral; // set by events, lasts until _moodUntil
+  double _moodUntil = 0;
+  List<(String, double)> _moodQueue = const []; // what comes after it
+  String _shown = Mood.neutral; // on the face this frame
+  double _shownT0 = 0;
+  double _nextBlink = 2500;
+  double _blinkUntil = 0;
+  double _nextLook = 7000;
+  String _look = Mood.neutral;
+  double _lookUntil = 0;
+  double _lastTear = 0;
+  double _lastSpark = 0;
+  double _dragT0 = 0;
+  bool _hovering = false;
 
   final SceneFx _scene = SceneFx();
   double _daylight = sceneDaylight();
@@ -204,6 +241,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _combo = 0;
       _lastInteract = _now;
       _scene.reset();
+      _mood = Mood.neutral;
+      _moodUntil = 0;
+      _moodQueue = const [];
+      _shown = Mood.neutral;
     }
   }
 
@@ -331,6 +372,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _nextFidget = _now + _rr(4000, 9000);
     }
 
+    _stepMood();
+
     _lean += (_leanTarget - _lean) * min(1.0, .12 * k);
     if (_badge != null && _now - _badgeT0 > 1400) _badge = null;
 
@@ -390,6 +433,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
           Sfx.i.thump();
           _start('land');
           _scene.land(_pivot.dx + o.dx);
+          _feel(Mood.dizzy, 1300, then: [_rng.nextDouble() < .45 ? (Mood.grumpy, 1200) : (Mood.happy, 800)]);
         }
         v = Offset(v.dx * .8, -v.dy * .45);
       } else {
@@ -409,6 +453,108 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (_off == Offset.zero) return;
     _returnFrom = _off;
     _returnT0 = _now;
+  }
+
+  // ---------- feelings ----------
+  void _feel(String mood, double ms, {List<(String, double)> then = const []}) {
+    _mood = mood;
+    _moodUntil = _now + ms;
+    _moodQueue = List.of(then);
+  }
+
+  /// What the face shows right now. Gestures win over moods; a resting
+  /// face gets bored, then sad, and blinks and glances around meanwhile.
+  /// For testing: ?mood=<name> holds that face (see tools/petfaces.py).
+  static final String? _forcedMood = Uri.base.queryParameters['mood'];
+
+  String _pickMood() {
+    if (_forcedMood != null) return _forcedMood!;
+    if (_burst != null) return Mood.neutral;
+    if (_sleeping) return Mood.asleep;
+    if (_petting) return Mood.bliss;
+    if (_dragging) return _now - _dragT0 < 450 ? Mood.scared : Mood.excited;
+    if (_flying) return Mood.joy;
+    while (_now >= _moodUntil && _moodQueue.isNotEmpty) {
+      final n = _moodQueue.first;
+      _moodQueue = _moodQueue.sublist(1);
+      _mood = n.$1;
+      _moodUntil = _now + n.$2;
+    }
+    if (_mood != Mood.neutral && _now < _moodUntil) return _mood;
+    final idle = _now - _lastInteract;
+    if (idle > Tuning.sleepAfterMs * .66) return Mood.sad;
+    if (idle > Tuning.sleepAfterMs * .4) return Mood.bored;
+    if (_now < _blinkUntil) return Mood.blink;
+    if (_now >= _nextBlink) {
+      _blinkUntil = _now + 140;
+      // Sometimes a double blink.
+      _nextBlink = _now + (_rng.nextDouble() < .2 ? 300 : _rr(2200, 5500));
+      return Mood.blink;
+    }
+    if (_hovering && _lean.abs() > 2.5) return _lean < 0 ? Mood.lookL : Mood.lookR;
+    if (_now < _lookUntil) return _look;
+    if (_now >= _nextLook) {
+      const looks = [Mood.lookL, Mood.lookR, Mood.lookL, Mood.lookR, Mood.lookU, Mood.curious, Mood.happy];
+      _look = looks[_rng.nextInt(looks.length)];
+      _lookUntil = _now + _rr(700, 1400);
+      _nextLook = _now + _rr(5000, 10000);
+      return _look;
+    }
+    return Mood.neutral;
+  }
+
+  void _stepMood() {
+    final m = _pickMood();
+    if (m != _shown) {
+      // A blink doesn't restart the head motion it interrupts.
+      if (m != Mood.blink && _shown != Mood.blink) _shownT0 = _now;
+      _shown = m;
+    }
+    if (_reduce || _burst != null) return;
+    final face = widget.pet.face;
+    if (_shown == Mood.sad && face != null && _now - _lastTear > 1100) {
+      _lastTear = _now;
+      final e = _spriteTop + Offset(-_spriteW / 2, 0) + face.eyeAt * _cell + Offset(0, _cell * (.6 + _headDrop));
+      _parts.add(Particle(kind: 'drop', color: palettes['drop']![0], x: e.dx, y: e.dy, vx: _rr(-.3, .3), vy: .4, gravity: .09, life: 1100, size: max(2.0, _cell * .4)));
+    }
+    if ((_shown == Mood.excited || _shown == Mood.joy) && _now - _lastSpark > 380) {
+      _lastSpark = _now;
+      final top = _spriteTop;
+      _parts.add(Particle(kind: _shown == Mood.joy ? 'note' : 'spark', color: palettes[_shown == Mood.joy ? 'note' : 'spark']![_rng.nextInt(3)],
+          x: top.dx + _rr(-_spriteW * .6, _spriteW * .6), y: top.dy + _rr(-6, 14), vx: _rr(-.4, .4), vy: _rr(-1.4, -.8), life: 900));
+    }
+  }
+
+  /// How far the face has dropped (sad, sleepy), in cells, for tears.
+  double get _headDrop => max(0.0, moodMotion(_shown, _now - _shownT0).dy);
+
+  /// The feeling that goes with what the pet just said.
+  String _moodFor(Line l) {
+    String pick(List<String> o) => o[_rng.nextInt(o.length)];
+    switch (l.cat) {
+      case Cat.pun:
+        return pick([Mood.joy, Mood.joy, Mood.wink]);
+      case Cat.fortune:
+        return pick([Mood.excited, Mood.curious]);
+      case Cat.quote:
+        return Mood.bliss;
+      case Cat.pep:
+        return Mood.excited;
+      case Cat.roast:
+        return pick([Mood.smug, Mood.smug, Mood.wink]);
+      case Cat.take:
+        return pick([Mood.smug, Mood.grumpy]);
+      case Cat.cheesy:
+        return Mood.love;
+      case Cat.fact:
+        return pick([Mood.surprised, Mood.excited]);
+      case Cat.word:
+      case Cat.day:
+      case Cat.riddle:
+        return Mood.curious;
+      default:
+        return pick([Mood.happy, Mood.happy, Mood.joy, Mood.wink, Mood.excited]);
+    }
   }
 
   // ---------- actions ----------
@@ -445,6 +591,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   void _boop() {
+    final idleFor = _now - _lastInteract;
     _interact();
     widget.onBoop();
     Sfx.i.tick();
@@ -455,6 +602,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _scene.boop(_pivot + _off);
       Sfx.i.play('yawn', volume: .6);
       _show(Line('just woke up', catMeta[Cat.sound]!.dot, _wakeLines[_rng.nextInt(_wakeLines.length)]));
+      _feel(Mood.sleepy, 1400, then: [(Mood.blink, 140), (Mood.neutral, 120), (Mood.blink, 140), (Mood.happy, 900)]);
       return;
     }
 
@@ -467,6 +615,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _spawn('star', big: true);
       Sfx.i.play('boom', volume: .6);
       _show(const Line('surprise', Color(0xFFFFCF4A), 'ta-da!'));
+      // The face comes back after the pixels do (about 1.1s).
+      _feel(Mood.dizzy, 2500, then: [(Mood.joy, 900)]);
       return;
     }
 
@@ -498,11 +648,27 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (pending != null) {
       _pendingAnswer = null;
       _show(Line('answer', catMeta[Cat.riddle]!.dot, pending));
+      _feelAfterBoop(Mood.joy, idleFor, comboHit);
       return;
     }
     final l = widget.nextLine();
     _show(l);
     if (l.answer != null) _pendingAnswer = l.answer;
+    _feelAfterBoop(_moodFor(l), idleFor, comboHit);
+  }
+
+  void _feelAfterBoop(String mood, double idleFor, bool comboHit) {
+    final ms = _lineDur.clamp(1800.0, 3400.0).toDouble();
+    if (comboHit) {
+      _feel(Mood.excited, 1600, then: [(mood, ms)]);
+    } else if (idleFor > Tuning.sleepAfterMs * .66) {
+      // It was sad you left. Startled, then over the moon.
+      _feel(Mood.surprised, 420, then: [(Mood.joy, 1400), (mood, ms)]);
+    } else if (idleFor > 8000) {
+      _feel(Mood.surprised, 360, then: [(mood, ms)]);
+    } else {
+      _feel(mood, ms);
+    }
   }
 
   String _pickMove() {
@@ -544,6 +710,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     Sfx.i.play(widget.pet.sound);
     _start(widget.pet.signature == 'teleport' ? 'float' : 'squash');
     _show(widget.cheesyLine());
+    _feel(Mood.love, 2400, then: [(Mood.bliss, 900)]);
   }
 
   void _panStart(DragStartDetails d) {
@@ -551,6 +718,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (_reduce) return;
     _sleeping = false;
     _dragging = true;
+    _dragT0 = _now;
     _flying = false;
     _returnFrom = null;
     _move = null;
@@ -606,9 +774,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
           child: MouseRegion(
             onHover: (e) {
               _wake();
+              _hovering = true;
               if (_size.width > 0) _leanTarget = ((e.localPosition.dx - _size.width / 2) / (_size.width / 2)).clamp(-1.0, 1.0) * 7;
             },
-            onExit: (_) => _leanTarget = 0,
+            onExit: (_) {
+              _leanTarget = 0;
+              _hovering = false;
+            },
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTapUp: (_) => _boop(),
@@ -813,9 +985,31 @@ class _StagePainter extends CustomPainter {
     }
     final idle = m == null && !s._dragging && !s._flying && s._returnFrom == null && !s._reduce;
     final bob = idle && !s._sleeping && ((s._now / 650).floor() % 2 == 1) ? -max(2.0, cell * .5) : 0.0;
-    final dx = kf.dx * s._f + s._off.dx;
-    final dy = kf.dy * s._f + s._off.dy + bob;
-    final rot = (kf.rot + s._lean + s._dragTilt) * pi / 180;
+    var dx = kf.dx * s._f + s._off.dx;
+    var dy = kf.dy * s._f + s._off.dy + bob;
+    var rotDeg = kf.rot + s._lean + s._dragTilt;
+
+    // Feelings move the head. Pets that are all head move as a whole:
+    // up is a little lift, down is a hunch.
+    final face = pet.face;
+    final mood = s._shown;
+    var mo = s._reduce ? (dx: 0.0, dy: 0.0, rot: 0.0) : moodMotion(mood, s._now - s._shownT0);
+    if (face != null && face.behind && const {Mood.scared, Mood.sad, Mood.asleep, Mood.grumpy}.contains(mood)) {
+      // Turtle and snail pull their heads in.
+      mo = (dx: mo.dx - 1.6 * min(1.0, (s._now - s._shownT0) / 200), dy: mo.dy, rot: 0.0);
+    }
+    final split = face?.head != null;
+    if (!split) {
+      dx += mo.dx * cell;
+      if (mo.dy < 0) {
+        dy += mo.dy * cell;
+      } else {
+        sy *= 1 - .045 * mo.dy;
+        sx *= 1 + .03 * mo.dy;
+      }
+      rotDeg += mo.rot * .6;
+    }
+    final rot = rotDeg * pi / 180;
 
     // Shadow stays on the floor and shrinks as the pet lifts off.
     final lift = (-(kf.dy * s._f + s._off.dy) / max(1.0, h)).clamp(0.0, 1.0).toDouble();
@@ -838,15 +1032,96 @@ class _StagePainter extends CustomPainter {
       canvas.rotate(rot);
       canvas.translate(0, h / 2);
       canvas.scale(sx, sy);
-      final pad = (rot != 0 || sx != 1 || sy != 1) ? .6 : 0.0; // hide seams when transformed
+      final pad = (rot != 0 || sx != 1 || sy != 1 || split) ? .6 : 0.0; // hide seams when transformed
       canvas.translate(-w / 2, -h);
-      canvas.drawPicture(s.spritePicture(cell, pad));
+      final facePic = s.facePicture(mood, cell, pad);
+      if (!split) {
+        canvas.drawPicture(s.spritePicture(cell, pad));
+        if (facePic != null) canvas.drawPicture(facePic);
+      } else {
+        final hr = face!.head!;
+        final hx = mo.dx * cell, hy = mo.dy * cell;
+        void head() {
+          canvas.save();
+          final pv = face.neckPivot * cell;
+          canvas.translate(pv.dx + hx, pv.dy + hy);
+          canvas.rotate(mo.rot * pi / 180);
+          canvas.translate(-pv.dx, -pv.dy);
+          canvas.drawPicture(s.spritePicture(cell, pad, 'head'));
+          if (facePic != null) canvas.drawPicture(facePic);
+          canvas.restore();
+        }
+
+        if (face.behind) head();
+        canvas.drawPicture(s.spritePicture(cell, pad, 'body'));
+        _neck(canvas, paint, pet, hr, cell, hx, hy, face.neck);
+        if (!face.behind) head();
+      }
       canvas.restore();
     }
 
     for (final p in s._parts) {
       paintParticle(canvas, p, paint);
     }
+    if (burst == null) _feelings(canvas, paint, mood, Offset(pivot.dx + dx, pivot.dy + dy - h), w, cell);
+  }
+
+  /// Stretches the head's edge across the gap when it moves away from the
+  /// body, so it reads as a neck (giraffe, duck, snowman...).
+  void _neck(Canvas canvas, Paint paint, Pet pet, Rect hr, double cell, double hx, double hy, String side) {
+    final down = side == 'down' && hy < 0;
+    final left = side == 'left' && hx > 0;
+    final right = side == 'right' && hx < 0;
+    if (!down && !left && !right) return;
+    for (final c in pet.cells) {
+      paint.color = c.color;
+      if (down && c.y == hr.bottom - 1 && c.x >= hr.left && c.x < hr.right) {
+        canvas.drawRect(Rect.fromLTWH(c.x * cell + hx, hr.bottom * cell + hy, cell + .6, -hy + .6), paint);
+      } else if (left && c.x == hr.left && c.y >= hr.top && c.y < hr.bottom) {
+        canvas.drawRect(Rect.fromLTWH(hr.left * cell, c.y * cell + hy, hx + .6, cell + .6), paint);
+      } else if (right && c.x == hr.right - 1 && c.y >= hr.top && c.y < hr.bottom) {
+        canvas.drawRect(Rect.fromLTWH(hr.right * cell + hx, c.y * cell + hy, -hx + .6, cell + .6), paint);
+      }
+    }
+  }
+
+  /// Signs beside the head ('!', '?', hearts, anger, sweat) and stars
+  /// circling a dizzy pet. [top] is the top middle of the sprite.
+  void _feelings(Canvas canvas, Paint paint, String mood, Offset top, double w, double cell) {
+    final t = s._now - s._shownT0;
+    final px = max(3.0, (cell * .55).roundToDouble());
+    void shape(List<String> sh, Offset at, Color col, double size) {
+      paint.color = col;
+      for (var y = 0; y < sh.length; y++) {
+        for (var x = 0; x < sh[y].length; x++) {
+          if (sh[y][x] != 'X') continue;
+          canvas.drawRect(Rect.fromLTWH((at.dx + (x - sh[y].length / 2) * size).roundToDouble(), (at.dy + (y - sh.length / 2) * size).roundToDouble(), size, size), paint);
+        }
+      }
+    }
+
+    if (mood == Mood.dizzy && !s._reduce) {
+      for (var i = 0; i < 3; i++) {
+        final a = t / 260 + i * 2 * pi / 3;
+        final at = top + Offset(cos(a) * w * .34, cell * 1.2 + sin(a) * cell * 1.1);
+        shape(shapes['spark']!, at, palettes['star']![i % 2], px * .8);
+      }
+    }
+    final e = emoteFor(mood);
+    if (e == null) return;
+    // Signs show for a moment (the bored '...' stays).
+    if (e != 'dots' && t > 1700) return;
+    final sh = emoteShapes[e]!;
+    // Pop in over a few pixel steps, then bob.
+    final grow = s._reduce ? 1.0 : (min(1.0, t / 150) * 3).ceil() / 3;
+    final bobY = s._reduce ? 0.0 : (sin(t / 220) * px * .6).roundToDouble();
+    final at = top + Offset(w * .42, -px * 3 + bobY);
+    final size = max(1.0, (px * grow).roundToDouble());
+    // A dark outline first so the sign reads on any backdrop.
+    for (final o in const [Offset(-1, 0), Offset(1, 0), Offset(0, -1), Offset(0, 1)]) {
+      shape(sh, at + o * size * .5, const Color(0xFF1E1830), size);
+    }
+    shape(sh, at, emoteColors[e]!, size);
   }
 
   @override

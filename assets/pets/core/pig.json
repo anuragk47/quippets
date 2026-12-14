@@ -96,5 +96,63 @@
   "Hogwash! Okay, fine.",
   "I'll go eat my feelings. And some apples.",
   "Squeal. A quiet, sad squeal."
- ]
+ ],
+ "face": {
+  "skin": "p",
+  "eyes": [
+   {
+    "at": [
+     3.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     12.5,
+     7
+    ],
+    "cls": "tall",
+    "erase": [
+     [
+      12,
+      6
+     ],
+     [
+      12,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    13.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    2,
+    9
+   ],
+   [
+    13,
+    9
+   ]
+  ]
+ }
 }

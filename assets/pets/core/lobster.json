@@ -94,5 +94,55 @@
   "I'll go hide under a rock.",
   "Fine. I'll go be crusty somewhere else.",
   "Shell-shocked, honestly."
- ]
+ ],
+ "face": {
+  "skin": "r",
+  "eyes": [
+   {
+    "at": [
+     6.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   {
+    "at": [
+     9.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      9,
+      8
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    9.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    5,
+    9
+   ],
+   [
+    10,
+    9
+   ]
+  ]
+ }
 }

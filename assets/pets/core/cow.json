@@ -96,5 +96,56 @@
   "Fine. I'll go stand in a field.",
   "Udderly disappointed. Briefly.",
   "I'll moo-ve on. Eventually."
- ]
+ ],
+ "face": {
+  "skin": "w",
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "at": [
+     10.5,
+     7.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      10,
+      7
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    12.5
+   ],
+   "w": 6,
+   "erase": [],
+   "kind": "line",
+   "skin": "p"
+  },
+  "cheeks": [
+   [
+    4,
+    8
+   ],
+   [
+    11,
+    8
+   ]
+  ]
+ }
 }

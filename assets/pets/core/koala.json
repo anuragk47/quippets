@@ -95,5 +95,55 @@
   "That's fine. I was sleepy anyway.",
   "Mmmph. Wake me if you change your mind.",
   "Yawn. Bye."
- ]
+ ],
+ "face": {
+  "skin": "g",
+  "eyes": [
+   {
+    "at": [
+     4.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "at": [
+     11.5,
+     8.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      11,
+      8
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    8,
+    12.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line"
+  },
+  "cheeks": [
+   [
+    3,
+    10
+   ],
+   [
+    12,
+    10
+   ]
+  ]
+ }
 }

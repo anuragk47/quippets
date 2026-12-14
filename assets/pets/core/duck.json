@@ -95,5 +95,37 @@
   "Fine. I'll go bother some bread.",
   "Duck and cover. My feelings.",
   "Unpicked? Well, quack."
- ]
+ ],
+ "face": {
+  "skin": "w",
+  "mirror": true,
+  "eyes": [
+   {
+    "at": [
+     5.5,
+     3.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  ],
+  "cheeks": [
+   [
+    6,
+    4
+   ]
+  ],
+  "head": [
+   1,
+   1,
+   8,
+   6
+  ],
+  "neck": "down"
+ }
 }

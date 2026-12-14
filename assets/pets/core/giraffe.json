@@ -96,5 +96,47 @@
   "Back to the treetops.",
   "Unpicked? Hard to overlook me, but okay.",
   "I'll be easy to find. I'm tall."
- ]
+ ],
+ "face": {
+  "skin": "y",
+  "mirror": true,
+  "eyes": [
+   {
+    "at": [
+     6.5,
+     4.5
+    ],
+    "cls": "dot",
+    "erase": [
+     [
+      6,
+      4
+     ]
+    ]
+   }
+  ],
+  "mouth": {
+   "at": [
+    3,
+    6.5
+   ],
+   "w": 4,
+   "erase": [],
+   "kind": "line",
+   "skin": "c"
+  },
+  "cheeks": [
+   [
+    7,
+    5
+   ]
+  ],
+  "head": [
+   0,
+   0,
+   15,
+   8
+  ],
+  "neck": "down"
+ }
 }
