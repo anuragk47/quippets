@@ -55,6 +55,6 @@ jobs:
           mkdir -p /tmp/out && cp -r tools/bench/shots "/tmp/out/$B" || exit 0
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git fetch origin ci/preview:ci/preview 2>/dev/null || true
-          if git rev-parse --verify ci/preview >/dev/null 2>&1; then git checkout ci/preview; else git checkout --orphan ci/preview && git rm -rfq .; fi
+          if git rev-parse --verify ci/preview >/dev/null 2>&1; then git checkout -qf ci/preview; else git checkout -qf --orphan ci/preview && git rm -rfq .; fi
           rm -rf "shots/$B" && mkdir -p shots && cp -r "/tmp/out/$B" "shots/$B"
           git add shots && git commit -qm "Preview shots for $B" && git push origin ci/preview
