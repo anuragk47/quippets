@@ -154,7 +154,7 @@ class SettingsScreen extends StatelessWidget {
             card([
               const _Credit(
                 title: 'Pet art: Pixbits',
-                body: 'Every pet is drawn from Pixbits, a set of pixel creature icons by Jahanvi Singh. '
+                body: 'Every pet is drawn from Pixbits, a set of pixel icons by Jahanvi Singh. '
                     'Her pixel icon generator makes new ones, if you want to add your own pets.',
                 links: [
                   _LinkChip('Pixbits', 'https://pixbits.iamjahanvi.com'),
