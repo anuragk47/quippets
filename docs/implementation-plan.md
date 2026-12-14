@@ -26,19 +26,13 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 - [ ] `more-copy`, `this-week-history` (merged via PR #1 and #2)
 - [ ] `expressions`, `widget-sharp`, `credits` (fully in `main`)
 - [ ] `swipe-check` (old test branch; its features are in `main`)
+- [ ] `material-ui` (merged 14 Dec)
 - [ ] `ci/android-shots-widget-sharp` (screenshots for the merged `widget-sharp`)
 - [ ] Once `step2-compact` is merged: `step2-compact` and `ci/android-shots-step2-compact`
 
 Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screenshots and results there).
 
-**Move off the deprecated Material import** (not urgent; nothing is broken):
-- What: from Flutter 3.47, Material widgets moved out of the SDK into the standalone `material_ui` package, and `import 'package:flutter/material.dart'` is deprecated. CI (Flutter 3.50.3) shows it as ~18 info notices; the old import still compiles.
-- Suggested fix, as its own small PR:
-  1. Bump `flutter_lints` if needed, then run `dart fix --apply --code=migrate_design_widgets`. It adds `material_ui` to `pubspec.yaml` and rewrites every `package:flutter/material.dart` import to `package:material_ui/material_ui.dart`. Run `dart fix --apply` once more for import tidy-ups.
-  2. Quippets doesn't use Material localizations, so no localization changes are needed.
-  3. If a dependency (share_plus, url_launcher, audioplayers) still imports the old library and its widgets lose the theme, wrap the app with `MaterialUiCompatibilityBridge` in `MaterialApp.builder` (next to the `?hud=1` frame meter in `lib/main.dart`) until they update.
-  4. Check: `flutter analyze` shows no deprecation notices, the web build and Android build pass, and the preview screenshots look the same.
-- Docs: docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+- [x] **Move off the deprecated Material import.** Done 14 Dec 2026: Flutter's `dart fix --apply --code=migrate_design_widgets` (run in CI on Flutter 3.50.3) switched all 18 files from `package:flutter/material.dart` to `package:material_ui/material_ui.dart` and added `material_ui: ^1.13.0`. `flutter analyze` reports no issues; static preview screens are pixel-identical. No compatibility bridge was needed. `pubspec.lock` is now committed so builds use the same package versions.
 
 ## Versions at a glance
 
