@@ -416,12 +416,16 @@ class StoreButtons extends StatelessWidget {
   final bool compact;
   final bool stacked;
   final bool fill; // side by side, sharing the full width
-  const StoreButtons({super.key, this.compact = false, this.stacked = false, this.fill = false});
+  final VoidCallback? onAndroid; // also called when the Android button is tapped
+  const StoreButtons({super.key, this.compact = false, this.stacked = false, this.fill = false, this.onAndroid});
 
   @override
   Widget build(BuildContext context) {
-    Widget b(String store, String sub, String? url) => Pressable(
-          onTap: () => openStore(context, url),
+    Widget b(String store, String sub, String? url, [VoidCallback? also]) => Pressable(
+          onTap: () {
+            also?.call();
+            openStore(context, url);
+          },
           height: compact ? 40 : 52,
           radius: 12,
           color: C.ink,
@@ -437,7 +441,7 @@ class StoreButtons extends StatelessWidget {
             ]),
           ]),
         );
-    final a = b('Android', StoreLinks.androidIsApk ? 'Download APK for' : 'Get it on', StoreLinks.android);
+    final a = b('Android', StoreLinks.androidIsApk ? 'Download APK for' : 'Get it on', StoreLinks.android, onAndroid);
     final i = b('iOS', 'Download for', StoreLinks.ios);
     if (stacked) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

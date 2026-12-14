@@ -331,6 +331,7 @@ class GetAppScreen extends StatefulWidget {
 
 class _GetAppScreenState extends State<GetAppScreen> {
   String? _petId; // which adopted pet the preview (and the widget) shows
+  bool _apkNote = false; // shown once the Android APK button is tapped
 
   @override
   Widget build(BuildContext context) {
@@ -339,13 +340,11 @@ class _GetAppScreenState extends State<GetAppScreen> {
     final app = WidgetBridge.supported;
     final name = pet == null ? 'your pet' : Pp.state.nameOf(pet.id, pet.name);
     final many = mine.length > 1;
+    final who = many ? 'Your pets want' : '$name wants';
+    final what = many ? 'them as widgets' : 'them as a widget';
     final body = app
-        ? (many
-            ? 'Give each of your pets its own widget on your home screen. Boop them between texts, no app opening required.'
-            : 'Give $name a widget on your home screen. Boop them between texts, no app opening required.')
-        : (many
-            ? 'Get the app and give each of your pets its own widget on your home screen. Boop them between texts, no app opening required.'
-            : 'Get the app and give $name a widget on your home screen. Boop them between texts, no app opening required.');
+        ? '$who a spot on your home screen. You can add $what and boop them whenever.'
+        : '$who a spot on your home screen. Get the app to add $what and boop them whenever.';
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -356,7 +355,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                 child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 20), children: [
                   Text('Step 2 of 2', style: px(13, color: C.mute)),
                   const SizedBox(height: 6),
-                  Text('Keep your pets close', style: titleStyle(36)),
+                  Text('Move them in', style: titleStyle(36)),
                   const SizedBox(height: 8),
                   Text(body, style: px(15, color: C.mute, height: 1.4)),
                   const SizedBox(height: 18),
@@ -370,7 +369,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                       ],
                     ]),
                   ],
-                  if (!app && StoreLinks.androidIsApk && StoreLinks.android != null) ...[
+                  if (!app && _apkNote) ...[
                     const SizedBox(height: 16),
                     Text(
                       'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',
@@ -396,7 +395,10 @@ class _GetAppScreenState extends State<GetAppScreen> {
                     const SizedBox(height: 8),
                     SecondaryButton('Maybe later', height: 44, onTap: Pp.state.finishGetApp),
                   ] else ...[
-                    const StoreButtons(fill: true),
+                    StoreButtons(
+                      fill: true,
+                      onAndroid: StoreLinks.androidIsApk && StoreLinks.android != null ? () => setState(() => _apkNote = true) : null,
+                    ),
                     const SizedBox(height: 10),
                     PrimaryButton('Continue on web', height: 52, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),
                   ],
