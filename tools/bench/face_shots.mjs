@@ -42,4 +42,19 @@ for (const pet of pets) {
   fs.writeFileSync('shots/boop-console.txt', log.join('\n'));
   await ctx.close();
 }
+// Settings, scrolled to the bottom (About and Credits).
+{
+  const { ctx, page } = await open('cat', '');
+  await page.screenshot({ path: 'shots/nav.png' });
+  await page.mouse.click(390 - 40, 700 - 30);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: 'shots/settings-0.png' });
+  for (let i = 1; i <= 3; i++) {
+    await page.mouse.move(195, 350);
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `shots/settings-${i}.png` });
+  }
+  await ctx.close();
+}
 await browser.close();
