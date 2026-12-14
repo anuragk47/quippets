@@ -87,7 +87,7 @@ Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screensho
 
 ## Shared data
 
-- Keys follow the App logic board: `adopted`, `nicknames`, `boops`, `says` (per pet), `lastPet`, `sound`, `haptics`, `bags`, `bagN`, `widgets[appWidgetId]`. Stored under `quippets.v1`.
+- Keys follow the App logic board: `adopted`, `nicknames`, `boops`, `says` (per pet), `lastPet`, `sound`, `haptics`, `widgetSound`, `widgetHaptics`, `bags`, `bagN`, `widgets[appWidgetId]`. Stored under `quippets.v1`.
 - Storage: localStorage on web (v0, via shared_preferences); SharedPreferences on Android and an App Group on iOS (v1+), so widgets can read it.
 - **Line queue instead of logic in three languages (v1+):** the Flutter app owns all line-picking rules (Random, shuffle bags, This week in history limits, riddle answers). It writes the next ~200 lines per pet and "They say" choice into shared storage; widgets just pop the next one. The app refills queues on open. Android can also refill in the background; iOS may only refill when the app is opened.
 
@@ -124,7 +124,7 @@ Scope (built):
   - keyboard boop (Enter or Space)
 - "They say" picker per pet: Random (default) + 12 categories: Sounds, Fortune cookie, Puns, Quotes, Pep talks, Gentle roasts, Hot takes, Cheesy lines, Fun facts, New words, This week in history, Riddles. Category tag on every bubble; two-tap riddles.
 - Nickname. All pets with filters (Everyone, Mine, seasonal tab, habitats) and "Wake everyone" (each pet does its signature move, particles, sound and a speech bubble, 110 ms apart). Non-adopted pets open in a page that slides in from the right; swipe right to go back. "Adopt <pet>" (asks who goes back when you already have 3).
-- Settings: pixel-style switches for sound and haptics, change my pets, get the app, About (about the app, about the developer with links, free and open source, credits), start over, version footer.
+- Settings: pixel-style switches for sound and haptics (in the Android app: the Sound & feel grid, see v1), change my pets, get the app, About (about the app, about the developer with links, free and open source, credits), start over, version footer.
 - Licences (PR #3, #4): the Pixbits MIT licence and both font OFL texts ship as assets and are registered with Flutter's LicenseRegistry; Settings → Credits has an "Open-source licences" row that opens Flutter's licence page.
 - **Header on every page: "Get the app" with Android and iOS buttons.** Placeholders ("Coming soon") until `StoreLinks` in `lib/core/config.dart` is filled in.
 - Layouts: below 1200px, a bottom nav (content capped at 720px); from 1200px, a side rail, the full header with both store buttons, a two-column pet page. Sheets become centred dialogs from 900px.
@@ -148,19 +148,22 @@ Remaining v0 work:
   - Each pet + "They say" choice has its own queue, so **changing the widget's pet or what it says starts a fresh list** (built on the next sync, which runs right after Customise is saved or the setting changes in the app).
   - A queue is thrown away and rebuilt when what's baked into its lines changes: the pet's nickname (roasts and fortunes use it) or, for This week in history, the day (`qsig.<pet>.<category>` holds the signature). Small pools (a pet's sounds, this week's history) stop at the first repeat instead of looping.
   - Queues no longer used (pet swapped out, "They say" changed) are deleted; `queues` lists the live ones. Roasts' `{boops}` count is still the one at fill time.
-- Kotlin (`android/app/src/main/kotlin/com/anuragk/quippets/`): `WideWidgetProvider` (taps, frames, lines, links, empty and swapped-out states), `WidgetRenderer` (draws the whole widget as one bitmap: scene, sprite, particles, bubble, icons; Pixelify + Quippets Digits fonts from the Flutter assets), `Scene` (still port of the app's habitat scenes, day/night), `PetData` (reads the pet JSON from flutter_assets), `WidgetStore` (shared prefs), `WidgetSound` (SoundPool + haptics).
+- Kotlin (`android/app/src/main/kotlin/com/anuragk/quippets/`): `WideWidgetProvider` (taps, frames, lines, links, empty and swapped-out states), `WidgetRenderer` (draws the whole widget as one bitmap: scene, sprite, particles, bubble, icons; Pixelify + Quippets Digits fonts from the Flutter assets), `Scene` (still port of the app's habitat scenes, day/night), `PetData` (reads the pet JSON from flutter_assets), `WidgetStore` (shared prefs), `WidgetSound` (SoundPool + haptics), `PhoneQuiet` (ringer mode, Do Not Disturb, touch feedback), `WidgetConfigureActivity` (long-press "Customise").
 - Boop = frames A (squash) → B (jump) → C (land) → idle over ~0.5 s with the pet's particles and sound; 5 taps in 1.7 s = pixel burst. The last line stays until the next tap (matches the app). Riddles: "riddle · tap to answer", next tap shows the answer. Queue empty → the pet's own sounds.
-- Customise is a sheet in the app (opened from the widget's sliders icon via `quippets://customise/<id>`): pet, what it says, sound, speech bubble. The arrow opens `quippets://pet/<id>`.
+- One icon on the widget (14 Dec 2026): the arrow opens `quippets://pet/<id>` and the pet keeps saying the widget's line. No sliders icon.
+- Customise only picks who lives on the widget (what a pet says is set on its page; sound and haptics in Settings). It's a sheet in the app (`quippets://customise/<id>`), opened from Android's long-press "Customise" (`widgetFeatures="reconfigurable|configuration_optional"`, Android 12+; older launchers open it when the widget is added) and from the "pet moved out" state.
+- Settings → Sound & feel (Android app): a grid of pixel checkboxes, rows Sound and Haptics, columns App and Widgets (all on by default; older saves copy the old switch into both columns). The web and iOS keep two plain switches.
+- Phone quiet modes (app and widget): sounds play at the media volume as game audio without taking audio focus, so music keeps playing; they're muted on Vibrate, Silent and Do Not Disturb. Haptics are off on Silent and when the phone's touch feedback is off; on Android 13+ the widget's buzz is touch feedback, so it follows the vibration strength setting. iOS: the ambient audio category follows the silent switch.
 - Widget picker preview: `res/drawable/widget_preview.png`. App icon from the cat sprite (adaptive + monochrome).
 - Debug builds include `WidgetGalleryActivity` for CI screenshots.
 
-Still to check on real phones: tap latency after the app process has died, launchers dropping the quick frame updates, sound volume, OnePlus/Samsung launchers' rounded corners and resizing.
+Still to check on real phones: widget haptics from the background (Android may ignore a buzz from an app that isn't open), long-press Customise on OnePlus/Samsung launchers, tap latency after the app process has died, launchers dropping the quick frame updates, sound volume, OnePlus/Samsung launchers' rounded corners and resizing.
 
 Scope:
 - The v0 codebase built for Android.
 - Onboarding step 2 is "Move them in" with "Add <pet> to home screen" (adds a Wide widget); see the step 2 section above.
 - Pet pages get "Add to home screen" (hidden once the widget is added); Settings gets "Add a widget". The header download buttons are hidden in the app.
-- **Wide widget only (4×2):** tap the pet to boop (frames A→B→C, tagged bubble, sound, five-tap burst), sliders icon to customise (pet + what it says + sound + bubble), arrow icon to open the pet's page. Empty and "pet swapped out" states.
+- **Wide widget only (4×2):** tap the pet to boop (frames A→B→C, tagged bubble, sound, five-tap burst), one arrow icon to open the pet's page; long-press → Customise picks the pet. Empty and "pet swapped out" states.
 
 Design changes for v1 (widgets are Wide only):
 - Widget sheet: hide the size row (no Solo/Trio). "Trio locked" state not needed.
@@ -169,7 +172,7 @@ Design changes for v1 (widgets are Wide only):
 Milestones:
 1. Android build: storage shared with the widget (home_widget bridge), native sound playback, haptics, deep links.
 2. Asset export for widget frames and sounds.
-3. Android Wide widget: layout, tap handling + frames + SoundPool, bubble timeout, five-tap, open deep link, customise (configure activity), pin from the app, empty / swapped-out states, line queue.
+3. Android Wide widget: layout, tap handling + frames + SoundPool, bubble timeout, five-tap, open deep link, customise (long-press configure activity), pin from the app, empty / swapped-out states, line queue.
 4. TalkBack pass, test on real launchers (OnePlus, Pixel, Samsung).
 5. Play Store release. Fill in the Android store link for the web.
 
@@ -187,7 +190,7 @@ Milestones:
 Scope:
 - Same Flutter app on iOS.
 - iOS Wide widget: tap via App Intent (iOS 17+) switches to the reaction pose + next tagged line with a SwiftUI transition. No sound or frame sequence on iOS.
-- Open = deep link. Customise = iOS "Edit widget" (App Intent configuration) as the main path; the sliders icon opens a customise screen in the app.
+- Open = deep link. Customise = iOS "Edit widget" (App Intent configuration) as the main path; no customise icon on the widget (same as Android).
 - Shared data via App Group.
 - App Store release; fill in the iOS store link for the web.
 
@@ -196,7 +199,7 @@ Needs: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
 ## v3: Solo and Trio widgets
 
 - Solo (2×2): sprite 64, one-line sound bubble without a tag, both icons.
-- Trio (4×2): your 3 pets in nav order, each cell boops on its own, open icon goes to the last-tapped pet, customise changes only what they say.
+- Trio (4×2): your 3 pets in nav order, each cell boops on its own, open icon goes to the last-tapped pet, each pet says what's set on its page (no customise).
 - Both platforms. Bring back the size row in the widget sheet and the "Trio locked" state (under 3 pets).
 
 ## Facial expressions (merged to main 14 Dec 2026)
