@@ -28,6 +28,10 @@ flutter:
     - assets/pets/christmas/
     - assets/lines/
     - assets/sounds/
+    # Licence texts shipped inside the app (shown on Settings > Licences).
+    - THIRD_PARTY_LICENSE_PIXBITS.txt
+    - assets/fonts/OFL.txt
+    - assets/fonts/OFL-Silkscreen.txt
   fonts:
     - family: Pixelify
       fonts:
