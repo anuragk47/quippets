@@ -85,7 +85,9 @@ class _FrameHudState extends State<FrameHud> {
         alignment: Alignment.bottomLeft,
         child: Padding(
           padding: const EdgeInsets.only(left: 8, bottom: 96),
-          child: GestureDetector(
+          child: Material(
+           type: MaterialType.transparency,
+           child: GestureDetector(
             onTap: () => setState(() {
               _frames = 0;
               _late = 0;
@@ -100,6 +102,7 @@ class _FrameHudState extends State<FrameHud> {
               ]),
             ),
           ),
+         ),
         ),
       ),
     );
