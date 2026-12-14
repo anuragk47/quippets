@@ -14,8 +14,9 @@ dependencies:
   url_launcher: ^6.3.0
   web: ^1.1.0
   share_plus: ^13.3.1
+  # Material widgets (moved out of the Flutter SDK in 3.47).
+  material_ui: ^1.13.0
 
-  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
