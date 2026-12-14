@@ -7,7 +7,8 @@ import 'package:web/web.dart' as web;
 
 import 'share_image.dart' show ShareOutcome;
 
-Future<ShareOutcome> shareImage(Uint8List png, {required String fileName, required String text, required String link, Rect? origin}) async {
+Future<ShareOutcome> shareImage(Uint8List png,
+    {required String fileName, required String text, required String link, Rect? origin, bool retryOnTap = false}) async {
   final file = web.File([png.toJS].toJS, fileName, web.FilePropertyBag(type: 'image/png'));
   final data = web.ShareData(files: [file].toJS, text: text);
   var can = false;
@@ -22,6 +23,7 @@ Future<ShareOutcome> shareImage(Uint8List png, {required String fileName, requir
       return ShareOutcome.shared;
     } catch (e) {
       if ('$e'.contains('AbortError')) return ShareOutcome.cancelled;
+      if (retryOnTap && '$e'.contains('NotAllowedError')) return ShareOutcome.needsTap;
       // Anything else (e.g. NotAllowedError): fall through to download.
     }
   }

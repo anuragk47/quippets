@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -161,9 +160,11 @@ class ShareButton extends StatefulWidget {
 class _ShareButtonState extends State<ShareButton> {
   late ValueNotifier<Line?> _line;
   Line? _sound; // used while the pet hasn't said anything
+  // The card is drawn only when Share is tapped, never in the background:
+  // playing with the pet always comes first. The last card is kept, so
+  // tapping Share again for the same line is instant.
   Uint8List? _png;
   String _pngKey = '';
-  Timer? _debounce;
   bool _busy = false;
 
   @override
@@ -171,40 +172,19 @@ class _ShareButtonState extends State<ShareButton> {
     super.initState();
     _line = lastLineOf(widget.pet.id);
     _line.value = null; // a fresh page: nothing said yet
-    _line.addListener(_prepareSoon);
-    _prepareSoon();
   }
 
   @override
   void didUpdateWidget(ShareButton old) {
     super.didUpdateWidget(old);
     if (old.pet.id != widget.pet.id) {
-      _line.removeListener(_prepareSoon);
       _line = lastLineOf(widget.pet.id)..value = null;
-      _line.addListener(_prepareSoon);
       _sound = null;
     }
-    if (old.pet.id != widget.pet.id || old.name != widget.name) _prepareSoon();
-  }
-
-  @override
-  void dispose() {
-    _debounce?.cancel();
-    _line.removeListener(_prepareSoon);
-    super.dispose();
   }
 
   Line get _current => _line.value ?? (_sound ??= soundLineFor(widget.pet));
   String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}';
-
-  // The card is drawn ahead of time so Share opens instantly, but only once
-  // the pet has been quiet for a moment: drawing and encoding it is heavy,
-  // and in the browser it runs on the same thread as the animations (doing
-  // it after every boop made the bubble stutter on phones).
-  void _prepareSoon() {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 2500), _prepare);
-  }
 
   Future<Uint8List> _prepare() async {
     final key = _key;
@@ -219,28 +199,62 @@ class _ShareButtonState extends State<ShareButton> {
 
   Future<void> _share() async {
     if (_busy) return;
-    _busy = true;
+    final ready = _png != null && _pngKey == _key;
+    setState(() => _busy = true);
     try {
-      final png = (_png != null && _pngKey == _key) ? _png! : await _prepare();
-      final link = shareLink(widget.pet);
-      final box = context.findRenderObject() as RenderBox?;
-      final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
-      final res = await shareImage(
-        png,
-        fileName: 'quippets-${widget.pet.id}.png',
-        text: '${widget.name} has something to say. Adopt your own pixel pet on Quippets: $link',
-        link: link,
-        origin: origin,
-      );
+      // Let the button show it's working before the heavy drawing starts.
+      if (!ready) await Future<void>.delayed(const Duration(milliseconds: 32));
+      final png = ready ? _png! : await _prepare();
+      if (!mounted) return;
+      var res = await _send(png, retryOnTap: !ready);
+      if (!mounted) return;
+      if (res == ShareOutcome.needsTap) {
+        // The browser only opens its share sheet right after a tap, and
+        // drawing took longer than that. The picture is ready now: one more tap.
+        setState(() => _busy = false);
+        final go = await showPxSheet<bool>(context, title: 'Your picture is ready', body: (ctx) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 280), child: Image.memory(png, filterQuality: FilterQuality.medium)),
+            ),
+            const SizedBox(height: 16),
+            PrimaryButton('Share', onTap: () => Navigator.of(ctx).pop(true)),
+          ],
+        ));
+        if (go != true || !mounted) return;
+        res = await _send(png);
+      }
       if (!mounted) return;
       if (res == ShareOutcome.downloaded) toast(context, 'Picture saved and link copied. Share away!');
     } catch (e) {
       if (kDebugMode) debugPrint('share failed: $e');
       if (mounted) toast(context, 'Couldn\'t share right now. Try again?');
     } finally {
-      _busy = false;
+      if (mounted) setState(() => _busy = false);
     }
   }
+
+  Future<ShareOutcome> _send(Uint8List png, {bool retryOnTap = false}) {
+    final link = shareLink(widget.pet);
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+    return shareImage(
+      png,
+      fileName: 'quippets-${widget.pet.id}.png',
+      text: '${widget.name} has something to say. Adopt your own pixel pet on Quippets: $link',
+      link: link,
+      origin: origin,
+      retryOnTap: retryOnTap,
+    );
+  }
+
+  Widget get _working => SizedBox(
+        width: 18,
+        height: 18,
+        child: Center(child: Text('···', style: px(16, w: 700, color: C.mute, height: 1))),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -251,9 +265,9 @@ class _ShareButtonState extends State<ShareButton> {
         color: C.surface,
         semanticLabel: 'Share ${widget.name}',
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const PxIcon('share', size: 16, color: C.ink),
+          _busy ? _working : const PxIcon('share', size: 16, color: C.ink),
           const SizedBox(width: 10),
-          Flexible(child: Text('Share ${widget.name}', overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
+          Flexible(child: Text(_busy ? 'Getting it ready…' : 'Share ${widget.name}', overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
         ]),
       );
     }
@@ -265,7 +279,7 @@ class _ShareButtonState extends State<ShareButton> {
         color: C.surface,
         padding: EdgeInsets.symmetric(horizontal: widget.height * 0.32),
         semanticLabel: 'Share ${widget.name}',
-        child: const PxIcon('share', size: 18, color: C.ink),
+        child: _busy ? _working : const PxIcon('share', size: 18, color: C.ink),
       ),
     );
   }
