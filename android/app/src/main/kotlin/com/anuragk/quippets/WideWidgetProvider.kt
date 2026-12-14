@@ -84,7 +84,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             val bmp = WidgetRenderer.render(ctx, wDp, hDp, scale, v.pet, v.line, v.bubble, v.mode, frame, Scene.daylight())
 
             val rv = RemoteViews(ctx.packageName, R.layout.widget_wide)
-            rv.setImageViewBitmap(R.id.canvas, bmp)
+            rv.setImageViewBitmap(R.id.canvas, WidgetRenderer.forLauncher(bmp))
             rv.setContentDescription(R.id.canvas, v.label)
 
             val petId = v.pet?.id ?: ""

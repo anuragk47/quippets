@@ -98,9 +98,25 @@ object WidgetRenderer {
         }
     }
 
-    /** Pixels per dp: sharp, but small enough to send to the launcher (< ~600 KB). */
-    fun scaleFor(density: Float, wDp: Float, hDp: Float): Float =
-        min(density, sqrt(240000f / (wDp * hDp))).coerceAtLeast(1f)
+    /**
+     * Android 12+ sends the picture to the launcher in shared memory
+     * ([forLauncher]), so it can be drawn at the screen's full density and
+     * 32-bit colour: one widget pixel per screen pixel, nothing stretched.
+     * Older versions copy it through a ~1 MB pipe, so they stay smaller
+     * (16-bit, < ~600 KB) and the launcher scales them up.
+     */
+    val fullRes: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    private val config: Bitmap.Config get() = if (fullRes) Bitmap.Config.ARGB_8888 else Bitmap.Config.RGB_565
+
+    /** Pixels per dp. */
+    fun scaleFor(density: Float, wDp: Float, hDp: Float): Float {
+        val budget = if (fullRes) 6_000_000f else 240_000f
+        return min(density, sqrt(budget / (wDp * hDp))).coerceAtLeast(1f)
+    }
+
+    /** The bitmap to hand to RemoteViews (shared memory on Android 12+). */
+    fun forLauncher(bmp: Bitmap): Bitmap = if (fullRes) bmp.asShared() else bmp
 
     fun render(
         ctx: Context,
@@ -124,14 +140,14 @@ object WidgetRenderer {
         val hab = pet?.habitat ?: "land"
         val sceneKey = "$w x $h|$hab|${(daylight * 50).roundToInt()}"
         val base = synchronized(sceneCache) {
-            sceneCache[sceneKey] ?: Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565).also { b ->
+            sceneCache[sceneKey] ?: Bitmap.createBitmap(w, h, config).also { b ->
                 // Sun and moon sit left of the corner icons.
                 Scene.paint(Canvas(b), w.toFloat(), h.toFloat(), u, floorTop, hab, daylight, sunX = .6f)
                 sceneCache[sceneKey] = b
-                while (sceneCache.size > 6) sceneCache.remove(sceneCache.keys.first())
+                while (sceneCache.size > 3) sceneCache.remove(sceneCache.keys.first())
             }
         }
-        val bmp = base.copy(Bitmap.Config.RGB_565, true)
+        val bmp = base.copy(config, true)
         val cv = Canvas(bmp)
 
         val p = Paint().apply { isAntiAlias = false }
