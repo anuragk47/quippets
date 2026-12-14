@@ -8,6 +8,7 @@ import fs from 'node:fs';
 const url = process.argv[2] || 'https://anuragk47.github.io/quippets/';
 const label = process.argv[3] || 'run';
 const runs = Number(process.argv[4] || 3);
+const dsf = Number(process.argv[5] || 3); // phones are ~3x
 fs.mkdirSync('results', { recursive: true });
 
 const state = JSON.stringify(JSON.stringify({
@@ -25,7 +26,7 @@ function stats(deltas) {
 }
 
 async function once(browser, i) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: false });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: dsf, isMobile: true, hasTouch: false });
   await ctx.addInitScript((s) => {
     if (!sessionStorage.getItem('seeded')) { localStorage.setItem('flutter.quippets.v1', s); sessionStorage.setItem('seeded', '1'); }
     window.__longTasks = [];
