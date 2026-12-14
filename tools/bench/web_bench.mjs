@@ -125,6 +125,7 @@ async function once(browser, i) {
     await page.waitForTimeout(ms);
   }); out[r[0]] = r[1];
   if (i === 0) await page.screenshot({ path: `results/${label}-wake.png` });
+  if (i === 0) fs.writeFileSync(`results/${label}-console.txt`, consoleLines.join('\n'));
   await ctx.close();
   return { readyMs: Math.round(ready), loadMs, ...out };
 }

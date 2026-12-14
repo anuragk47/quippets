@@ -16,6 +16,7 @@ double get screenDpr {
 
 /// A still drawing kept as a picture (native) or an image (web).
 class Still {
+  static int _logged = 0;
   Still._(this._pic, this._img, this._size);
   final ui.Picture? _pic;
   final ui.Image? _img;
@@ -31,6 +32,10 @@ class Still {
       return Still._(rec.endRecording(), null, size);
     }
     final dpr = screenDpr;
+    if (_logged++ < 300 && Uri.base.queryParameters.containsKey('pplog')) {
+      // ignore: avoid_print
+      print('[pp] still ${size.width.toStringAsFixed(1)}x${size.height.toStringAsFixed(1)} @$dpr #$_logged');
+    }
     final w = (size.width * dpr).ceil().clamp(1, 8192);
     final h = (size.height * dpr).ceil().clamp(1, 8192);
     c.scale(dpr);
