@@ -33,6 +33,18 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 
 Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screenshots and results there).
 
+**Testing and checks (only Anurag can do these):**
+- [ ] Test the Android widget on a real phone: tap speed after the app has been closed a while, whether quick boops skip frames, sound volume, resizing on the OnePlus launcher.
+- [ ] Test the website on Safari (iPhone), Firefox and desktop Chrome: tap vs hold vs drag, swipe back, sound delay, pixel sharpness, first load on a slow connection.
+- [ ] Fact-check the fun facts and "This week in history" entries (incl. ~180 facts and ~270 dates added 13 Dec).
+
+**Publishing setup (when ready):**
+- [ ] Play Store: create the Play Console listing, accept Play App Signing, make an upload key and add it as GitHub secrets (see "Android signing"), then put the Play link in `StoreLinks` (`lib/core/config.dart`) instead of the APK.
+- [ ] iOS prerequisites: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
+- [ ] Optional: a custom domain for the site.
+
+**To build later (not now):** iOS app and widget (v2), backups on iOS, Solo and Trio widgets (v3), faces on the Pick screen / Wake everyone / home-screen widget, TalkBack pass.
+
 - [x] **Move off the deprecated Material import.** Done 14 Dec 2026: Flutter's `dart fix --apply --code=migrate_design_widgets` (run in CI on Flutter 3.50.3) switched all 18 files from `package:flutter/material.dart` to `package:material_ui/material_ui.dart` and added `material_ui: ^1.13.0`. `flutter analyze` reports no issues; static preview screens are pixel-identical. No compatibility bridge was needed. `pubspec.lock` is now committed so builds use the same package versions.
 
 ## Versions at a glance
