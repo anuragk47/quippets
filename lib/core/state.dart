@@ -23,8 +23,11 @@ class AppState extends ChangeNotifier {
   String boopsDay = '';
   Map<String, String> says = {}; // pet id -> category name
   String? lastPet;
+  // Settings > Sound & feel: sound and haptics in the app and on widgets.
   bool sound = true;
   bool haptics = true;
+  bool widgetSound = true;
+  bool widgetHaptics = true;
   bool pickedPets = false;
   bool sawGetApp = false;
 
@@ -62,6 +65,9 @@ class AppState extends ChangeNotifier {
     lastPet = j['lastPet'] as String?;
     sound = (j['sound'] as bool?) ?? true;
     haptics = (j['haptics'] as bool?) ?? true;
+    // Before the grid, one switch covered the app and widgets.
+    widgetSound = (j['widgetSound'] as bool?) ?? sound;
+    widgetHaptics = (j['widgetHaptics'] as bool?) ?? haptics;
     pickedPets = (j['pickedPets'] as bool?) ?? adopted.isNotEmpty;
     sawGetApp = (j['sawGetApp'] as bool?) ?? false;
     bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
@@ -81,6 +87,8 @@ class AppState extends ChangeNotifier {
         'lastPet': lastPet,
         'sound': sound,
         'haptics': haptics,
+        'widgetSound': widgetSound,
+        'widgetHaptics': widgetHaptics,
         'pickedPets': pickedPets,
         'sawGetApp': sawGetApp,
         'bags': bags,
@@ -242,6 +250,16 @@ class AppState extends ChangeNotifier {
 
   void setHaptics(bool v) {
     haptics = v;
+    touch();
+  }
+
+  void setWidgetSound(bool v) {
+    widgetSound = v;
+    touch();
+  }
+
+  void setWidgetHaptics(bool v) {
+    widgetHaptics = v;
     touch();
   }
 

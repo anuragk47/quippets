@@ -6,6 +6,11 @@ import 'sfx_stub.dart' if (dart.library.js_interop) 'sfx_web.dart';
 /// Short sound effects from assets/sounds. A small pool of players lets
 /// sounds overlap when someone taps fast. Browsers only allow audio after
 /// the first tap, which is always a boop here, so no special handling.
+///
+/// Sounds respect the phone: they play at the media volume and never pause
+/// your music; iOS mutes them with the silent switch; Android mutes them on
+/// Vibrate, Silent and Do Not Disturb ([phoneSound], kept up to date by
+/// WidgetBridge.phoneQuiet).
 class Sfx {
   Sfx._();
   static final Sfx i = Sfx._();
@@ -15,6 +20,23 @@ class Sfx {
   bool enabled = true;
   bool haptics = true;
 
+  /// False while the phone wants quiet (Android ringer mode, Do Not Disturb).
+  bool phoneSound = true;
+
+  /// False on Silent or with the phone's touch feedback off.
+  bool phoneHaptics = true;
+
+  /// Short game sounds that mix with whatever else is playing. iOS: the
+  /// ambient category follows the silent switch.
+  static final _context = AudioContext(
+    android: const AudioContextAndroid(
+      contentType: AndroidContentType.sonification,
+      usageType: AndroidUsageType.game,
+      audioFocus: AndroidAudioFocus.none,
+    ),
+    iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+  );
+
   /// Creates the players without waiting on them: in browsers, audio
   /// setup can stay pending until the first tap, and boot must not wait.
   void init() {
@@ -23,6 +45,7 @@ class Sfx {
     for (var k = 0; k < 6; k++) {
       final p = AudioPlayer();
       _pool.add(p);
+      _safe(p.setAudioContext(_context));
       _safe(p.setReleaseMode(ReleaseMode.stop));
     }
   }
@@ -33,7 +56,7 @@ class Sfx {
   Iterable<String> Function()? warmUp;
 
   void play(String name, {double volume = 0.7}) {
-    if (!enabled) return;
+    if (!enabled || !phoneSound) return;
     if (WebSfx.supported) {
       WebSfx.play(name, volume);
       if (!_preloaded) {
@@ -57,10 +80,10 @@ class Sfx {
   }
 
   void tick() {
-    if (haptics) HapticFeedback.selectionClick();
+    if (haptics && phoneHaptics) HapticFeedback.selectionClick();
   }
 
   void thump() {
-    if (haptics) HapticFeedback.lightImpact();
+    if (haptics && phoneHaptics) HapticFeedback.lightImpact();
   }
 }

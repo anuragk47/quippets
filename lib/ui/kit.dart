@@ -311,6 +311,7 @@ class PxIcon extends StatelessWidget {
     // Claude's mascot, from the SVG Anurag shared (16x10).
     'claude': ['..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XX.XXXXXX.XX..', '..XX.XXXXXX.XX..', 'XXXXXXXXXXXXXXXX', 'XXXXXXXXXXXXXXXX', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '...X.X....X.X...', '...X.X....X.X...'],
     'heart': ['........', '.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'],
+    'check': ['........', '.......X', '......XX', 'X....XX.', 'XX..XX..', '.XXXX...', '..XX....', '........'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 
@@ -541,6 +542,46 @@ class PxSwitch extends StatelessWidget {
             color: C.ink,
             borderRadius: BorderRadius.circular(4),
             boxShadow: const [BoxShadow(color: Color(0x33000000), offset: Offset(0, 2))],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A square pixel checkbox: yellow with a pixel tick when on, an outline
+/// when off. Used by the Sound & feel grid in Settings.
+class PxCheck extends StatelessWidget {
+  final bool value;
+  final String label; // for screen readers, e.g. "Sound in the app"
+  final ValueChanged<bool> onChanged;
+  const PxCheck({super.key, required this.value, required this.label, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final d = Duration(milliseconds: MediaQuery.of(context).disableAnimations ? 0 : 120);
+    return Semantics(
+      label: label,
+      checked: value,
+      button: true,
+      child: InkResponse(
+        onTap: () => onChanged(!value),
+        radius: 26,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: AnimatedContainer(
+              duration: d,
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                color: value ? C.accent : Colors.transparent,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: value ? C.accent : C.line, width: 3),
+              ),
+              child: value ? const Center(child: PxIcon('check', size: 14, color: C.onAccent)) : null,
+            ),
           ),
         ),
       ),

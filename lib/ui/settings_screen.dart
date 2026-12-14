@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/app.dart';
 import '../core/backup_file.dart';
 import '../core/tokens.dart';
+import '../core/widget_bridge.dart';
 import 'kit.dart';
 import 'widget_ui.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -44,9 +45,15 @@ class SettingsScreen extends StatelessWidget {
             Text('Settings', style: pageTitleStyle()),
             const SizedBox(height: 18),
             card([
-              SwitchRow(label: 'Sound', help: 'Every boop, purr and fanfare', value: s.sound, onChanged: s.setSound),
-              div,
-              SwitchRow(label: 'Haptics', help: 'A light tick on every boop, where supported', value: s.haptics, onChanged: s.setHaptics),
+              // Android: a grid with an App and a Widgets column. Elsewhere
+              // there are no widgets with sound, so two plain switches.
+              if (WidgetBridge.supported)
+                const _SoundGrid()
+              else ...[
+                SwitchRow(label: 'Sound', help: 'Every boop, purr and fanfare', value: s.sound, onChanged: s.setSound),
+                div,
+                SwitchRow(label: 'Haptics', help: 'A light tick on every boop, where supported', value: s.haptics, onChanged: s.setHaptics),
+              ],
               div,
               Container(
                 width: double.infinity,
@@ -302,6 +309,57 @@ void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApp
 
 
 /// One credit in Settings: a title, a line about it, and its links.
+/// Settings > Sound & feel on Android: sound and haptics, each on or off in
+/// the app and on home-screen widgets.
+///
+///                App   Widgets
+///   Sound        [x]    [x]
+///   Haptics      [x]    [ ]
+class _SoundGrid extends StatelessWidget {
+  const _SoundGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Pp.state;
+    Widget head(String t) => SizedBox(width: 64, child: Text(t, textAlign: TextAlign.center, style: px(13, color: C.mute)));
+    Widget row(String label, String help, bool app, bool widget, ValueChanged<bool> setApp, ValueChanged<bool> setWidget) {
+      return Padding(
+        padding: const EdgeInsets.only(left: 14, right: 4),
+        child: Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(label, style: px(16)),
+              Text(help, style: px(13, color: C.mute)),
+            ]),
+          ),
+          SizedBox(width: 64, child: PxCheck(value: app, label: '$label in the app', onChanged: setApp)),
+          SizedBox(width: 64, child: PxCheck(value: widget, label: '$label on widgets', onChanged: setWidget)),
+        ]),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 6),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 14, right: 4),
+          child: Row(children: [
+            Expanded(child: Text('Sound & feel', style: px(14, color: C.mute))),
+            ExcludeSemantics(child: head('App')),
+            ExcludeSemantics(child: head('Widgets')),
+          ]),
+        ),
+        row('Sound', 'Boops, purrs and fanfares', s.sound, s.widgetSound, s.setSound, s.setWidgetSound),
+        row('Haptics', 'A buzz on every boop', s.haptics, s.widgetHaptics, s.setHaptics, s.setWidgetHaptics),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
+          child: Text('Sounds play at your media volume and go quiet on vibrate, silent or Do Not Disturb.', style: px(13, color: C.mute, height: 1.35)),
+        ),
+      ]),
+    );
+  }
+}
+
 class _Credit extends StatelessWidget {
   final String title;
   final String body;

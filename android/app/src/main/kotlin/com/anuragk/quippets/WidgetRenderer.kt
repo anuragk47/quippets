@@ -24,7 +24,7 @@ import kotlin.random.Random
 
 /**
  * Draws the whole Wide widget as one picture: habitat scene, pet (with boop
- * frames), particles, the tagged speech bubble and the two corner icons.
+ * frames), particles, the tagged speech bubble and the open icon in the corner.
  * Everything is laid out in dp and drawn at [scale] pixels per dp.
  */
 object WidgetRenderer {
@@ -71,7 +71,6 @@ object WidgetRenderer {
         "snow" to listOf(0xFFFFFFFF, 0xFFDCE8FF),
     )
 
-    private val iconCustomise = listOf(".X......", "XXXXXXXX", ".X......", "........", ".....X..", "XXXXXXXX", ".....X..", "........")
     private val iconOpen = listOf("...XXXXX", "......XX", ".....X.X", "....X..X", "...X....", "..X.....", ".X......", "X.......")
 
     private val faces = mutableMapOf<Int, Typeface>()
@@ -141,7 +140,7 @@ object WidgetRenderer {
         val sceneKey = "$w x $h|$hab|${(daylight * 50).roundToInt()}"
         val base = synchronized(sceneCache) {
             sceneCache[sceneKey] ?: Bitmap.createBitmap(w, h, config).also { b ->
-                // Sun and moon sit left of the corner icons.
+                // Sun and moon sit left of the corner icon.
                 Scene.paint(Canvas(b), w.toFloat(), h.toFloat(), u, floorTop, hab, daylight, sunX = .6f)
                 sceneCache[sceneKey] = b
                 while (sceneCache.size > 3) sceneCache.remove(sceneCache.keys.first())
@@ -223,8 +222,7 @@ object WidgetRenderer {
             drawBubble(ctx, cv, dp, w.toFloat(), h.toFloat(), spriteRight + 10 * dp, line, pet != null)
         }
 
-        // ---- Corner icons (tap areas are views at the same spots) ----
-        drawIcon(cv, dp, w - (4 + 38 + 38) * dp, 4 * dp, iconCustomise)
+        // ---- Open icon (its tap area is a view at the same spot) ----
         drawIcon(cv, dp, w - (4 + 38) * dp, 4 * dp, iconOpen)
 
         @Suppress("UNUSED_VARIABLE") val keep = spriteCx

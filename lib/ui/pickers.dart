@@ -7,7 +7,7 @@ import '../core/tokens.dart';
 import 'kit.dart';
 
 /// The "What should they say?" grid: every category as an equal tile.
-/// Used by the pet page and by the widget's Customise sheet.
+/// Used by the pet page.
 class SaysGrid extends StatelessWidget {
   final Cat current;
   final ValueChanged<Cat> onPick;
