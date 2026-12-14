@@ -51,7 +51,9 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line) async {
   c.clipRRect(RRect.fromRectAndRadius(panel, const Radius.circular(44)));
   c.translate(panel.left, panel.top);
   final daylight = sceneDaylight();
-  final scene = SceneFx()..step(0, 0, size, pet.habitat, .74, true, daylight);
+  final scene = SceneFx()
+    ..rasterize = false
+    ..step(0, 0, size, pet.habitat, .74, true, daylight);
   scene.paint(c, size, pet.habitat, daylight, 0, reduce: true);
 
   // Pet, standing where it stands on its page.
@@ -170,7 +172,7 @@ class _ShareButtonState extends State<ShareButton> {
     _line = lastLineOf(widget.pet.id);
     _line.value = null; // a fresh page: nothing said yet
     _line.addListener(_prepareSoon);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _prepare());
+    _prepareSoon();
   }
 
   @override
@@ -195,9 +197,13 @@ class _ShareButtonState extends State<ShareButton> {
   Line get _current => _line.value ?? (_sound ??= soundLineFor(widget.pet));
   String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}';
 
+  // The card is drawn ahead of time so Share opens instantly, but only once
+  // the pet has been quiet for a moment: drawing and encoding it is heavy,
+  // and in the browser it runs on the same thread as the animations (doing
+  // it after every boop made the bubble stutter on phones).
   void _prepareSoon() {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 120), _prepare);
+    _debounce = Timer(const Duration(milliseconds: 2500), _prepare);
   }
 
   Future<Uint8List> _prepare() async {

@@ -400,6 +400,9 @@ class SceneFx {
   // ---------- painting ----------
 
   Still? _still1, _still3, _still5;
+  /// False for one-off drawings (the share card), where turning the still
+  /// layers into images would only cost time.
+  bool rasterize = rasterStills;
   String _stillKey = '';
 
   /// Paints the scene. The still parts (sky bands, sun/moon, planet, hills,
@@ -427,7 +430,7 @@ class SceneFx {
   }
 
   Still _record(Size size, String hab, double daylight, int layer) =>
-      Still.record(size, (c) => _paintLayer(c, size, hab, daylight, 0, true, layer));
+      Still.record(size, (c) => _paintLayer(c, size, hab, daylight, 0, true, layer), raster: rasterize);
 
   void _paintLayer(Canvas c, Size size, String hab, double daylight, double now, bool reduce, int layer) {
     final lay = _layout(hab);

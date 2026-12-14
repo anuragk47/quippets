@@ -24,10 +24,10 @@ class Still {
   static final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   /// Records [draw] into a [size] logical-pixel area starting at the origin.
-  factory Still.record(Size size, void Function(Canvas c) draw) {
+  factory Still.record(Size size, void Function(Canvas c) draw, {bool raster = rasterStills}) {
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
-    if (!rasterStills) {
+    if (!raster) {
       draw(c);
       return Still._(rec.endRecording(), null, size);
     }
