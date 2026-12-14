@@ -180,6 +180,12 @@ class SettingsScreen extends StatelessWidget {
                   _LinkChip('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL-Silkscreen.txt'),
                 ],
               ),
+              div,
+              link('Licences', () => showLicensePage(
+                    context: context,
+                    applicationName: 'Quippets',
+                    applicationVersion: appVersion,
+                  )),
             ]),
             const SizedBox(height: 18),
             Align(

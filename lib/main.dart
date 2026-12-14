@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 import 'core/app.dart';
 import 'core/lines.dart';
@@ -17,7 +19,23 @@ import 'ui/shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  _registerLicences();
   runApp(const PixelPetsApp());
+}
+
+/// Adds the bundled art and font licences to Flutter's licence page
+/// (Settings > Licences), so the notices ship with every copy of the app.
+void _registerLicences() {
+  LicenseRegistry.addLicense(() async* {
+    const bundled = {
+      'Pixbits (pet art, Jahanvi Singh)': 'THIRD_PARTY_LICENSE_PIXBITS.txt',
+      'Pixelify Sans (font)': 'assets/fonts/OFL.txt',
+      'Silkscreen (Quippets Digits font)': 'assets/fonts/OFL-Silkscreen.txt',
+    };
+    for (final e in bundled.entries) {
+      yield LicenseEntryWithLineBreaks([e.key], await rootBundle.loadString(e.value));
+    }
+  });
 }
 
 class PixelPetsApp extends StatelessWidget {
