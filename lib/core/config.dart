@@ -4,7 +4,7 @@ class StoreLinks {
   /// The latest APK, published by the Android workflow to the
   /// android-latest release. When the Play Store listing is live, put its
   /// link here and set [androidIsApk] to false.
-  static const String? android = 'https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk';
+  static const String android = 'https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk';
   static const bool androidIsApk = true;
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }

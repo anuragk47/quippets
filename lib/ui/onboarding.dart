@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../core/app.dart';
@@ -400,7 +400,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                   ] else ...[
                     StoreButtons(
                       fill: true,
-                      onAndroid: StoreLinks.androidIsApk && StoreLinks.android != null ? () => setState(() => _apkNote = true) : null,
+                      onAndroid: StoreLinks.androidIsApk ? () => setState(() => _apkNote = true) : null,
                     ),
                     const SizedBox(height: 10),
                     PrimaryButton('Continue on web', height: 52, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/config.dart';
@@ -455,7 +455,7 @@ class StoreButtons extends StatelessWidget {
         a,
         const SizedBox(height: 10),
         i,
-        if (StoreLinks.androidIsApk && StoreLinks.android != null) ...[
+        if (StoreLinks.androidIsApk) ...[
           const SizedBox(height: 12),
           Text(
             'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',

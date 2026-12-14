@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Shared with the signs beside a pet's head (face.dart).
 const heartShape = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
