@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'particles.dart' show shapes;
+import 'raster.dart';
 
 /// Habitat backdrops for the pet stage (and the widget preview).
 ///
@@ -398,7 +399,7 @@ class SceneFx {
 
   // ---------- painting ----------
 
-  ui.Picture? _still1, _still3, _still5;
+  Still? _still1, _still3, _still5;
   String _stillKey = '';
 
   /// Paints the scene. The still parts (sky bands, sun/moon, planet, hills,
@@ -417,19 +418,16 @@ class SceneFx {
       _still3 = _record(size, hab, daylight, 3);
       _still5 = _record(size, hab, daylight, 5);
     }
-    c.drawPicture(_still1!);
+    _still1!.draw(c);
     _paintLayer(c, size, hab, daylight, now, reduce, 2);
-    c.drawPicture(_still3!);
+    _still3!.draw(c);
     _paintLayer(c, size, hab, daylight, now, reduce, 4);
-    c.drawPicture(_still5!);
+    _still5!.draw(c);
     _paintLayer(c, size, hab, daylight, now, reduce, 6);
   }
 
-  ui.Picture _record(Size size, String hab, double daylight, int layer) {
-    final rec = ui.PictureRecorder();
-    _paintLayer(Canvas(rec), size, hab, daylight, 0, true, layer);
-    return rec.endRecording();
-  }
+  Still _record(Size size, String hab, double daylight, int layer) =>
+      Still.record(size, (c) => _paintLayer(c, size, hab, daylight, 0, true, layer));
 
   void _paintLayer(Canvas c, Size size, String hab, double daylight, double now, bool reduce, int layer) {
     final lay = _layout(hab);

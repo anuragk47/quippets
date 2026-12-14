@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/config.dart';
 import '../core/models.dart';
 import '../core/tokens.dart';
+import '../stage/raster.dart';
 
 /// Pressable surface with the press-edge: inset bottom edge that shrinks
 /// and content that moves down 2px while pressed.
@@ -255,11 +256,32 @@ class _SpritePainter extends CustomPainter {
     final cell = (size.width / pet.gridW).floorToDouble().clamp(1.0, 100.0).toDouble();
     final ox = ((size.width - cell * pet.gridW) / 2).roundToDouble();
     final oy = ((size.height - cell * pet.gridH) / 2).roundToDouble();
-    final p = Paint()..isAntiAlias = false;
-    for (final c in pet.cells) {
-      p.color = c.color.withAlpha((255 * opacity).round());
-      canvas.drawRect(Rect.fromLTWH(ox + c.x * cell, oy + c.y * cell, cell, cell), p);
-    }
+    canvas.save();
+    canvas.translate(ox, oy);
+    _still(pet, cell, opacity).draw(canvas);
+    canvas.restore();
+  }
+
+  // Each sprite size drawn once (as an image on the web) and reused, so a grid
+  // of 35 pets isn't ~5,000 squares every frame.
+  static final Map<String, Still> _cache = {};
+  static Still _still(Pet pet, double cell, double opacity) {
+    final a = (255 * opacity).round();
+    return _cache.putIfAbsent('${pet.id}|$cell|$a', () {
+      if (_cache.length > 400) {
+        for (final v in _cache.values) {
+          v.dispose();
+        }
+        _cache.clear();
+      }
+      return Still.record(Size(cell * pet.gridW, cell * pet.gridH), (canvas) {
+        final p = Paint()..isAntiAlias = false;
+        for (final c in pet.cells) {
+          p.color = c.color.withAlpha(a);
+          canvas.drawRect(Rect.fromLTWH(c.x * cell, c.y * cell, cell, cell), p);
+        }
+      });
+    });
   }
 
   @override

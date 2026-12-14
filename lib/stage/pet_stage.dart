@@ -15,6 +15,7 @@ import 'moves.dart';
 import '../core/widget_bridge.dart';
 import 'particles.dart';
 import 'scene.dart';
+import 'raster.dart';
 
 typedef LineSource = Line Function();
 
@@ -116,13 +117,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   // The pet's sprite recorded once per cell size (and seam padding), then
   // replayed every frame instead of ~150 separate rectangles.
   final Map<String, ui.Picture> _spritePics = {};
+  final Map<String, Still> _spriteStills = {};
   /// [part]: 'all', or 'head' / 'body' for pets whose head moves on its own.
-  ui.Picture spritePicture(double cell, double pad, [String part = 'all']) {
+  Still spritePicture(double cell, double pad, [String part = 'all']) {
     final key = '${widget.pet.id}|$cell|$pad|$part';
     final face = widget.pet.face;
-    return _spritePics.putIfAbsent(key, () {
-      final rec = ui.PictureRecorder();
-      final c = Canvas(rec);
+    final size = Size(cell * widget.pet.gridW + pad, cell * widget.pet.gridH + pad);
+    return _spriteStills.putIfAbsent(key, () => Still.record(size, (c) {
       final paint = Paint()..isAntiAlias = false;
       for (final px in widget.pet.cells) {
         // The body keeps the row where the head attaches, so a turning head
@@ -132,8 +133,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
         paint.color = px.color;
         c.drawRect(Rect.fromLTWH(px.x * cell, px.y * cell, cell + pad, cell + pad), paint);
       }
-      return rec.endRecording();
-    });
+    }));
   }
 
   /// The face for a mood, recorded once per mood and size.
@@ -258,6 +258,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _ticker.dispose();
     _frame.dispose();
     for (final p in _spritePics.values) {
+      p.dispose();
+    }
+    for (final p in _spriteStills.values) {
       p.dispose();
     }
     super.dispose();
@@ -1039,7 +1042,7 @@ class _StagePainter extends CustomPainter {
       canvas.translate(-w / 2, -h);
       final facePic = s.facePicture(mood, cell, pad);
       if (!split) {
-        canvas.drawPicture(s.spritePicture(cell, pad));
+        s.spritePicture(cell, pad).draw(canvas);
         if (facePic != null) canvas.drawPicture(facePic);
       } else {
         final hr = face!.head!;
@@ -1050,13 +1053,13 @@ class _StagePainter extends CustomPainter {
           canvas.translate(pv.dx + hx, pv.dy + hy);
           canvas.rotate(mo.rot * .7 * pi / 180);
           canvas.translate(-pv.dx, -pv.dy);
-          canvas.drawPicture(s.spritePicture(cell, pad, 'head'));
+          s.spritePicture(cell, pad, 'head').draw(canvas);
           if (facePic != null) canvas.drawPicture(facePic);
           canvas.restore();
         }
 
         if (face.behind) head();
-        canvas.drawPicture(s.spritePicture(cell, pad, 'body'));
+        s.spritePicture(cell, pad, 'body').draw(canvas);
         _neck(canvas, paint, pet, hr, cell, hx, hy, face.neck);
         if (!face.behind) head();
       }
