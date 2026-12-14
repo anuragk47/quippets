@@ -160,6 +160,16 @@ Needs: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
 - Trio (4×2): your 3 pets in nav order, each cell boops on its own, open icon goes to the last-tapped pet, customise changes only what they say.
 - Both platforms. Bring back the size row in the widget sheet and the "Trio locked" state (under 3 pets).
 
+## Facial expressions (branch `expressions`, 14 Dec 2026, not merged)
+
+- **Data:** `tools/petfaces.py` says where every pet's eyes and mouth are (cells to repaint, centre, glyph class), its cheeks, and which cells form a **head** that moves on its own (giraffe, duck, penguin, snowman, elf, gingerbread man, polar bear, seahorse, snake, squirrel, turtle, snail). `build_pets.py` writes it into each pet's JSON as `face` and the glyph table to `assets/pets/faces.json`. `tools/face_sheet.py` renders every pet × every mood to a PNG for checking.
+- **Glyphs** are drawn at half a sprite pixel, so 1-pixel eyes can still squint, sparkle and cry. Eye classes: dot (1×1), tall (1×2), sq (cat), alien, and white-eye classes for frog, owl and penguin. Mouths are generated per width; beaks only open.
+- **20 moods:** blink, happy, joy, love, bliss, excited, surprised, scared, sad, bored, sleepy, asleep, dizzy, smug, grumpy, curious, wink, look left / right / up. Each also moves the head (`moodMotion` in `lib/stage/face.dart`); split heads stretch their neck, the turtle and snail pull theirs in. Signs beside the head (! ? heart, anger, sweat, …), dizzy stars, tears when sad, notes and sparks when happy.
+- **When they show (pet stage):** a boop picks a mood from what the pet says (puns laugh or wink, roasts smirk, hot takes smirk or grump, cheesy lines heart-eyes, facts gasp, fortunes, words, history and riddles look curious, quotes bliss, answers laugh). Combos = excited. Petting = bliss, then love. Picked up = scared, then excited; flying = joy; hard landing or 5-tap burst = dizzy, sometimes then grumpy. Ignored 12 s = bored, 20 s = sad with tears, then sleep; a boop after that is startled, then overjoyed. Waking = sleepy, then blinks. At rest: blinks every 2–5 s, glances around, follows the pointer on desktop.
+- Jellyfish, starfish and butterfly had no face in their icons; they get one on the pet page. Grids, share cards and the Android widget still use the plain sprites.
+- **Testing:** `?mood=<name>` holds a face. `test/face_test.dart` checks every pet × mood. `.github/workflows/preview.yml` runs on every branch except main: analyze, test, web build, and screenshots pushed to `ci/preview` (`shots/<branch>/`).
+- Not yet: faces on the Pick screen, Wake everyone and the home-screen widget.
+
 ## Later
 
 - Keep growing the copy (see "What pets say" for current counts).
