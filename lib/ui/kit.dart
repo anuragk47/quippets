@@ -1,7 +1,6 @@
 import 'dart:async' show scheduleMicrotask;
 import 'dart:math' as math;
 
-import 'package:flutter/physics.dart' show Simulation;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -379,7 +378,7 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
     final mq = MediaQuery.of(ctx);
-    final bottom = 28 + math.max(mq.viewPadding.bottom, mq.viewInsets.bottom);
+    final double bottom = 28.0 + math.max(mq.viewPadding.bottom, mq.viewInsets.bottom);
     return SafeArea(
       top: false,
       bottom: false,
