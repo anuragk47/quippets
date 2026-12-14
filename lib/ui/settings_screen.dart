@@ -207,7 +207,7 @@ class SettingsScreen extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text('&', style: px(13, color: C.mute)),
                 const SizedBox(width: 6),
-                Text('Claude', style: px(13, w: 700, color: C.ink)),
+                const PxIcon('claude', size: 12, color: Color(0xFFD97757)),
               ]),
             ),
             const SizedBox(height: 10),

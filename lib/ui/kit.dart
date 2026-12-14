@@ -308,16 +308,22 @@ class PxIcon extends StatelessWidget {
     'restart': ['..XXXX.X', '.X....XX', 'X....XXX', 'X.......', 'X.......', 'X......X', '.X....X.', '..XXXX..'],
     'flake': ['X..X..X.', '.X.X.X..', '..XXX...', 'XXXXXXX.', '..XXX...', '.X.X.X..', 'X..X..X.', '........'],
     'share': ['...XX...', '..XXXX..', '.XXXXXX.', '...XX...', 'X..XX..X', 'X......X', 'X......X', 'XXXXXXXX'],
+    // Claude's mascot, from the SVG Anurag shared (16x10).
+    'claude': ['..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XX.XXXXXX.XX..', '..XX.XXXXXX.XX..', 'XXXXXXXXXXXXXXXX', 'XXXXXXXXXXXXXXXX', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '...X.X....X.X...', '...X.X....X.X...'],
     'heart': ['........', '.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 
+  /// [size] is the height; wide masks get wider.
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size,
-        child: CustomPaint(painter: _MaskPainter(masks[name] ?? masks['plus']!, color)),
-      );
+  Widget build(BuildContext context) {
+    final m = masks[name] ?? masks['plus']!;
+    return SizedBox(
+      width: size * m.first.length / m.length,
+      height: size,
+      child: CustomPaint(painter: _MaskPainter(m, color)),
+    );
+  }
 }
 
 class _MaskPainter extends CustomPainter {
@@ -327,7 +333,7 @@ class _MaskPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = size.width / mask.length;
+    final c = size.height / mask.length;
     final p = Paint()
       ..color = color
       ..isAntiAlias = false;
