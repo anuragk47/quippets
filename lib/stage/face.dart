@@ -138,17 +138,31 @@ class PetFace {
 
   bool inHead(int x, int y) => head == null || (x >= head!.left && x < head!.right && y >= head!.top && y < head!.bottom);
 
-  /// Where the head turns and stretches from, in cells.
+  /// The head's row or column that touches the body.
+  bool isNeckEdge(int x, int y) {
+    final r = head;
+    if (r == null) return false;
+    switch (neck) {
+      case 'left':
+        return x == r.left;
+      case 'right':
+        return x == r.right - 1;
+      default:
+        return y == r.bottom - 1;
+    }
+  }
+
+  /// Where the head turns from, in cells (just inside the neck edge).
   Offset get neckPivot {
     final r = head;
     if (r == null) return Offset.zero;
     switch (neck) {
       case 'left':
-        return Offset(r.left, r.center.dy);
+        return Offset(r.left + .5, r.center.dy);
       case 'right':
-        return Offset(r.right, r.center.dy);
+        return Offset(r.right - .5, r.center.dy);
       default:
-        return Offset(r.center.dx, r.bottom);
+        return Offset(r.center.dx, r.bottom - .5);
     }
   }
 

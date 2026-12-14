@@ -125,7 +125,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       final c = Canvas(rec);
       final paint = Paint()..isAntiAlias = false;
       for (final px in widget.pet.cells) {
-        if (part != 'all' && face != null && face.inHead(px.x, px.y) != (part == 'head')) continue;
+        // The body keeps the row where the head attaches, so a turning head
+        // never shows a gap.
+        if (part == 'body' && face != null && face.inHead(px.x, px.y) && !face.isNeckEdge(px.x, px.y)) continue;
+        if (part == 'head' && face != null && !face.inHead(px.x, px.y)) continue;
         paint.color = px.color;
         c.drawRect(Rect.fromLTWH(px.x * cell, px.y * cell, cell + pad, cell + pad), paint);
       }
@@ -1045,7 +1048,7 @@ class _StagePainter extends CustomPainter {
           canvas.save();
           final pv = face.neckPivot * cell;
           canvas.translate(pv.dx + hx, pv.dy + hy);
-          canvas.rotate(mo.rot * pi / 180);
+          canvas.rotate(mo.rot * .7 * pi / 180);
           canvas.translate(-pv.dx, -pv.dy);
           canvas.drawPicture(s.spritePicture(cell, pad, 'head'));
           if (facePic != null) canvas.drawPicture(facePic);
