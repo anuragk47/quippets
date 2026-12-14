@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -148,31 +147,39 @@ class SettingsScreen extends StatelessWidget {
                   const _LinkChip('View source on GitHub', 'https://github.com/anuragk47/quippets'),
                 ]),
               ),
+            ]),
+            const SizedBox(height: 22),
+            Text('Credits', style: px(14, color: C.ink)),
+            const SizedBox(height: 8),
+            card([
+              const _Credit(
+                title: 'Pet art: Pixbits',
+                body: 'Every pet is drawn from Pixbits, a set of pixel creature icons by Jahanvi Singh. '
+                    'Her pixel icon generator makes new ones, if you want to add your own pets.',
+                links: [
+                  _LinkChip('Pixbits', 'https://pixbits.iamjahanvi.com'),
+                  _LinkChip('Icon generator', 'https://github.com/iamjahanvi/pixel-icon-generator'),
+                  _LinkChip('MIT licence', 'https://github.com/anuragk47/quippets/blob/main/THIRD_PARTY_LICENSE_PIXBITS.txt'),
+                ],
+              ),
               div,
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Credits', style: px(16)),
-                  const SizedBox(height: 6),
-                  Text.rich(
-                    TextSpan(style: px(14, color: C.mute, height: 1.5), children: [
-                      const TextSpan(text: 'Pet art from Pixbits by Jahanvi Singh ('),
-                      _link('MIT licence', 'https://github.com/anuragk47/quippets/blob/main/THIRD_PARTY_LICENSE_PIXBITS.txt'),
-                      const TextSpan(text: ').\nFont is Pixelify Sans by Stefie Justprince ('),
-                      _link('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL.txt'),
-                      const TextSpan(text: ').\nNumbers use Silkscreen by Jason Kottke ('),
-                      _link('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL-Silkscreen.txt'),
-                      const TextSpan(text: ').'),
-                    ]),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(spacing: 8, runSpacing: 8, children: const [
-                    _LinkChip('Icons: Pixbits', 'https://pixbits.iamjahanvi.com'),
-                    _LinkChip('Add your own pets', 'https://github.com/iamjahanvi/pixel-icon-generator'),
-                    _LinkChip('Font: Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
-                  ]),
-                ]),
+              const _Credit(
+                title: 'Font: Pixelify Sans',
+                body: 'All the text, from the speech bubbles to this page, is set in Pixelify Sans by Stefie Justprince.',
+                links: [
+                  _LinkChip('Pixelify Sans', 'https://fonts.google.com/specimen/Pixelify+Sans'),
+                  _LinkChip('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL.txt'),
+                ],
+              ),
+              div,
+              const _Credit(
+                title: 'Numbers: Silkscreen',
+                body: 'Boop counts and other numbers use the digits from Silkscreen by Jason Kottke, '
+                    'because Pixelify\'s 5 looks a lot like an S.',
+                links: [
+                  _LinkChip('Silkscreen', 'https://fonts.google.com/specimen/Silkscreen'),
+                  _LinkChip('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL-Silkscreen.txt'),
+                ],
               ),
             ]),
             const SizedBox(height: 18),
@@ -190,13 +197,25 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 28),
             const Divider(height: 1, thickness: 1, color: C.raised),
             const SizedBox(height: 14),
-            Center(
-              child: Column(children: [
-                Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
-                const SizedBox(height: 2),
-                Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
+            Semantics(
+              label: 'Made with love and Claude',
+              excludeSemantics: true,
+              child: Row(children: [
+                Text('Made with', style: px(13, color: C.mute)),
+                const SizedBox(width: 6),
+                const PxIcon('heart', size: 13, color: Color(0xFFFF5C8A)),
+                const SizedBox(width: 6),
+                Text('and', style: px(13, color: C.mute)),
+                const SizedBox(width: 6),
+                const PxIcon('claude', size: 12, color: Color(0xFFD97757)),
               ]),
             ),
+            const SizedBox(height: 10),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
+              const SizedBox(height: 2),
+              Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
+            ]),
           ],
         );
       },
@@ -277,12 +296,28 @@ class SettingsScreen extends StatelessWidget {
 void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
 
-TextSpan _link(String label, String url) => TextSpan(
-      text: label,
-      style: px(14, color: C.ink, height: 1.5).copyWith(decoration: TextDecoration.underline, decorationColor: C.mute),
-      recognizer: TapGestureRecognizer()..onTap = () => _open(url),
-      mouseCursor: SystemMouseCursors.click,
+/// One credit in Settings: a title, a line about it, and its links.
+class _Credit extends StatelessWidget {
+  final String title;
+  final String body;
+  final List<Widget> links;
+  const _Credit({required this.title, required this.body, required this.links});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: px(16)),
+        const SizedBox(height: 6),
+        Text(body, style: px(14, color: C.mute, height: 1.5)),
+        const SizedBox(height: 12),
+        Wrap(spacing: 8, runSpacing: 8, children: links),
+      ]),
     );
+  }
+}
 
 class _LinkChip extends StatelessWidget {
   final String label;
