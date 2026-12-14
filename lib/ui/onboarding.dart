@@ -362,12 +362,15 @@ class _GetAppScreenState extends State<GetAppScreen> {
                   if (pet != null) _WidgetPreview(key: ValueKey(pet.id), pet: pet),
                   if (many) ...[
                     const SizedBox(height: 12),
-                    Row(children: [
+                    // Same height for every chip, even when one name wraps.
+                    IntrinsicHeight(
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       for (var i = 0; i < mine.length; i++) ...[
                         if (i > 0) const SizedBox(width: 8),
                         Expanded(child: _PetChip(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
                       ],
-                    ]),
+                      ]),
+                    ),
                   ],
                   if (!app && _apkNote) ...[
                     const SizedBox(height: 16),
@@ -427,16 +430,21 @@ class _PetChip extends StatelessWidget {
         child: Pressable(
           onTap: onTap,
           selected: selected,
-          height: 48,
           radius: 12,
           color: selected ? C.raised : C.surface,
           border: Border.all(color: selected ? C.accent : C.surface, width: 2),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+          // Sprite above the name, which may wrap to two lines
+          // ("Gingerbread man" on a 360px phone).
+          child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
             PetSprite(pet, size: 28),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(Pp.state.nameOf(pet.id, pet.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13, w: selected ? 700 : 400)),
+            const SizedBox(height: 4),
+            Text(
+              Pp.state.nameOf(pet.id, pet.name),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: px(12, w: selected ? 700 : 400, height: 1.15),
             ),
           ]),
         ),
