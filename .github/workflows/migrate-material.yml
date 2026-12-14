@@ -1,0 +1,37 @@
+name: One-off - migrate to material_ui
+
+# Runs Flutter's official migration on the material-ui branch and commits
+# the result back. Deleted once the migration is merged.
+on:
+  push:
+    branches: [material-ui]
+    paths: ['.github/workflows/migrate-material.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Migrate imports (adds material_ui, rewrites package:flutter/material.dart)
+        run: dart fix --apply --code=migrate_design_widgets
+      - run: flutter pub get
+      - name: Other automatic fixes (import tidy-ups)
+        run: dart fix --apply
+      - name: Analyze (for the log)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A lib test pubspec.yaml pubspec.lock 2>/dev/null || git add -A lib test pubspec.yaml
+          git commit -m "Migrate to material_ui (dart fix --code=migrate_design_widgets)" || echo "Nothing to commit"
+          git push
