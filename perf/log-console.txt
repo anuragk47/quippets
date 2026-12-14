@@ -1,0 +1,59 @@
+[pageerror] Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'.
+[debug] Injecting <script> tag. Using callback.
+[warning] [.WebGL-0x2b1c03e2a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x2b1c03e2a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x2b1c03e2a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x2b1c03e2a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[log] [pp] still 350.0x499.0 @2 #1
+[log] [pp] still 350.0x499.0 @2 #2
+[log] [pp] still 350.0x499.0 @2 #3
+[log] [pp] still 160.0x160.0 @2 #4
+[log] [pp] still 32.0x32.0 @2 #5
+[log] [pp] still 32.0x32.0 @2 #6
+[log] [pp] still 32.0x32.0 @2 #7
+[log] [pp] still 972.0x1040.0 @2 #8
+[log] [pp] still 972.0x1040.0 @2 #9
+[log] [pp] still 972.0x1040.0 @2 #10
+[log] [pp] still 350.0x499.0 @2 #11
+[log] [pp] still 350.0x499.0 @2 #12
+[log] [pp] still 350.0x499.0 @2 #13
+[log] [pp] still 160.6x160.6 @2 #14
+[log] [pp] still 972.0x1040.0 @2 #15
+[log] [pp] still 972.0x1040.0 @2 #16
+[log] [pp] still 972.0x1040.0 @2 #17
+[log] [pp] still 972.0x1040.0 @2 #18
+[log] [pp] still 972.0x1040.0 @2 #19
+[log] [pp] still 972.0x1040.0 @2 #20
+[log] [pp] still 972.0x1040.0 @2 #21
+[log] [pp] still 972.0x1040.0 @2 #22
+[log] [pp] still 972.0x1040.0 @2 #23
+[log] [pp] still 64.0x64.0 @2 #24
+[log] [pp] still 64.0x64.0 @2 #25
+[log] [pp] still 64.0x64.0 @2 #26
+[log] [pp] still 64.0x64.0 @2 #27
+[log] [pp] still 64.0x64.0 @2 #28
+[log] [pp] still 64.0x64.0 @2 #29
+[log] [pp] still 64.0x64.0 @2 #30
+[log] [pp] still 64.0x64.0 @2 #31
+[log] [pp] still 64.0x64.0 @2 #32
+[log] [pp] still 64.0x64.0 @2 #33
+[log] [pp] still 64.0x64.0 @2 #34
+[log] [pp] still 64.0x64.0 @2 #35
+[log] [pp] still 64.0x64.0 @2 #36
+[log] [pp] still 64.0x64.0 @2 #37
+[log] [pp] still 64.0x64.0 @2 #38
+[log] [pp] still 64.0x64.0 @2 #39
+[log] [pp] still 64.0x64.0 @2 #40
+[log] [pp] still 64.0x64.0 @2 #41
+[log] [pp] still 64.0x64.0 @2 #42
+[log] [pp] still 64.0x64.0 @2 #43
+[log] [pp] still 64.0x64.0 @2 #44
+[log] [pp] still 64.0x64.0 @2 #45
+[log] [pp] still 64.0x64.0 @2 #46
+[log] [pp] still 64.0x64.0 @2 #47
+[log] [pp] still 64.0x64.0 @2 #48
+[log] [pp] still 64.0x64.0 @2 #49
+[log] [pp] still 64.0x64.0 @2 #50
+[log] [pp] still 64.0x64.0 @2 #51
+[log] [pp] still 64.0x64.0 @2 #52
+[log] [pp] still 64.0x64.0 @2 #53
