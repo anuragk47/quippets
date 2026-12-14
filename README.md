@@ -37,7 +37,7 @@ Add these to the site's address: `?time=day`, `dusk` or `night` (habitat lightin
 
 ## Run it
 
-You need Flutter 3.24 or newer.
+You need Flutter 3.50 (CI is pinned to 3.50.3).
 
 ```bash
 git clone https://github.com/anuragk47/quippets.git

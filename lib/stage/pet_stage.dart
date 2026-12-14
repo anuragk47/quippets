@@ -72,7 +72,6 @@ const _tossLines = ['Wheee!', 'Again! Again!', 'I can fly!', 'Weeeee!', 'That wa
 class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   final _rng = Random();
-  Duration _last = Duration.zero;
 
   // Frame pacing: the ticker runs only while something is moving. When the
   // stage is calm it stops, and a timer wakes it for the next ambient frame
@@ -284,7 +283,6 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final nowClock = _clock.elapsed;
     final raw = (nowClock - _lastClock).inMicroseconds / 1000.0;
     _lastClock = nowClock;
-    _last = e;
     if (raw <= 0 || _size == Size.zero) return;
     // Ambient frames are up to 100ms apart; keep time honest but cap jumps.
     final dt = min(raw, 120.0);

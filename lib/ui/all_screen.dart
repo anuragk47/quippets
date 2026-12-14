@@ -386,56 +386,6 @@ class _FxPainter extends CustomPainter {
   bool shouldRepaint(covariant _FxPainter old) => true;
 }
 
-class _Showcase extends StatelessWidget {
-  final PetCollection collection;
-  final ValueChanged<String> onOpen;
-  const _Showcase({required this.collection, required this.onOpen});
-
-  @override
-  Widget build(BuildContext context) {
-    final pets = collection.petIds.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
-    final mine = Pp.state.adopted.toSet();
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 0, 16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF2A2350),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: C.accent.withAlpha(90), width: 2),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: Row(children: [
-            Expanded(
-              child: Text(collection.name, style: px(22, w: 700)),
-            ),
-            if (collection.badge != null) collectionTag(collection.badge!, bg: collection.color, icon: collection.icon, size: 12),
-          ]),
-        ),
-        if (collection.blurb.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 4, right: 16),
-            child: Text(collection.blurb, style: px(14, color: C.mute, height: 1.35)),
-          ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 116,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.only(right: 16),
-            itemCount: pets.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (_, i) => SizedBox(
-              width: 112,
-              child: PetCard(pet: pets[i], mine: mine.contains(pets[i].id), onTap: () => onOpen(pets[i].id), hideBadge: true),
-            ),
-          ),
-        ),
-      ]),
-    );
-  }
-}
-
 class PetCard extends StatelessWidget {
   final Pet pet;
   final bool mine;

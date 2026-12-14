@@ -22,11 +22,10 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          # Pinned so builds don't change under us; bump on purpose.
+          flutter-version: 3.50.3
           channel: stable
           cache: true
-
-      - name: Add any missing web platform files (keeps existing ones)
-        run: flutter create . --platforms=web --project-name quippets --org com.anuragk
 
       - run: flutter pub get
 

@@ -29,9 +29,8 @@ class WidgetSync with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.resumed) sync();
-    if (s == AppLifecycleState.paused) sync();
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.paused) sync();
   }
 
   void _soon() {
