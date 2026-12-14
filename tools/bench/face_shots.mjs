@@ -23,15 +23,15 @@ async function open(pet, query) {
   return { ctx, page, log };
 }
 // Onboarding step 2 on a phone (web version), three pets adopted.
-{
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 892 }, deviceScaleFactor: 2 });
-  const state = JSON.stringify(JSON.stringify({ adopted: ['snail', 'frog', 'bee'], nicknames: {}, boops: {}, says: {}, lastPet: 'snail', sound: false, haptics: false, pickedPets: true, sawGetApp: false }));
+for (const [file, w, pets] of [['step2-web', 412, ['snail', 'frog', 'bee']], ['step2-web-long-360', 360, ['gingerbread-man', 'polar-bear', 'jellyfish']]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 780 }, deviceScaleFactor: 2 });
+  const state = JSON.stringify(JSON.stringify({ adopted: pets, nicknames: {}, boops: {}, says: {}, lastPet: pets[0], sound: false, haptics: false, pickedPets: true, sawGetApp: false }));
   await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);
   const page = await ctx.newPage();
   await page.goto(url + '?time=night', { waitUntil: 'load' });
   await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
   await page.waitForTimeout(2000);
-  await page.screenshot({ path: 'shots/step2-web.png' });
+  await page.screenshot({ path: `shots/${file}.png` });
   await ctx.close();
 }
 for (const pet of pets) {
