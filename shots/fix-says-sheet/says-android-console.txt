@@ -1,0 +1,4 @@
+[debug] Injecting <script> tag. Using callback.
+no they-say button: locator.boundingBox: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[aria-label^="They say"]').first()
