@@ -11,6 +11,7 @@ import 'core/state.dart';
 import 'core/tokens.dart';
 import 'core/web_ready.dart';
 import 'core/widget_sync.dart';
+import 'ui/frame_hud.dart';
 import 'ui/onboarding.dart';
 import 'ui/shell.dart';
 
@@ -39,6 +40,9 @@ class PixelPetsApp extends StatelessWidget {
         snackBarTheme: const SnackBarThemeData(backgroundColor: C.bubble),
       ),
       home: const Boot(),
+      builder: FrameHud.enabled
+          ? (context, child) => Stack(children: [if (child != null) child, const FrameHud()])
+          : null,
     );
   }
 }
