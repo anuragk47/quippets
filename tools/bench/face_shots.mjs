@@ -69,4 +69,44 @@ for (const pet of pets) {
   }
   await ctx.close();
 }
+// "They say" sheet on a phone: open it, then swipe down on the grid.
+// Android and iPhone user agents (Flutter picks scroll physics from them).
+for (const [name, ua] of [
+  ['android', 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'],
+  ['iphone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'],
+]) {
+  const W = 390, H = 664;
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: ua });
+  const state = JSON.stringify(JSON.stringify({ adopted: ['cat'], nicknames: {}, boops: {}, says: {}, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true }));
+  await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);
+  const page = await ctx.newPage();
+  const log = [];
+  page.on('console', (m) => log.push(`[${m.type()}] ${m.text()}`));
+  page.on('pageerror', (e) => log.push(`[pageerror] ${e.message}`));
+  await page.goto(url + '?time=day', { waitUntil: 'load' });
+  await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+  await page.waitForTimeout(800);
+  const says = page.locator('[aria-label^="They say"]').first();
+  try {
+    const b = await says.boundingBox();
+    log.push(`they-say box: ${JSON.stringify(b)}`);
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  } catch (e) { log.push(`no they-say button: ${e.message}`); }
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `shots/says-${name}-0-open.png` });
+  const cdp = await ctx.newCDPSession(page);
+  const touch = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: W / 2, y }] });
+  let y = 330;
+  await touch('touchStart', y);
+  for (let i = 0; i < 14; i++) { y += 12; await touch('touchMove', y); await page.waitForTimeout(16); }
+  await page.screenshot({ path: `shots/says-${name}-1-dragging.png` });
+  for (let i = 0; i < 6; i++) { y += 12; await touch('touchMove', y); await page.waitForTimeout(16); }
+  await touch('touchEnd', y);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `shots/says-${name}-2-after-swipe.png` });
+  fs.writeFileSync(`shots/says-${name}-console.txt`, log.join('\n'));
+  await ctx.close();
+}
 await browser.close();
