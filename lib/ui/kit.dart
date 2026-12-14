@@ -1,3 +1,7 @@
+import 'dart:async' show scheduleMicrotask;
+import 'dart:math' as math;
+
+import 'package:flutter/physics.dart' show Simulation;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -365,25 +369,43 @@ void toast(BuildContext context, String msg) {
 }
 
 /// Bottom sheet on phones, centred dialog on wide screens.
+///
+/// On phones the body scrolls inside the sheet when it's taller than the
+/// screen. Pulling down while the body is scrolled to the top drags the whole
+/// sheet and lets go past a threshold to close it, like the handle does.
+/// The bottom padding sits inside the scroll, so content runs to the sheet's
+/// bottom edge instead of stopping above an empty strip.
 Future<T?> showPxSheet<T>(BuildContext context, {required String title, required Widget Function(BuildContext) body}) {
   final wide = MediaQuery.of(context).size.width >= 900;
-  Widget content(BuildContext ctx) => SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(20, 10, 20, 28 + MediaQuery.of(ctx).viewInsets.bottom),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!wide)
-                Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
-              Text(title, style: px(24, w: 700, color: C.accent, height: 1.1)),
-              const SizedBox(height: 14),
-              Flexible(child: SingleChildScrollView(child: body(ctx))),
-            ],
-          ),
+  Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
+    final mq = MediaQuery.of(ctx);
+    final bottom = 28 + math.max(mq.viewPadding.bottom, mq.viewInsets.bottom);
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!wide)
+              Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
+            Text(title, style: px(24, w: 700, color: C.accent, height: 1.1)),
+            const SizedBox(height: 14),
+            Flexible(
+              child: SingleChildScrollView(
+                physics: physics,
+                padding: EdgeInsets.only(bottom: bottom),
+                child: body(ctx),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
+
   if (wide) {
     return showDialog<T>(
       context: context,
@@ -401,11 +423,102 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
     // Tall sheets stop below the status bar and scroll inside.
     useSafeArea: true,
     constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * .9),
-    backgroundColor: C.bg,
+    // The sheet paints its own background (in _PullToClose) so the whole
+    // thing moves when it's pulled down from inside the scroll.
+    backgroundColor: Colors.transparent,
+    elevation: 0,
     barrierColor: C.scrim,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
-    builder: content,
+    builder: (ctx) => _PullToClose(builder: (physics) => content(ctx, physics: physics)),
   );
+}
+
+/// The sheet's background, plus pull-down-to-close from inside its scroll.
+class _PullToClose extends StatefulWidget {
+  final Widget Function(ScrollPhysics physics) builder;
+  const _PullToClose({required this.builder});
+
+  @override
+  State<_PullToClose> createState() => _PullToCloseState();
+}
+
+class _PullToCloseState extends State<_PullToClose> with SingleTickerProviderStateMixin {
+  /// How far the sheet is pulled down, in logical pixels.
+  double _dy = 0;
+  bool _closing = false;
+  late final _PullDownPhysics _physics = _PullDownPhysics(this);
+  late final AnimationController _back = AnimationController(vsync: this, duration: const Duration(milliseconds: 180))
+    ..addListener(() => setState(() => _dy = _backFrom * (1 - Curves.easeOutCubic.transform(_back.value))));
+  double _backFrom = 0;
+
+  @override
+  void dispose() {
+    _back.dispose();
+    super.dispose();
+  }
+
+  /// Takes a drag delta from the scroll (positive = finger moving down) and
+  /// returns what's left for the scroll to use.
+  double _takeDrag(ScrollMetrics m, double offset) {
+    if (_closing) return 0;
+    if (offset > 0 && m.pixels <= m.minScrollExtent) {
+      _back.stop();
+      setState(() => _dy += offset);
+      return 0;
+    }
+    if (offset < 0 && _dy > 0) {
+      final used = math.min(_dy, -offset);
+      setState(() => _dy -= used);
+      return offset + used;
+    }
+    return offset;
+  }
+
+  /// Called when a drag ends. True when the pull is handled here.
+  /// [velocity] is in scroll units: negative = finger flung down.
+  bool _release(double velocity) {
+    if (_dy <= 0 || _closing) return false;
+    final close = _dy > 96 || velocity < -500;
+    scheduleMicrotask(() {
+      if (!mounted) return;
+      if (close) {
+        _closing = true;
+        Navigator.of(context).maybePop();
+      } else {
+        _backFrom = _dy;
+        _back.forward(from: 0);
+      }
+    });
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) => Transform.translate(
+        offset: Offset(0, _dy),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(color: C.bg, borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+          child: widget.builder(_physics),
+        ),
+      );
+}
+
+/// Clamping scroll that hands downward pulls at the top to [_PullToClose].
+/// Same on every platform, so iOS doesn't bounce the content instead.
+class _PullDownPhysics extends ClampingScrollPhysics {
+  final _PullToCloseState sheet;
+  const _PullDownPhysics(this.sheet, {super.parent});
+
+  @override
+  _PullDownPhysics applyTo(ScrollPhysics? ancestor) => _PullDownPhysics(sheet, parent: const RangeMaintainingScrollPhysics());
+
+  @override
+  double applyPhysicsToUserOffset(ScrollMetrics position, double offset) =>
+      sheet._takeDrag(position, super.applyPhysicsToUserOffset(position, offset));
+
+  @override
+  Simulation? createBallisticSimulation(ScrollMetrics position, double velocity) {
+    if (sheet._release(velocity)) return null;
+    return super.createBallisticSimulation(position, velocity);
+  }
 }
 
 // ---------- get the app ----------
