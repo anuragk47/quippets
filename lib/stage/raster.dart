@@ -77,8 +77,11 @@ class RectBatch {
   static Int32List _col = Int32List(6 * 512);
   int _n = 0; // squares queued
 
+  /// `?nobatch` turns batching off on the web, for comparing.
+  static final bool _on = kIsWeb && !Uri.base.queryParameters.containsKey('nobatch');
+
   void add(Rect r, Color c) {
-    if (!kIsWeb) {
+    if (!_on) {
       _direct.color = c;
       canvas.drawRect(r, _direct);
       return;

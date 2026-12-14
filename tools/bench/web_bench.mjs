@@ -87,7 +87,12 @@ async function once(browser, i) {
   if (i === 0) await cdp.send('Profiler.enable'), await cdp.send('Profiler.setSamplingInterval', { interval: 500 }), await cdp.send('Profiler.start');
   r = await measure('booping', async (ms) => {
     const end = Date.now() + ms;
-    while (Date.now() < end) { await page.mouse.click(W / 2, H * .45); await page.waitForTimeout(220); }
+    let shot = i === 0;
+    while (Date.now() < end) {
+      await page.mouse.click(W / 2, H * .45);
+      if (shot && Date.now() > end - ms + 1500) { shot = false; await page.screenshot({ path: `results/${label}-boop.png` }); }
+      await page.waitForTimeout(220);
+    }
   }); out[r[0]] = r[1];
   if (i === 0) {
     // Where the time went while booping: self time by script and the top
