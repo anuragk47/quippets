@@ -90,8 +90,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   static bool _highRefresh = false; // web: the screen refreshes faster than 60 Hz
-  /// `?fps=120` lets the web draw on every refresh again, to compare.
-  static final bool _pace60 = kIsWeb && Uri.base.queryParameters['fps'] != '120';
+  /// Off: on a 120 Hz phone (OnePlus 11) drawing every refresh had as few
+  /// late frames as a steady 60, and looks smoother. `?fps=60` turns it on.
+  static final bool _pace60 = kIsWeb && Uri.base.queryParameters['fps'] == '60';
   int _fastFrames = 0;
   bool _paced = false; // the last frame was held back on purpose
 
