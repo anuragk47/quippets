@@ -500,7 +500,7 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
             child: Container(
             decoration: const BoxDecoration(
               color: C.bg,
-              boxShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(-6, 0))],
+              boxShadow: [BoxShadow(color: Color(0x55000000), offset: Offset(-4, 0))],
             ),
             child: widget.child,
           ),
