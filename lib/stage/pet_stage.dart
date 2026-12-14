@@ -90,6 +90,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   static bool _highRefresh = false; // web: the screen refreshes faster than 60 Hz
+  /// `?fps=120` lets the web draw on every refresh again, to compare.
+  static final bool _pace60 = kIsWeb && Uri.base.queryParameters['fps'] != '120';
   int _fastFrames = 0;
   bool _paced = false; // the last frame was held back on purpose
 
@@ -395,7 +397,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // Browsers on 90/120 Hz phones ask for a frame every 8–11 ms, and each
     // one redraws the whole page. A steady 60 looks smoother than a 120 that
     // keeps dropping frames, so on the web we draw every other screen refresh.
-    if (kIsWeb && level >= 2 && !_reduce) {
+    if (_pace60 && level >= 2 && !_reduce) {
       if (!_paced) {
         _fastFrames = raw < 11.5 ? _fastFrames + 1 : max(0, _fastFrames - 1);
         if (_fastFrames > 8) _highRefresh = true;

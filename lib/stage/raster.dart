@@ -77,8 +77,9 @@ class RectBatch {
   static Int32List _col = Int32List(6 * 512);
   int _n = 0; // squares queued
 
-  /// `?nobatch` turns batching off on the web, for comparing.
-  static final bool _on = kIsWeb && !Uri.base.queryParameters.containsKey('nobatch');
+  /// Off by default: on the benchmark (no graphics chip) it made no
+  /// difference. `?batch=1` turns it on, to compare on a real phone.
+  static final bool _on = kIsWeb && Uri.base.queryParameters['batch'] == '1';
 
   void add(Rect r, Color c) {
     if (!_on) {
