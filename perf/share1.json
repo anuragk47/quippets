@@ -1,0 +1,181 @@
+{
+ "url": "https://anuragk47.github.io/quippets/?pplog=1",
+ "runs": [
+  {
+   "readyMs": 4238,
+   "loadMs": 4333,
+   "idle": {
+    "frames": 171,
+    "fps": 34.5,
+    "p50": 16.7,
+    "p95": 66.7,
+    "p99": 83.4,
+    "jankPct": 29.2,
+    "longTasks": 52,
+    "longTaskMs": 3238
+   },
+   "booping": {
+    "frames": 49,
+    "fps": 9.5,
+    "p50": 100,
+    "p95": 133.4,
+    "p99": 349.9,
+    "jankPct": 100,
+    "longTasks": 52,
+    "longTaskMs": 4990
+   },
+   "scrollAll": {
+    "frames": 214,
+    "fps": 42.5,
+    "p50": 16.7,
+    "p95": 50,
+    "p99": 66.7,
+    "jankPct": 30.4,
+    "longTasks": 12,
+    "longTaskMs": 785
+   },
+   "wakeEveryone": {
+    "frames": 76,
+    "fps": 15.2,
+    "p50": 66.6,
+    "p95": 133.4,
+    "p99": 150,
+    "jankPct": 61.8,
+    "longTasks": 44,
+    "longTaskMs": 4288
+   }
+  },
+  {
+   "readyMs": 3491,
+   "loadMs": 3721,
+   "idle": {
+    "frames": 189,
+    "fps": 38.1,
+    "p50": 16.7,
+    "p95": 50.1,
+    "p99": 66.7,
+    "jankPct": 26.5,
+    "longTasks": 51,
+    "longTaskMs": 2921
+   },
+   "booping": {
+    "frames": 51,
+    "fps": 10.7,
+    "p50": 99.9,
+    "p95": 116.7,
+    "p99": 116.7,
+    "jankPct": 100,
+    "longTasks": 54,
+    "longTaskMs": 4831
+   },
+   "scrollAll": {
+    "frames": 223,
+    "fps": 44.3,
+    "p50": 16.7,
+    "p95": 50,
+    "p99": 66.7,
+    "jankPct": 26.5,
+    "longTasks": 11,
+    "longTaskMs": 692
+   },
+   "wakeEveryone": {
+    "frames": 75,
+    "fps": 15.1,
+    "p50": 50.1,
+    "p95": 133.3,
+    "p99": 133.4,
+    "jankPct": 68,
+    "longTasks": 45,
+    "longTaskMs": 4211
+   }
+  },
+  {
+   "readyMs": 3531,
+   "loadMs": 3539,
+   "idle": {
+    "frames": 169,
+    "fps": 34,
+    "p50": 16.7,
+    "p95": 66.6,
+    "p99": 66.7,
+    "jankPct": 34.3,
+    "longTasks": 61,
+    "longTaskMs": 3449
+   },
+   "booping": {
+    "frames": 52,
+    "fps": 10.4,
+    "p50": 99.9,
+    "p95": 116.7,
+    "p99": 249.9,
+    "jankPct": 100,
+    "longTasks": 56,
+    "longTaskMs": 4947
+   },
+   "scrollAll": {
+    "frames": 222,
+    "fps": 44.1,
+    "p50": 16.7,
+    "p95": 50,
+    "p99": 66.7,
+    "jankPct": 26.6,
+    "longTasks": 10,
+    "longTaskMs": 654
+   },
+   "wakeEveryone": {
+    "frames": 69,
+    "fps": 13.9,
+    "p50": 66.7,
+    "p95": 166.6,
+    "p99": 183.4,
+    "jankPct": 72.5,
+    "longTasks": 43,
+    "longTaskMs": 4270
+   }
+  }
+ ],
+ "median": {
+  "readyMs": 3531,
+  "loadMs": 3721,
+  "idle": {
+   "frames": 171,
+   "fps": 34.5,
+   "p50": 16.7,
+   "p95": 66.6,
+   "p99": 66.7,
+   "jankPct": 29.2,
+   "longTasks": 52,
+   "longTaskMs": 3238
+  },
+  "booping": {
+   "frames": 51,
+   "fps": 10.4,
+   "p50": 99.9,
+   "p95": 116.7,
+   "p99": 249.9,
+   "jankPct": 100,
+   "longTasks": 54,
+   "longTaskMs": 4947
+  },
+  "scrollAll": {
+   "frames": 222,
+   "fps": 44.1,
+   "p50": 16.7,
+   "p95": 50,
+   "p99": 66.7,
+   "jankPct": 26.6,
+   "longTasks": 11,
+   "longTaskMs": 692
+  },
+  "wakeEveryone": {
+   "frames": 75,
+   "fps": 15.1,
+   "p50": 66.6,
+   "p95": 133.4,
+   "p99": 150,
+   "jankPct": 68,
+   "longTasks": 44,
+   "longTaskMs": 4270
+  }
+ }
+}
