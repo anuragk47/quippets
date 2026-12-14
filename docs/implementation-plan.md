@@ -20,6 +20,26 @@ Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the 
 
 Already done on 13 Dec (from the same list): smoother swipe back, last line stays until the next tap, no "Get the app" button on adopted pet pages (the app will put "Add to home screen" there, hidden once the widget is added), riddle hint only in the bubble label, fixed-size step 2 widget with ellipsis.
 
+## Anurag's to-do (14 Dec 2026)
+
+**Delete these GitHub branches** (all merged or finished; on GitHub: Code → Branches → bin icon):
+- [ ] `more-copy`, `this-week-history` (merged via PR #1 and #2)
+- [ ] `expressions`, `widget-sharp`, `credits` (fully in `main`)
+- [ ] `swipe-check` (old test branch; its features are in `main`)
+- [ ] `ci/android-shots-widget-sharp` (screenshots for the merged `widget-sharp`)
+- [ ] Once `step2-compact` is merged: `step2-compact` and `ci/android-shots-step2-compact`
+
+Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screenshots and results there).
+
+**Move off the deprecated Material import** (not urgent; nothing is broken):
+- What: from Flutter 3.47, Material widgets moved out of the SDK into the standalone `material_ui` package, and `import 'package:flutter/material.dart'` is deprecated. CI (Flutter 3.50.3) shows it as ~18 info notices; the old import still compiles.
+- Suggested fix, as its own small PR:
+  1. Bump `flutter_lints` if needed, then run `dart fix --apply --code=migrate_design_widgets`. It adds `material_ui` to `pubspec.yaml` and rewrites every `package:flutter/material.dart` import to `package:material_ui/material_ui.dart`. Run `dart fix --apply` once more for import tidy-ups.
+  2. Quippets doesn't use Material localizations, so no localization changes are needed.
+  3. If a dependency (share_plus, url_launcher, audioplayers) still imports the old library and its widgets lose the theme, wrap the app with `MaterialUiCompatibilityBridge` in `MaterialApp.builder` (next to the `?hud=1` frame meter in `lib/main.dart`) until they update.
+  4. Check: `flutter analyze` shows no deprecation notices, the web build and Android build pass, and the preview screenshots look the same.
+- Docs: docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+
 ## Versions at a glance
 
 | Version | Platforms | Widgets |
