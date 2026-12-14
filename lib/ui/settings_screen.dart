@@ -174,8 +174,7 @@ class SettingsScreen extends StatelessWidget {
               div,
               const _Credit(
                 title: 'Numbers: Silkscreen',
-                body: 'Boop counts and other numbers use the digits from Silkscreen by Jason Kottke, '
-                    'because Pixelify\'s 5 looks a lot like an S.',
+                body: 'Boop counts and other numbers use the digits from Silkscreen by Jason Kottke.',
                 links: [
                   _LinkChip('Silkscreen', 'https://fonts.google.com/specimen/Silkscreen'),
                   _LinkChip('SIL Open Font Licence', 'https://github.com/anuragk47/quippets/blob/main/assets/fonts/OFL-Silkscreen.txt'),
