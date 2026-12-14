@@ -24,7 +24,7 @@ void main() {
 }
 
 /// Adds the bundled art and font licences to Flutter's licence page
-/// (Settings > Licences), so the notices ship with every copy of the app.
+/// (Settings > Open-source licences), so the notices ship with every copy of the app.
 void _registerLicences() {
   LicenseRegistry.addLicense(() async* {
     const bundled = {

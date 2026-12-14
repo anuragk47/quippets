@@ -181,7 +181,7 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
               div,
-              link('Licences', () => showLicensePage(
+              link('Open-source licences', () => showLicensePage(
                     context: context,
                     applicationName: 'Quippets',
                     applicationVersion: appVersion,

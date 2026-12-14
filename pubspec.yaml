@@ -30,7 +30,7 @@ flutter:
     - assets/pets/christmas/
     - assets/lines/
     - assets/sounds/
-    # Licence texts shipped inside the app (shown on Settings > Licences).
+    # Licence texts shipped inside the app (shown on Settings > Open-source licences).
     - THIRD_PARTY_LICENSE_PIXBITS.txt
     - assets/fonts/OFL.txt
     - assets/fonts/OFL-Silkscreen.txt
