@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -59,5 +60,61 @@ class Still {
   void dispose() {
     _pic?.dispose();
     _img?.dispose();
+  }
+}
+
+/// Collects solid squares and draws them in one go. On the web every
+/// drawRect is a separate trip from Dart into CanvasKit; a boop with its
+/// particles, motes and scene bits was hundreds of trips per frame. Here they
+/// become one drawVertices call. On Android it just draws each square
+/// straight away (already fast there).
+class RectBatch {
+  RectBatch(this.canvas);
+  final Canvas canvas;
+  static final Paint _direct = Paint()..isAntiAlias = false;
+  static final Paint _vpaint = Paint()..isAntiAlias = false;
+  static Float32List _pos = Float32List(6 * 2 * 512);
+  static Int32List _col = Int32List(6 * 512);
+  int _n = 0; // squares queued
+
+  void add(Rect r, Color c) {
+    if (!kIsWeb) {
+      _direct.color = c;
+      canvas.drawRect(r, _direct);
+      return;
+    }
+    if (c.a == 0) return;
+    if ((_n + 1) * 6 > _col.length) _grow();
+    final l = r.left, t = r.top, rt = r.right, b = r.bottom;
+    var i = _n * 12;
+    final pos = _pos;
+    pos[i++] = l; pos[i++] = t; pos[i++] = rt; pos[i++] = t; pos[i++] = rt; pos[i++] = b;
+    pos[i++] = l; pos[i++] = t; pos[i++] = rt; pos[i++] = b; pos[i++] = l; pos[i++] = b;
+    final argb = c.toARGB32().toSigned(32);
+    final j = _n * 6;
+    for (var k = 0; k < 6; k++) {
+      _col[j + k] = argb;
+    }
+    _n++;
+  }
+
+  void _grow() {
+    final pos = Float32List(_pos.length * 2)..setAll(0, _pos);
+    final col = Int32List(_col.length * 2)..setAll(0, _col);
+    _pos = pos;
+    _col = col;
+  }
+
+  /// Draws what's queued. Call before drawing anything else on top, and at the end.
+  void flush() {
+    if (_n == 0) return;
+    final v = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      Float32List.sublistView(_pos, 0, _n * 12),
+      colors: Int32List.sublistView(_col, 0, _n * 6),
+    );
+    canvas.drawVertices(v, BlendMode.dst, _vpaint);
+    v.dispose();
+    _n = 0;
   }
 }

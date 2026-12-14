@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -87,6 +88,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _ambient = null;
     if (!_ticker.isActive && mounted) _ticker.start();
   }
+
+  static bool _highRefresh = false; // web: the screen refreshes faster than 60 Hz
+  int _fastFrames = 0;
+  bool _paced = false; // the last frame was held back on purpose
 
   /// 2 = every frame, 1 = 20fps, 0 = 10fps.
   int get _activity {
@@ -387,7 +392,25 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _frame.value++;
     // Calm stage: stop ticking and come back for the next ambient frame.
     final level = _activity;
-    if (level < 2 && !_reduce) {
+    // Browsers on 90/120 Hz phones ask for a frame every 8–11 ms, and each
+    // one redraws the whole page. A steady 60 looks smoother than a 120 that
+    // keeps dropping frames, so on the web we draw every other screen refresh.
+    if (kIsWeb && level >= 2 && !_reduce) {
+      if (!_paced) {
+        _fastFrames = raw < 11.5 ? _fastFrames + 1 : max(0, _fastFrames - 1);
+        if (_fastFrames > 8) _highRefresh = true;
+      }
+      _paced = false;
+      if (_highRefresh) {
+        _ticker.stop();
+        _ambient?.cancel();
+        _paced = true;
+        _ambient = Timer(const Duration(milliseconds: 9), () {
+          _ambient = null;
+          if (mounted && !_ticker.isActive) _ticker.start();
+        });
+      }
+    } else if (level < 2 && !_reduce) {
       _ticker.stop();
       _ambient?.cancel();
       _ambient = Timer(Duration(milliseconds: level == 1 ? 50 : 100), () {
@@ -1026,10 +1049,11 @@ class _StagePainter extends CustomPainter {
     if (burst != null) {
       final left = pivot.dx - w / 2;
       final top = pivot.dy - h;
+      final b = RectBatch(canvas);
       for (final d in burst) {
-        paint.color = d.c;
-        canvas.drawRect(Rect.fromLTWH(left + d.hx * cell + d.dx, top + d.hy * cell + d.dy, cell, cell), paint);
+        b.add(Rect.fromLTWH(left + d.hx * cell + d.dx, top + d.hy * cell + d.dy, cell, cell), d.c);
       }
+      b.flush();
     } else {
       canvas.save();
       // Rotate around the sprite's middle (rolls and spins stay above the
@@ -1066,10 +1090,13 @@ class _StagePainter extends CustomPainter {
       canvas.restore();
     }
 
+    // Particles and signs go out as one batch (see RectBatch).
+    final b = RectBatch(canvas);
     for (final p in s._parts) {
-      paintParticle(canvas, p, paint);
+      paintParticle(b, p);
     }
-    if (burst == null) _feelings(canvas, paint, mood, Offset(pivot.dx + dx, pivot.dy + dy - h), w, cell);
+    if (burst == null) _feelings(b, mood, Offset(pivot.dx + dx, pivot.dy + dy - h), w, cell);
+    b.flush();
   }
 
   /// Stretches the head's edge across the gap when it moves away from the
@@ -1093,15 +1120,14 @@ class _StagePainter extends CustomPainter {
 
   /// Signs beside the head ('!', '?', hearts, anger, sweat) and stars
   /// circling a dizzy pet. [top] is the top middle of the sprite.
-  void _feelings(Canvas canvas, Paint paint, String mood, Offset top, double w, double cell) {
+  void _feelings(RectBatch b, String mood, Offset top, double w, double cell) {
     final t = s._now - s._shownT0;
     final px = max(3.0, (cell * .55).roundToDouble());
     void shape(List<String> sh, Offset at, Color col, double size) {
-      paint.color = col;
       for (var y = 0; y < sh.length; y++) {
         for (var x = 0; x < sh[y].length; x++) {
           if (sh[y][x] != 'X') continue;
-          canvas.drawRect(Rect.fromLTWH((at.dx + (x - sh[y].length / 2) * size).roundToDouble(), (at.dy + (y - sh.length / 2) * size).roundToDouble(), size, size), paint);
+          b.add(Rect.fromLTWH((at.dx + (x - sh[y].length / 2) * size).roundToDouble(), (at.dy + (y - sh.length / 2) * size).roundToDouble(), size, size), col);
         }
       }
     }

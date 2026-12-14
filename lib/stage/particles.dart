@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'raster.dart';
+
 /// Pixel shapes for particles ('X' = filled).
 const shapes = <String, List<String>>{
   'heart': ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'],
@@ -105,17 +107,17 @@ List<Particle> spawn(String kind, Offset top, Offset center, Size stage, {bool b
   return out;
 }
 
-void paintParticle(Canvas c, Particle p, Paint paint) {
+void paintParticle(RectBatch b, Particle p) {
   if (p.age < 0) return;
   final sh = shapes[p.kind] ?? shapes['spark']!;
-  paint.color = p.color.withAlpha((p.opacity * 255).round());
+  final col = p.color.withAlpha((p.opacity * 255).round());
   final s = p.size;
   final h = sh.length;
   for (var y = 0; y < h; y++) {
     final row = sh[y];
     for (var x = 0; x < row.length; x++) {
       if (row[x] != 'X') continue;
-      c.drawRect(Rect.fromLTWH((p.x + (x - row.length / 2) * s).roundToDouble(), (p.y + (y - h / 2) * s).roundToDouble(), s.ceilToDouble(), s.ceilToDouble()), paint);
+      b.add(Rect.fromLTWH((p.x + (x - row.length / 2) * s).roundToDouble(), (p.y + (y - h / 2) * s).roundToDouble(), s.ceilToDouble(), s.ceilToDouble()), col);
     }
   }
 }

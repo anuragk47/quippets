@@ -433,6 +433,12 @@ class SceneFx {
       Still.record(size, (c) => _paintLayer(c, size, hab, daylight, 0, true, layer), raster: rasterize);
 
   void _paintLayer(Canvas c, Size size, String hab, double daylight, double now, bool reduce, int layer) {
+    final b = RectBatch(c);
+    _paintLayerInto(c, b, size, hab, daylight, now, reduce, layer);
+    b.flush();
+  }
+
+  void _paintLayerInto(Canvas c, RectBatch b, Size size, String hab, double daylight, double now, bool reduce, int layer) {
     final lay = _layout(hab);
     final u = unitFor(size);
     final floorTop = _floorTop > 0 && _size == size ? _floorTop : (size.height * .74 / u).round() * u;
@@ -455,7 +461,7 @@ class SceneFx {
 
     void px(double x, double y, double pw, double ph, Color col) {
       p.color = col;
-      c.drawRect(Rect.fromLTWH((x / u).round() * u, (y / u).round() * u, pw, ph), p);
+      b.add(Rect.fromLTWH((x / u).round() * u, (y / u).round() * u, pw, ph), p.color);
     }
 
     void disk(double cx, double cy, int r, Color col) {
@@ -463,7 +469,7 @@ class SceneFx {
       final x0 = (cx / u).round() * u, y0 = (cy / u).round() * u;
       for (var dy = -r; dy <= r; dy++) {
         final hw = sqrt(r * r - dy * dy).floor();
-        c.drawRect(Rect.fromLTWH(x0 - hw * u, y0 + dy * u, (2 * hw + 1) * u, u), p);
+        b.add(Rect.fromLTWH(x0 - hw * u, y0 + dy * u, (2 * hw + 1) * u, u), p.color);
       }
     }
 
@@ -478,7 +484,7 @@ class SceneFx {
           final on = rx < row.length && row[rx] == 'X';
           if (on && run < 0) run = rx;
           if (!on && run >= 0) {
-            c.drawRect(Rect.fromLTWH(x0 + run * cs, y0 + ry * cs, (rx - run) * cs, cs), p);
+            b.add(Rect.fromLTWH(x0 + run * cs, y0 + ry * cs, (rx - run) * cs, cs), p.color);
             run = -1;
           }
         }
@@ -493,7 +499,7 @@ class SceneFx {
       var col = Color.lerp(pal.top, pal.bottom, f)!;
       if (glow > 0) col = Color.lerp(col, _dusk, glow * .35 * f)!;
       p.color = col;
-      c.drawRect(Rect.fromLTWH(0, i * bh, w, bh + 1), p);
+      b.add(Rect.fromLTWH(0, i * bh, w, bh + 1), p.color);
     }
 
     }
@@ -573,6 +579,7 @@ class SceneFx {
           ..lineTo(x0 + w * .16, floorTop)
           ..lineTo(x0 + w * .05, floorTop)
           ..close();
+        b.flush();
         c.drawPath(path, p);
       }
     }
@@ -612,6 +619,7 @@ class SceneFx {
       for (var i = 0; i < cols.length; i++) {
         sp.color = cols[i].withAlpha((a * 110).round());
         final rad = rr0 - i * u * 1.6;
+        b.flush();
         c.drawArc(Rect.fromCircle(center: Offset(w / 2, floorTop + u * 4), radius: rad), pi, pi, false, sp);
       }
     }
@@ -657,7 +665,7 @@ class SceneFx {
       for (var x = 0.0; x < w; x += u) {
         final f = x / w;
         final hh = (floorTop * (.13 + .06 * sin(f * 2 * pi * 1.2 + lay.seedA) + .03 * sin(f * 2 * pi * 2.7 + lay.seedB)) / u).round() * u;
-        c.drawRect(Rect.fromLTWH(x, floorTop - hh, u, hh), p);
+        b.add(Rect.fromLTWH(x, floorTop - hh, u, hh), p.color);
       }
     }
     }
@@ -685,9 +693,9 @@ class SceneFx {
     if (layer == 5) {
     // Floor.
     p.color = pal.floor;
-    c.drawRect(Rect.fromLTWH(0, floorTop, w, size.height - floorTop), p);
+    b.add(Rect.fromLTWH(0, floorTop, w, size.height - floorTop), p.color);
     p.color = pal.edge;
-    c.drawRect(Rect.fromLTWH(0, floorTop, w, u), p);
+    b.add(Rect.fromLTWH(0, floorTop, w, u), p.color);
     for (final s in lay.specks) {
       final sy = floorTop + u * 2 + s[1] * (size.height - floorTop - u * 3);
       px(s[0] * w, sy, u * (s[2] > .7 ? 2 : 1), u, (s[2] > .5 ? pal.edge : Color.lerp(pal.floor, Colors.black, .25)!).withAlpha(150));
