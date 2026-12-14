@@ -197,13 +197,25 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 28),
             const Divider(height: 1, thickness: 1, color: C.raised),
             const SizedBox(height: 14),
-            Center(
-              child: Column(children: [
-                Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
-                const SizedBox(height: 2),
-                Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
+            Semantics(
+              label: 'Made with love and Claude',
+              excludeSemantics: true,
+              child: Row(children: [
+                Text('Made with', style: px(13, color: C.mute)),
+                const SizedBox(width: 6),
+                const PxIcon('heart', size: 13, color: Color(0xFFFF5C8A)),
+                const SizedBox(width: 6),
+                Text('&', style: px(13, color: C.mute)),
+                const SizedBox(width: 6),
+                Text('Claude', style: px(13, w: 700, color: C.ink)),
               ]),
             ),
+            const SizedBox(height: 10),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
+              const SizedBox(height: 2),
+              Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
+            ]),
           ],
         );
       },

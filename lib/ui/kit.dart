@@ -308,6 +308,7 @@ class PxIcon extends StatelessWidget {
     'restart': ['..XXXX.X', '.X....XX', 'X....XXX', 'X.......', 'X.......', 'X......X', '.X....X.', '..XXXX..'],
     'flake': ['X..X..X.', '.X.X.X..', '..XXX...', 'XXXXXXX.', '..XXX...', '.X.X.X..', 'X..X..X.', '........'],
     'share': ['...XX...', '..XXXX..', '.XXXXXX.', '...XX...', 'X..XX..X', 'X......X', 'X......X', 'XXXXXXXX'],
+    'heart': ['........', '.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 
