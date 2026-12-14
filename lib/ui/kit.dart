@@ -415,7 +415,8 @@ Future<void> openStore(BuildContext context, String? url) async {
 class StoreButtons extends StatelessWidget {
   final bool compact;
   final bool stacked;
-  const StoreButtons({super.key, this.compact = false, this.stacked = false});
+  final bool fill; // side by side, sharing the full width
+  const StoreButtons({super.key, this.compact = false, this.stacked = false, this.fill = false});
 
   @override
   Widget build(BuildContext context) {
@@ -427,7 +428,7 @@ class StoreButtons extends StatelessWidget {
           pressedColor: const Color(0xFFDCD6EA),
           padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18),
           semanticLabel: url == null ? '$store app. Coming soon' : '$sub $store',
-          child: Row(mainAxisSize: stacked ? MainAxisSize.max : MainAxisSize.min, children: [
+          child: Row(mainAxisSize: stacked || fill ? MainAxisSize.max : MainAxisSize.min, children: [
             PxIcon('download', size: compact ? 14 : 16, color: C.onBubble),
             SizedBox(width: compact ? 8 : 12),
             Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -452,6 +453,7 @@ class StoreButtons extends StatelessWidget {
         ],
       ]);
     }
+    if (fill) return Row(children: [Expanded(child: a), const SizedBox(width: 10), Expanded(child: i)]);
     return Row(mainAxisSize: MainAxisSize.min, children: [a, const SizedBox(width: 8), i]);
   }
 }
