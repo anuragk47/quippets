@@ -15,7 +15,10 @@ class WidgetSync with WidgetsBindingObserver {
   WidgetSync._();
   static final WidgetSync i = WidgetSync._();
 
-  static const queueSize = 20;
+  /// Lines queued per pet and "They say" choice. Big enough that the widget
+  /// rarely runs dry between app opens (it falls back to the pet's own sounds
+  /// when it does); ~20 KB per queue.
+  static const queueSize = 200;
   Timer? _debounce;
   bool _running = false;
   final Map<String, String> _pushed = {}; // last values sent, to skip no-op writes and redraws
@@ -76,22 +79,51 @@ class WidgetSync with WidgetsBindingObserver {
         need(pet, s.says[pet] ?? Cat.random.name); // same setting as the app
       }
 
-      // 3. Top up queues to [queueSize].
+      // 3. Top up queues to [queueSize]. Each pet + "They say" choice has its
+      // own queue, so changing either starts a fresh list. A queue is thrown
+      // away and rebuilt when what's baked into its lines changed: the pet's
+      // name (roasts and fortunes use it) or, for This week in history, the day.
       final out = <String, String>{};
+      final now = DateTime.now();
+      final today = '${now.year}-${now.month}-${now.day}';
+      final active = <String>[];
       for (final e in needs.entries) {
         final pet = Pp.reg.byId(e.key);
         if (pet == null) continue;
+        final name = s.nameOf(pet.id, pet.name);
         for (final cat in e.value) {
           final key = 'queue.${pet.id}.$cat';
-          final existing = await WidgetBridge.get(key);
-          final list = existing == null ? <Object?>[] : (jsonDecode(existing) as List).toList();
+          active.add(key);
           final mode = catFromName(cat);
+          final sig = mode == Cat.day ? '$name|$today' : name;
+          final fresh = await WidgetBridge.get('qsig.${pet.id}.$cat') != sig;
+          final existing = fresh ? null : await WidgetBridge.get(key);
+          final list = existing == null ? <Object?>[] : (jsonDecode(existing) as List).toList();
+          final seen = {for (final l in list) (l as Map)['text']};
           while (list.length < queueSize) {
-            list.add(_lineJson(Pp.picker.next(pet, mode, s.nameOf(pet.id, pet.name))));
+            final l = Pp.picker.next(pet, mode, name);
+            // Small pools (a pet's sounds, this week's history) would loop:
+            // stop at the first repeat and let the app top up next time.
+            if (!seen.add(l.text)) break;
+            list.add(_lineJson(l));
           }
           out[key] = jsonEncode(list);
+          out['qsig.${pet.id}.$cat'] = sig;
         }
       }
+      // Drop queues nobody uses any more (pet swapped out, "They say" changed).
+      final before = await WidgetBridge.get('queues');
+      if (before != null) {
+        for (final k in (jsonDecode(before) as List).cast<String>()) {
+          if (active.contains(k)) continue;
+          final sigKey = k.replaceFirst('queue.', 'qsig.');
+          out[k] = '';
+          out[sigKey] = '';
+          _pushed.remove(k);
+          _pushed.remove(sigKey);
+        }
+      }
+      out['queues'] = jsonEncode(active);
 
       // 4. The state the widget needs to draw.
       out['state'] = jsonEncode({

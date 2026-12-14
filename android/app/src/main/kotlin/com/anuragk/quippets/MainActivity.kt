@@ -40,7 +40,10 @@ class MainActivity : FlutterActivity() {
                     "put" -> {
                         val map = call.arguments as Map<*, *>
                         val e = WidgetStore.prefs(this).edit()
-                        for ((k, v) in map) if (k is String && v is String) e.putString(k, v)
+                        // An empty string removes the key (old line queues).
+                        for ((k, v) in map) if (k is String && v is String) {
+                            if (v.isEmpty()) e.remove(k) else e.putString(k, v)
+                        }
                         e.apply()
                         result.success(null)
                     }

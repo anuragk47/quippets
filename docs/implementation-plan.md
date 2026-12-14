@@ -89,7 +89,7 @@ Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screensho
 
 - Keys follow the App logic board: `adopted`, `nicknames`, `boops`, `says` (per pet), `lastPet`, `sound`, `haptics`, `bags`, `bagN`, `widgets[appWidgetId]`. Stored under `quippets.v1`.
 - Storage: localStorage on web (v0, via shared_preferences); SharedPreferences on Android and an App Group on iOS (v1+), so widgets can read it.
-- **Line queue instead of logic in three languages (v1+):** the Flutter app owns all line-picking rules (Random, shuffle bags, This week in history limits, riddle answers). It writes the next ~20 lines per widget into shared storage; widgets just pop the next one. The app refills queues on open. Android can also refill in the background; iOS may only refill when the app is opened.
+- **Line queue instead of logic in three languages (v1+):** the Flutter app owns all line-picking rules (Random, shuffle bags, This week in history limits, riddle answers). It writes the next ~200 lines per pet and "They say" choice into shared storage; widgets just pop the next one. The app refills queues on open. Android can also refill in the background; iOS may only refill when the app is opened.
 
 ## Assets
 
@@ -144,7 +144,10 @@ Remaining v0 work:
 
 **How it's built (13 Dec 2026):**
 - No `home_widget` package: a small `quippets/widget` method channel (`lib/core/widget_bridge.dart` ↔ `MainActivity.kt`) with put/get, refresh, pin, list widgets, take widget boops, links, and the system save/open screens for backups.
-- `lib/core/widget_sync.dart` runs on start, resume, pause and state changes: merges widget boops, writes `state`, tops up `queue.<pet>.<category>` to 20 lines for every adopted pet and every widget's own category.
+- `lib/core/widget_sync.dart` runs on start, resume, pause and state changes: merges widget boops, writes `state`, and tops up `queue.<pet>.<category>` to 200 lines for every adopted pet and every widget's own category (raised from 20 on 14 Dec, so the widget rarely runs dry between app opens; it falls back to the pet's own sounds when it does).
+  - Each pet + "They say" choice has its own queue, so **changing the widget's pet or what it says starts a fresh list** (built on the next sync, which runs right after Customise is saved or the setting changes in the app).
+  - A queue is thrown away and rebuilt when what's baked into its lines changes: the pet's nickname (roasts and fortunes use it) or, for This week in history, the day (`qsig.<pet>.<category>` holds the signature). Small pools (a pet's sounds, this week's history) stop at the first repeat instead of looping.
+  - Queues no longer used (pet swapped out, "They say" changed) are deleted; `queues` lists the live ones. Roasts' `{boops}` count is still the one at fill time.
 - Kotlin (`android/app/src/main/kotlin/com/anuragk/quippets/`): `WideWidgetProvider` (taps, frames, lines, links, empty and swapped-out states), `WidgetRenderer` (draws the whole widget as one bitmap: scene, sprite, particles, bubble, icons; Pixelify + Quippets Digits fonts from the Flutter assets), `Scene` (still port of the app's habitat scenes, day/night), `PetData` (reads the pet JSON from flutter_assets), `WidgetStore` (shared prefs), `WidgetSound` (SoundPool + haptics).
 - Boop = frames A (squash) → B (jump) → C (land) → idle over ~0.5 s with the pet's particles and sound; 5 taps in 1.7 s = pixel burst. The last line stays until the next tap (matches the app). Riddles: "riddle · tap to answer", next tap shows the answer. Queue empty → the pet's own sounds.
 - Customise is a sheet in the app (opened from the widget's sliders icon via `quippets://customise/<id>`): pet, what it says, sound, speech bubble. The arrow opens `quippets://pet/<id>`.
