@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 
+import 'sfx_stub.dart' if (dart.library.js_interop) 'sfx_web.dart';
+
 /// Short sound effects from assets/sounds. A small pool of players lets
 /// sounds overlap when someone taps fast. Browsers only allow audio after
 /// the first tap, which is always a boop here, so no special handling.
@@ -16,6 +18,7 @@ class Sfx {
   /// Creates the players without waiting on them: in browsers, audio
   /// setup can stay pending until the first tap, and boot must not wait.
   void init() {
+    if (WebSfx.supported) return; // the web uses Web Audio (sfx_web.dart)
     if (_pool.isNotEmpty) return;
     for (var k = 0; k < 6; k++) {
       final p = AudioPlayer();
@@ -24,8 +27,21 @@ class Sfx {
     }
   }
 
+  bool _preloaded = false;
+
+  /// Sounds to decode ahead of time on the web (after the first tap).
+  Iterable<String> Function()? warmUp;
+
   void play(String name, {double volume = 0.7}) {
     if (!enabled) return;
+    if (WebSfx.supported) {
+      WebSfx.play(name, volume);
+      if (!_preloaded) {
+        _preloaded = true;
+        WebSfx.preload([...?warmUp?.call(), 'combo', 'purr', 'boom', 'whoosh', 'thud', 'yawn']);
+      }
+      return;
+    }
     if (_pool.isEmpty) init();
     final p = _pool[_next % _pool.length];
     _next++;

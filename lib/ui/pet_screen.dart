@@ -141,7 +141,6 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Pp.state;
-    final boops = s.boops[pet.id] ?? 0;
     return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -160,10 +159,17 @@ class _Header extends StatelessWidget {
           ),
         ]),
       ),
-      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text('$boops', style: px(26, w: 700, color: C.accent, height: 1)),
-          Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
-        ]),
+      // Only this counter rebuilds on a boop.
+      ValueListenableBuilder<int>(
+        valueListenable: s.boopTick,
+        builder: (context, _, __) {
+          final boops = s.boops[pet.id] ?? 0;
+          return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text('$boops', style: px(26, w: 700, color: C.accent, height: 1)),
+            Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
+          ]);
+        },
+      ),
     ]);
   }
 

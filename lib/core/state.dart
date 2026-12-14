@@ -172,13 +172,19 @@ class AppState extends ChangeNotifier {
     boops[id] = (boops[id] ?? 0) + n;
     boopsToday[id] = (boopsToday[id] ?? 0) + n;
     touch();
+    boopTick.value++;
   }
+
+  /// Bumped on every boop. Only boop counters listen to it: notifying the
+  /// whole app state on each boop rebuilt every screen mid-animation.
+  final ValueNotifier<int> boopTick = ValueNotifier(0);
 
   void boop(String id) {
     _rollDay();
     boops[id] = (boops[id] ?? 0) + 1;
     boopsToday[id] = (boopsToday[id] ?? 0) + 1;
-    touch();
+    touch(notify: false);
+    boopTick.value++;
   }
 
   void finishPick(List<String> ids) {
