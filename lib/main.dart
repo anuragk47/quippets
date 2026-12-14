@@ -12,6 +12,7 @@ import 'core/sfx.dart';
 import 'core/state.dart';
 import 'core/tokens.dart';
 import 'core/web_ready.dart';
+import 'core/widget_bridge.dart';
 import 'core/widget_sync.dart';
 import 'ui/frame_hud.dart';
 import 'ui/onboarding.dart';
@@ -92,10 +93,13 @@ class _BootState extends State<Boot> {
     void sync() {
       Sfx.i.enabled = Pp.state.sound;
       Sfx.i.haptics = Pp.state.haptics;
+      Sfx.i.phoneSound = WidgetBridge.phoneQuiet.value.sound;
+      Sfx.i.phoneHaptics = WidgetBridge.phoneQuiet.value.haptics;
     }
 
     sync();
     Pp.state.addListener(sync);
+    WidgetBridge.phoneQuiet.addListener(sync);
     // Android: feed the home-screen widgets (no-op on web).
     unawaited(WidgetSync.i.start());
     // Hide the web page's pixel loader once the first real screen has drawn.

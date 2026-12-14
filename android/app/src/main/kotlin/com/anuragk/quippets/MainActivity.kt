@@ -1,8 +1,13 @@
 package com.anuragk.quippets
 
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
@@ -12,13 +17,22 @@ import io.flutter.plugin.common.MethodChannel
 /**
  * Hosts the Flutter app and the "quippets/widget" channel (see
  * lib/core/widget_bridge.dart): shared widget data, pinning a widget, links
- * from widgets, and the system save/open screens for backups.
+ * from widgets, the phone's quiet modes, and the system save/open screens
+ * for backups.
  */
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var initialLink: String? = null
     private var pendingSave: Pair<String, MethodChannel.Result>? = null
     private var pendingOpen: MethodChannel.Result? = null
+
+    /** Tells the app when the ringer mode or Do Not Disturb changes. */
+    private val quietWatcher = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            channel?.invokeMethod("phoneQuiet", PhoneQuiet.toMap(this@MainActivity))
+        }
+    }
+    private var watchingQuiet = false
 
     companion object {
         private const val REQ_SAVE = 4101
@@ -61,6 +75,7 @@ class MainActivity : FlutterActivity() {
                         })
                     }
                     "takeBoops" -> result.success(WidgetStore.takeBoops(this))
+                    "phoneQuiet" -> result.success(PhoneQuiet.toMap(this))
                     "saveFile" -> {
                         val name = call.argument<String>("name") ?: "quippets-backup.json"
                         val text = call.argument<String>("text") ?: ""
@@ -115,6 +130,25 @@ class MainActivity : FlutterActivity() {
         super.onResume()
         // Widgets may have been added or removed while we were away.
         channel?.invokeMethod("widgetsChanged", null)
+        // Quiet modes may have changed too (touch feedback has no broadcast).
+        channel?.invokeMethod("phoneQuiet", PhoneQuiet.toMap(this))
+        if (!watchingQuiet) {
+            val f = IntentFilter().apply {
+                addAction(AudioManager.RINGER_MODE_CHANGED_ACTION)
+                addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
+            }
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(quietWatcher, f, Context.RECEIVER_NOT_EXPORTED)
+            else registerReceiver(quietWatcher, f)
+            watchingQuiet = true
+        }
+    }
+
+    override fun onPause() {
+        if (watchingQuiet) {
+            try { unregisterReceiver(quietWatcher) } catch (_: Exception) {}
+            watchingQuiet = false
+        }
+        super.onPause()
     }
 
     @Deprecated("Uses the platform activity result API; fine for two simple pickers.")

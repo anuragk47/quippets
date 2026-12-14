@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app.dart';
-import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
@@ -47,20 +46,15 @@ Future<void> addAWidget(BuildContext context) async {
   if (!ok && context.mounted) toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
 }
 
-/// Customise one home-screen widget: which pet lives there and what it
-/// says (the same grid and the same setting as the pet page), plus sound
-/// and vibration.
-/// The speech bubble is always on.
+/// Customise one home-screen widget: who lives there. Opened from Android's
+/// long-press "Customise" and from a widget whose pet moved out. What the pet
+/// says is set on its page, and sound and haptics in Settings.
 Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
   final cfg = await WidgetSync.i.config(widgetId) ?? {};
   if (!context.mounted) return;
   final mine = Pp.state.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
   String? pet = cfg['pet'] as String?;
   if (pet == null || !Pp.state.isAdopted(pet)) pet = mine.isEmpty ? null : mine.first.id;
-  // What a pet says is one setting, shared by the app and every widget.
-  String? says;
-  bool sound = (cfg['sound'] as bool?) ?? true;
-  bool haptics = (cfg['haptics'] as bool?) ?? true;
 
   await showPxSheet<void>(
     context,
@@ -69,9 +63,6 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
       if (mine.isEmpty || pet == null) {
         return Text('Adopt a pet first, then pick who lives on this widget.', style: px(15, color: C.mute, height: 1.4));
       }
-      final p = Pp.reg.byId(pet!)!;
-      final name = Pp.state.nameOf(p.id, p.name);
-      final current = catFromName(says ?? Pp.state.says[pet]);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text('Who lives here?', style: px(14, color: C.mute)),
         const SizedBox(height: 8),
@@ -82,36 +73,15 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
               child: PetChoice(
                 pet: mine[i],
                 selected: pet == mine[i].id,
-                onTap: () => set(() {
-                  pet = mine[i].id;
-                  says = null; // show that pet's own setting
-                }),
+                onTap: () => set(() => pet = mine[i].id),
               ),
             ),
           ],
         ]),
         const SizedBox(height: 18),
-        Text('What should $name say?', style: px(14, color: C.mute)),
-        const SizedBox(height: 8),
-        SaysGrid(current: current, onPick: (c) => set(() => says = c.name)),
-        const SizedBox(height: 16),
-        Container(
-          decoration: BoxDecoration(color: C.surface, borderRadius: BorderRadius.circular(12)),
-          clipBehavior: Clip.antiAlias,
-          child: Material(
-            color: Colors.transparent,
-            child: Column(children: [
-              SwitchRow(label: 'Sound', help: 'Plays on every boop', value: sound, onChanged: (v) => set(() => sound = v)),
-              const Divider(height: 1, thickness: 1, color: C.raised),
-              SwitchRow(label: 'Vibration', help: 'A buzz on every boop', value: haptics, onChanged: (v) => set(() => haptics = v)),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 16),
         PrimaryButton('Save', onTap: () async {
           Navigator.of(ctx).pop();
-          if (says != null) Pp.state.setSays(pet!, says!); // same as changing it on the pet page
-          await WidgetSync.i.saveConfig(widgetId, pet: pet!, sound: sound, haptics: haptics);
+          await WidgetSync.i.saveConfig(widgetId, pet: pet!);
         }),
       ]);
     }),

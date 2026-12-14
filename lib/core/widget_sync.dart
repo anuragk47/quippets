@@ -133,8 +133,8 @@ class WidgetSync with WidgetsBindingObserver {
         'nicknames': s.nicknames,
         'says': s.says,
         'lastPet': s.lastPet,
-        'sound': s.sound,
-        'haptics': s.haptics,
+        'widgetSound': s.widgetSound,
+        'widgetHaptics': s.widgetHaptics,
         'names': {for (final p in Pp.reg.all) p.id: p.name},
       });
       // Only send what changed, and only redraw widgets when something they
@@ -151,10 +151,10 @@ class WidgetSync with WidgetsBindingObserver {
     }
   }
 
-  /// Saves one widget's settings from the Customise screen.
-  Future<void> saveConfig(int widgetId, {required String pet, required bool sound, required bool haptics}) async {
+  /// Saves who lives on one widget (the Customise sheet).
+  Future<void> saveConfig(int widgetId, {required String pet}) async {
     await WidgetBridge.put({
-      'cfg.$widgetId': jsonEncode({'pet': pet, 'sound': sound, 'haptics': haptics}),
+      'cfg.$widgetId': jsonEncode({'pet': pet}),
     });
     await sync();
   }

@@ -7,10 +7,10 @@ import 'lines.dart';
 ///
 /// Data contract, all strings in the app's "quippets_widget" preferences:
 /// - `state`: JSON of adopted pets, nicknames, what each pet says, last pet,
-///   sound and haptics (written by the app).
+///   widgetSound and widgetHaptics (written by the app).
 /// - `queue.<petId>.<category>`: JSON list of upcoming lines (written by the
 ///   app, popped by the widget). Each line is {tag, dot, text, answer?}.
-/// - `cfg.<widgetId>`: JSON {pet, says?, sound, bubble} for one widget.
+/// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there).
 /// - `boops.<petId>`: boops made on widgets, merged into the app and reset.
 class WidgetBridge {
   static const _ch = MethodChannel('quippets/widget');
@@ -29,6 +29,16 @@ class WidgetBridge {
   /// the pet page can carry on saying it (and share it).
   static final ValueNotifier<(String, Line)?> openedLine = ValueNotifier(null);
 
+  /// The phone's quiet modes (Android): sound is off on Vibrate, Silent and
+  /// Do Not Disturb; haptics are off on Silent and with touch feedback off.
+  static final ValueNotifier<({bool sound, bool haptics})> phoneQuiet =
+      ValueNotifier((sound: true, haptics: true));
+
+  static void _setQuiet(Object? raw) {
+    if (raw is! Map) return;
+    phoneQuiet.value = (sound: raw['sound'] != false, haptics: raw['haptics'] != false);
+  }
+
   static bool _listening = false;
 
   static Future<void> init() async {
@@ -43,9 +53,13 @@ class WidgetBridge {
         case 'widgetsChanged':
           changes.value++;
           break;
+        case 'phoneQuiet':
+          _setQuiet(call.arguments);
+          break;
       }
       return null;
     });
+    _setQuiet(await _safe(() => _ch.invokeMethod<Object?>('phoneQuiet')));
     final first = await _safe(() => _ch.invokeMethod<String>('initialLink'));
     if (first != null) link.value = Uri.tryParse(first);
   }

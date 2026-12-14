@@ -16,8 +16,9 @@ import kotlin.random.Random
 /**
  * The Wide (4x2) home-screen widget. Tap the pet to boop it: it squashes,
  * jumps and lands (frames A, B, C) with its particles and sound, and says the
- * next line the app queued. Five fast taps burst it into pixels. The sliders
- * icon opens Customise in the app, the arrow opens the pet's page.
+ * next line the app queued. Five fast taps burst it into pixels. The arrow
+ * opens the pet's page, still saying the line on show. Picking who lives on
+ * the widget is Android's own long-press "Customise" (WidgetConfigureActivity).
  */
 class WideWidgetProvider : AppWidgetProvider() {
 
@@ -62,7 +63,6 @@ class WideWidgetProvider : AppWidgetProvider() {
             }
             val petId = WidgetStore.petFor(ctx, id, st)
             val pet = PetData.byId(ctx, petId)
-            val cfg = WidgetStore.config(ctx, id)
             if (pet == null || !st.adopted.contains(pet.id)) {
                 val name = if (pet != null) st.nameOf(pet.id, pet.name) else "Your pet"
                 return View(
@@ -98,7 +98,6 @@ class WideWidgetProvider : AppWidgetProvider() {
                 WidgetRenderer.Mode.EMPTY -> link(ctx, "quippets://home", id * 10 + 4)
             }
             rv.setOnClickPendingIntent(R.id.canvas, tap)
-            rv.setOnClickPendingIntent(R.id.hit_customise, link(ctx, "quippets://customise/$id", id * 10 + 1))
             rv.setOnClickPendingIntent(R.id.hit_open, link(ctx, openUri(petId, if (v.mode == WidgetRenderer.Mode.NORMAL) v.line else null), id * 10 + 2))
             m.updateAppWidget(id, rv)
         }
@@ -127,7 +126,6 @@ class WideWidgetProvider : AppWidgetProvider() {
             val st = WidgetStore.state(ctx)
             val petId = WidgetStore.petFor(ctx, id, st) ?: return emptyList()
             val pet = PetData.byId(ctx, petId) ?: return emptyList()
-            val cfg = WidgetStore.config(ctx, id)
             val prefs = WidgetStore.prefs(ctx)
             val now = System.currentTimeMillis()
 
@@ -138,8 +136,10 @@ class WideWidgetProvider : AppWidgetProvider() {
             prefs.edit().putString("taps.$id", if (burst) "" else taps.joinToString(",")).apply()
 
             WidgetStore.addBoop(ctx, pet.id)
-            if (st.haptics && cfg.haptics) WidgetSound.tick(ctx, strong = burst)
-            if (st.sound && cfg.sound) WidgetSound.play(ctx, if (burst) "boom" else pet.sound, if (burst) .6f else .8f)
+            // Settings > Sound & feel, Widgets column. WidgetSound also keeps
+            // quiet when the phone is on silent, vibrate or Do Not Disturb.
+            if (st.widgetHaptics) WidgetSound.tick(ctx, strong = burst)
+            if (st.widgetSound) WidgetSound.play(ctx, if (burst) "boom" else pet.sound, if (burst) .6f else .8f)
 
             val seed = Random.nextInt()
             if (burst) {

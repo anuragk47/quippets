@@ -22,8 +22,9 @@ object WidgetStore {
         val nicknames: Map<String, String>,
         val says: Map<String, String>,
         val lastPet: String?,
-        val sound: Boolean,
-        val haptics: Boolean,
+        /** Settings > Sound & feel, Widgets column. */
+        val widgetSound: Boolean,
+        val widgetHaptics: Boolean,
     ) {
         fun nameOf(id: String, fallback: String) = nicknames[id] ?: fallback
     }
@@ -38,40 +39,33 @@ object WidgetStore {
                 nicknames = j.optJSONObject("nicknames").stringMap(),
                 says = j.optJSONObject("says").stringMap(),
                 lastPet = if (j.isNull("lastPet")) null else j.optString("lastPet", null),
-                sound = j.optBoolean("sound", true),
-                haptics = j.optBoolean("haptics", true),
+                // Older app versions sent one setting for app and widgets.
+                widgetSound = j.optBoolean("widgetSound", j.optBoolean("sound", true)),
+                widgetHaptics = j.optBoolean("widgetHaptics", j.optBoolean("haptics", true)),
             )
         } catch (_: Exception) {
             AppState(emptyList(), emptyMap(), emptyMap(), null, true, true)
         }
     }
 
-    /** One widget's settings. The speech bubble is always on. */
-    data class Config(val pet: String?, val says: String?, val sound: Boolean, val haptics: Boolean)
+    /**
+     * One widget's settings: only who lives there. What the pet says comes
+     * from its page, sound and haptics from Settings; the bubble is always on.
+     */
+    data class Config(val pet: String?)
 
     fun config(ctx: Context, id: Int): Config {
-        val raw = prefs(ctx).getString("cfg.$id", null) ?: return Config(null, null, true, true)
+        val raw = prefs(ctx).getString("cfg.$id", null) ?: return Config(null)
         return try {
             val j = JSONObject(raw)
-            Config(
-                pet = if (j.isNull("pet")) null else j.optString("pet", null),
-                says = if (j.isNull("says")) null else j.optString("says", null),
-                sound = j.optBoolean("sound", true),
-                haptics = j.optBoolean("haptics", true),
-            )
+            Config(pet = if (j.isNull("pet")) null else j.optString("pet", null))
         } catch (_: Exception) {
-            Config(null, null, true, true)
+            Config(null)
         }
     }
 
     fun saveConfigPet(ctx: Context, id: Int, pet: String) {
-        val old = config(ctx, id)
-        val j = JSONObject()
-            .put("pet", pet)
-            .put("says", old.says ?: JSONObject.NULL)
-            .put("sound", old.sound)
-            .put("haptics", old.haptics)
-        prefs(ctx).edit().putString("cfg.$id", j.toString()).apply()
+        prefs(ctx).edit().putString("cfg.$id", JSONObject().put("pet", pet).toString()).apply()
     }
 
     /** The pet a widget shows: its own setting, else the last pet, else the first adopted. */

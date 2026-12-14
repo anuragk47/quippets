@@ -2,6 +2,5 @@
 <resources>
     <string name="widget_wide_label">Quippets</string>
     <string name="widget_wide_description">Your pixel pet on the home screen. Tap to boop.</string>
-    <string name="widget_customise">Customise widget</string>
     <string name="widget_open">Open in Quippets</string>
 </resources>

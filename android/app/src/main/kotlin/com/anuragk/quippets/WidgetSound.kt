@@ -4,12 +4,17 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.Build
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import java.io.File
 
-/** Boop sounds and a light tick for the widget. Sounds come from the app's assets. */
+/**
+ * Boop sounds and a buzz for the widget. Sounds come from the app's assets.
+ * Both stay quiet when the phone asks for quiet (see PhoneQuiet). Sounds play
+ * at the media volume, like the app, and never pause your music.
+ */
 object WidgetSound {
     private var pool: SoundPool? = null
     private val ids = mutableMapOf<String, Int>()
@@ -23,7 +28,7 @@ object WidgetSound {
             .setMaxStreams(4)
             .setAudioAttributes(
                 AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .setUsage(AudioAttributes.USAGE_GAME)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build()
             )
@@ -39,6 +44,7 @@ object WidgetSound {
     }
 
     fun play(ctx: Context, name: String, volume: Float = .8f) {
+        if (!PhoneQuiet.soundAllowed(ctx)) return
         try {
             val p = pool()
             val id = ids[name] ?: load(ctx, p, name)?.also { ids[name] = it } ?: return
@@ -64,6 +70,7 @@ object WidgetSound {
     }
 
     fun tick(ctx: Context, strong: Boolean = false) {
+        if (!PhoneQuiet.hapticsAllowed(ctx)) return
         try {
             val v: Vibrator = if (Build.VERSION.SDK_INT >= 31) {
                 (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
@@ -79,7 +86,12 @@ object WidgetSound {
             } else {
                 VibrationEffect.createOneShot(40, amp)
             }
-            v.vibrate(effect)
+            if (Build.VERSION.SDK_INT >= 33) {
+                // Touch feedback: follows the phone's vibration strength setting.
+                v.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH))
+            } else {
+                v.vibrate(effect)
+            }
         } catch (_: Exception) {
         }
     }
