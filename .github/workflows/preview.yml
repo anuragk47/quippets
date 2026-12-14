@@ -2,14 +2,15 @@ name: Branch preview
 
 # For branches other than main: analyze, test and build the web app, then
 # screenshot pets' faces with Playwright. The built site and the shots are
-# uploaded as workflow artifacts (nothing is deployed).
+# uploaded as workflow artifacts, and the shots are also pushed to the
+# ci/preview branch (shots/<branch>/). Nothing is deployed.
 on:
   push:
     branches-ignore: [main, 'ci/**']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -47,3 +48,13 @@ jobs:
         with:
           name: shots
           path: tools/bench/shots
+      - name: Push shots to ci/preview
+        if: always()
+        run: |
+          B="${GITHUB_REF_NAME//\//-}"
+          mkdir -p /tmp/out && cp -r tools/bench/shots "/tmp/out/$B" || exit 0
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git fetch origin ci/preview:ci/preview 2>/dev/null || true
+          if git rev-parse --verify ci/preview >/dev/null 2>&1; then git checkout ci/preview; else git checkout --orphan ci/preview && git rm -rfq .; fi
+          rm -rf "shots/$B" && mkdir -p shots && cp -r "/tmp/out/$B" "shots/$B"
+          git add shots && git commit -qm "Preview shots for $B" && git push origin ci/preview
