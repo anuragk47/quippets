@@ -86,14 +86,8 @@ for (const [name, ua] of [
   await page.goto(url + '?time=day', { waitUntil: 'load' });
   await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
   await page.waitForTimeout(1500);
-  await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
-  await page.waitForTimeout(800);
-  const says = page.locator('[aria-label^="They say"]').first();
-  try {
-    const b = await says.boundingBox();
-    log.push(`they-say box: ${JSON.stringify(b)}`);
-    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
-  } catch (e) { log.push(`no they-say button: ${e.message}`); }
+  // The "They say" button, just above the bottom nav at 390x664.
+  await page.touchscreen.tap(165, 529);
   await page.waitForTimeout(900);
   await page.screenshot({ path: `shots/says-${name}-0-open.png` });
   const cdp = await ctx.newCDPSession(page);
