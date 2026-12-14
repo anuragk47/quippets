@@ -46,7 +46,7 @@ class SaysGrid extends StatelessWidget {
       });
 }
 
-/// One of your pets as a selectable tile (step 2, widget Customise).
+/// One of your pets as a selectable tile (widget Customise).
 class PetChoice extends StatelessWidget {
   final Pet pet;
   final bool selected;

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../core/app.dart';
+import '../core/config.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/sfx.dart';
@@ -15,7 +16,6 @@ import '../core/widget_sync.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
-import 'pickers.dart';
 import 'share_card.dart';
 
 /// Step 1: pick up to 3 pets.
@@ -320,7 +320,8 @@ class _Tail extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Step 2 on the web: the app is where widgets live.
+/// Step 2: every pet can have its own home-screen widget. In the app you can
+/// add one right here; on the web the copy points to the app.
 class GetAppScreen extends StatefulWidget {
   const GetAppScreen({super.key});
 
@@ -330,6 +331,7 @@ class GetAppScreen extends StatefulWidget {
 
 class _GetAppScreenState extends State<GetAppScreen> {
   String? _petId; // which adopted pet the preview (and the widget) shows
+  bool _apkNote = false; // shown once the Android APK button is tapped
 
   @override
   Widget build(BuildContext context) {
@@ -337,57 +339,116 @@ class _GetAppScreenState extends State<GetAppScreen> {
     final pet = mine.where((p) => p.id == _petId).firstOrNull ?? (mine.isEmpty ? null : mine.first);
     final app = WidgetBridge.supported;
     final name = pet == null ? 'your pet' : Pp.state.nameOf(pet.id, pet.name);
+    final many = mine.length > 1;
+    final who = many ? 'Your pets want' : '$name wants';
+    final what = many ? 'them as widgets' : 'them as a widget';
+    final body = app
+        ? '$who a spot on your home screen. You can add $what and boop them whenever.'
+        : '$who a spot on your home screen. Get the app to add $what and boop them whenever.';
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
-            child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 24), children: [
-              Text('Step 2 of 2', style: px(13, color: C.mute)),
-              const SizedBox(height: 6),
-              Text(app ? 'Keep a pet close' : 'Take them with you', style: titleStyle(36)),
-              const SizedBox(height: 8),
-              Text(
-                  app
-                      ? 'Put $name on your home screen. Tap it there to boop, no need to open the app. Try it below.'
-                      : 'In the app, $name can live on your home screen as a widget. Tap it there to boop, no need to open anything. Try it below.',
-                  style: px(15, color: C.mute, height: 1.4)),
-              if (mine.length > 1) ...[
-                const SizedBox(height: 18),
-                Text(app ? 'Who goes on your home screen?' : 'Preview a widget for', style: px(14, color: C.mute)),
-                const SizedBox(height: 8),
-                Row(children: [
-                  for (var i = 0; i < mine.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 8),
-                    Expanded(child: PetChoice(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(
+                child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 20), children: [
+                  Text('Step 2 of 2', style: px(13, color: C.mute)),
+                  const SizedBox(height: 6),
+                  Text('Move them in', style: titleStyle(36)),
+                  const SizedBox(height: 8),
+                  Text(body, style: px(15, color: C.mute, height: 1.4)),
+                  const SizedBox(height: 18),
+                  if (pet != null) _WidgetPreview(key: ValueKey(pet.id), pet: pet),
+                  if (many) ...[
+                    const SizedBox(height: 12),
+                    // Same height for every chip, even when one name wraps.
+                    IntrinsicHeight(
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      for (var i = 0; i < mine.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        Expanded(child: _PetChip(pet: mine[i], selected: mine[i].id == pet?.id, onTap: () => setState(() => _petId = mine[i].id))),
+                      ],
+                      ]),
+                    ),
+                  ],
+                  if (!app && _apkNote) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',
+                      style: px(13, color: C.mute, height: 1.4),
+                    ),
                   ],
                 ]),
-              ],
-              const SizedBox(height: 16),
-              if (pet != null) _WidgetPreview(key: ValueKey(pet.id), pet: pet),
-              const SizedBox(height: 20),
-              if (app) ...[
-                if (pet != null)
-                  PrimaryButton('Add to home screen', icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
-                    final ok = await WidgetSync.i.addToHomeScreen(pet);
-                    if (!ok && context.mounted) {
-                      toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
-                    }
-                    Pp.state.finishGetApp();
-                  }),
-                const SizedBox(height: 10),
-                SecondaryButton('Maybe later', onTap: Pp.state.finishGetApp),
-              ] else ...[
-                const StoreButtons(stacked: true),
-                const SizedBox(height: 12),
-                PrimaryButton('Continue on web', icon: const PxIcon('globe', size: 16, color: C.onAccent), leading: true, onTap: Pp.state.finishGetApp),
-              ],
+              ),
+              // Sticky footer, same as step 1.
+              Container(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+                decoration: const BoxDecoration(color: C.bar, border: Border(top: BorderSide(color: C.raised))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (app) ...[
+                    if (pet != null)
+                      PrimaryButton('Add $name to home screen', height: 52, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
+                        final ok = await WidgetSync.i.addToHomeScreen(pet);
+                        if (!ok && context.mounted) {
+                          toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
+                        }
+                        Pp.state.finishGetApp();
+                      }),
+                    const SizedBox(height: 8),
+                    SecondaryButton('Maybe later', height: 44, onTap: Pp.state.finishGetApp),
+                  ] else ...[
+                    StoreButtons(
+                      fill: true,
+                      onAndroid: StoreLinks.androidIsApk && StoreLinks.android != null ? () => setState(() => _apkNote = true) : null,
+                    ),
+                    const SizedBox(height: 10),
+                    PrimaryButton('Continue on web', height: 52, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),
+                  ],
+                ]),
+              ),
             ]),
           ),
         ),
       ),
     );
   }
+}
+
+/// A small pick-a-pet chip under the widget preview: switches which pet the
+/// preview (and the Add button) is for.
+class _PetChip extends StatelessWidget {
+  final Pet pet;
+  final bool selected;
+  final VoidCallback onTap;
+  const _PetChip({required this.pet, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        selected: selected,
+        button: true,
+        child: Pressable(
+          onTap: onTap,
+          selected: selected,
+          radius: 12,
+          color: selected ? C.raised : C.surface,
+          border: Border.all(color: selected ? C.accent : C.surface, width: 2),
+          padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+          // Sprite above the name, which may wrap to two lines
+          // ("Gingerbread man" on a 360px phone).
+          child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+            PetSprite(pet, size: 28),
+            const SizedBox(height: 4),
+            Text(
+              Pp.state.nameOf(pet.id, pet.name),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: px(12, w: selected ? 700 : 400, height: 1.15),
+            ),
+          ]),
+        ),
+      );
 }
 
 class _WidgetPreview extends StatefulWidget {
