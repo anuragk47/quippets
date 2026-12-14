@@ -99,12 +99,14 @@ class WidgetSync with WidgetsBindingObserver {
           final fresh = await WidgetBridge.get('qsig.${pet.id}.$cat') != sig;
           final existing = fresh ? null : await WidgetBridge.get(key);
           final list = existing == null ? <Object?>[] : (jsonDecode(existing) as List).toList();
-          final seen = {for (final l in list) (l as Map)['text']};
+          // The shuffle bags show every line once before any comes back, so
+          // small pools (a pet's sounds, this week's history) go round again
+          // in a new order, like in the app. Just never the same line twice
+          // in a row where one round ends and the next begins.
           while (list.length < queueSize) {
-            final l = Pp.picker.next(pet, mode, name);
-            // Small pools (a pet's sounds, this week's history) would loop:
-            // stop at the first repeat and let the app top up next time.
-            if (!seen.add(l.text)) break;
+            var l = Pp.picker.next(pet, mode, name);
+            final last = list.isEmpty ? null : (list.last as Map)['text'];
+            if (l.text == last) l = Pp.picker.next(pet, mode, name);
             list.add(_lineJson(l));
           }
           out[key] = jsonEncode(list);
