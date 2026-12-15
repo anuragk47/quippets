@@ -97,6 +97,18 @@ class SettingsScreen extends StatelessWidget {
               link('Save my data', () => _save(context)),
               div,
               link('Load from a backup file', () => _load(context)),
+              div,
+              InkWell(
+                onTap: () => _confirmReset(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+                  child: Row(children: [
+                    const PxIcon('restart', size: 14, color: Color(0xFFFF8FB1)),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text('Start over', style: px(16, color: const Color(0xFFFF8FB1)))),
+                  ]),
+                ),
+              ),
             ]),
             const SizedBox(height: 22),
             Text('About', style: px(14, color: C.ink)),
@@ -118,25 +130,6 @@ class SettingsScreen extends StatelessWidget {
                     'No feeding, no guilt. They just like being booped.',
                     style: px(14, color: C.mute, height: 1.5),
                   ),
-                ]),
-              ),
-              div,
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('About the developer', style: px(16)),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Hi! I\'m Anurag, a product designer in Bangalore. I built Quippets, the website and the apps, '
-                    'for fun, and to give these pixel critters something to say. Come say hi, the pets would approve.',
-                    style: px(14, color: C.mute, height: 1.5),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(spacing: 8, runSpacing: 8, children: const [
-                    _LinkChip('Twitter / X', 'https://x.com/anurag_kumar380'),
-                    _LinkChip('LinkedIn', 'https://www.linkedin.com/in/anuragkumac3e9/'),
-                    _LinkChip('Portfolio', 'https://anuragk.framer.website'),
-                  ]),
                 ]),
               ),
               div,
@@ -194,18 +187,28 @@ class SettingsScreen extends StatelessWidget {
                     applicationVersion: appVersion,
                   )),
             ]),
-            const SizedBox(height: 18),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () => _confirmReset(context),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  const PxIcon('restart', size: 14, color: Color(0xFFFF8FB1)),
-                  const SizedBox(width: 8),
-                  Text('Start over', style: px(15, color: const Color(0xFFFF8FB1))),
+            // About the developer comes last, after the credits.
+            const SizedBox(height: 22),
+            card([
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('About the developer', style: px(16)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Hi! I\'m Anurag, a product designer in Bangalore. I built Quippets, the website and the apps, '
+                    'for fun, and to give these pixel critters something to say. Come say hi, the pets would approve.',
+                    style: px(14, color: C.mute, height: 1.5),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(spacing: 8, runSpacing: 8, children: const [
+                    _LinkChip('Twitter / X', 'https://x.com/anurag_kumar380'),
+                    _LinkChip('LinkedIn', 'https://www.linkedin.com/in/anuragkumac3e9/'),
+                    _LinkChip('Portfolio', 'https://anuragk.framer.website'),
+                  ]),
                 ]),
               ),
-            ),
+            ]),
             const SizedBox(height: 28),
             const Divider(height: 1, thickness: 1, color: C.raised),
             const SizedBox(height: 14),
