@@ -592,7 +592,7 @@ void showAndroidBeta(BuildContext context) {
       _BetaStep(
         n: 1,
         title: 'Join the tester group',
-        body: 'Opens Google Groups. Make sure you\'re signed in with the same Google account as your Play Store, tap Join group, then Join group again on the pop-up. You won\'t get any emails. Then come back here for step 2.',
+        body: 'Opens Google Groups. Make sure you\'re signed in with the same Google account as your Play Store, tap Join group, then Join group again on the pop-up.',
         button: SecondaryButton('Join the group', height: 44, onTap: () => openStore(ctx, StoreLinks.androidTesterGroup)),
       ),
       const SizedBox(height: 12),
@@ -600,7 +600,7 @@ void showAndroidBeta(BuildContext context) {
         n: 2,
         title: 'Become a tester',
         body: 'Opens a Google Play page. Tap Become a tester, then tap download it on Google Play below it and install Quippets. If it doesn\'t show up yet, wait a few minutes and try again. If it says it\'s not available, check you joined step 1 with your Play Store account.',
-        button: PrimaryButton('Open Google Play', height: 44, icon: const PxIcon('download', size: 14, color: C.onAccent), onTap: () => openStore(ctx, StoreLinks.androidOptIn)),
+        button: SecondaryButton('Open Google Play', height: 44, onTap: () => openStore(ctx, StoreLinks.androidOptIn)),
       ),
       const SizedBox(height: 16),
       Text(
