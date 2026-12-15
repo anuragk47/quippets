@@ -663,36 +663,59 @@ class PxSwitch extends StatelessWidget {
 
 /// A square pixel checkbox: yellow with a pixel tick when on, an outline
 /// when off. Used by the Sound & feel grid in Settings.
-class PxCheck extends StatelessWidget {
+///
+/// It flips on the frame of the tap, with no animation and no ripple, and
+/// only then reports the change: saving a setting rebuilds the app around
+/// it, and that shouldn't hold up the tick.
+class PxCheck extends StatefulWidget {
   final bool value;
   final String label; // for screen readers, e.g. "Sound in the app"
   final ValueChanged<bool> onChanged;
   const PxCheck({super.key, required this.value, required this.label, required this.onChanged});
 
   @override
+  State<PxCheck> createState() => _PxCheckState();
+}
+
+class _PxCheckState extends State<PxCheck> {
+  late bool _on = widget.value;
+
+  @override
+  void didUpdateWidget(PxCheck old) {
+    super.didUpdateWidget(old);
+    if (old.value != widget.value) _on = widget.value;
+  }
+
+  void _toggle() {
+    setState(() => _on = !_on);
+    final v = _on;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onChanged(v);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final d = Duration(milliseconds: MediaQuery.of(context).disableAnimations ? 0 : 120);
     return Semantics(
-      label: label,
-      checked: value,
+      label: widget.label,
+      checked: _on,
       button: true,
-      child: InkResponse(
-        onTap: () => onChanged(!value),
-        radius: 26,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _toggle,
         child: SizedBox(
           width: 48,
           height: 48,
           child: Center(
-            child: AnimatedContainer(
-              duration: d,
+            child: Container(
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: value ? C.accent : Colors.transparent,
+                color: _on ? C.accent : Colors.transparent,
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: value ? C.accent : C.line, width: 3),
+                border: Border.all(color: _on ? C.accent : C.line, width: 3),
               ),
-              child: value ? const Center(child: PxIcon('check', size: 14, color: C.onAccent)) : null,
+              child: _on ? const Center(child: PxIcon('check', size: 14, color: C.onAccent)) : null,
             ),
           ),
         ),
