@@ -60,7 +60,7 @@ class SettingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Animations', style: px(16)),
-                  Text('Follow your device or browser\'s reduce-motion setting.', style: px(13, color: C.mute)),
+                  Text(kIsWeb ? 'Follow your device or browser\'s reduce-motion setting.' : 'Follow your phone\'s reduce-motion setting.', style: px(13, color: C.mute)),
                 ]),
               ),
             ]),
@@ -295,7 +295,7 @@ class SettingsScreen extends StatelessWidget {
       context,
       title: 'Start over?',
       body: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('This clears your pets, nicknames and boops from this browser. It can\'t be undone.', style: px(15, color: C.mute, height: 1.4)),
+        Text('This clears your pets, nicknames and boops from ${kIsWeb ? 'this browser' : 'this phone'}. It can\'t be undone.', style: px(15, color: C.mute, height: 1.4)),
         const SizedBox(height: 16),
         PrimaryButton('Start over', onTap: () {
           Navigator.of(ctx).pop();
