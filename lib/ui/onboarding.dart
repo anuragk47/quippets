@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../core/app.dart';
-import '../core/config.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/sfx.dart';
@@ -331,7 +330,6 @@ class GetAppScreen extends StatefulWidget {
 
 class _GetAppScreenState extends State<GetAppScreen> {
   String? _petId; // which adopted pet the preview (and the widget) shows
-  bool _apkNote = false; // shown once the Android APK button is tapped
 
   @override
   Widget build(BuildContext context) {
@@ -372,13 +370,6 @@ class _GetAppScreenState extends State<GetAppScreen> {
                       ]),
                     ),
                   ],
-                  if (!app && _apkNote) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',
-                      style: px(13, color: C.mute, height: 1.4),
-                    ),
-                  ],
                 ]),
               ),
               // Sticky footer, same as step 1.
@@ -398,10 +389,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                     const SizedBox(height: 8),
                     SecondaryButton('Maybe later', height: 44, onTap: Pp.state.finishGetApp),
                   ] else ...[
-                    StoreButtons(
-                      fill: true,
-                      onAndroid: StoreLinks.androidIsApk ? () => setState(() => _apkNote = true) : null,
-                    ),
+                    const StoreButtons(fill: true),
                     const SizedBox(height: 10),
                     PrimaryButton('Continue on web', height: 52, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),
                   ],

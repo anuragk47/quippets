@@ -1,11 +1,21 @@
 /// Store links for the 'Get the app' buttons. Leave null to show
 /// 'Coming soon'. Fill these in when the apps go live (v1, v2).
 class StoreLinks {
-  /// The latest APK, published by the Android workflow to the
-  /// android-latest release. When the Play Store listing is live, put its
-  /// link here and set [androidIsApk] to false.
-  static const String android = 'https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk';
-  static const bool androidIsApk = true;
+  /// The Play Store listing. Used once [androidBeta] is false.
+  static const String android = 'https://play.google.com/store/apps/details?id=com.anuragk.quippets';
+
+  /// While Quippets is in closed testing on Google Play, the Android button
+  /// opens a sheet with the two steps to join the test instead of the
+  /// listing (which only testers can see). Set to false on launch day.
+  static const bool androidBeta = true;
+
+  /// Step 1: the Google Group whose members are the closed-test testers.
+  static const String androidTesterGroup = 'https://groups.google.com/g/quippetstesters';
+
+  /// Step 2: the closed test's opt-in page (Play Console > Closed testing >
+  /// Testers > How testers join your test).
+  static const String androidOptIn = 'https://play.google.com/apps/testing/com.anuragk.quippets';
+
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }
 
