@@ -80,6 +80,20 @@ jobs:
           flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
           flutter build apk --debug --build-number=${{ github.run_number }}
 
+      # Google Play takes an app bundle signed with the upload key (the same
+      # repository secrets). Skipped until the key is set up.
+      - name: Build app bundle for Google Play
+        if: hashFiles('android/key.properties') != ''
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - name: Upload app bundle
+        if: hashFiles('android/key.properties') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: quippets-play-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
