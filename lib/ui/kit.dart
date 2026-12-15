@@ -541,10 +541,14 @@ class StoreButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget b(String store, String sub, String? url, [VoidCallback? also]) => Pressable(
+    Widget b(String store, String sub, String? url, [VoidCallback? also, VoidCallback? instead]) => Pressable(
           onTap: () {
             also?.call();
-            openStore(context, url);
+            if (instead != null) {
+              instead();
+            } else {
+              openStore(context, url);
+            }
           },
           height: compact ? 40 : 52,
           radius: 12,
@@ -561,25 +565,85 @@ class StoreButtons extends StatelessWidget {
             ]),
           ]),
         );
-    final a = b('Android', StoreLinks.androidIsApk ? 'Download APK for' : 'Get it on', StoreLinks.android, onAndroid);
+    final a = StoreLinks.androidBeta
+        ? b('Android', 'Join the beta on', StoreLinks.android, onAndroid, () => showAndroidBeta(context))
+        : b('Android', 'Get it on', StoreLinks.android, onAndroid);
     final i = b('iOS', 'Download for', StoreLinks.ios);
     if (stacked) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        a,
-        const SizedBox(height: 10),
-        i,
-        if (StoreLinks.androidIsApk) ...[
-          const SizedBox(height: 12),
-          Text(
-            'Android: open the downloaded quippets.apk and allow installs from your browser if your phone asks. A Play Store version is on its way.',
-            style: px(13, color: C.mute, height: 1.4),
-          ),
-        ],
-      ]);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, const SizedBox(height: 10), i]);
     }
     if (fill) return Row(children: [Expanded(child: a), const SizedBox(width: 10), Expanded(child: i)]);
     return Row(mainAxisSize: MainAxisSize.min, children: [a, const SizedBox(width: 8), i]);
   }
+}
+
+/// While Quippets is in closed testing on Google Play: how to join the test.
+/// Two steps, each with its own button, in the order testers need them.
+void showAndroidBeta(BuildContext context) {
+  showPxSheet<void>(
+    context,
+    title: 'Join the Android beta',
+    body: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(
+        'Quippets is in testing on Google Play. Join as a tester to get it now, with updates as they come.',
+        style: px(15, color: C.mute, height: 1.4),
+      ),
+      const SizedBox(height: 18),
+      _BetaStep(
+        n: 1,
+        title: 'Join the tester group',
+        body: 'Use the Google account your Play Store uses.',
+        button: SecondaryButton('Join the group', height: 44, onTap: () => openStore(ctx, StoreLinks.androidTesterGroup)),
+      ),
+      const SizedBox(height: 12),
+      _BetaStep(
+        n: 2,
+        title: 'Become a tester',
+        body: 'Tap Become a tester, then install Quippets from the Play Store.',
+        button: PrimaryButton('Open Google Play', height: 44, icon: const PxIcon('download', size: 14, color: C.onAccent), onTap: () => openStore(ctx, StoreLinks.androidOptIn)),
+      ),
+      const SizedBox(height: 16),
+      Text(
+        'Please keep it installed for a couple of weeks. It helps Quippets launch for everyone.',
+        style: px(13, color: C.mute, height: 1.4),
+      ),
+    ]),
+  );
+}
+
+class _BetaStep extends StatelessWidget {
+  final int n;
+  final String title;
+  final String body;
+  final Widget button;
+  const _BetaStep({required this.n, required this.title, required this.body, required this.button});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: C.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.raised, width: 2)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 28,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(6)),
+              child: Text('$n', style: px(15, w: 700, color: C.onAccent)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: px(16, w: 700)),
+                const SizedBox(height: 2),
+                Text(body, style: px(13, color: C.mute, height: 1.35)),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          button,
+        ]),
+      );
 }
 
 void showGetApp(BuildContext context) {
