@@ -30,6 +30,7 @@ Already done on 13 Dec (from the same list): smoother swipe back, last line stay
 - [ ] `ci/android-shots-widget-sharp` (screenshots for the merged `widget-sharp`)
 - [ ] `step2-compact` and `ci/android-shots-step2-compact` (merged 14 Dec)
 - [ ] `bundle-licences`, `open-source-licences` (merged via PR #3 and #4)
+- [ ] `share-faces` (merged 15 Dec)
 
 Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screenshots and results there).
 
@@ -44,7 +45,7 @@ Keep `main`, `ci/android-shots`, `ci/perf` and `ci/preview` (CI writes screensho
 - [ ] Optional: a custom domain for the site.
 
 **To build later (not now):** iOS app and widget (v2), backups on iOS, Solo and Trio widgets (v3), faces on the Pick screen / Wake everyone / home-screen widget, TalkBack pass.
-- [ ] Shared images don't show the pet's expression: the share card draws the plain sprite. It should capture the face (and head pose) the pet has at that moment, e.g. a laughing pet after a pun.
+- [x] Shared images show the pet's expression. Done 15 Dec: the share card draws the face, head pose and sign the pet has when Share is tapped; if it's only blinking or glancing, the reaction to its last line. Nothing extra runs while booping (the card is still drawn only on tap); benchmark unchanged within noise.
 
 - [x] **Move off the deprecated Material import.** Done 14 Dec 2026: Flutter's `dart fix --apply --code=migrate_design_widgets` (run in CI on Flutter 3.50.3) switched all 18 files from `package:flutter/material.dart` to `package:material_ui/material_ui.dart` and added `material_ui: ^1.13.0`. `flutter analyze` reports no issues; static preview screens are pixel-identical. No compatibility bridge was needed. `pubspec.lock` is now committed so builds use the same package versions.
 
@@ -209,7 +210,7 @@ Needs: a Mac with Xcode, a paid Apple developer account, an iPhone for testing.
 - **Glyphs** are drawn at half a sprite pixel, so 1-pixel eyes can still squint, sparkle and cry. Eye classes: dot (1×1), tall (1×2), sq (cat), alien, and white-eye classes for frog, owl and penguin. Mouths are generated per width; beaks only open.
 - **20 moods:** blink, happy, joy, love, bliss, excited, surprised, scared, sad, bored, sleepy, asleep, dizzy, smug, grumpy, curious, wink, look left / right / up. Each also moves the head (`moodMotion` in `lib/stage/face.dart`); split heads stretch their neck, the turtle and snail pull theirs in. Signs beside the head (! ? heart, anger, sweat, …), dizzy stars, tears when sad, notes and sparks when happy.
 - **When they show (pet stage):** a boop picks a mood from what the pet says (puns laugh or wink, roasts smirk, hot takes smirk or grump, cheesy lines heart-eyes, facts gasp, fortunes, words, history and riddles look curious, quotes bliss, answers laugh). Combos = excited. Petting = bliss, then love. Picked up = scared, then excited; flying = joy; hard landing or 5-tap burst = dizzy, sometimes then grumpy. Ignored 12 s = bored, 20 s = sad with tears, then sleep; a boop after that is startled, then overjoyed. Waking = sleepy, then blinks. At rest: blinks every 2–5 s, glances around, follows the pointer on desktop.
-- Jellyfish, starfish and butterfly had no face in their icons; they get one on the pet page. Grids, share cards and the Android widget still use the plain sprites.
+- Jellyfish, starfish and butterfly had no face in their icons; they get one on the pet page. Share cards show the pet's face too (`paintPetPose` and `shareMoodOf` in `lib/stage/pet_stage.dart`; `test/share_card_test.dart` renders a few, pushed to `ci/preview` as `share-*.png`). Grids and the Android widget still use the plain sprites.
 - **Testing:** `?mood=<name>` holds a face. `test/face_test.dart` checks every pet × mood. `.github/workflows/preview.yml` runs on every branch except main: analyze, test, web build, and screenshots pushed to `ci/preview` (`shots/<branch>/`).
 - Not yet: faces on the Pick screen, Wake everyone and the home-screen widget.
 
