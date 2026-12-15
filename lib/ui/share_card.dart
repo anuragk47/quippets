@@ -10,6 +10,7 @@ import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/share_image.dart';
 import '../core/tokens.dart';
+import '../stage/pet_stage.dart' show paintPetPose, shareMoodOf;
 import '../stage/scene.dart';
 import 'kit.dart';
 
@@ -38,7 +39,8 @@ ValueNotifier<Line?> lastLineOf(String petId) => _lastLines.putIfAbsent(petId, (
 
 /// Draws the share card: the pet in its habitat with its speech bubble,
 /// its name, and the Quippets wordmark with the link.
-Future<Uint8List> renderShareCard(Pet pet, String name, Line line) async {
+/// [mood] is the face to draw (see [shareMoodOf]).
+Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood = 'neutral'}) async {
   final rec = ui.PictureRecorder();
   final c = Canvas(rec, const Rect.fromLTWH(0, 0, _cardW, _cardH));
   c.drawRect(const Rect.fromLTWH(0, 0, _cardW, _cardH), Paint()..color = C.bg);
@@ -62,11 +64,8 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line) async {
   final paint = Paint()..isAntiAlias = false;
   paint.color = C.shadow;
   c.drawOval(Rect.fromCenter(center: Offset(pivot.dx, pivot.dy + 4), width: sw * .62, height: max(6.0, sw * .075)), paint);
-  final ox = (pivot.dx - sw / 2).roundToDouble(), oy = (pivot.dy - sh).roundToDouble();
-  for (final px_ in pet.cells) {
-    paint.color = px_.color;
-    c.drawRect(Rect.fromLTWH(ox + px_.x * cell, oy + px_.y * cell, cell, cell), paint);
-  }
+  // With the face, head pose and sign it has on its page right now.
+  paintPetPose(c, pet, cell, Offset(pivot.dx.roundToDouble(), pivot.dy.roundToDouble()), mood);
 
   // Speech bubble with a tail, just above the pet's head.
   final riddle = line.answer != null;
@@ -184,12 +183,13 @@ class _ShareButtonState extends State<ShareButton> {
   }
 
   Line get _current => _line.value ?? (_sound ??= soundLineFor(widget.pet));
-  String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}';
+  // The face is part of the card, so a new face means a new picture.
+  String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}|${shareMoodOf(widget.pet.id)}';
 
   Future<Uint8List> _prepare() async {
     final key = _key;
     if (_png != null && _pngKey == key) return _png!;
-    final png = await renderShareCard(widget.pet, widget.name, _current);
+    final png = await renderShareCard(widget.pet, widget.name, _current, mood: shareMoodOf(widget.pet.id));
     if (_key == key) {
       _png = png;
       _pngKey = key;

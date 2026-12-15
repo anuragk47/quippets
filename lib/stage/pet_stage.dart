@@ -209,6 +209,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
+    _faceNow.remove(widget.pet.id);
+    _lineFace.remove(widget.pet.id);
     _ticker = createTicker(_tick)..start();
     WidgetBridge.openedLine.addListener(_takeOpenedLine);
     // After the first frame, so the share button (built later) sees the line.
@@ -513,6 +515,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       // A blink doesn't restart the head motion it interrupts.
       if (m != Mood.blink && _shown != Mood.blink) _shownT0 = _now;
       _shown = m;
+      _faceNow[widget.pet.id] = m;
     }
     if (_reduce || _burst != null) return;
     final face = widget.pet.face;
@@ -662,6 +665,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   void _feelAfterBoop(String mood, double idleFor, bool comboHit) {
+    _lineFace[widget.pet.id] = mood; // the share card's fallback face
     final ms = _lineDur.clamp(1800.0, 3400.0).toDouble();
     if (comboHit) {
       _feel(Mood.excited, 1600, then: [(mood, ms)]);
@@ -1058,7 +1062,7 @@ class _StagePainter extends CustomPainter {
 
         if (face.behind) head();
         s.spritePicture(cell, pad, 'body').draw(canvas);
-        _neck(canvas, paint, pet, hr, cell, hx, hy, face.neck);
+        paintNeck(canvas, paint, pet, hr, cell, hx, hy, face.neck);
         if (!face.behind) head();
       }
       canvas.restore();
@@ -1068,25 +1072,6 @@ class _StagePainter extends CustomPainter {
       paintParticle(canvas, p, paint);
     }
     if (burst == null) _feelings(canvas, paint, mood, Offset(pivot.dx + dx, pivot.dy + dy - h), w, cell);
-  }
-
-  /// Stretches the head's edge across the gap when it moves away from the
-  /// body, so it reads as a neck (giraffe, duck, snowman...).
-  void _neck(Canvas canvas, Paint paint, Pet pet, Rect hr, double cell, double hx, double hy, String side) {
-    final down = side == 'down' && hy < 0;
-    final left = side == 'left' && hx > 0;
-    final right = side == 'right' && hx < 0;
-    if (!down && !left && !right) return;
-    for (final c in pet.cells) {
-      paint.color = c.color;
-      if (down && c.y == hr.bottom - 1 && c.x >= hr.left && c.x < hr.right) {
-        canvas.drawRect(Rect.fromLTWH(c.x * cell + hx, hr.bottom * cell + hy, cell + .6, -hy + .6), paint);
-      } else if (left && c.x == hr.left && c.y >= hr.top && c.y < hr.bottom) {
-        canvas.drawRect(Rect.fromLTWH(hr.left * cell, c.y * cell + hy, hx + .6, cell + .6), paint);
-      } else if (right && c.x == hr.right - 1 && c.y >= hr.top && c.y < hr.bottom) {
-        canvas.drawRect(Rect.fromLTWH(hr.right * cell + hx, c.y * cell + hy, -hx + .6, cell + .6), paint);
-      }
-    }
   }
 
   /// Signs beside the head ('!', '?', hearts, anger, sweat) and stars
@@ -1130,4 +1115,134 @@ class _StagePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StagePainter old) => old.s != s;
+}
+
+/// Stretches the head's edge across the gap when it moves away from the
+/// body, so it reads as a neck (giraffe, duck, snowman...).
+void paintNeck(Canvas canvas, Paint paint, Pet pet, Rect hr, double cell, double hx, double hy, String side) {
+  final down = side == 'down' && hy < 0;
+  final left = side == 'left' && hx > 0;
+  final right = side == 'right' && hx < 0;
+  if (!down && !left && !right) return;
+  for (final c in pet.cells) {
+    paint.color = c.color;
+    if (down && c.y == hr.bottom - 1 && c.x >= hr.left && c.x < hr.right) {
+      canvas.drawRect(Rect.fromLTWH(c.x * cell + hx, hr.bottom * cell + hy, cell + .6, -hy + .6), paint);
+    } else if (left && c.x == hr.left && c.y >= hr.top && c.y < hr.bottom) {
+      canvas.drawRect(Rect.fromLTWH(hr.left * cell, c.y * cell + hy, hx + .6, cell + .6), paint);
+    } else if (right && c.x == hr.right - 1 && c.y >= hr.top && c.y < hr.bottom) {
+      canvas.drawRect(Rect.fromLTWH(hr.right * cell + hx, c.y * cell + hy, -hx + .6, cell + .6), paint);
+    }
+  }
+}
+
+// ---------- the pet as it looks right now, for the share card ----------
+
+/// The face each pet is showing (pet id → mood), and the feeling that went
+/// with its last line. Kept up to date by the pet stage.
+final Map<String, String> _faceNow = {};
+final Map<String, String> _lineFace = {};
+
+/// The face to put on a share card: what the pet shows right now when
+/// that's a real feeling, else the reaction to the line it just said
+/// (a blink or a glance shouldn't be what gets shared).
+String shareMoodOf(String petId) {
+  const passing = {Mood.neutral, Mood.blink, Mood.lookL, Mood.lookR, Mood.lookU};
+  final now = _faceNow[petId];
+  if (now != null && !passing.contains(now)) return now;
+  return _lineFace[petId] ?? Mood.neutral;
+}
+
+/// Draws [pet] with the face, head pose and sign for [mood], standing with
+/// its feet at [feet]. A still pose (the head settled where the mood puts
+/// it), used for the share card.
+void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood) {
+  final w = cell * pet.gridW, h = cell * pet.gridH;
+  final face = pet.face;
+  final paint = Paint()..isAntiAlias = false;
+  var mo = moodMotion(mood, 600);
+  if (face != null && face.behind && const {Mood.scared, Mood.sad, Mood.asleep, Mood.grumpy}.contains(mood)) {
+    mo = (dx: mo.dx - 1.6, dy: mo.dy, rot: 0.0);
+  }
+  final split = face?.head != null;
+  var dx = 0.0, dy = 0.0, sx = 1.0, sy = 1.0, rot = 0.0;
+  if (!split) {
+    dx = mo.dx * cell;
+    if (mo.dy < 0) {
+      dy = mo.dy * cell;
+    } else {
+      sy = 1 - .045 * mo.dy;
+      sx = 1 + .03 * mo.dy;
+    }
+    rot = mo.rot * .6 * pi / 180;
+  }
+  const pad = .6;
+  void sprite(String part) {
+    for (final px in pet.cells) {
+      if (part == 'body' && face != null && face.inHead(px.x, px.y) && !face.isNeckEdge(px.x, px.y)) continue;
+      if (part == 'head' && face != null && !face.inHead(px.x, px.y)) continue;
+      paint.color = px.color;
+      c.drawRect(Rect.fromLTWH(px.x * cell, px.y * cell, cell + pad, cell + pad), paint);
+    }
+  }
+
+  final facePic = (face != null && face.shows(mood)) ? face.record(mood, cell, pad) : null;
+  c.save();
+  c.translate(feet.dx + dx, feet.dy + dy - h / 2);
+  c.rotate(rot);
+  c.translate(0, h / 2);
+  c.scale(sx, sy);
+  c.translate(-w / 2, -h);
+  if (!split) {
+    sprite('all');
+    if (facePic != null) c.drawPicture(facePic);
+  } else {
+    final hr = face!.head!;
+    final hx = mo.dx * cell, hy = mo.dy * cell;
+    void head() {
+      c.save();
+      final pv = face.neckPivot * cell;
+      c.translate(pv.dx + hx, pv.dy + hy);
+      c.rotate(mo.rot * .7 * pi / 180);
+      c.translate(-pv.dx, -pv.dy);
+      sprite('head');
+      if (facePic != null) c.drawPicture(facePic);
+      c.restore();
+    }
+
+    if (face.behind) head();
+    sprite('body');
+    paintNeck(c, paint, pet, hr, cell, hx, hy, face.neck);
+    if (!face.behind) head();
+  }
+  c.restore();
+  facePic?.dispose();
+
+  // The sign beside the head (! ? heart ...), and stars for a dizzy pet.
+  final top = Offset(feet.dx + dx, feet.dy + dy - h);
+  final px = max(3.0, (cell * .55).roundToDouble());
+  void shape(List<String> sh, Offset at, Color col, double size) {
+    paint.color = col;
+    for (var y = 0; y < sh.length; y++) {
+      for (var x = 0; x < sh[y].length; x++) {
+        if (sh[y][x] != 'X') continue;
+        c.drawRect(Rect.fromLTWH((at.dx + (x - sh[y].length / 2) * size).roundToDouble(), (at.dy + (y - sh.length / 2) * size).roundToDouble(), size, size), paint);
+      }
+    }
+  }
+
+  if (mood == Mood.dizzy) {
+    for (var i = 0; i < 3; i++) {
+      final a = -pi / 2 + i * 2 * pi / 3;
+      shape(shapes['spark']!, top + Offset(cos(a) * w * .34, cell * 1.2 + sin(a) * cell * 1.1), palettes['star']![i % 2], px * .8);
+    }
+  }
+  final e = emoteFor(mood);
+  if (e == null) return;
+  final sh = emoteShapes[e]!;
+  final at = top + Offset(w * .42, -px * 3);
+  for (final o in const [Offset(-1, 0), Offset(1, 0), Offset(0, -1), Offset(0, 1)]) {
+    shape(sh, at + o * px * .5, const Color(0xFF1E1830), px);
+  }
+  shape(sh, at, emoteColors[e]!, px);
 }

@@ -27,6 +27,8 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
+        env:
+          SHARE_SHOTS: tools/bench/shots  # share-card renders, pushed with the other shots
       - run: flutter build web --release --base-href /
       - uses: actions/upload-artifact@v4
         with:
