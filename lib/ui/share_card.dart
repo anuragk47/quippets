@@ -10,6 +10,7 @@ import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/share_image.dart';
 import '../core/tokens.dart';
+import '../stage/face.dart' show emoteFor;
 import '../stage/pet_stage.dart' show paintPetPose, shareMoodOf;
 import '../stage/scene.dart';
 import 'kit.dart';
@@ -64,6 +65,8 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   final paint = Paint()..isAntiAlias = false;
   paint.color = C.shadow;
   c.drawOval(Rect.fromCenter(center: Offset(pivot.dx, pivot.dy + 4), width: sw * .62, height: max(6.0, sw * .075)), paint);
+  // Top of the pet, raised when a sign (! ? heart ...) floats above its head.
+  final oy = (pivot.dy - sh).roundToDouble() - (emoteFor(mood) != null ? cell * 3 : 0);
   // With the face, head pose and sign it has on its page right now.
   paintPetPose(c, pet, cell, Offset(pivot.dx.roundToDouble(), pivot.dy.roundToDouble()), mood);
 
