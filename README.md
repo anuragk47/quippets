@@ -170,6 +170,10 @@ Rules for each category are on the "What pets say" board of the design canvas. C
 
 Quippets is free and open source under the [MIT licence](LICENSE), © 2026 Anurag Kumar.
 
+## Privacy
+
+Quippets collects no personal data: everything stays on your device. Full policy: [anuragk47.github.io/quippets/privacy.html](https://anuragk47.github.io/quippets/privacy.html) (source: `web/privacy.html`).
+
 ## Credits
 
 Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`). Numbers: a digits-only cut of Silkscreen by Jason Kottke, renamed Quippets Digits, SIL Open Font Licence (`assets/fonts/OFL-Silkscreen.txt`).
