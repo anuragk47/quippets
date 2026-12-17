@@ -5,16 +5,14 @@ class StoreLinks {
   static const String android = 'https://play.google.com/store/apps/details?id=com.anuragk.quippets';
 
   /// While Quippets is in closed testing on Google Play, the Android button
-  /// opens a sheet with the two steps to join the test instead of the
+  /// opens the step-by-step guide ([androidBetaGuide]) instead of the
   /// listing (which only testers can see). Set to false on launch day.
   static const bool androidBeta = true;
 
-  /// Step 1: the Google Group whose members are the closed-test testers.
-  static const String androidTesterGroup = 'https://groups.google.com/g/quippetstesters';
-
-  /// Step 2: the closed test's opt-in page (Play Console > Closed testing >
-  /// Testers > How testers join your test).
-  static const String androidOptIn = 'https://play.google.com/apps/testing/com.anuragk.quippets';
+  /// The guide page (web/guide/index.html) on its Android tab, relative to the
+  /// site. Its links: the tester Google Group (groups.google.com/g/quippetstesters)
+  /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
+  static const String androidBetaGuide = 'guide/#android';
 
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }
