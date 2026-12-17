@@ -9,10 +9,10 @@ class StoreLinks {
   /// listing (which only testers can see). Set to false on launch day.
   static const bool androidBeta = true;
 
-  /// The 'Get Quippets on Android' guide (web/join.html), relative to the
+  /// The guide page (web/guide/index.html) on its Android tab, relative to the
   /// site. Its links: the tester Google Group (groups.google.com/g/quippetstesters)
   /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
-  static const String androidBetaGuide = 'join.html';
+  static const String androidBetaGuide = 'guide/#android';
 
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
 }
