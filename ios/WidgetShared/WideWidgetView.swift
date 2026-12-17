@@ -124,37 +124,42 @@ struct WideWidgetView: View {
             let maxW = min(w - 12 - bubbleLeft, 236)
             let topLimit: CGFloat = 46
             let bottom = h - 30
+            let shadowW: CGFloat = sw * 0.62 / (1 + lift / 30)
+            let shadowX: CGFloat = left + sw / 2 - shadowW / 2
+            let petY: CGFloat = feet - sw - lift
+            let maxLines: Int = max(1, min(4, Int((bottom - topLimit - 30) / 18)))
+            let petOpacity: Double = model.mode == .empty ? 0.35 : (model.mode == .swapped ? 0.5 : 1)
 
             ZStack(alignment: .topLeading) {
                 // Shadow, smaller while in the air.
                 Rectangle()
                     .fill(Color.black.opacity(0.25))
-                    .frame(width: sw * 0.62 / (1 + lift / 30), height: cell * 1.2)
-                    .offset(x: left + sw / 2 - sw * 0.31 / (1 + lift / 30), y: feet - cell * 0.5)
+                    .frame(width: shadowW, height: cell * 1.2)
+                    .offset(x: shadowX, y: feet - cell * 0.5)
 
                 if let pet = model.pet {
                     Image(pet.image(model.pose))
                         .resizable()
                         .interpolation(.none)
                         .frame(width: sw, height: sw)
-                        .opacity(model.mode == .empty ? 0.35 : (model.mode == .swapped ? 0.5 : 1))
+                        .opacity(petOpacity)
                         .id(model.pose + "\(model.seed)")
                         .transition(.asymmetric(
                             insertion: .scale(scale: 0.86, anchor: .bottom).combined(with: .opacity),
                             removal: .opacity))
-                        .offset(x: left, y: feet - sw - lift)
+                        .offset(x: left, y: petY)
                         .accessibilityHidden(true)
 
                     if model.reacting && model.pose != "dizzy" {
                         Particles(kind: pet.particles, seed: model.seed, cell: max(2, floor(cell / 2)))
                             .frame(width: sw + 40, height: 44)
-                            .offset(x: left - 20, y: feet - sw - lift - 30)
+                            .offset(x: left - 20, y: petY - 30)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
 
                 if let line = model.line, maxW >= 60 {
-                    SpeechBubble(line: line, tail: model.pet != nil, maxLines: max(1, min(4, Int((bottom - topLimit - 14 - 16) / 18))))
+                    SpeechBubble(line: line, tail: model.pet != nil, maxLines: maxLines)
                         .frame(width: maxW, height: bottom - topLimit, alignment: .bottomLeading)
                         .offset(x: bubbleLeft, y: topLimit)
                         .id(line)
@@ -174,22 +179,37 @@ private struct Particles: View {
     let seed: Int
     let cell: CGFloat
 
-    var body: some View {
-        let n = WidgetPets.particleColors(kind)
+    private struct Bit {
+        let x: CGFloat
+        let y: CGFloat
+        let color: Int
+    }
+
+    private var bits: [Bit] {
+        let n = max(1, WidgetPets.particleColors(kind))
         var r = SeededRandom(seed: UInt64(truncatingIfNeeded: seed))
-        let items: [(x: CGFloat, y: CGFloat, c: Int)] = (0..<5).map { i in
-            (x: CGFloat(i) / 4 * 0.8 + 0.1 + CGFloat(r.next() - 0.5) * 0.1,
-             y: CGFloat(r.next()) * 0.6,
-             c: Int(r.next() * Double(n)) % max(1, n))
+        var out: [Bit] = []
+        for i in 0..<5 {
+            let jitter = CGFloat(r.next() - 0.5) * 0.1
+            let x = CGFloat(i) * 0.2 + 0.1 + jitter
+            let y = CGFloat(r.next()) * 0.6
+            let c = Int(r.next() * Double(n)) % n
+            out.append(Bit(x: x, y: y, color: c))
         }
+        return out
+    }
+
+    var body: some View {
+        let items = bits
+        let side: CGFloat = cell * 5
         return GeometryReader { g in
             ForEach(0..<items.count, id: \.self) { i in
-                Image("particle_\(kind)_\(items[i].c)")
+                let b = items[i]
+                Image("particle_\(kind)_\(b.color)")
                     .resizable()
                     .interpolation(.none)
-                    .scaledToFit()
-                    .frame(width: cell * 5, height: cell * 5)
-                    .position(x: items[i].x * g.size.width, y: items[i].y * g.size.height + cell * 2.5)
+                    .frame(width: side, height: side)
+                    .position(x: b.x * g.size.width, y: b.y * g.size.height + side / 2)
             }
         }
     }
