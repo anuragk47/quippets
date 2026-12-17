@@ -16,7 +16,8 @@ ls "$APP/PlugIns" > shots/plugins.txt 2>&1
 UDID=$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
 devs = [d for rt, ds in json.load(sys.stdin)["devices"].items() if "iOS" in rt for d in ds]
-pick = [d for d in devs if "Pro" in d["name"] and "Max" not in d["name"]] or [d for d in devs if "iPhone" in d["name"]]
+phones = [d for d in devs if d["name"].startswith("iPhone")]
+pick = [d for d in phones if d["name"].endswith(" Pro")] or phones
 print(pick[-1]["udid"])')
 xcrun simctl list devices available | grep "$UDID" | tee shots/device.txt
 xcrun simctl boot "$UDID" || true
@@ -44,6 +45,9 @@ shot app-start
 xcrun simctl openurl "$UDID" "quippets://pet/cat?tag=fortune%20cookie&dot=%23FF6B6B&text=A%20small%20kindness%20will%20come%20back%20to%20you."
 sleep 5
 shot app-from-widget-warm
+
+# (The simulator asks "Open in Quippets?" for simctl links, so these two show
+# that prompt; links from a real widget open straight away.)
 
 # And from a cold start.
 xcrun simctl terminate "$UDID" $BUNDLE || true

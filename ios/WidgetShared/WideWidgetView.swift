@@ -152,8 +152,8 @@ struct WideWidgetView: View {
 
                     if model.reacting && model.pose != "dizzy" {
                         Particles(kind: pet.particles, seed: model.seed, cell: max(2, floor(cell / 2)))
-                            .frame(width: sw + 40, height: 44)
-                            .offset(x: left - 20, y: petY - 30)
+                            .frame(width: sw + 16, height: 44)
+                            .offset(x: left - 4, y: petY - 30)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
