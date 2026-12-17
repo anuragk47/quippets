@@ -155,12 +155,12 @@
   <p class="lead">Tiny pixel pets with big opinions. Here's how to get them, wherever you are.</p>
 
   <div class="tabs" role="tablist" aria-label="Platform">
-    <button role="tab" id="tab-android" aria-controls="android" aria-selected="true">Android</button>
-    <button role="tab" id="tab-ios" aria-controls="ios" aria-selected="false" tabindex="-1">iOS</button>
-    <button role="tab" id="tab-web" aria-controls="web" aria-selected="false" tabindex="-1">Web</button>
+    <button role="tab" id="tab-android" aria-controls="panel-android" aria-selected="true">Android</button>
+    <button role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="false" tabindex="-1">iOS</button>
+    <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" tabindex="-1">Web</button>
   </div>
 
-  <section id="android" role="tabpanel" aria-labelledby="tab-android">
+  <section id="panel-android" role="tabpanel" aria-labelledby="tab-android">
   <p class="lead">Quippets is in early access on Google Play. Seven quick taps and your pets are on your phone.</p>
   <div class="tip">Use the <strong>same Google account</strong> as your phone's Play Store for every step.</div>
 
@@ -206,7 +206,7 @@
   <p class="lead" style="margin-top:28px">Please keep Quippets installed for a couple of weeks. It helps Quippets launch for everyone.</p>
   </section>
 
-  <section id="ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
+  <section id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
     <div class="soon">
       <p class="big">Coming soon to iPhone and iPad 🍎</p>
       <p>The App Store version, with a home-screen widget you can boop, is on its way.</p>
@@ -215,7 +215,7 @@
     </div>
   </section>
 
-  <section id="web" role="tabpanel" aria-labelledby="tab-web" hidden>
+  <section id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
     <div class="how">
       <div>
         <p style="margin-top:0">Quippets runs in any browser, on your phone or computer. Nothing to install.</p>
@@ -239,7 +239,7 @@
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
     function show(id, focus) {
       tabs.forEach(function (t) {
-        var on = t.getAttribute('aria-controls') === id;
+        var on = t.getAttribute('aria-controls') === 'panel-' + id;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
@@ -252,7 +252,7 @@
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () {
-        var id = t.getAttribute('aria-controls');
+        var id = t.getAttribute('aria-controls').replace('panel-', '');
         history.replaceState(null, '', '#' + id);
         show(id);
       });
@@ -260,8 +260,9 @@
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
         var n = tabs[(i + d + tabs.length) % tabs.length];
-        history.replaceState(null, '', '#' + n.getAttribute('aria-controls'));
-        show(n.getAttribute('aria-controls'), true);
+        var id = n.getAttribute('aria-controls').replace('panel-', '');
+        history.replaceState(null, '', '#' + id);
+        show(id, true);
       });
     });
     window.addEventListener('hashchange', fromHash);
