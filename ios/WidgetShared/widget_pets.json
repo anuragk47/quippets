@@ -1,0 +1,542 @@
+{
+ "particleColors": {
+  "bubble": 2,
+  "drop": 2,
+  "heart": 2,
+  "note": 3,
+  "snow": 2,
+  "spark": 4,
+  "star": 3,
+  "z": 1
+ },
+ "pets": {
+  "alien": {
+   "habitat": "space",
+   "hello": "Beep boop. I came in peace. I'm staying for the boops.",
+   "name": "Alien",
+   "particles": "star",
+   "soundLine": "beep boop",
+   "sounds": [
+    "bleep bloop",
+    "zorp!",
+    "wub wub wub",
+    "beep?",
+    "gleep glorp",
+    "*antenna wiggle*"
+   ]
+  },
+  "bear": {
+   "habitat": "land",
+   "hello": "Rawr! Don't worry, I'm a big softie.",
+   "name": "Bear",
+   "particles": "star",
+   "soundLine": "rawr!",
+   "sounds": [
+    "grrr",
+    "hmmmph",
+    "huff huff",
+    "grumble",
+    "*big yawn*"
+   ]
+  },
+  "bee": {
+   "habitat": "sky",
+   "hello": "Bzzz! Busy, buzzy and sweet as honey.",
+   "name": "Bee",
+   "particles": "spark",
+   "soundLine": "bzzz",
+   "sounds": [
+    "bzzzzz",
+    "bzz bzz!",
+    "zzzz",
+    "bzzt?",
+    "hmmmmmm",
+    "buzzzz!"
+   ]
+  },
+  "bird": {
+   "habitat": "sky",
+   "hello": "Tweet! I sing at dawn and gossip all day.",
+   "name": "Robin",
+   "particles": "note",
+   "soundLine": "tweet!",
+   "sounds": [
+    "tweet tweet",
+    "chirp!",
+    "cheep?",
+    "tsip tsip",
+    "trrrill",
+    "chirrup!",
+    "tweedle-dee"
+   ]
+  },
+  "butterfly": {
+   "habitat": "sky",
+   "hello": "Hello! I used to be a caterpillar. Glow-up complete.",
+   "name": "Butterfly",
+   "particles": "spark",
+   "soundLine": "flit flit",
+   "sounds": [
+    "flutter flutter",
+    "flit!",
+    "*soft flap*",
+    "pfft pfft",
+    "ting!",
+    "shimmer"
+   ]
+  },
+  "cat": {
+   "habitat": "land",
+   "hello": "Hi. I nap, I judge, I purr. Mostly nap.",
+   "name": "Ginger cat",
+   "particles": "heart",
+   "soundLine": "mrrrow",
+   "sounds": [
+    "mrrp?",
+    "meeeow",
+    "prrrrrt",
+    "mew.",
+    "mrow!",
+    "purrrrrr",
+    "*slow blink*",
+    "mrrrrr?"
+   ]
+  },
+  "cow": {
+   "habitat": "land",
+   "hello": "Moooo! Calm, cuddly and udderly charming.",
+   "name": "Cow",
+   "particles": "note",
+   "soundLine": "moooo",
+   "sounds": [
+    "mooo",
+    "moooo?",
+    "MOO.",
+    "mmmmooo",
+    "munch munch",
+    "moo-hoo!"
+   ]
+  },
+  "crab": {
+   "habitat": "sea",
+   "hello": "Snip snap! Sideways is my favourite direction.",
+   "name": "Crab",
+   "particles": "bubble",
+   "soundLine": "snip snap",
+   "sounds": [
+    "click click",
+    "snip!",
+    "clack!",
+    "skitter skitter",
+    "pinch?",
+    "clickety"
+   ]
+  },
+  "deer": {
+   "habitat": "land",
+   "hello": "Boing! Gentle, jumpy and a little bit dreamy.",
+   "name": "Deer",
+   "particles": "spark",
+   "soundLine": "boing",
+   "sounds": [
+    "bleat!",
+    "snort",
+    "mrrp?",
+    "*ear twitch*",
+    "hmm?",
+    "pff"
+   ]
+  },
+  "dog": {
+   "habitat": "land",
+   "hello": "HI! I love you already! Is that weird? I love you!",
+   "name": "Dog",
+   "particles": "heart",
+   "soundLine": "woof!",
+   "sounds": [
+    "woof woof!",
+    "arf!",
+    "bork!",
+    "awoooo",
+    "ruff!",
+    "yip yip!",
+    "*happy panting*",
+    "boof."
+   ]
+  },
+  "duck": {
+   "habitat": "sky",
+   "hello": "Quack! I waddle, I wing it, I win.",
+   "name": "Duck",
+   "particles": "note",
+   "soundLine": "quack",
+   "sounds": [
+    "quack quack!",
+    "QUACK.",
+    "waddle waddle",
+    "quaaack?",
+    "honk?",
+    "quackle"
+   ]
+  },
+  "elf": {
+   "habitat": "snow",
+   "hello": "Jingle! I make toys, mischief and mischievous toys.",
+   "name": "Elf",
+   "particles": "star",
+   "soundLine": "jingle!",
+   "sounds": [
+    "tee-hee!",
+    "jingle jingle!",
+    "tinkle tinkle",
+    "hup!",
+    "*bells*"
+   ]
+  },
+  "fish": {
+   "habitat": "sea",
+   "hello": "Blub! I'm small, shiny and full of opinions.",
+   "name": "Goldfish",
+   "particles": "bubble",
+   "soundLine": "blub blub",
+   "sounds": [
+    "blub",
+    "bloop!",
+    "glub glub",
+    "*bubble*",
+    "blop",
+    "glub?",
+    "bloop bloop"
+   ]
+  },
+  "fox": {
+   "habitat": "land",
+   "hello": "Yip! I'm clever, quick and a little bit sneaky.",
+   "name": "Fox",
+   "particles": "star",
+   "soundLine": "yip!",
+   "sounds": [
+    "yip yip!",
+    "ack ack ack",
+    "whine?",
+    "yowl!",
+    "kek kek",
+    "heh heh"
+   ]
+  },
+  "frog": {
+   "habitat": "land",
+   "hello": "Hi! I jump first and ask questions never.",
+   "name": "Frog",
+   "particles": "star",
+   "soundLine": "ribbit",
+   "sounds": [
+    "ribbit ribbit",
+    "croak!",
+    "brrrup",
+    "rrribbit?",
+    "gribbit",
+    "boing!",
+    "croooak"
+   ]
+  },
+  "gingerbread-man": {
+   "habitat": "snow",
+   "hello": "Can't catch me! But you can pick me.",
+   "name": "Gingerbread man",
+   "particles": "spark",
+   "soundLine": "can't catch me!",
+   "sounds": [
+    "crunch!",
+    "snap!",
+    "tee-hee",
+    "*crumble*",
+    "nyah nyah!"
+   ]
+  },
+  "giraffe": {
+   "habitat": "land",
+   "hello": "Hi down there! I've got the best view in town.",
+   "name": "Giraffe",
+   "particles": "heart",
+   "soundLine": "hi down there",
+   "sounds": [
+    "hmmm?",
+    "snort",
+    "*neck stretch*",
+    "mmmwah",
+    "hum hum",
+    "hi from up here!"
+   ]
+  },
+  "hippo": {
+   "habitat": "sea",
+   "hello": "Hrrmph. I look grumpy, but I'm a bubbly sweetheart.",
+   "name": "Hippo",
+   "particles": "bubble",
+   "soundLine": "hrrmph",
+   "sounds": [
+    "hrrrmph",
+    "grunt",
+    "HONK",
+    "blubblub",
+    "*big yawn*",
+    "wheeze-honk"
+   ]
+  },
+  "jellyfish": {
+   "habitat": "sea",
+   "hello": "Bloop. No brain, no worries, all vibes.",
+   "name": "Jellyfish",
+   "particles": "bubble",
+   "soundLine": "bloop",
+   "sounds": [
+    "glow!",
+    "wobble wobble",
+    "shloop",
+    "*pulse*",
+    "jiggle"
+   ]
+  },
+  "koala": {
+   "habitat": "land",
+   "hello": "Zzz... oh, hi. Hug first, talk later?",
+   "name": "Koala",
+   "particles": "z",
+   "soundLine": "zzz...",
+   "sounds": [
+    "yawwwn",
+    "mmmph",
+    "zzzz",
+    "grumble grumble",
+    "hnnn?",
+    "snore..."
+   ]
+  },
+  "ladybug": {
+   "habitat": "sky",
+   "hello": "Hi! Seven spots, zero worries, all luck.",
+   "name": "Ladybug",
+   "particles": "spark",
+   "soundLine": "zip!",
+   "sounds": [
+    "zip zip!",
+    "bzzt",
+    "tik tik",
+    "*tiny flap*",
+    "whirr",
+    "zing!"
+   ]
+  },
+  "lobster": {
+   "habitat": "sea",
+   "hello": "Clack clack! A little shellfish, a lot of fun.",
+   "name": "Lobster",
+   "particles": "bubble",
+   "soundLine": "clack clack",
+   "sounds": [
+    "snip snap",
+    "click!",
+    "skrrt",
+    "pinch pinch",
+    "clickety-clack"
+   ]
+  },
+  "owl": {
+   "habitat": "sky",
+   "hello": "Hoo. I'm wise, I'm up late and I've got riddles.",
+   "name": "Owl",
+   "particles": "note",
+   "soundLine": "hoo hoo",
+   "sounds": [
+    "hoooo",
+    "hoo hoo hoo",
+    "who?",
+    "twit-twoo",
+    "hoot!",
+    "*head tilt*"
+   ]
+  },
+  "penguin": {
+   "habitat": "sea",
+   "hello": "Noot noot! Dressed for a party, every single day.",
+   "name": "Penguin",
+   "particles": "spark",
+   "soundLine": "noot noot",
+   "sounds": [
+    "noot!",
+    "squawk!",
+    "honk honk",
+    "nooot nooot",
+    "brrr",
+    "pip pip",
+    "eep!"
+   ]
+  },
+  "pig": {
+   "habitat": "land",
+   "hello": "Oink! I'm here for snacks, mud and hugs.",
+   "name": "Pig",
+   "particles": "heart",
+   "soundLine": "oink",
+   "sounds": [
+    "oink oink!",
+    "snort!",
+    "squeee!",
+    "grunt",
+    "oinkle",
+    "snrrk"
+   ]
+  },
+  "polar-bear": {
+   "habitat": "snow",
+   "hello": "Brrr! Chilly outside, warm and fuzzy inside.",
+   "name": "Polar bear",
+   "particles": "snow",
+   "soundLine": "brrr!",
+   "sounds": [
+    "brrrr",
+    "grrr",
+    "huff!",
+    "snuffle",
+    "*splash*",
+    "rawr?"
+   ]
+  },
+  "reindeer": {
+   "habitat": "snow",
+   "hello": "Jingle jangle! I've got the moves and the antlers.",
+   "name": "Reindeer",
+   "particles": "snow",
+   "soundLine": "jingle jangle",
+   "sounds": [
+    "snort!",
+    "jingle jangle!",
+    "grunt",
+    "*hoof clop*",
+    "hrrrm",
+    "click click"
+   ]
+  },
+  "seahorse": {
+   "habitat": "sea",
+   "hello": "Whee! Part horse, part fish, all fun.",
+   "name": "Seahorse",
+   "particles": "bubble",
+   "soundLine": "whee",
+   "sounds": [
+    "pop!",
+    "click click",
+    "*tail curl*",
+    "blub",
+    "neigh? (underwater)",
+    "bloop"
+   ]
+  },
+  "snail": {
+   "habitat": "land",
+   "hello": "Hello... I'll... get... there... eventually.",
+   "name": "Snail",
+   "particles": "spark",
+   "soundLine": "sloooow",
+   "sounds": [
+    "sloooooow",
+    "slurp",
+    "squish",
+    "...hi",
+    "sllllp",
+    "mmmm?",
+    "*slides*"
+   ]
+  },
+  "snake": {
+   "habitat": "land",
+   "hello": "Hssss-ello! Sssmooth talker, sssoft heart.",
+   "name": "Snake",
+   "particles": "spark",
+   "soundLine": "hssss",
+   "sounds": [
+    "ssssss",
+    "hiss!",
+    "sssss?",
+    "*tongue flick*",
+    "sssshhh",
+    "hsss hsss"
+   ]
+  },
+  "snowman": {
+   "habitat": "snow",
+   "hello": "Brrr-illiant to meet you! I'm cool. Literally.",
+   "name": "Snowman",
+   "particles": "snow",
+   "soundLine": "brrr-illiant",
+   "sounds": [
+    "brrr!",
+    "crunch crunch",
+    "*melt drip*",
+    "flurry!",
+    "pfft",
+    "hehe"
+   ]
+  },
+  "squirrel": {
+   "habitat": "land",
+   "hello": "Chitter! Fast, fluffy and nuts about you already.",
+   "name": "Squirrel",
+   "particles": "star",
+   "soundLine": "chitter!",
+   "sounds": [
+    "chitter chitter",
+    "chk chk chk!",
+    "squeak!",
+    "kuk kuk",
+    "*tail flick*",
+    "nom nom"
+   ]
+  },
+  "starfish": {
+   "habitat": "sea",
+   "hello": "Twinkle! I'm a star. Five arms, zero drama.",
+   "name": "Starfish",
+   "particles": "spark",
+   "soundLine": "twinkle",
+   "sounds": [
+    "sparkle",
+    "ting!",
+    "*wiggle*",
+    "blub?",
+    "shoop"
+   ]
+  },
+  "turtle": {
+   "habitat": "sea",
+   "hello": "Eep! Hi. I'm shy, but my shell is very cosy.",
+   "name": "Turtle",
+   "particles": "star",
+   "soundLine": "eep!",
+   "sounds": [
+    "eep?",
+    "hmmph",
+    "blub",
+    "*shell knock*",
+    "mmm",
+    "slow eep"
+   ]
+  },
+  "whale": {
+   "habitat": "sea",
+   "hello": "Fwoosh! Big heart, bigger splashes.",
+   "name": "Whale",
+   "particles": "drop",
+   "soundLine": "fwoosh",
+   "sounds": [
+    "wooooooo",
+    "mmmmwooo",
+    "*splash*",
+    "whoooom",
+    "oooOOOooo",
+    "pffffsh"
+   ]
+  }
+ }
+}

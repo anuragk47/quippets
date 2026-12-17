@@ -46,8 +46,8 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 18),
             card([
               // Android: a grid with an App and a Widgets column. Elsewhere
-              // there are no widgets with sound, so two plain switches.
-              if (WidgetBridge.supported)
+              // (web, iOS) widgets can't play sounds, so two plain switches.
+              if (WidgetBridge.supported && !WidgetBridge.isIOS)
                 const _SoundGrid()
               else ...[
                 SwitchRow(label: 'Sound', help: 'Every boop, purr and fanfare', value: s.sound, onChanged: s.setSound),

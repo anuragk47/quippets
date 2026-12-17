@@ -11,11 +11,11 @@ import '../core/sfx.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
-import '../core/widget_sync.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
 import 'share_card.dart';
+import 'widget_ui.dart';
 
 /// Step 1: pick up to 3 pets.
 class PickScreen extends StatefulWidget {
@@ -380,10 +380,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
                   if (app) ...[
                     if (pet != null)
                       PrimaryButton('Add $name to home screen', height: 52, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
-                        final ok = await WidgetSync.i.addToHomeScreen(pet);
-                        if (!ok && context.mounted) {
-                          toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
-                        }
+                        await addToHomeScreen(context, pet);
                         Pp.state.finishGetApp();
                       }),
                     const SizedBox(height: 8),

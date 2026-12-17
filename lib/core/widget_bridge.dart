@@ -3,33 +3,40 @@ import 'package:flutter/services.dart';
 
 import 'lines.dart';
 
-/// Talks to the native home-screen widget (Android for now) over one channel.
+/// Talks to the native home-screen widget (Android and iOS) over one channel.
 ///
 /// Data contract, all strings in the app's "quippets_widget" preferences:
 /// - `state`: JSON of adopted pets, nicknames, what each pet says, last pet,
 ///   widgetSound and widgetHaptics (written by the app).
 /// - `queue.<petId>.<category>`: JSON list of upcoming lines (written by the
 ///   app, popped by the widget). Each line is {tag, dot, text, answer?}.
-/// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there).
+/// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there; Android.
+///   On iOS each widget's pet comes from its own configuration).
 /// - `boops.<petId>`: boops made on widgets, merged into the app and reset.
 class WidgetBridge {
   static const _ch = MethodChannel('quippets/widget');
 
-  /// Home-screen widgets exist only in the Android app for now.
-  static bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  /// Home-screen widgets exist in the Android and iOS apps.
+  static bool get supported =>
+      !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
+  /// iOS: apps can't add widgets or make widgets play sounds or buzz, so the
+  /// app shows how to add one and has no Widgets column in Settings.
+  static bool get isIOS => supported && defaultTargetPlatform == TargetPlatform.iOS;
 
   /// Bumped whenever widgets may have changed (added, removed, configured),
   /// so screens that show "Add to home screen" can rebuild.
   static final ValueNotifier<int> changes = ValueNotifier(0);
 
-  /// Links opened from a widget (quippets://pet/<id>, quippets://customise/<widgetId>).
+  /// Links opened from a widget (quippets://pet/<id>, quippets://customise/<widgetId>,
+  /// quippets://home).
   static final ValueNotifier<Uri?> link = ValueNotifier(null);
 
   /// The line a widget was showing when it opened the app (pet id, line), so
   /// the pet page can carry on saying it (and share it).
   static final ValueNotifier<(String, Line)?> openedLine = ValueNotifier(null);
 
-  /// The phone's quiet modes (Android): sound is off on Vibrate, Silent and
+  /// The phone's quiet modes (Android; iOS mutes with the silent switch): sound is off on Vibrate, Silent and
   /// Do Not Disturb; haptics are off on Silent and with touch feedback off.
   static final ValueNotifier<({bool sound, bool haptics})> phoneQuiet =
       ValueNotifier((sound: true, haptics: true));

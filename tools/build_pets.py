@@ -29,3 +29,7 @@ idx={'collections':[
 json.dump(idx,open(out+'/index.json','w'),indent=1)
 json.dump(petfaces.table(),open(out+'/faces.json','w'),separators=(',',':'))
 print(len(core),len(xm))
+
+# The iOS widget's sprites and pet list come from the same pets.
+import export_widget_assets
+export_widget_assets.main()
