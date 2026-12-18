@@ -52,8 +52,8 @@ const personalities = <Personality>[
   Personality('Just a pet', 'Only their own noises', [Cat.sound]),
 ];
 
-/// What a pet says: Random, or any mix of categories (a whole personality,
-/// several, or a custom pick). Saved as a string in `says`: "random", or the
+/// What a pet says: Random, or any mix of categories, which the app calls
+/// traits (a whole personality, several, or a custom pick). Saved as a string in `says`: "random", or the
 /// category names in [Cat] order joined with "+" ("pun+riddle"). A single
 /// category is just its name, as before, so old saves and backups still load,
 /// and the widget's queue keys (`queue.<pet>.<says>`) stay the same.
@@ -88,9 +88,6 @@ class Says {
     final parts = [...whole.map((p) => p.name), ...o.where((c) => !inWhole.contains(c)).map((c) => catMeta[c]!.label)];
     return parts.length <= 2 ? parts.join(' + ') : 'Custom mix';
   }
-
-  /// Dots to show beside [label], one per category (at most [max]).
-  List<Color> dots({int max = 4}) => isRandom ? [catMeta[Cat.random]!.dot] : ordered.take(max).map((c) => catMeta[c]!.dot).toList();
 
   @override
   bool operator ==(Object other) => other is Says && other.cats.length == cats.length && other.cats.containsAll(cats);

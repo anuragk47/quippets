@@ -33,9 +33,9 @@ class SaysController extends ValueNotifier<Says> {
 }
 
 /// The personality sheet: Random on top (either-or, round), then every
-/// personality as a card with its kinds of lines as tick boxes (square, any
-/// mix). Ticking a whole personality's box ticks all its lines; ticking
-/// anything turns Random off; unticking the last one turns it back on.
+/// personality as an open card with its traits as tick boxes (square, any
+/// mix). Ticking a personality picks all its traits; picking anything turns
+/// Random off; unpicking the last one turns it back on.
 class SaysPicker extends StatelessWidget {
   final SaysController says;
   const SaysPicker({super.key, required this.says});
@@ -45,15 +45,11 @@ class SaysPicker extends StatelessWidget {
         valueListenable: says,
         builder: (context, v, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _RandomTile(on: v.isRandom, onTap: says.pickRandom),
-          const SizedBox(height: 18),
-          Row(children: [
-            const Expanded(child: Divider(color: C.raised, height: 1, thickness: 2)),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text('or mix your own', style: px(13, w: 700, color: C.mute))),
-            const Expanded(child: Divider(color: C.raised, height: 1, thickness: 2)),
-          ]),
-          const SizedBox(height: 8),
-          Text('Tick a whole personality, or single kinds of lines from any of them.', textAlign: TextAlign.center, style: px(13, color: C.mute, height: 1.35)),
-          const SizedBox(height: 14),
+          const SizedBox(height: 20),
+          Text('Or build a personality', style: px(15, w: 700)),
+          const SizedBox(height: 2),
+          Text('Pick a whole personality, or mix traits from different ones.', style: px(13, color: C.mute, height: 1.35)),
+          const SizedBox(height: 12),
           for (final p in personalities) ...[
             _PersonalityCard(p: p, picked: v.cats, onAll: () => says.toggleAll(p), onCat: says.toggle),
             const SizedBox(height: 10),
@@ -89,7 +85,7 @@ class _RandomTile extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Random', style: px(17, w: 700)),
               const SizedBox(height: 2),
-              Text(on ? 'A bit of everything, a surprise every boop' : 'Tap to go back to a bit of everything', style: px(13, color: C.mute, height: 1.3)),
+              Text(catMeta[Cat.random]!.desc, style: px(13, color: C.mute, height: 1.3)),
             ]),
           ),
         ]),
@@ -122,6 +118,8 @@ class _Box extends StatelessWidget {
       );
 }
 
+/// One personality, always open: its own tick box (all, some or none of its
+/// traits) and below it each trait with its own tick box, all on one left edge.
 class _PersonalityCard extends StatelessWidget {
   final Personality p;
   final Set<Cat> picked;
@@ -133,92 +131,79 @@ class _PersonalityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = p.cats.where(picked.contains).length;
     final t = n == 0 ? _Tick.none : (n == p.cats.length ? _Tick.all : _Tick.some);
-    final single = p.cats.length == 1;
     return Container(
       decoration: BoxDecoration(
         color: C.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: t == _Tick.all ? C.accent.withAlpha(110) : C.surface, width: 2),
       ),
-      padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        // The whole personality: one tap ticks (or unticks) all its lines.
-        Semantics(
-          button: true,
+        _TickRow(
+          box: _Box(t),
+          title: p.name,
+          sub: p.vibe,
+          big: true,
           checked: t == _Tick.all,
-          label: '${p.name}, ${p.vibe}. ${t == _Tick.all ? 'All on' : (t == _Tick.some ? '$n of ${p.cats.length} on' : 'Off')}',
-          child: ExcludeSemantics(
-            child: InkWell(
-              onTap: onAll,
-              borderRadius: BorderRadius.circular(10),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-                child: Row(children: [
-                  _Box(t),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(p.name, style: px(17, w: 700)),
-                      Text(p.vibe, style: px(13, color: C.mute, height: 1.3)),
-                    ]),
-                  ),
-                  if (!single) Text(t == _Tick.all ? 'All' : '$n/${p.cats.length}', style: px(13, w: 700, color: t == _Tick.none ? C.line : C.accent)),
-                ]),
-              ),
-            ),
-          ),
+          semantics: '${p.name}, ${p.vibe}. ${t == _Tick.all ? 'All picked' : (t == _Tick.some ? '$n of ${p.cats.length} picked' : 'Not picked')}',
+          onTap: onAll,
         ),
-        // Its kinds of lines, each on its own. (A personality with only one
-        // kind, like Just a pet, is ticked from the header alone.)
-        if (!single)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-            // Two per row, so a personality takes one or two rows.
-            child: LayoutBuilder(builder: (ctx, box) {
-              final w = (box.maxWidth - 8) / 2;
-              return Wrap(spacing: 8, runSpacing: 8, children: [
-                for (final c in p.cats) SizedBox(width: w, child: _CatChip(c: c, on: picked.contains(c), onTap: () => onCat(c))),
-              ]);
-            }),
-          ),
+        if (p.cats.length > 1) ...[
+          Container(height: 2, color: C.raised, margin: const EdgeInsets.fromLTRB(14, 2, 14, 4)),
+          for (final c in p.cats)
+            _TickRow(
+              box: _Box(picked.contains(c) ? _Tick.all : _Tick.none, size: 20),
+              title: catMeta[c]!.label,
+              sub: catMeta[c]!.desc,
+              checked: picked.contains(c),
+              semantics: '${catMeta[c]!.label}. ${catMeta[c]!.desc}',
+              onTap: () => onCat(c),
+            ),
+        ],
       ]),
     );
   }
 }
 
-class _CatChip extends StatelessWidget {
-  final Cat c;
-  final bool on;
+/// A tick box with a name and a short description beside it, left aligned.
+/// The whole row is the tap target.
+class _TickRow extends StatelessWidget {
+  final Widget box;
+  final String title;
+  final String sub;
+  final bool big;
+  final bool checked;
+  final String semantics;
   final VoidCallback onTap;
-  const _CatChip({required this.c, required this.on, required this.onTap});
+  const _TickRow({required this.box, required this.title, required this.sub, this.big = false, required this.checked, required this.semantics, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final m = catMeta[c]!;
-    return Semantics(
-      checked: on,
-      button: true,
-      label: '${m.label}. ${m.desc}',
-      child: ExcludeSemantics(
-        child: Pressable(
-          onTap: onTap,
-          selected: on,
-          height: 48,
-          radius: 10,
-          color: on ? C.raised : C.bg,
-          border: Border.all(color: on ? C.accent : C.raised, width: 2),
-          padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
-          child: Row(children: [
-            _Box(on ? _Tick.all : _Tick.none, size: 18),
-            const SizedBox(width: 9),
-            Container(width: 6, height: 6, color: m.dot),
-            const SizedBox(width: 6),
-            Expanded(child: Text(m.label, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(14, w: 600, height: 1.15))),
-          ]),
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        checked: checked,
+        label: semantics,
+        child: ExcludeSemantics(
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: big ? 56 : 48),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: big ? 8 : 6),
+                child: Row(children: [
+                  SizedBox(width: 24, child: Center(child: box)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      Text(title, style: px(big ? 17 : 15, w: big ? 700 : 600)),
+                      Text(sub, style: px(big ? 13 : 12, color: C.mute, height: 1.3)),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+          ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 /// Pinned under the sheet: what the pet will say now, and Done.
@@ -233,9 +218,9 @@ class SaysSummary extends StatelessWidget {
         builder: (context, v, _) {
           final String sub;
           if (says.fellBack) {
-            sub = "Nothing's ticked, so it's back to Random.";
+            sub = "Nothing's picked, so it's back to Random.";
           } else if (v.isRandom) {
-            sub = 'Every kind of line except sounds.';
+            sub = 'Every trait except Sounds.';
           } else if (v.cats.length == 1) {
             sub = catMeta[v.cats.first]!.desc;
           } else {
@@ -244,15 +229,9 @@ class SaysSummary extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Semantics(
               liveRegion: true,
-              child: Row(children: [
-                for (final d in v.dots(max: 6)) ...[Container(width: 7, height: 7, color: d), const SizedBox(width: 3)],
-                const SizedBox(width: 5),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(v.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(16, w: 700)),
-                    Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(13, color: says.fellBack ? C.accent : C.mute, height: 1.3)),
-                  ]),
-                ),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(v.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(16, w: 700)),
+                Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(13, color: says.fellBack ? C.accent : C.mute, height: 1.3)),
               ]),
             ),
             const SizedBox(height: 12),

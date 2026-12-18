@@ -46,7 +46,7 @@ class PetScreen extends StatelessWidget {
         );
         final stage = KeyedSubtree(key: stageKey, child: stageWidget);
         final header = _Header(pet: pet, name: name, viewMode: viewMode);
-        final saysRow = _SaysRow(label: mode.label, dots: mode.dots(), onTap: () => _openSays(context, pet, name));
+        final saysRow = _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name));
         final share = ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, labelled: wide);
         // Phones: "They say" with a square share button beside it.
         // Wide: a full "Share" button under "They say".
@@ -221,9 +221,8 @@ class _Header extends StatelessWidget {
 
 class _SaysRow extends StatelessWidget {
   final String label;
-  final List<Color> dots;
   final VoidCallback onTap;
-  const _SaysRow({required this.label, required this.dots, required this.onTap});
+  const _SaysRow({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) => Pressable(
@@ -239,9 +238,6 @@ class _SaysRow extends StatelessWidget {
               Text('Personality', style: px(12, color: C.mute, height: 1.1)),
               const SizedBox(height: 3),
               Row(children: [
-                // One dot per kind of line in the mix.
-                for (final d in dots) ...[Container(width: 6, height: 6, color: d), const SizedBox(width: 3)],
-                const SizedBox(width: 3),
                 Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(15, w: 600, height: 1.15))),
               ]),
             ]),
