@@ -30,6 +30,9 @@ class AppState extends ChangeNotifier {
   bool widgetHaptics = true;
   bool pickedPets = false;
   bool sawGetApp = false;
+  // First-run tips on the pet page: set when onboarding step 2 finishes,
+  // cleared when the tips are done or skipped. Older saves never get them.
+  bool tipsPending = false;
 
   // Line memory, shared by everything that picks lines.
   Map<String, List<int>> bags = {};
@@ -70,6 +73,7 @@ class AppState extends ChangeNotifier {
     widgetHaptics = (j['widgetHaptics'] as bool?) ?? haptics;
     pickedPets = (j['pickedPets'] as bool?) ?? adopted.isNotEmpty;
     sawGetApp = (j['sawGetApp'] as bool?) ?? false;
+    tipsPending = (j['tipsPending'] as bool?) ?? false;
     bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
     lastIdx = m<int>('lastIdx');
     bagN = m<int>('bagN');
@@ -91,6 +95,7 @@ class AppState extends ChangeNotifier {
         'widgetHaptics': widgetHaptics,
         'pickedPets': pickedPets,
         'sawGetApp': sawGetApp,
+        'tipsPending': tipsPending,
         'bags': bags,
         'lastIdx': lastIdx,
         'bagN': bagN,
@@ -202,8 +207,17 @@ class AppState extends ChangeNotifier {
     touch();
   }
 
+  /// The end of onboarding (step 2). Only people who just went through
+  /// steps 1 and 2 get the first-run tips.
   void finishGetApp() {
+    if (!sawGetApp) tipsPending = true;
     sawGetApp = true;
+    touch();
+  }
+
+  void finishTips() {
+    if (!tipsPending) return;
+    tipsPending = false;
     touch();
   }
 
@@ -273,6 +287,7 @@ class AppState extends ChangeNotifier {
     lastPet = null;
     pickedPets = false;
     sawGetApp = false;
+    tipsPending = false;
     bags = {};
     lastIdx = {};
     bagN = {};

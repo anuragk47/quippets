@@ -21,7 +21,10 @@ class PetScreen extends StatelessWidget {
 
   /// Wraps the stage so a parent can tell gestures on it (toss) from swipes.
   final GlobalKey? stageKey;
-  const PetScreen({super.key, required this.petId, this.viewMode = false, this.wide = false, this.onBack, this.onAdopted, this.stageKey});
+
+  /// Wraps the personality row, for the first-run tips' spotlight.
+  final GlobalKey? personalityKey;
+  const PetScreen({super.key, required this.petId, this.viewMode = false, this.wide = false, this.onBack, this.onAdopted, this.stageKey, this.personalityKey});
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +50,13 @@ class PetScreen extends StatelessWidget {
         final stage = KeyedSubtree(key: stageKey, child: stageWidget);
         final header = _Header(pet: pet, name: name, viewMode: viewMode);
         final saysRow = _SaysRow(label: catMeta[mode]!.label, dot: catMeta[mode]!.dot, onTap: () => _openSays(context, pet, name));
+        final saysTarget = KeyedSubtree(key: personalityKey, child: saysRow);
         final share = ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, labelled: wide);
         // Phones: "They say" with a square share button beside it.
         // Wide: a full "Share" button under "They say".
         final says = wide
-            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [saysRow, const SizedBox(height: 10), share])
-            : Row(children: [Expanded(child: saysRow), const SizedBox(width: 8), share]);
+            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [saysTarget, const SizedBox(height: 10), share])
+            : Row(children: [Expanded(child: saysTarget), const SizedBox(width: 8), share]);
         final cta = _Cta(pet: pet, viewMode: viewMode, onAdopted: onAdopted);
         const hints = _Hints();
 
