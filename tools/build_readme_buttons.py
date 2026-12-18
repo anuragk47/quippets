@@ -28,7 +28,7 @@ OUTLINE = '#15112A'  # C.bg
 BUTTONS = [
     # file, sub, label, icon, fill, shade, light, ink
     ('btn-web.svg', 'Play now on', 'Web', 'globe', '#FFCF4A', '#D9A21F', '#FFE79A', '#2A1A00'),
-    ('btn-android.svg', 'Download APK', 'Android', 'download', '#7CD4FF', '#4AA3D6', '#BDEBFF', '#06263A'),
+    ('btn-android.svg', 'Join the beta on', 'Android', 'download', '#7CD4FF', '#4AA3D6', '#BDEBFF', '#06263A'),
     ('btn-ios.svg', 'Coming soon', 'iOS', 'download', '#F4EFFC', '#C9BFE0', '#FFFFFF', '#1A1430'),
 ]
 

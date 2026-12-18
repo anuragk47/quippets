@@ -127,7 +127,7 @@ struct WideWidgetView: View {
             let shadowW: CGFloat = sw * 0.62 / (1 + lift / 30)
             let shadowX: CGFloat = left + sw / 2 - shadowW / 2
             let petY: CGFloat = feet - sw - lift
-            let maxLines: Int = max(1, min(4, Int((bottom - topLimit - 30) / 18)))
+            let maxLines: Int = max(1, Int((bottom - topLimit - 30) / 15))
             let petOpacity: Double = model.mode == .empty ? 0.35 : (model.mode == .swapped ? 0.5 : 1)
 
             ZStack(alignment: .topLeading) {
@@ -226,46 +226,82 @@ struct SeededRandom {
 }
 
 /// The speech bubble: a coloured tag and the line.
+///
+/// Short lines start big and long ones small (same length steps as the app's
+/// `widgetLineSize` in bubble_fit.dart and the Android widget), then the size
+/// steps down 1pt at a time until the whole line fits; only at the smallest
+/// size is it cut with "…".
 struct SpeechBubble: View {
     let line: WidgetStore.Line
     let tail: Bool
     let maxLines: Int
 
+    static let minSize: CGFloat = 12
+
+    static func startSize(_ text: String) -> CGFloat {
+        let n = text.count
+        if n <= 20 { return 20 }
+        if n <= 45 { return 17 }
+        if n <= 90 { return 15 }
+        return 14
+    }
+
+    /// Sizes to try, biggest first, ending at the smallest.
+    var sizes: [CGFloat] {
+        let start = SpeechBubble.startSize(line.text)
+        return Array(stride(from: start, through: SpeechBubble.minSize, by: -1))
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 4) {
-                Rectangle().fill(Color(hex: line.dot)).frame(width: 5, height: 5)
-                Text(line.tag)
-                    .font(WidgetFonts.font(size: 10.5, weight: 700))
-                    .foregroundStyle(Color(hex: "#1A1430").opacity(0.65))
-                    .lineLimit(1)
+        ViewThatFits(in: .vertical) {
+            ForEach(sizes, id: \.self) { size in
+                bubble(size: size, lines: nil)
             }
-            .frame(height: 14)
+            bubble(size: SpeechBubble.minSize, lines: maxLines)
+        }
+    }
+
+    private func bubble(size: CGFloat, lines: Int?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            tagRow
             Text(line.text)
-                .font(WidgetFonts.font(size: 13.5, weight: 600))
+                .font(WidgetFonts.font(size: size, weight: 600))
                 .foregroundStyle(Color(hex: "#1A1430"))
-                .lineSpacing(1.5)
-                .lineLimit(maxLines)
+                .lineSpacing(size * 0.12)
+                .lineLimit(lines)
                 .truncationMode(.tail)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
-        .background(
-            ZStack(alignment: .bottomLeading) {
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(Color.black.opacity(0.25))
-                    .offset(y: 3)
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
+        .background(background)
+    }
+
+    private var tagRow: some View {
+        HStack(spacing: 4) {
+            Rectangle().fill(Color(hex: line.dot)).frame(width: 5, height: 5)
+            Text(line.tag)
+                .font(WidgetFonts.font(size: 10.5, weight: 700))
+                .foregroundStyle(Color(hex: "#1A1430").opacity(0.65))
+                .lineLimit(1)
+        }
+        .frame(height: 14)
+    }
+
+    private var background: some View {
+        ZStack(alignment: .bottomLeading) {
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(Color.black.opacity(0.25))
+                .offset(y: 3)
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(Color(hex: "#F4EFFC"))
+            if tail {
+                BubbleTail()
                     .fill(Color(hex: "#F4EFFC"))
-                if tail {
-                    BubbleTail()
-                        .fill(Color(hex: "#F4EFFC"))
-                        .frame(width: 8, height: 10)
-                        .offset(x: -7, y: -6)
-                }
+                    .frame(width: 8, height: 10)
+                    .offset(x: -7, y: -6)
             }
-        )
+        }
     }
 }
 

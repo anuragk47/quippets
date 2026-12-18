@@ -3,9 +3,9 @@
 Playful pixel pets you can boop, pet and toss around. They say the funniest things.
 
 <p align="center">
-  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="84"></a>&nbsp;
-  <a href="https://github.com/anuragk47/quippets/releases/download/android-latest/quippets.apk"><img src="docs/readme/btn-android.svg" alt="Download the Android APK" width="252" height="84"></a>&nbsp;
-  <a href="docs/implementation-plan.md"><img src="docs/readme/btn-ios.svg" alt="iOS app: coming soon" width="252" height="84"></a>
+  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="74"></a>&nbsp;
+  <a href="https://anuragk47.github.io/quippets/guide/#android"><img src="docs/readme/btn-android.svg" alt="Join the Android beta on Google Play" width="252" height="74"></a>&nbsp;
+  <a href="https://anuragk47.github.io/quippets/guide/#ios"><img src="docs/readme/btn-ios.svg" alt="iOS app: coming soon" width="252" height="74"></a>
 </p>
 
 <p align="center">
@@ -15,7 +15,9 @@ Playful pixel pets you can boop, pet and toss around. They say the funniest thin
   <img src="docs/readme/shot-penguin.png" alt="Penguin underwater sharing a hot take about moon-watching" width="195">
 </p>
 
-**Android:** until Quippets is on the Play Store, install the latest build as an APK. On your phone, tap **Download APK** above (or get it from the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest)), open `quippets.apk` (about 19 MB), and allow installs from your browser if Android asks. Older 32-bit-only phones need `quippets-32bit.apk` from the release page. It's rebuilt from `main` on every change.
+**New here?** The [guide](https://anuragk47.github.io/quippets/guide/) shows how to get Quippets on [Android](https://anuragk47.github.io/quippets/guide/#android), [iOS](https://anuragk47.github.io/quippets/guide/#ios) and the [web](https://anuragk47.github.io/quippets/guide/#web).
+
+**Android:** Quippets is in early access on Google Play. Join the tester group, become a tester and install it from Play; the [Android guide](https://anuragk47.github.io/quippets/guide/#android) walks through it in 7 taps. (CI also publishes a sideloadable APK on the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest) for development; it can't update a Play install.)
 
 One Flutter codebase for the web app (live now), Android and iOS. The Android app has a home-screen widget; iOS and its widget come next. See [docs/implementation-plan.md](docs/implementation-plan.md).
 

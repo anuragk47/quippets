@@ -68,14 +68,14 @@ class WidgetSync with WidgetsBindingObserver {
       final needs = <String, Set<String>>{};
       void need(String petId, String cat) => (needs[petId] ??= {}).add(cat);
       for (final id in s.adopted) {
-        need(id, s.says[id] ?? Cat.random.name);
+        need(id, Says.parse(s.says[id]).encode());
       }
       for (final w in widgets) {
         // The native side reports who lives on each widget (Android: its
         // saved config; iOS: the widget's Edit Widget choice).
         final pet = w.pet;
         if (pet == null || !s.isAdopted(pet)) continue;
-        need(pet, s.says[pet] ?? Cat.random.name); // same setting as the app
+        need(pet, Says.parse(s.says[pet]).encode()); // same setting as the app
       }
 
       // 3. Top up queues to [queueSize]. Each pet + "They say" choice has its
@@ -93,8 +93,8 @@ class WidgetSync with WidgetsBindingObserver {
         for (final cat in e.value) {
           final key = 'queue.${pet.id}.$cat';
           active.add(key);
-          final mode = catFromName(cat);
-          final sig = mode == Cat.day ? '$name|$today' : name;
+          final mode = Says.parse(cat);
+          final sig = mode.cats.contains(Cat.day) ? '$name|$today' : name;
           final fresh = await WidgetBridge.get('qsig.${pet.id}.$cat') != sig;
           final existing = fresh ? null : await WidgetBridge.get(key);
           final list = existing == null ? <Object?>[] : (jsonDecode(existing) as List).toList();
