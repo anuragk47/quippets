@@ -34,6 +34,33 @@ for (const [file, w, pets] of [['step2-web', 412, ['snail', 'frog', 'bee']], ['s
   await page.screenshot({ path: `shots/${file}.png` });
   await ctx.close();
 }
+// First-run tips, right after onboarding: phones and a wide screen.
+// Step 1, after a boop inside the spotlight, then Next (bottom right of the
+// card) for step 2.
+for (const [file, w, h] of [['tips-390', 390, 700], ['tips-360', 360, 640], ['tips-412-tall', 412, 900], ['tips-wide', 1280, 800]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+  const state = JSON.stringify(JSON.stringify({ adopted: ['snail', 'frog'], nicknames: {}, boops: {}, says: {}, lastPet: 'snail', sound: false, haptics: false, pickedPets: true, sawGetApp: true, tipsPending: true }));
+  await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);
+  const page = await ctx.newPage();
+  await page.goto(url + '?time=day', { waitUntil: 'load' });
+  await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
+  await page.waitForTimeout(1800);
+  await page.screenshot({ path: `shots/${file}-1.png` });
+  await page.mouse.click(w < 1200 ? w / 2 : 400, h * 0.35);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `shots/${file}-1-booped.png` });
+  // Turn on Flutter's semantics tree so the Next button can be found by text.
+  try {
+    await page.locator('flt-semantics-placeholder').dispatchEvent('click');
+    await page.waitForTimeout(800);
+    await page.getByRole('button', { name: 'Next' }).first().click({ timeout: 8000 });
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: `shots/${file}-2.png` });
+  } catch (e) {
+    fs.writeFileSync(`shots/${file}-2-error.txt`, String(e));
+  }
+  await ctx.close();
+}
 for (const pet of pets) {
   for (const mood of moods) {
     const { ctx, page, log } = await open(pet, `&mood=${mood}`);

@@ -10,6 +10,7 @@ import '../core/state.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import 'all_screen.dart';
+import 'first_run_tips.dart';
 import 'kit.dart';
 import 'pet_screen.dart';
 import 'settings_screen.dart';
@@ -33,6 +34,9 @@ class _ShellState extends State<Shell> {
   String? _viewing; // a not-adopted pet opened from All pets
   final GlobalKey<_SlideOverState> _slideKey = GlobalKey();
   final GlobalKey _stageKey = GlobalKey();
+  // The adopted pet's stage and personality row, for the first-run tips.
+  final GlobalKey _tipStageKey = GlobalKey();
+  final GlobalKey _tipPersonalityKey = GlobalKey();
 
   @override
   void initState() {
@@ -126,44 +130,69 @@ class _ShellState extends State<Shell> {
 
         return LayoutBuilder(builder: (context, box) {
           final wide = box.maxWidth >= 1200;
-          final content = _content(wide);
-          if (wide) {
-            return Scaffold(
-              body: Row(children: [
-                _SideRail(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
-                const VerticalDivider(width: 1, thickness: 1, color: C.raised),
-                Expanded(
-                  child: SafeArea(
-                    child: Column(children: [
-                      const _Header(wide: true),
-                      Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: content))),
-                    ]),
-                  ),
-                ),
-              ]),
-            );
-          }
-          return Scaffold(
-            body: SafeArea(
-              bottom: false,
-              child: Column(children: [
-                // Header, page and nav share one 720px column so their edges line up.
-                Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: const _Header(wide: false))),
-                const Divider(height: 1, thickness: 1, color: C.raised),
-                const SizedBox(height: 12),
-                Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
-                _BottomNav(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
-              ]),
-            ),
-          );
+          return _withTips(_frame(wide));
         });
       },
     );
   }
 
+  /// Right after onboarding, the first-run tips sit over the pet page.
+  Widget _withTips(Widget frame) {
+    final s = Pp.state;
+    final id = _petId;
+    final pet = id == null ? null : Pp.reg.byId(id);
+    final show = s.tipsPending && _tab == NavTab.pet && _viewing == null;
+    return Stack(children: [
+      Positioned.fill(child: frame),
+      if (show && pet != null)
+        Positioned.fill(
+          child: FirstRunTips(
+            key: const ValueKey('first-run-tips'),
+            stageKey: _tipStageKey,
+            personalityKey: _tipPersonalityKey,
+            petName: s.nameOf(pet.id, pet.name),
+            onDone: s.finishTips,
+          ),
+        ),
+    ]);
+  }
+
+  Widget _frame(bool wide) {
+    final content = _content(wide);
+    if (wide) {
+      return Scaffold(
+        body: Row(children: [
+          _SideRail(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
+          const VerticalDivider(width: 1, thickness: 1, color: C.raised),
+          Expanded(
+            child: SafeArea(
+              child: Column(children: [
+                const _Header(wide: true),
+                Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: content))),
+              ]),
+            ),
+          ),
+        ]),
+      );
+    }
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          // Header, page and nav share one 720px column so their edges line up.
+          Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: const _Header(wide: false))),
+          const Divider(height: 1, thickness: 1, color: C.raised),
+          const SizedBox(height: 12),
+          Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
+          _BottomNav(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
+        ]),
+      ),
+    );
+  }
+
   Widget _content(bool wide) {
     if (_tab == NavTab.pet && _petId != null) {
-      return PetScreen(key: ValueKey('pet-$_petId'), petId: _petId!, wide: wide);
+      return PetScreen(key: ValueKey('pet-$_petId'), petId: _petId!, wide: wide, stageKey: _tipStageKey, personalityKey: _tipPersonalityKey);
     }
     if (_tab == NavTab.settings) {
       return SettingsScreen(wide: wide, onChangePets: _goAll);
