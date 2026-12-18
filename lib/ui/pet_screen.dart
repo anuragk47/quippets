@@ -50,10 +50,10 @@ class PetScreen extends StatelessWidget {
         final stage = KeyedSubtree(key: stageKey, child: stageWidget);
         final header = _Header(pet: pet, name: name, viewMode: viewMode);
         final saysRow = _SaysRow(label: catMeta[mode]!.label, dot: catMeta[mode]!.dot, onTap: () => _openSays(context, pet, name));
-        final saysTarget = KeyedSubtree(key: personalityKey, child: saysRow);
         final share = ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, labelled: wide);
         // Phones: "They say" with a square share button beside it.
         // Wide: a full "Share" button under "They say".
+        final saysTarget = KeyedSubtree(key: personalityKey, child: saysRow);
         final says = wide
             ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [saysTarget, const SizedBox(height: 10), share])
             : Row(children: [Expanded(child: saysTarget), const SizedBox(width: 8), share]);
