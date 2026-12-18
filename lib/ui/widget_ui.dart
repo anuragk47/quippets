@@ -8,7 +8,7 @@ import '../core/widget_sync.dart';
 import 'kit.dart';
 import 'pickers.dart';
 
-/// "Add to home screen" on an adopted pet's page (Android app). Hidden once
+/// "Add to home screen" on an adopted pet's page (Android and iOS apps). Hidden once
 /// a widget already shows this pet.
 class AddToHomeButton extends StatelessWidget {
   final Pet pet;
@@ -24,10 +24,7 @@ class AddToHomeButton extends StatelessWidget {
         builder: (context, snap) {
           if (!snap.hasData || snap.data!.contains(pet.id)) return const SizedBox.shrink();
           final name = Pp.state.nameOf(pet.id, pet.name);
-          return SecondaryButton('Add $name to home screen', icon: const PxIcon('plus', size: 14), onTap: () async {
-            final ok = await WidgetSync.i.addToHomeScreen(pet);
-            if (!ok && context.mounted) toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
-          });
+          return SecondaryButton('Add $name to home screen', icon: const PxIcon('plus', size: 14), onTap: () => addToHomeScreen(context, pet));
         },
       ),
     );
@@ -42,8 +39,59 @@ Future<void> addAWidget(BuildContext context) async {
     toast(context, 'Adopt a pet first.');
     return;
   }
+  await addToHomeScreen(context, pet);
+}
+
+/// Adds a Wide widget for [pet]: Android asks the launcher to place one;
+/// iOS doesn't let apps add widgets, so it shows how.
+Future<void> addToHomeScreen(BuildContext context, Pet pet) async {
+  if (WidgetBridge.isIOS) return showAddWidgetHowTo(context, pet);
   final ok = await WidgetSync.i.addToHomeScreen(pet);
   if (!ok && context.mounted) toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
+}
+
+/// iOS: how to add the Wide widget and put [pet] on it.
+Future<void> showAddWidgetHowTo(BuildContext context, Pet pet) {
+  final name = Pp.state.nameOf(pet.id, pet.name);
+  const steps = [
+    'Touch and hold an empty spot on your home screen until the apps jiggle.',
+    'Tap Edit at the top, then Add Widget (or the + button).',
+    'Search for Quippets, pick Wide, and tap Add Widget.',
+  ];
+  return showPxSheet<void>(
+    context,
+    title: 'Add a widget',
+    body: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < steps.length; i++) ...[
+        _HowToStep(n: i + 1, text: steps[i]),
+        const SizedBox(height: 10),
+      ],
+      _HowToStep(n: steps.length + 1, text: 'Touch and hold the new widget, tap Edit Widget, and pick $name.'),
+      const SizedBox(height: 14),
+      Text('Then tap the widget to boop $name, right from your home screen.', style: px(14, color: C.mute, height: 1.4)),
+      const SizedBox(height: 18),
+      PrimaryButton('Got it', onTap: () => Navigator.of(ctx).pop()),
+    ]),
+  );
+}
+
+class _HowToStep extends StatelessWidget {
+  final int n;
+  final String text;
+  const _HowToStep({required this.n, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 26,
+          height: 26,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(6)),
+          child: Text('$n', style: px(14, w: 700, color: C.onAccent)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Padding(padding: const EdgeInsets.only(top: 3), child: Text(text, style: px(15, height: 1.35)))),
+      ]);
 }
 
 /// Customise one home-screen widget: who lives there. Opened from Android's

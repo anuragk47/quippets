@@ -1,0 +1,89 @@
+name: iOS app
+
+# Builds the iOS app and its Wide widget on a Mac runner (no signing):
+# - a simulator build, installed on a simulator where the widget gallery
+#   (every widget state) and the app are screenshotted,
+# - a release build for devices, to catch release-only compile errors.
+# Screenshots go to the ci/ios-shots branch (other branches:
+# ci/ios-shots-<branch>), with the build logs.
+on:
+  push:
+    branches: [main, 'ios*']
+    paths:
+      - 'ios/**'
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'tools/ios_ci.sh'
+      - 'tools/export_widget_assets.py'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Pinned so builds don't change under us; bump on purpose.
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - run: mkdir -p shots && xcodebuild -version | tee shots/xcode.txt
+
+      # The widget's art comes from the pets; fail if someone changed a pet
+      # without re-running the export.
+      - name: Widget art is up to date
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 tools/export_widget_assets.py --check
+
+      - run: flutter pub get
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          flutter build ios --simulator --debug --build-number=${{ github.run_number }} 2>&1 | tee shots/build-simulator.log
+
+      - name: Run on a simulator
+        run: bash tools/ios_ci.sh
+
+      - name: Build for devices (release, unsigned)
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign --build-number=${{ github.run_number }} 2>&1 | tee shots/build-release.log
+
+      - name: Push screenshots and logs to ci/ios-shots
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          # On failure, keep the Xcode errors where they're easy to find.
+          for f in shots/*.log; do [ -f "$f" ] && grep -nE "error:|warning: .*Swift|Error \(Xcode\)|BUILD FAILED" "$f" | head -200 > "${f%.log}-errors.txt"; done
+          B=ci/ios-shots
+          [ "$GITHUB_REF_NAME" = main ] || B="ci/ios-shots-${GITHUB_REF_NAME//\//-}"
+          cd shots
+          git init -q -b "$B"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "iOS simulator screenshots and build logs for ${GITHUB_SHA::7} (${{ job.status }})" > README.md
+          git add -A && git commit -qm "iOS screenshots for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-screenshots
+          path: shots/
+          retention-days: 14

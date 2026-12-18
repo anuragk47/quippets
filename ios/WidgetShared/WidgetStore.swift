@@ -1,0 +1,146 @@
+import Foundation
+
+/// Storage shared by the app and the home-screen widget: UserDefaults in the
+/// App Group. Same keys as Android's WidgetStore (lib/core/widget_bridge.dart
+/// has the contract):
+/// - written by the app: `state`, `queue.<pet>.<cat>`, `qsig.*`, `queues`
+/// - written by the widget: `boops.<pet>` (taken by the app), and per pet
+///   `line.<pet>`, `answer.<pet>`, `taps.<pet>`, `react.<pet>`.
+/// On iOS a widget's pet comes from its configuration (Edit Widget), so the
+/// widget's own keys are per pet rather than per widget.
+enum WidgetStore {
+    static let group = "group.com.anuragk.quippets"
+    static let widgetKind = "QuippetsWide"
+
+    static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
+
+    // MARK: App state
+
+    struct AppState {
+        var adopted: [String] = []
+        var nicknames: [String: String] = [:]
+        var says: [String: String] = [:]
+        var lastPet: String?
+        var names: [String: String] = [:]
+
+        func nameOf(_ id: String) -> String {
+            nicknames[id] ?? names[id] ?? WidgetPets.byId(id)?.name ?? id
+        }
+
+        func isAdopted(_ id: String) -> Bool { adopted.contains(id) }
+    }
+
+    static func state() -> AppState {
+        guard let raw = defaults.string(forKey: "state"),
+              let data = raw.data(using: .utf8),
+              let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        else { return AppState() }
+        var s = AppState()
+        s.adopted = j["adopted"] as? [String] ?? []
+        s.nicknames = j["nicknames"] as? [String: String] ?? [:]
+        s.says = j["says"] as? [String: String] ?? [:]
+        s.lastPet = j["lastPet"] as? String
+        s.names = j["names"] as? [String: String] ?? [:]
+        return s
+    }
+
+    /// The pet a widget shows: its own setting, else the last pet, else the
+    /// first adopted one.
+    static func petFor(configured: String?, _ st: AppState) -> String? {
+        if let c = configured { return c }
+        if let l = st.lastPet, st.isAdopted(l) { return l }
+        return st.adopted.first
+    }
+
+    // MARK: Lines
+
+    struct Line: Codable, Equatable, Hashable {
+        var tag: String
+        var dot: String
+        var text: String
+        var answer: String?
+    }
+
+    static let soundDot = "#7CD4FF"
+    static let surpriseDot = "#FFCF4A"
+
+    /// Takes the next line from a queue the app filled, or nil if it's empty.
+    static func popLine(pet: String, cat: String) -> Line? {
+        let key = "queue.\(pet).\(cat)"
+        guard let raw = defaults.string(forKey: key), let data = raw.data(using: .utf8),
+              var list = try? JSONDecoder().decode([Line].self, from: data), !list.isEmpty
+        else { return nil }
+        let first = list.removeFirst()
+        if let out = try? JSONEncoder().encode(list), let s = String(data: out, encoding: .utf8) {
+            defaults.set(s, forKey: key)
+        }
+        return first
+    }
+
+    static func currentLine(pet: String) -> Line? {
+        guard let data = defaults.string(forKey: "line.\(pet)")?.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(Line.self, from: data)
+    }
+
+    static func setLine(pet: String, _ line: Line?) {
+        guard let line, let d = try? JSONEncoder().encode(line) else {
+            defaults.removeObject(forKey: "line.\(pet)")
+            return
+        }
+        defaults.set(String(data: d, encoding: .utf8), forKey: "line.\(pet)")
+    }
+
+    static func pendingAnswer(pet: String) -> String? { defaults.string(forKey: "answer.\(pet)") }
+
+    static func setPendingAnswer(pet: String, _ answer: String?) {
+        if let answer { defaults.set(answer, forKey: "answer.\(pet)") } else { defaults.removeObject(forKey: "answer.\(pet)") }
+    }
+
+    // MARK: Taps and reactions
+
+    /// Records a tap; true when it makes five fast taps (the dizzy burst).
+    static func tap(pet: String, now: Date, burstTaps: Int = 5, windowMs: Double = 1700) -> Bool {
+        let key = "taps.\(pet)"
+        let ms = now.timeIntervalSince1970 * 1000
+        var taps = (defaults.string(forKey: key) ?? "").split(separator: ",")
+            .compactMap { Double($0) }.filter { ms - $0 < windowMs }
+        taps.append(ms)
+        let burst = taps.count >= burstTaps
+        defaults.set(burst ? "" : taps.map { String(Int64($0)) }.joined(separator: ","), forKey: key)
+        return burst
+    }
+
+    /// The pet's reaction to the last boop: which face, until when.
+    struct Reaction: Codable, Equatable {
+        var until: Double // seconds since 1970
+        var pose: String
+        var seed: Int
+    }
+
+    static func reaction(pet: String) -> Reaction? {
+        guard let data = defaults.string(forKey: "react.\(pet)")?.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(Reaction.self, from: data)
+    }
+
+    static func setReaction(pet: String, _ r: Reaction) {
+        if let d = try? JSONEncoder().encode(r) { defaults.set(String(data: d, encoding: .utf8), forKey: "react.\(pet)") }
+    }
+
+    // MARK: Boops
+
+    static func addBoop(pet: String) {
+        defaults.set(defaults.integer(forKey: "boops.\(pet)") + 1, forKey: "boops.\(pet)")
+    }
+
+    /// Boops made on widgets since the app last asked; clears them.
+    static func takeBoops() -> [String: Int] {
+        var out: [String: Int] = [:]
+        let d = defaults
+        for (k, v) in d.dictionaryRepresentation() where k.hasPrefix("boops.") {
+            let n = (v as? Int) ?? Int((v as? String) ?? "") ?? 0
+            if n > 0 { out[String(k.dropFirst("boops.".count))] = n }
+            d.removeObject(forKey: k)
+        }
+        return out
+    }
+}

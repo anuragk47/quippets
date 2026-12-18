@@ -31,10 +31,10 @@ def stamp(d, g, cx, cy, s, colors, mirror):
             col = colors.get(ch)
             if col: d.rectangle([(x0 + x) * s, (y0 + y) * s, (x0 + x + 1) * s - 1, (y0 + y + 1) * s - 1], fill=col)
 
-def render(pet, mood, cell=12):
+def render(pet, mood, cell=12, bg='#3a3350'):
     face = FACES[pet['id']]
     pal = pet['palette']
-    img = Image.new('RGB', (16 * cell, 16 * cell), '#3a3350')
+    img = Image.new('RGBA' if bg is None else 'RGB', (16 * cell, 16 * cell), (0, 0, 0, 0) if bg is None else bg)
     d = ImageDraw.Draw(img)
     for y, r in enumerate(pet['grid']):
         for x, ch in enumerate(r):

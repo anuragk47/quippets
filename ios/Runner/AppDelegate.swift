@@ -12,5 +12,9 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // The home-screen widget channel (shared data, links, backups).
+    if let r = engineBridge.pluginRegistry.registrar(forPlugin: "QuippetsChannel") {
+      QuippetsChannel.register(with: r)
+    }
   }
 }

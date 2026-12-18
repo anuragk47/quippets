@@ -71,10 +71,9 @@ class WidgetSync with WidgetsBindingObserver {
         need(id, Says.parse(s.says[id]).encode());
       }
       for (final w in widgets) {
-        final cfgRaw = await WidgetBridge.get('cfg.${w.id}');
-        if (cfgRaw == null) continue;
-        final cfg = jsonDecode(cfgRaw) as Map<String, dynamic>;
-        final pet = cfg['pet'] as String?;
+        // The native side reports who lives on each widget (Android: its
+        // saved config; iOS: the widget's Edit Widget choice).
+        final pet = w.pet;
         if (pet == null || !s.isAdopted(pet)) continue;
         need(pet, Says.parse(s.says[pet]).encode()); // same setting as the app
       }
