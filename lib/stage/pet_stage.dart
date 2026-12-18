@@ -10,6 +10,7 @@ import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/sfx.dart';
 import '../core/tokens.dart';
+import 'bubble_fit.dart';
 import 'face.dart';
 import 'moves.dart';
 import '../core/widget_bridge.dart';
@@ -843,6 +844,18 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     });
   }
 
+  // The bubble rebuilds a few times while it pops in; measure each line once.
+  Object? _fitKey;
+  BubbleFit? _fit;
+  BubbleFit _fitFor(String text, String tag, double base, double roomW, double roomH, TextScaler scaler) {
+    final key = Object.hash(text, tag, base, roomW, roomH, scaler);
+    if (key != _fitKey || _fit == null) {
+      _fitKey = key;
+      _fit = fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler);
+    }
+    return _fit!;
+  }
+
   Widget _bubble() {
     final l = _line;
     if (l == null) return const SizedBox.shrink();
@@ -855,22 +868,23 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       s = .6 + .4 * step;
       o = step.clamp(.2, 1.0).toDouble();
     }
-    // Text size follows the pet's sprite pixel, so bubble and pet scale
-    // together: about 14px on small phones up to 22px on big windows,
-    // in 2px steps (Pixelify is crisper at even sizes). Long lines go one step down.
-    var fs = ((11.5 + _cell * 0.5) / 2).floorToDouble() * 2;
-    if (l.text.length > 90) fs -= 2;
-    fs = fs.clamp(14.0, 22.0).toDouble();
-    final tagFs = max(10.0, (fs * 0.68).roundToDouble());
+    // Base size follows the pet's sprite pixel, so bubble and pet scale
+    // together: about 14px on small phones up to 22px on big windows, in
+    // 2px steps (Pixelify is crisper at even sizes). Each line then starts
+    // bigger the shorter it is and steps down until it fits (bubble_fit.dart).
+    final base = (((11.5 + _cell * 0.5) / 2).floorToDouble() * 2).clamp(14.0, 22.0).toDouble();
 
     // Sit just above the pet's head (where it rests, so the bubble doesn't
     // chase hops and tosses), leaving room for a hop. Grows upwards and
     // never closer than 12px to the top; if there's barely room above the
-    // pet, keep space for a couple of lines and let it overlap.
+    // pet, keep space for a few lines and let it overlap.
     final gap = 32 * _f + 8;
     final headY = _pivot.dy - _spriteH;
-    final minRoom = fs * 5;
+    final minRoom = base * 6;
     final bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
+    final tag = l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag;
+    final fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3));
+    final fs = fit.fs, tagFs = fit.tagFs, u = fit.pad;
 
     return Positioned(
       top: 12,
@@ -888,18 +902,18 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
               liveRegion: true,
               label: '${l.tag}. ${l.text}',
               child: ExcludeSemantics(
-                child: MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.3,
+                // Sizes in [fit] already include the phone's font-size setting.
+                child: MediaQuery.withNoTextScaling(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
                         child: Container(
-                          constraints: BoxConstraints(maxWidth: min(_size.width * 0.82, fs * 20)),
-                          padding: EdgeInsets.fromLTRB(fs * 0.85, fs * 0.45, fs * 0.85, fs * 0.6),
+                          constraints: BoxConstraints(maxWidth: fit.maxW),
+                          padding: EdgeInsets.fromLTRB(u * 0.85, u * 0.45, u * 0.85, u * 0.6),
                           decoration: BoxDecoration(
                             color: C.bubble,
-                            borderRadius: BorderRadius.circular(fs * 0.6),
+                            borderRadius: BorderRadius.circular(u * 0.6),
                             boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
                           ),
                           child: Column(
@@ -911,19 +925,22 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                                   Container(width: tagFs * 0.55, height: tagFs * 0.55, color: l.dot == C.bubble ? C.mute : l.dot),
                                   SizedBox(width: tagFs * 0.45),
                                   Flexible(
-                                    child: Text(l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag,
-                                        style: px(tagFs, w: 700, color: C.onBubbleMute)),
+                                    child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(tagFs, w: 700, color: C.onBubbleMute)),
                                   ),
                                 ],
                               ),
                               SizedBox(height: fs * 0.12),
-                              Text(l.text, textAlign: TextAlign.center, style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
+                              Text(l.text,
+                                  textAlign: TextAlign.center,
+                                  maxLines: fit.maxLines,
+                                  overflow: fit.maxLines == null ? null : TextOverflow.ellipsis,
+                                  style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
                             ],
                           ),
                         ),
                       ),
                       // Tail pointing down at the pet.
-                      CustomPaint(size: Size(fs * 0.9, fs * 0.5), painter: const _TailPainter(C.bubble)),
+                      CustomPaint(size: Size(u * 0.9, u * 0.5), painter: const _TailPainter(C.bubble)),
                     ],
                   ),
                 ),

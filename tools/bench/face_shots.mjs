@@ -54,6 +54,24 @@ for (const pet of pets) {
   fs.writeFileSync('shots/boop-console.txt', log.join('\n'));
   await ctx.close();
 }
+// Speech bubble sizes: short lines big, long lines smaller, on two phones.
+for (const [w, h] of [[390, 700], [360, 640]]) {
+  for (const cat of ['sound', 'pep', 'pun', 'day']) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    const state = JSON.stringify(JSON.stringify({ adopted: ['cat'], nicknames: {}, boops: {}, says: { cat }, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true }));
+    await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);
+    const page = await ctx.newPage();
+    await page.goto(url + '?time=day', { waitUntil: 'load' });
+    await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
+    await page.waitForTimeout(1500);
+    for (let i = 0; i < 3; i++) {
+      await page.mouse.click(w / 2, h * 0.6);
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `shots/bubble-${w}-${cat}-${i}.png` });
+    }
+    await ctx.close();
+  }
+}
 // Settings, scrolled to the bottom (About and Credits).
 {
   const { ctx, page } = await open('cat', '');
