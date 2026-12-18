@@ -1,0 +1,3 @@
+TimeoutError: locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for getByText('Next', { exact: true }).first()
