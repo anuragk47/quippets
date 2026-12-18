@@ -173,9 +173,13 @@ class _PersonalityCard extends StatelessWidget {
         if (!single)
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-            child: Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final c in p.cats) _CatChip(c: c, on: picked.contains(c), onTap: () => onCat(c)),
-            ]),
+            // Two per row, so a personality takes one or two rows.
+            child: LayoutBuilder(builder: (ctx, box) {
+              final w = (box.maxWidth - 8) / 2;
+              return Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final c in p.cats) SizedBox(width: w, child: _CatChip(c: c, on: picked.contains(c), onTap: () => onCat(c))),
+              ]);
+            }),
           ),
       ]),
     );
@@ -199,17 +203,17 @@ class _CatChip extends StatelessWidget {
         child: Pressable(
           onTap: onTap,
           selected: on,
-          height: 44,
+          height: 48,
           radius: 10,
           color: on ? C.raised : C.bg,
           border: Border.all(color: on ? C.accent : C.raised, width: 2),
           padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: Row(children: [
             _Box(on ? _Tick.all : _Tick.none, size: 18),
             const SizedBox(width: 9),
             Container(width: 6, height: 6, color: m.dot),
             const SizedBox(width: 6),
-            Text(m.label, style: px(15, w: 600)),
+            Expanded(child: Text(m.label, maxLines: 2, overflow: TextOverflow.ellipsis, style: px(14, w: 600, height: 1.15))),
           ]),
         ),
       ),
