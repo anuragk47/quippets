@@ -25,6 +25,7 @@ void main() {
     expect(const Says({Cat.roast, Cat.take}).label, 'Sassy');
     expect(const Says({Cat.roast, Cat.take, Cat.fact, Cat.word, Cat.day}).label, 'Sassy + Brainy');
     expect(const Says({Cat.pun, Cat.take}).label, 'Puns + Hot takes');
+    expect(const Says({Cat.roast, Cat.take, Cat.fact}).label, 'Sassy + Fun facts');
     expect(const Says({Cat.pun, Cat.take, Cat.fact}).label, 'Custom mix');
     expect(const Says({Cat.roast, Cat.take, Cat.pun, Cat.riddle, Cat.cheesy, Cat.pep}).label, 'Custom mix');
   });

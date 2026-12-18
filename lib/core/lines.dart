@@ -75,25 +75,18 @@ class Says {
 
   String encode() => isRandom ? Cat.random.name : ordered.map((c) => c.name).join('+');
 
-  /// The whole personalities this pick is made of, or null if it has a
-  /// category without the rest of its personality.
-  List<Personality>? get wholePersonalities {
-    if (isRandom) return null;
-    final whole = personalities.where((p) => p.cats.every(cats.contains)).toList();
-    final covered = whole.expand((p) => p.cats).toSet();
-    return covered.length == cats.length ? whole : null;
-  }
-
   /// Short name for the pet page: "Random", "Puns", "Sassy",
-  /// "Sassy + Brainy", "Puns + Hot takes" or "Custom mix".
+  /// "Sassy + Brainy", "Sassy + Fun facts", "Puns + Hot takes", or
+  /// "Custom mix" when it would take more than two names.
   String get label {
     if (isRandom) return catMeta[Cat.random]!.label;
     final o = ordered;
     if (o.length == 1) return catMeta[o.first]!.label;
-    final whole = wholePersonalities;
-    if (whole != null && whole.length <= 2) return whole.map((p) => p.name).join(' + ');
-    if (o.length == 2) return '${catMeta[o[0]]!.label} + ${catMeta[o[1]]!.label}';
-    return 'Custom mix';
+    // Whole personalities by name, then any loose kinds of lines by label.
+    final whole = personalities.where((p) => p.cats.length > 1 && p.cats.every(cats.contains)).toList();
+    final inWhole = whole.expand((p) => p.cats).toSet();
+    final parts = [...whole.map((p) => p.name), ...o.where((c) => !inWhole.contains(c)).map((c) => catMeta[c]!.label)];
+    return parts.length <= 2 ? parts.join(' + ') : 'Custom mix';
   }
 
   /// Dots to show beside [label], one per category (at most [max]).
