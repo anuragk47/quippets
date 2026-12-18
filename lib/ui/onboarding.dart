@@ -525,7 +525,7 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
         _showAnswer = true;
       } else {
         _showAnswer = false;
-        _line = Pp.picker.next(pet, Cat.random, Pp.state.nameOf(pet.id, pet.name));
+        _line = Pp.picker.next(pet, Says.random, Pp.state.nameOf(pet.id, pet.name));
       }
     });
   }
