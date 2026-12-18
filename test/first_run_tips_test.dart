@@ -106,7 +106,7 @@ void main() {
       await pumpApp(tester);
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
-      expect(find.text('Pick a personality'), findsOneWidget);
+      expect(find.text('Give Mochi a personality'), findsOneWidget);
       await tester.tapAt(const Offset(200, 408)); // on the row
       await tester.pumpAndSettle();
       expect(rowTaps, 1);

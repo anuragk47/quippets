@@ -97,10 +97,10 @@ class _FirstRunTipsState extends State<FirstRunTips> {
     final card = _TipCard(
       key: ValueKey('tip-$_step'),
       step: _step,
-      title: _step == 0 ? (_boops > 0 ? 'Nice boop!' : 'Play with ${widget.petName}') : 'Pick a personality',
+      title: _step == 0 ? (_boops > 0 ? 'Nice boop!' : 'Play with ${widget.petName}') : 'Give ${widget.petName} a personality',
       body: _step == 0
           ? (_boops > 0 ? 'There\'s more. Try these:' : 'Try it now, right on the pet:')
-          : 'Puns, roasts, fortunes, fun facts or a mix of everything. Choose what ${widget.petName} says, and change it here any time.',
+          : 'Goofball, Sassy, Sweetheart, Mystic, Brainy… or mix your own. Change it here any time.',
       gestures: _step == 0,
       onSkip: _step == 0 ? _finish : null,
       onNext: _next,
