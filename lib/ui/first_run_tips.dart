@@ -220,7 +220,7 @@ class _GestureGrid extends StatelessWidget {
     ('Tap', 'boop'),
     ('Hold', 'pet'),
     ('Drag', 'toss'),
-    ('Tap 5× fast', 'surprise'),
+    ('Tap 5×', 'surprise'),
   ];
 
   @override
@@ -308,8 +308,7 @@ class _RenderHoleBarrier extends RenderBox {
   }
 }
 
-/// Puts the card below the spotlight if it fits, else above, else beside it
-/// (wide screens), else over the bottom of the spotlight.
+/// Puts the card next to the spotlight where it covers the least of it.
 class _CardPlacer extends SingleChildLayoutDelegate {
   final Rect hole;
   final EdgeInsets safe;
@@ -329,13 +328,27 @@ class _CardPlacer extends SingleChildLayoutDelegate {
     double centredX(double cx) => (cx - card.width / 2).clamp(_margin, math.max(_margin, size.width - _margin - card.width));
     double clampY(double y) => y.clamp(top, math.max(top, bottom - card.height));
 
-    if (bottom - (hole.bottom + _gap) >= card.height) return Offset(centredX(hole.center.dx), hole.bottom + _gap);
-    if ((hole.top - _gap) - top >= card.height) return Offset(centredX(hole.center.dx), hole.top - _gap - card.height);
-    if (size.width - _margin - (hole.right + _gap) >= card.width) return Offset(hole.right + _gap, clampY(hole.center.dy - card.height / 2));
-    if ((hole.left - _gap) - _margin >= card.width) return Offset(hole.left - _gap - card.width, clampY(hole.center.dy - card.height / 2));
-    // No room around it (a tall stage on a phone): sit at the bottom, over
-    // the lower part of the spotlight, leaving the pet's middle free.
-    return Offset(centredX(size.width / 2), bottom - card.height);
+    final maxX = math.max(_margin, size.width - _margin - card.width);
+    // Below, above, right, left: each pushed back on screen if it doesn't
+    // fit, then the one that covers the least of the spotlight wins (ties go
+    // to the earlier one). On a phone with a tall stage that's the bottom of
+    // the screen, over the floor; on a wide screen, beside the stage.
+    final options = [
+      Offset(centredX(hole.center.dx), clampY(hole.bottom + _gap)),
+      Offset(centredX(hole.center.dx), clampY(hole.top - _gap - card.height)),
+      Offset((hole.right + _gap).clamp(_margin, maxX), clampY(hole.center.dy - card.height / 2)),
+      Offset((hole.left - _gap - card.width).clamp(_margin, maxX), clampY(hole.center.dy - card.height / 2)),
+    ];
+    double covered(Offset o) {
+      final r = (o & card).intersect(hole);
+      return r.width <= 0 || r.height <= 0 ? 0 : r.width * r.height;
+    }
+
+    var best = options.first;
+    for (final o in options.skip(1)) {
+      if (covered(o) < covered(best) - 1) best = o;
+    }
+    return best;
   }
 
   @override

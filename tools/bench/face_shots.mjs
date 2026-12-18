@@ -51,9 +51,9 @@ for (const [file, w, h] of [['tips-390', 390, 700], ['tips-360', 360, 640], ['ti
   await page.screenshot({ path: `shots/${file}-1-booped.png` });
   // Turn on Flutter's semantics tree so the Next button can be found by text.
   try {
-    await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
-    await page.waitForTimeout(600);
-    await page.getByText('Next', { exact: true }).first().click({ timeout: 5000 });
+    await page.locator('flt-semantics-placeholder').dispatchEvent('click');
+    await page.waitForTimeout(800);
+    await page.getByRole('button', { name: 'Next' }).first().click({ timeout: 8000 });
     await page.waitForTimeout(900);
     await page.screenshot({ path: `shots/${file}-2.png` });
   } catch (e) {
