@@ -12,6 +12,7 @@ import '../core/state.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import '../core/widget_sync.dart';
+import '../stage/bubble_fit.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
 import 'kit.dart';
@@ -139,6 +140,9 @@ class _PickScreenState extends State<PickScreen> {
     _say(p, _fresh(p, 'hello', p.hellos));
   }
 
+  // Hellos are short: give the shortest ones bigger text.
+  static double _saySize(String t) => t.characters.length <= 20 ? 19 : (t.characters.length <= 45 ? 17 : 15);
+
   /// The picked pet's line, floating just above its tile.
   Widget _bubble() {
     final p = _sayPet!;
@@ -174,7 +178,7 @@ class _PickScreenState extends State<PickScreen> {
                     ),
                     child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(p.name, style: px(11, w: 700, color: C.onBubbleMute)),
-                      Text(_sayText ?? '', style: px(15, w: 600, color: C.onBubble, height: 1.3)),
+                      Text(_sayText ?? '', style: px(_saySize(_sayText ?? ''), w: 600, color: C.onBubble, height: 1.3)),
                     ]),
                   ),
                   Align(alignment: tailAlign, child: CustomPaint(size: const Size(14, 8), painter: _Tail())),
@@ -624,7 +628,7 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
               ),
             ),
           ]),
-          Text(text, maxLines: 3, overflow: TextOverflow.ellipsis, style: px(14, w: 600, color: C.onBubble, height: 1.3)),
+          Text(text, maxLines: 3, overflow: TextOverflow.ellipsis, style: px(widgetLineSize(text), w: 600, color: C.onBubble, height: 1.3)),
         ]),
       );
 

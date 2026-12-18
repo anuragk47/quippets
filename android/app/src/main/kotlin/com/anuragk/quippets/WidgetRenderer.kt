@@ -247,6 +247,16 @@ object WidgetRenderer {
         }
     }
 
+    private const val MIN_LINE = 12f
+
+    /** Line text size in dp by length: big for short lines, smaller for long ones. */
+    private fun lineSize(n: Int): Float = when {
+        n <= 20 -> 20f
+        n <= 45 -> 17f
+        n <= 90 -> 15f
+        else -> 14f
+    }
+
     private fun drawBubble(ctx: Context, cv: Canvas, dp: Float, w: Float, h: Float, left0: Float, line: WidgetStore.Line, tail: Boolean) {
         val right = w - 12 * dp
         val left = left0
@@ -261,21 +271,35 @@ object WidgetRenderer {
             typeface = face(ctx, 700); textSize = 10.5f * dp; color = ON_BUBBLE_MUTE
         }
         val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = face(ctx, 600); textSize = 13.5f * dp; color = ON_BUBBLE
+            typeface = face(ctx, 600); color = ON_BUBBLE
         }
         val innerW = (maxW - padH * 2).roundToInt().coerceAtLeast(10)
         val tagH = 14 * dp
         val gap = 2 * dp
-        val lineH = textPaint.fontSpacing * 1.12f
         val avail = bottom - topLimit - padV * 2 - tagH - gap
-        val maxLines = max(1, floor(avail / lineH).toInt()).coerceAtMost(4)
-        val layout = StaticLayout.Builder.obtain(line.text, 0, line.text.length, textPaint, innerW)
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-            .setLineSpacing(0f, 1.12f)
-            .setIncludePad(false)
-            .setMaxLines(maxLines)
-            .setEllipsize(TextUtils.TruncateAt.END)
-            .build()
+        fun build(size: Float, maxLines: Int = Int.MAX_VALUE): StaticLayout {
+            textPaint.textSize = size * dp
+            return StaticLayout.Builder.obtain(line.text, 0, line.text.length, textPaint, innerW)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+                .setLineSpacing(0f, 1.12f)
+                .setIncludePad(false)
+                .setMaxLines(maxLines)
+                .setEllipsize(TextUtils.TruncateAt.END)
+                .build()
+        }
+        // Short lines start big, long ones small (same length steps as the
+        // app's widgetLineSize in bubble_fit.dart); then step down until the
+        // whole line fits, and only cut it with "…" at the smallest size.
+        var size = lineSize(line.text.codePointCount(0, line.text.length))
+        var layout = build(size)
+        while (layout.height > avail && size > MIN_LINE) {
+            size = max(MIN_LINE, size - 1f)
+            layout = build(size)
+        }
+        if (layout.height > avail) {
+            val lineH = textPaint.fontSpacing * 1.12f
+            layout = build(size, max(1, floor(avail / lineH).toInt()))
+        }
         var textW = 0f
         for (i in 0 until layout.lineCount) textW = max(textW, layout.getLineWidth(i))
         val tag = TextUtils.ellipsize(line.tag, tagPaint, innerW - 9 * dp, TextUtils.TruncateAt.END).toString()
