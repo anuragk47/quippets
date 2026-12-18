@@ -375,7 +375,9 @@ void toast(BuildContext context, String msg) {
 /// sheet and lets go past a threshold to close it, like the handle does.
 /// The bottom padding sits inside the scroll, so content runs to the sheet's
 /// bottom edge instead of stopping above an empty strip.
-Future<T?> showPxSheet<T>(BuildContext context, {required String title, required Widget Function(BuildContext) body}) {
+///
+/// [footer], if given, stays pinned under the scroll (e.g. a Done button).
+Future<T?> showPxSheet<T>(BuildContext context, {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer}) {
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
     final mq = MediaQuery.of(ctx);
@@ -396,10 +398,16 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
             Flexible(
               child: SingleChildScrollView(
                 physics: physics,
-                padding: EdgeInsets.only(bottom: bottom),
+                padding: EdgeInsets.only(bottom: footer == null ? bottom : 16),
                 child: body(ctx),
               ),
             ),
+            if (footer != null)
+              Container(
+                decoration: const BoxDecoration(border: Border(top: BorderSide(color: C.raised))),
+                padding: EdgeInsets.only(top: 12, bottom: bottom - 10),
+                child: footer(ctx),
+              ),
           ],
         ),
       ),

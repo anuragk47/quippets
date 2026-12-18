@@ -34,6 +34,68 @@ const catMeta = <Cat, CatMeta>{
 
 Cat catFromName(String? n) => Cat.values.firstWhere((c) => c.name == n, orElse: () => Cat.random);
 
+/// A personality: a few kinds of lines that go together. Every category is in
+/// exactly one. Order = order in the "They say" sheet.
+class Personality {
+  final String name;
+  final String vibe;
+  final List<Cat> cats;
+  const Personality(this.name, this.vibe, this.cats);
+}
+
+const personalities = <Personality>[
+  Personality('Goofball', 'Jokes and brain teasers', [Cat.pun, Cat.riddle]),
+  Personality('Sassy', 'Teasing and strong opinions', [Cat.roast, Cat.take]),
+  Personality('Sweetheart', 'Kind words and cheering you on', [Cat.cheesy, Cat.pep]),
+  Personality('Mystic', 'Wisdom and little predictions', [Cat.fortune, Cat.quote]),
+  Personality('Brainy', 'Facts, words and history', [Cat.fact, Cat.word, Cat.day]),
+  Personality('Just a pet', 'Only their own noises', [Cat.sound]),
+];
+
+/// What a pet says: Random, or any mix of categories, which the app calls
+/// traits (a whole personality, several, or a custom pick). Saved as a string in `says`: "random", or the
+/// category names in [Cat] order joined with "+" ("pun+riddle"). A single
+/// category is just its name, as before, so old saves and backups still load,
+/// and the widget's queue keys (`queue.<pet>.<says>`) stay the same.
+class Says {
+  final Set<Cat> cats; // empty = Random
+  const Says(this.cats);
+  static const random = Says({});
+
+  bool get isRandom => cats.isEmpty;
+
+  factory Says.parse(String? raw) {
+    if (raw == null || raw.isEmpty) return random;
+    final picked = raw.split('+').map((n) => catFromName(n.trim())).where((c) => c != Cat.random).toSet();
+    return Says(picked);
+  }
+
+  /// In [Cat] order, so the same pick always saves the same way.
+  List<Cat> get ordered => Cat.values.where(cats.contains).toList();
+
+  String encode() => isRandom ? Cat.random.name : ordered.map((c) => c.name).join('+');
+
+  /// Short name for the pet page: "Random", "Puns", "Sassy",
+  /// "Sassy + Brainy", "Sassy + Fun facts", "Puns + Hot takes", or
+  /// "Custom mix" when it would take more than two names.
+  String get label {
+    if (isRandom) return catMeta[Cat.random]!.label;
+    final o = ordered;
+    if (o.length == 1) return catMeta[o.first]!.label;
+    // Whole personalities by name, then any loose kinds of lines by label.
+    final whole = personalities.where((p) => p.cats.length > 1 && p.cats.every(cats.contains)).toList();
+    final inWhole = whole.expand((p) => p.cats).toSet();
+    final parts = [...whole.map((p) => p.name), ...o.where((c) => !inWhole.contains(c)).map((c) => catMeta[c]!.label)];
+    return parts.length <= 2 ? parts.join(' + ') : 'Custom mix';
+  }
+
+  @override
+  bool operator ==(Object other) => other is Says && other.cats.length == cats.length && other.cats.containsAll(cats);
+
+  @override
+  int get hashCode => Object.hashAllUnordered(cats);
+}
+
 /// One line in a speech bubble, always with its category tag.
 class Line {
   final String tag;
@@ -156,10 +218,28 @@ class LinePicker {
     return v;
   }
 
-  Line next(Pet pet, Cat mode, String displayName) {
+  bool _has(Pet pet, Cat x) {
+    if (x == Cat.sound) return true;
+    if (x == Cat.pun) return pet.puns.isNotEmpty || lib.count(x) > 0;
+    return lib.count(x) > 0;
+  }
+
+  /// The next line for [mode]. Random: any category but Sounds, never the
+  /// same category twice in a row, history at most once a day. A mix: one of
+  /// the picked categories, each as likely as the others (so a small one like
+  /// riddles isn't drowned out), never the same one twice in a row.
+  Line next(Pet pet, Says mode, String displayName) {
     final today = dayKey(DateTime.now());
-    var c = mode;
-    if (c == Cat.random) {
+    Cat c;
+    if (mode.cats.length == 1) {
+      c = mode.cats.first;
+    } else if (!mode.isRandom) {
+      final ok = mode.ordered.where((x) => _has(pet, x)).toList();
+      final fresh = ok.where((x) => x.name != s.lastCat[pet.id]).toList();
+      final pool = fresh.isNotEmpty ? fresh : ok;
+      c = pool.isEmpty ? Cat.sound : pool[_rng.nextInt(pool.length)];
+      s.lastCat[pet.id] = c.name;
+    } else {
       final pool = _randomPool.where((x) {
         if (x.name == s.lastCat[pet.id]) return false;
         if (x == Cat.day && s.shownOn['day:${pet.id}'] == today) return false;

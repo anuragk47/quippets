@@ -35,12 +35,12 @@ class PetScreen extends StatelessWidget {
       builder: (context, _) {
         final s = Pp.state;
         final name = s.nameOf(pet.id, pet.name);
-        final mode = catFromName(s.says[pet.id]);
+        final mode = Says.parse(s.says[pet.id]);
         final stageWidget = PetStage(
           key: ValueKey('stage-${pet.id}'),
           pet: pet,
           displayName: name,
-          nextLine: () => Pp.picker.next(pet, catFromName(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
+          nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
           cheesyLine: () => Pp.picker.cheesy(pet),
           onBoop: () {
             Pp.state.boop(pet.id);
@@ -49,7 +49,7 @@ class PetScreen extends StatelessWidget {
         );
         final stage = KeyedSubtree(key: stageKey, child: stageWidget);
         final header = _Header(pet: pet, name: name, viewMode: viewMode);
-        final saysRow = _SaysRow(label: catMeta[mode]!.label, dot: catMeta[mode]!.dot, onTap: () => _openSays(context, pet, name));
+        final saysRow = _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name));
         final share = ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, labelled: wide);
         // Phones: "They say" with a square share button beside it.
         // Wide: a full "Share" button under "They say".
@@ -102,17 +102,15 @@ class PetScreen extends StatelessWidget {
   }
 
   void _openSays(BuildContext context, Pet pet, String name) {
+    // Every tick saves straight away; Done (or pulling the sheet down) closes.
+    final says = SaysController(Says.parse(Pp.state.says[pet.id]));
+    says.addListener(() => Pp.state.setSays(pet.id, says.value.encode()));
     showPxSheet<void>(
       context,
-      title: 'What should $name say?',
-      body: (ctx) => SaysGrid(
-        current: catFromName(Pp.state.says[pet.id]),
-        onPick: (c) {
-          Pp.state.setSays(pet.id, c.name);
-          Navigator.of(ctx).pop();
-        },
-      ),
-    );
+      title: "What's $name like?",
+      body: (ctx) => SaysPicker(says: says),
+      footer: (ctx) => SaysSummary(says: says, onDone: () => Navigator.of(ctx).pop()),
+    ).whenComplete(says.dispose);
   }
 }
 
@@ -227,26 +225,23 @@ class _Header extends StatelessWidget {
 
 class _SaysRow extends StatelessWidget {
   final String label;
-  final Color dot;
   final VoidCallback onTap;
-  const _SaysRow({required this.label, required this.dot, required this.onTap});
+  const _SaysRow({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         height: 56,
         color: C.surface,
-        semanticLabel: 'They say: $label. Change',
+        semanticLabel: 'Personality: $label. Change',
         // "They say" on top, the choice below, so long names like
         // "This week in history" fit (and end in "…" if they ever don't).
         child: Row(children: [
           Expanded(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('They say', style: px(12, color: C.mute, height: 1.1)),
+              Text('Personality', style: px(12, color: C.mute, height: 1.1)),
               const SizedBox(height: 3),
               Row(children: [
-                Container(width: 6, height: 6, color: dot),
-                const SizedBox(width: 6),
                 Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(15, w: 600, height: 1.15))),
               ]),
             ]),

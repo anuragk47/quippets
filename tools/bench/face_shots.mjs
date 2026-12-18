@@ -99,6 +99,36 @@ for (const [w, h] of [[390, 700], [360, 640]]) {
     await ctx.close();
   }
 }
+// Personality sheet: Random, one whole personality plus a line from another,
+// and a pet that says a mix. Tall phone so most of the sheet shows.
+for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['partial', 'pun']]) {
+  const W = 390, H = 844;
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const state = JSON.stringify(JSON.stringify({ adopted: ['cat'], nicknames: {}, boops: {}, says: { cat: says }, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true }));
+  await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);
+  const page = await ctx.newPage();
+  await page.goto(url + '?time=day', { waitUntil: 'load' });
+  await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `shots/personality-${name}-page.png` });
+  for (let i = 0; i < 3; i++) {
+    await page.touchscreen.tap(W / 2, H * 0.45);
+    await page.waitForTimeout(650);
+    await page.screenshot({ path: `shots/personality-${name}-boop-${i}.png` });
+  }
+  // The Personality button sits just above the bottom nav (about 135px up).
+  await page.touchscreen.tap(165, H - 135);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `shots/personality-${name}-sheet-0.png` });
+  await page.mouse.move(W / 2, 420);
+  await page.mouse.wheel(0, 500);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `shots/personality-${name}-sheet-1.png` });
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `shots/personality-${name}-sheet-2.png` });
+  await ctx.close();
+}
 // Settings, scrolled to the bottom (About and Credits).
 {
   const { ctx, page } = await open('cat', '');
