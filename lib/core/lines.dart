@@ -7,7 +7,7 @@ import 'state.dart';
 
 /// What a pet can say. New kinds go at the end, so saved mixes keep
 /// encoding the same way; [personalities] sets the order in the sheet.
-enum Cat { random, sound, fortune, pun, quote, pep, roast, take, cheesy, fact, word, day, riddle, office, rap }
+enum Cat { random, sound, fortune, pun, quote, pep, roast, take, cheesy, fact, word, day, riddle, office, rap, quiz }
 
 class CatMeta {
   final String label;
@@ -33,6 +33,7 @@ const catMeta = <Cat, CatMeta>{
   Cat.riddle: CatMeta('Riddles', 'Tap again for the answer', 'riddle', Color(0xFFC9A9FF)),
   Cat.office: CatMeta('Office memes', 'Jokes about work life', 'office meme', Color(0xFF8FA8C8)),
   Cat.rap: CatMeta('Rap verses', 'Original bars, two lines each', 'rap verse', Color(0xFFB8F05E)),
+  Cat.quiz: CatMeta('Quiz', 'General knowledge, tap to answer', 'quiz', Color(0xFF4FD1C5)),
 };
 
 Cat catFromName(String? n) => Cat.values.firstWhere((c) => c.name == n, orElse: () => Cat.random);
@@ -58,7 +59,7 @@ const personalities = <Personality>[
   Personality('Mystic', 'Wisdom and little predictions', [Cat.fortune, Cat.quote], mood: 'bliss', wear: 'sparkles'),
   Personality('Corporate buddy', 'Speaks fluent jargon, means none of it', [Cat.office], mood: 'bored', wear: 'tie'),
   Personality('Rapper', 'Small pet, big bars', [Cat.rap], mood: 'joy', wear: 'shades_chain'),
-  Personality('Brainy', 'Facts, words and history', [Cat.fact, Cat.word, Cat.day], mood: 'curious', wear: 'glasses'),
+  Personality('Brainy', 'Facts, quizzes, words and history', [Cat.fact, Cat.quiz, Cat.word, Cat.day], mood: 'curious', wear: 'glasses'),
 ];
 
 /// What a pet says: Random, or any mix of categories, which the app calls
@@ -111,7 +112,31 @@ class Line {
   final String text;
   final String? answer; // riddles only
   final Cat? cat;
-  const Line(this.tag, this.dot, this.text, {this.answer, this.cat});
+
+  /// Quiz only: three choices (already shuffled) and which one is right.
+  /// On the pet page they're buttons; everywhere else (widgets, share card)
+  /// the line is shown as [flatText] and answered like a riddle.
+  final List<String>? options;
+  final int correct;
+  const Line(this.tag, this.dot, this.text, {this.answer, this.cat, this.options, this.correct = 0});
+
+  bool get isQuiz => options != null;
+
+  static const _letters = ['A', 'B', 'C', 'D'];
+
+  /// The question with its choices written out: "Q?\nA) x · B) y · C) z".
+  String get flatText {
+    final o = options;
+    if (o == null) return text;
+    return '$text\n${[for (var i = 0; i < o.length; i++) '${_letters[i]}) ${o[i]}'].join(' · ')}';
+  }
+
+  /// What a widget shows on the next tap: the riddle's answer, or "B) Oslo".
+  String? get flatAnswer {
+    final o = options;
+    if (o == null) return answer;
+    return '${_letters[correct]}) ${o[correct]}';
+  }
 }
 
 class _DayEntry {
@@ -131,8 +156,9 @@ class LineLibrary {
   final List<List<String>> riddles; // [question, answer]
   final List<List<String>> words; // [word, meaning]
   final List<_DayEntry> days;
+  final List<List<String>> quizzes; // [question, right answer, wrong, wrong]
 
-  LineLibrary(this.plain, this.riddles, this.words, this.days);
+  LineLibrary(this.plain, this.riddles, this.words, this.days, this.quizzes);
 
   static Future<List<String>> _read(String name) async {
     final raw = await rootBundle.loadString('assets/lines/$name.txt');
@@ -145,7 +171,7 @@ class LineLibrary {
 
   static Future<LineLibrary> load() async {
     const cats = [Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact, Cat.office, Cat.rap];
-    final names = [...cats.map((c) => c.name), 'riddle', 'word', 'day'];
+    final names = [...cats.map((c) => c.name), 'riddle', 'word', 'day', 'quiz'];
     final all = await Future.wait(names.map(_read)); // all files at once
     final plain = <Cat, List<String>>{for (var i = 0; i < cats.length; i++) cats[i]: all[i]};
     final riddles = all[cats.length]
@@ -168,7 +194,11 @@ class LineLibrary {
       if (m == null || d == null || y == null) continue;
       days.add(_DayEntry(m, d, y, p.sublist(2).join(' | ')));
     }
-    return LineLibrary(plain, riddles, words, days);
+    final quizzes = all[cats.length + 3]
+        .map((l) => l.split('||').map((s) => s.trim()).toList())
+        .where((q) => q.length >= 3 && q.every((s) => s.isNotEmpty))
+        .toList();
+    return LineLibrary(plain, riddles, words, days, quizzes);
   }
 
   int count(Cat c) {
@@ -179,6 +209,8 @@ class LineLibrary {
         return words.length;
       case Cat.day:
         return days.length;
+      case Cat.quiz:
+        return quizzes.length;
       default:
         return plain[c]?.length ?? 0;
     }
@@ -195,7 +227,7 @@ class LinePicker {
 
   static const _randomPool = [
     Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy,
-    Cat.fact, Cat.word, Cat.day, Cat.riddle, Cat.office, Cat.rap,
+    Cat.fact, Cat.word, Cat.day, Cat.riddle, Cat.office, Cat.rap, Cat.quiz,
   ];
 
   Line _line(Cat c, String text, {String? answer, String? tag}) =>
@@ -291,6 +323,14 @@ class LinePicker {
       if (lib.riddles.isEmpty) return fallback;
       final r = lib.riddles[_draw('riddle', lib.riddles.length)];
       return _line(c, r[0], answer: r.length > 1 ? r[1] : '');
+    }
+    if (c == Cat.quiz) {
+      if (lib.quizzes.isEmpty) return fallback;
+      final q = lib.quizzes[_draw('quiz', lib.quizzes.length)];
+      // The right answer is listed first in the file; shuffle where it sits.
+      final order = List<int>.generate(q.length - 1, (i) => i + 1)..shuffle(_rng);
+      return Line(catMeta[c]!.tag, catMeta[c]!.dot, q[0],
+          cat: c, options: [for (final i in order) q[i]], correct: order.indexOf(1));
     }
     if (c == Cat.word) {
       if (lib.words.isEmpty) return fallback;

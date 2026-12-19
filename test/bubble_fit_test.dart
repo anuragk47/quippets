@@ -43,4 +43,17 @@ void main() {
     expect(widgetLineSize('Meow!'), 20);
     expect(widgetLineSize(long), 14);
   });
+
+  test('quiz answer buttons get room too', () {
+    const q = 'Which is the deepest lake in the world?';
+    const opts = ['Lake Baikal', 'Lake Tanganyika', 'Lake Superior'];
+    BubbleFit quiz(double roomH) =>
+        fitBubble(text: q, tag: 'quiz · tap an answer', base: 16, roomW: 366, roomH: roomH, stageW: 390, options: opts);
+    final plain = fit(q, roomH: 180);
+    final withChips = quiz(180);
+    expect(withChips.chipsHeight(opts), greaterThan(0));
+    expect(withChips.fs, lessThanOrEqualTo(plain.fs));
+    expect(withChips.chipFs, greaterThanOrEqualTo(withChips.tagFs));
+    expect(quiz(400).chipsHeight(null), 0);
+  });
 }

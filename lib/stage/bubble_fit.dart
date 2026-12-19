@@ -44,7 +44,42 @@ class BubbleFit {
   /// Only set when even the smallest size doesn't fit: cut with "…".
   final int? maxLines;
 
+  /// Quiz answer buttons: text size, padding and gaps.
+  double get chipFs => max(tagFs, (fs * 0.8).roundToDouble());
+  double get chipPadH => chipFs * 0.7;
+  double get chipPadV => chipFs * 0.35;
+  double get chipGap => chipFs * 0.5;
+  double get chipsTop => fs * 0.45;
+
   const BubbleFit(this.fs, this.tagFs, this.pad, this.maxW, this.maxLines);
+
+  /// Width the line and the answer buttons can use inside the bubble.
+  double get innerW => max(1.0, maxW - pad * 1.7);
+
+  /// How tall the answer buttons are, wrapped into rows like the Wrap on the
+  /// pet page lays them out (each button: its text, padding, a 2px border
+  /// all round and a 3px shadow below).
+  double chipsHeight(List<String>? options) {
+    if (options == null || options.isEmpty) return 0;
+    final w = innerW;
+    final rows = <double>[]; // height of each row
+    var rowW = 0.0, rowH = 0.0;
+    for (final o in options) {
+      final tp = TextPainter(text: TextSpan(text: o, style: px(chipFs, w: 700, height: 1.2)), textAlign: TextAlign.center, textDirection: TextDirection.ltr)
+        ..layout(maxWidth: max(1.0, w - chipPadH * 2 - 4));
+      final cw = tp.width + chipPadH * 2 + 4, ch = tp.height + chipPadV * 2 + 4 + 3;
+      tp.dispose();
+      if (rowW > 0 && rowW + chipGap + cw > w) {
+        rows.add(rowH);
+        rowW = 0;
+        rowH = 0;
+      }
+      rowW += (rowW > 0 ? chipGap : 0) + cw;
+      rowH = max(rowH, ch);
+    }
+    rows.add(rowH);
+    return chipsTop + rows.fold(0.0, (a, b) => a + b) + chipGap * 0.9 * (rows.length - 1);
+  }
 
   /// Height of the whole bubble, tail included, for [textH] and [tagH].
   static double heightFor(double fs, double pad, double tagH, double textH) => pad * 0.45 + tagH + fs * 0.12 + textH + pad * 0.6 + pad * 0.5;
@@ -64,6 +99,7 @@ BubbleFit fitBubble({
   required double roomH,
   required double stageW,
   TextScaler scaler = TextScaler.noScaling,
+  List<String>? options,
 }) {
   final top = min(34.0, base + bubbleBoost(text.characters.length));
   final tagBase = max(10.0, (base * 0.72).roundToDouble());
@@ -86,7 +122,7 @@ BubbleFit fitBubble({
       textDirection: TextDirection.ltr,
       maxLines: maxLines,
       ellipsis: maxLines == null ? null : '…',
-    )..layout(maxWidth: max(1.0, f.maxW - f.pad * 1.7));
+    )..layout(maxWidth: f.innerW);
     final h = tp.height;
     tp.dispose();
     return h;
@@ -94,11 +130,11 @@ BubbleFit fitBubble({
 
   for (var size = top; size >= _floor; size -= 2) {
     final f = at(size);
-    if (BubbleFit.heightFor(f.fs, f.pad, tagH, textHeight(f)) <= roomH) return f;
+    if (BubbleFit.heightFor(f.fs, f.pad, tagH, textHeight(f) + f.chipsHeight(options)) <= roomH) return f;
   }
   // Still too tall at the smallest size: keep as many lines as fit.
   final f = at(_floor);
   final lineH = f.fs * 1.3;
-  final spare = roomH - BubbleFit.heightFor(f.fs, f.pad, tagH, 0);
+  final spare = roomH - BubbleFit.heightFor(f.fs, f.pad, tagH, f.chipsHeight(options));
   return at(_floor, maxLines: max(1, (spare / lineH).floor()));
 }

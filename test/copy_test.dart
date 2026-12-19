@@ -14,7 +14,7 @@ void main() {
     const minimums = {
       'pun': 300, 'fortune': 300, 'quote': 250, 'pep': 250, 'roast': 200,
       'take': 300, 'cheesy': 250, 'fact': 250, 'riddle': 250, 'word': 366, 'day': 300,
-      'office': 250, 'rap': 250,
+      'office': 250, 'rap': 250, 'quiz': 250,
     };
     minimums.forEach((name, min) {
       final l = _lines(name);
@@ -37,6 +37,21 @@ void main() {
       final date = DateTime(2001, md[0], md[1]);
       expect(date.month == md[0] && date.day == md[1], isTrue, reason: d);
       expect(int.tryParse(p[1]), isNotNull, reason: d);
+    }
+  });
+
+  test('quiz questions have one right answer, two wrong ones, all short', () {
+    final questions = <String>{};
+    for (final q in _lines('quiz')) {
+      final p = q.split('||').map((s) => s.trim()).toList();
+      expect(p.length, 4, reason: q);
+      expect(p.every((s) => s.isNotEmpty), isTrue, reason: q);
+      expect(p.sublist(1).map((s) => s.toLowerCase()).toSet().length, 3, reason: 'options repeat: $q');
+      for (final o in p.sublist(1)) {
+        expect(o.length, lessThanOrEqualTo(26), reason: 'option too long for a button: $q');
+      }
+      expect(p[0].length, lessThanOrEqualTo(90), reason: q);
+      expect(questions.add(p[0]), isTrue, reason: 'asked twice: ${p[0]}');
     }
   });
 

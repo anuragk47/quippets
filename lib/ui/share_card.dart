@@ -71,8 +71,8 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   paintPetPose(c, pet, cell, Offset(pivot.dx.roundToDouble(), pivot.dy.roundToDouble()), mood);
 
   // Speech bubble with a tail, just above the pet's head.
-  final riddle = line.answer != null;
-  final text = line.text;
+  final riddle = line.answer != null || line.isQuiz;
+  final text = line.flatText;
   final fs = text.length > 160 ? 36.0 : (text.length > 90 ? 42.0 : 48.0);
   final tagFs = (fs * 0.66).roundToDouble();
   final maxBubbleW = size.width * 0.84;
@@ -80,7 +80,7 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   TextPainter tp(String t, TextStyle st, double maxW, {TextAlign align = TextAlign.center}) =>
       TextPainter(text: TextSpan(text: t, style: st), textAlign: align, textDirection: TextDirection.ltr)..layout(maxWidth: maxW);
   final innerMax = maxBubbleW - padH * 2;
-  final tag = tp(riddle ? 'riddle' : line.tag, px(tagFs, w: 700, color: C.onBubbleMute), innerMax - tagFs);
+  final tag = tp(riddle ? (line.isQuiz ? 'quiz' : 'riddle') : line.tag, px(tagFs, w: 700, color: C.onBubbleMute), innerMax - tagFs);
   final body = tp(text, px(fs, w: 600, color: C.onBubble, height: 1.3), innerMax);
   final hint = riddle ? tp('Answer in Quippets', px(tagFs, w: 700, color: C.onBubbleMute), innerMax) : null;
   final dot = tagFs * 0.55, dotGap = tagFs * 0.45;
