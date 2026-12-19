@@ -108,7 +108,7 @@ class PetScreen extends StatelessWidget {
     showPxSheet<void>(
       context,
       title: "What's $name like?",
-      body: (ctx) => SaysPicker(says: says),
+      body: (ctx) => SaysPicker(says: says, pet: pet),
       footer: (ctx) => SaysSummary(says: says, onDone: () => Navigator.of(ctx).pop()),
     ).whenComplete(says.dispose);
   }

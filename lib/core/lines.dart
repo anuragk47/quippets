@@ -5,8 +5,9 @@ import 'package:flutter/services.dart';
 import 'models.dart';
 import 'state.dart';
 
-/// What a pet can say. Order = order in the 'They say' picker.
-enum Cat { random, sound, fortune, pun, quote, pep, roast, take, cheesy, fact, word, day, riddle }
+/// What a pet can say. New kinds go at the end, so saved mixes keep
+/// encoding the same way; [personalities] sets the order in the sheet.
+enum Cat { random, sound, fortune, pun, quote, pep, roast, take, cheesy, fact, word, day, riddle, office, rap }
 
 class CatMeta {
   final String label;
@@ -30,26 +31,34 @@ const catMeta = <Cat, CatMeta>{
   Cat.word: CatMeta('New words', 'A new word on every boop', 'new word', Color(0xFF6EE7B7)),
   Cat.day: CatMeta('This week in history', 'History from around today', 'this week in history', Color(0xFFD6B98C)),
   Cat.riddle: CatMeta('Riddles', 'Tap again for the answer', 'riddle', Color(0xFFC9A9FF)),
+  Cat.office: CatMeta('Office memes', 'Jokes about work life', 'office meme', Color(0xFF8FA8C8)),
+  Cat.rap: CatMeta('Rap verses', 'Original bars, two lines each', 'rap verse', Color(0xFFB8F05E)),
 };
 
 Cat catFromName(String? n) => Cat.values.firstWhere((c) => c.name == n, orElse: () => Cat.random);
 
 /// A personality: a few kinds of lines that go together. Every category is in
 /// exactly one. Order = order in the "They say" sheet.
+/// [look] is how the pet looks beside it in the sheet: a mood from [Mood]
+/// (lib/stage/face.dart) and an optional accessory (see personality_face.dart).
 class Personality {
   final String name;
   final String vibe;
   final List<Cat> cats;
-  const Personality(this.name, this.vibe, this.cats);
+  final String mood;
+  final String? wear;
+  const Personality(this.name, this.vibe, this.cats, {required this.mood, this.wear});
 }
 
 const personalities = <Personality>[
-  Personality('Goofball', 'Jokes and brain teasers', [Cat.pun, Cat.riddle]),
-  Personality('Sassy', 'Teasing and strong opinions', [Cat.roast, Cat.take]),
-  Personality('Sweetheart', 'Kind words and cheering you on', [Cat.cheesy, Cat.pep]),
-  Personality('Mystic', 'Wisdom and little predictions', [Cat.fortune, Cat.quote]),
-  Personality('Brainy', 'Facts, words and history', [Cat.fact, Cat.word, Cat.day]),
-  Personality('Just a pet', 'Only their own noises', [Cat.sound]),
+  Personality('Goofball', 'Jokes and brain teasers', [Cat.pun, Cat.riddle], mood: 'wink', wear: 'party_hat'),
+  Personality('Sassy', 'Teasing and strong opinions', [Cat.roast, Cat.take], mood: 'smug'),
+  Personality('Sweetheart', 'Kind words and cheering you on', [Cat.cheesy, Cat.pep], mood: 'love'),
+  Personality('Mystic', 'Wisdom and little predictions', [Cat.fortune, Cat.quote], mood: 'bliss', wear: 'sparkles'),
+  Personality('Corporate buddy', 'Speaks fluent jargon, means none of it', [Cat.office], mood: 'bored', wear: 'tie'),
+  Personality('Rapper', 'Small pet, big bars', [Cat.rap], mood: 'joy', wear: 'shades_chain'),
+  Personality('Brainy', 'Facts, words and history', [Cat.fact, Cat.word, Cat.day], mood: 'curious', wear: 'glasses'),
+  Personality('Just a pet', 'Only their own noises', [Cat.sound], mood: 'happy'),
 ];
 
 /// What a pet says: Random, or any mix of categories, which the app calls
@@ -136,7 +145,7 @@ class LineLibrary {
   }
 
   static Future<LineLibrary> load() async {
-    const cats = [Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact];
+    const cats = [Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy, Cat.fact, Cat.office, Cat.rap];
     final names = [...cats.map((c) => c.name), 'riddle', 'word', 'day'];
     final all = await Future.wait(names.map(_read)); // all files at once
     final plain = <Cat, List<String>>{for (var i = 0; i < cats.length; i++) cats[i]: all[i]};
@@ -187,7 +196,7 @@ class LinePicker {
 
   static const _randomPool = [
     Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy,
-    Cat.fact, Cat.word, Cat.day, Cat.riddle,
+    Cat.fact, Cat.word, Cat.day, Cat.riddle, Cat.office, Cat.rap,
   ];
 
   Line _line(Cat c, String text, {String? answer, String? tag}) =>
@@ -295,12 +304,14 @@ class LinePicker {
     final list = lib.plain[c] ?? const <String>[];
     if (list.isEmpty) return fallback;
     var text = list[_draw(c.name, list.length)];
-    if (c == Cat.roast) {
+    if (const {Cat.roast, Cat.office, Cat.rap}.contains(c)) {
       text = text
           .replaceAll('{boops}', '${s.todayBoops(pet.id)}')
           .replaceAll('{total}', '${s.boops[pet.id] ?? 0}')
           .replaceAll('{pet}', displayName);
     }
+    // Rap verses are written "line one / line two" and show on two lines.
+    if (c == Cat.rap) text = text.replaceAll(' / ', '\n');
     return _line(c, text);
   }
 

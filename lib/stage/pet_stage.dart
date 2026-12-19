@@ -560,6 +560,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       case Cat.day:
       case Cat.riddle:
         return Mood.curious;
+      case Cat.office:
+        return pick([Mood.smug, Mood.smug, Mood.bored, Mood.wink, Mood.grumpy]);
+      case Cat.rap:
+        return pick([Mood.joy, Mood.excited, Mood.smug]);
       default:
         return pick([Mood.happy, Mood.happy, Mood.joy, Mood.wink, Mood.excited]);
     }
@@ -1172,13 +1176,14 @@ String shareMoodOf(String petId) {
 
 /// Draws [pet] with the face, head pose and sign for [mood], standing with
 /// its feet at [feet]. A still pose (the head settled where the mood puts
-/// it), used for the share card.
-void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood) {
+/// it), used for the share card. [upright] keeps the head where it is in the
+/// sprite (the personality sheet, where accessories are drawn on top).
+void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {bool upright = false}) {
   final w = cell * pet.gridW, h = cell * pet.gridH;
   final face = pet.face;
   final paint = Paint()..isAntiAlias = false;
-  var mo = moodMotion(mood, 600);
-  if (face != null && face.behind && const {Mood.scared, Mood.sad, Mood.asleep, Mood.grumpy}.contains(mood)) {
+  var mo = upright ? (dx: 0.0, dy: 0.0, rot: 0.0) : moodMotion(mood, 600);
+  if (!upright && face != null && face.behind && const {Mood.scared, Mood.sad, Mood.asleep, Mood.grumpy}.contains(mood)) {
     mo = (dx: mo.dx - 1.6, dy: mo.dy, rot: 0.0);
   }
   final split = face?.head != null;

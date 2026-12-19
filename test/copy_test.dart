@@ -14,6 +14,7 @@ void main() {
     const minimums = {
       'pun': 300, 'fortune': 300, 'quote': 250, 'pep': 250, 'roast': 200,
       'take': 300, 'cheesy': 250, 'fact': 250, 'riddle': 250, 'word': 366, 'day': 300,
+      'office': 250, 'rap': 250,
     };
     minimums.forEach((name, min) {
       final l = _lines(name);
@@ -53,12 +54,27 @@ void main() {
     }
   });
 
-  test('roasts only use known tokens', () {
+  test('roasts, office memes and rap verses only use known tokens', () {
     final token = RegExp(r'\{(\w+)\}');
-    for (final r in _lines('roast')) {
+    for (final r in [..._lines('roast'), ..._lines('office'), ..._lines('rap')]) {
       for (final m in token.allMatches(r)) {
         expect(['boops', 'total', 'pet'], contains(m.group(1)), reason: r);
       }
+    }
+  });
+
+  test('rap verses are two lines, office memes are one', () {
+    for (final r in _lines('rap')) {
+      expect(r.split(' / ').length, 2, reason: r);
+    }
+    for (final o in _lines('office')) {
+      expect(o.contains(' / '), isFalse, reason: o);
+    }
+  });
+
+  test('new kinds of lines stay short enough for the bubble', () {
+    for (final l in [..._lines('office'), ..._lines('rap')]) {
+      expect(l.length, lessThanOrEqualTo(110), reason: l);
     }
   });
 

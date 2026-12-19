@@ -100,8 +100,8 @@ for (const [w, h] of [[390, 700], [360, 640]]) {
   }
 }
 // Personality sheet: Random, one whole personality plus a line from another,
-// and a pet that says a mix. Tall phone so most of the sheet shows.
-for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['partial', 'pun']]) {
+// a pet that says a mix, and the Corporate buddy and Rapper lines. Tall phone so most of the sheet shows.
+for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['partial', 'pun'], ['office', 'office'], ['rap', 'rap']]) {
   const W = 390, H = 844;
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const state = JSON.stringify(JSON.stringify({ adopted: ['cat'], nicknames: {}, boops: {}, says: { cat: says }, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true }));
@@ -127,6 +127,11 @@ for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(600);
   await page.screenshot({ path: `shots/personality-${name}-sheet-2.png` });
+  for (const i of [3, 4]) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `shots/personality-${name}-sheet-${i}.png` });
+  }
   await ctx.close();
 }
 // Settings, scrolled to the bottom (About and Credits).
