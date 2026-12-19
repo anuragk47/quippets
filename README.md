@@ -4,7 +4,7 @@
 
 <h1 align="center">Quippets</h1>
 
-<p align="center"><b>Playful pixel pets you can boop, pet and toss around. They say the funniest things.</b></p>
+<p align="center"><b>Tiny pixel pets that never stop talking. Boop one for a pun, a fortune, a riddle or a gentle roast you probably earned.</b></p>
 
 <p align="center">
   <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="74"></a>&nbsp;
