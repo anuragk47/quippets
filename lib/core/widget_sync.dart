@@ -46,8 +46,10 @@ class WidgetSync with WidgetsBindingObserver {
   Map<String, Object?> _lineJson(Line l) => {
         'tag': l.tag,
         'dot': _hex(l.dot),
-        'text': l.text,
-        if (l.answer != null) 'answer': l.answer,
+        // Widgets can't show answer buttons, so a quiz goes as a riddle:
+        // the question with A) B) C) choices, and the right one on the next tap.
+        'text': l.flatText,
+        if (l.flatAnswer != null) 'answer': l.flatAnswer,
       };
 
   /// Pull widget boops in, then push state and top up every queue.

@@ -83,7 +83,7 @@ for (const pet of pets) {
 }
 // Speech bubble sizes: short lines big, long lines smaller, on two phones.
 for (const [w, h] of [[390, 700], [360, 640]]) {
-  for (const cat of ['rap', 'pep', 'pun', 'day']) {
+  for (const cat of ['rap', 'pep', 'pun', 'day', 'quiz']) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     const state = JSON.stringify(JSON.stringify({ adopted: ['cat'], nicknames: {}, boops: {}, says: { cat }, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true }));
     await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), state);

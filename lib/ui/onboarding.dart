@@ -522,7 +522,11 @@ class _WidgetPreviewState extends State<_WidgetPreview> with SingleTickerProvide
         _showAnswer = true;
       } else {
         _showAnswer = false;
-        _line = Pp.picker.next(pet, Says.random, Pp.state.nameOf(pet.id, pet.name));
+        final name = Pp.state.nameOf(pet.id, pet.name);
+        _line = Pp.picker.next(pet, Says.random, name);
+        // A quiz needs answer buttons, which this small preview doesn't have.
+        // Random never picks the same kind twice in a row, so this isn't one.
+        if (_line.isQuiz) _line = Pp.picker.next(pet, Says.random, name);
       }
     });
   }

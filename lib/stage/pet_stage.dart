@@ -176,6 +176,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   double _lineT0 = -1e9;
   double _lineDur = 0;
   String? _pendingAnswer;
+  // Quiz: null until answered, then the option tapped, or -1 if a boop
+  // revealed the answer instead.
+  int? _quizPick;
 
   final List<double> _taps = [];
   double _lastBoop = -1e9;
@@ -406,7 +409,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // Rebuild widgets only when the overlay (bubble pop-in, badge, sleep
     // note, cursor) actually changes, not 60 times a second.
     final lt = _now - _lineT0;
-    final sig = Object.hash(_line, _line == null ? 0 : (lt < 0 ? -1 : (lt < 200 ? (lt / 200 * 3).floor() : 3)), _badge, _sleeping, _dragging, _size);
+    final sig = Object.hash(_line, _line == null ? 0 : (lt < 0 ? -1 : (lt < 200 ? (lt / 200 * 3).floor() : 3)), _quizPick, _badge, _sleeping, _dragging, _size);
     if (sig != _overlaySig) {
       _overlaySig = sig;
       setState(() {});
@@ -559,6 +562,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       case Cat.word:
       case Cat.day:
       case Cat.riddle:
+      case Cat.quiz:
         return Mood.curious;
       case Cat.office:
         return pick([Mood.smug, Mood.smug, Mood.bored, Mood.wink, Mood.grumpy]);
@@ -591,11 +595,12 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   void _show(Line l) {
     _wake();
     _line = l;
+    _quizPick = null;
     widget.onLine?.call(l);
     _lineT0 = _now;
     if (l.tag == 'sound' || l.tag == 'being petted' || l.tag == 'surprise') {
       _lineDur = 1300;
-    } else if (l.answer != null) {
+    } else if (l.answer != null || l.isQuiz) {
       _lineDur = 9000;
     } else {
       _lineDur = min(6000, 1600 + 45.0 * l.text.length);
@@ -656,6 +661,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     }
     if (!comboHit) Sfx.i.play(widget.pet.sound);
 
+    // An unanswered quiz: a boop shows the right answer, like a riddle.
+    final shown = _line;
+    if (shown != null && shown.isQuiz && _quizPick == null) {
+      _quizPick = -1;
+      _feelAfterBoop(Mood.joy, idleFor, comboHit);
+      return;
+    }
     final pending = _pendingAnswer;
     if (pending != null) {
       _pendingAnswer = null;
@@ -667,6 +679,27 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _show(l);
     if (l.answer != null) _pendingAnswer = l.answer;
     _feelAfterBoop(_moodFor(l), idleFor, comboHit);
+  }
+
+  /// Tapped one of the quiz's answers.
+  void _answerQuiz(int i) {
+    final l = _line;
+    if (l == null || !l.isQuiz || _quizPick != null) return;
+    _interact();
+    _quizPick = i;
+    Sfx.i.tick();
+    if (i == l.correct) {
+      Sfx.i.play('combo', volume: .5);
+      _start(_pickMove());
+      _spawn('spark', big: true);
+      _scene.boop(_pivot + _off);
+      _lineFace[widget.pet.id] = Mood.joy;
+      _feel(Mood.excited, 900, then: [(Mood.joy, 1600)]);
+    } else {
+      Sfx.i.play('thud', volume: .4);
+      _lineFace[widget.pet.id] = Mood.curious;
+      _feel(Mood.surprised, 380, then: [(Mood.sad, 1100), (Mood.happy, 900)]);
+    }
   }
 
   void _feelAfterBoop(String mood, double idleFor, bool comboHit) {
@@ -851,13 +884,83 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   // The bubble rebuilds a few times while it pops in; measure each line once.
   Object? _fitKey;
   BubbleFit? _fit;
-  BubbleFit _fitFor(String text, String tag, double base, double roomW, double roomH, TextScaler scaler) {
-    final key = Object.hash(text, tag, base, roomW, roomH, scaler);
+  BubbleFit _fitFor(String text, String tag, double base, double roomW, double roomH, TextScaler scaler, List<String>? options) {
+    final key = Object.hash(text, tag, base, roomW, roomH, scaler, options == null ? null : Object.hashAll(options));
     if (key != _fitKey || _fit == null) {
       _fitKey = key;
-      _fit = fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler);
+      _fit = fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler, options: options);
     }
     return _fit!;
+  }
+
+  String _quizTag(Line l) {
+    final p = _quizPick;
+    if (p == null) return 'tap an answer';
+    if (p < 0) return 'answer';
+    return p == l.correct ? 'you got it!' : 'not quite';
+  }
+
+  /// The quiz's three answers. Tapping one answers; once answered they stop
+  /// catching taps, so the next tap on them boops the pet like anywhere else.
+  Widget _quizChips(Line l, BubbleFit fit) {
+    final opts = l.options!;
+    final open = _quizPick == null;
+    final fs = fit.chipFs;
+    Widget chip(int i) {
+      final right = i == l.correct;
+      final picked = i == _quizPick;
+      var bg = C.bubble;
+      var edge = C.onBubbleMute;
+      var fade = 1.0;
+      if (!open) {
+        if (right) {
+          bg = const Color(0xFF6EE7B7);
+          edge = const Color(0xFF1F8A5B);
+        } else if (picked) {
+          bg = const Color(0xFFFF8FA3);
+          edge = const Color(0xFFB0304F);
+        } else {
+          fade = .4;
+        }
+      }
+      final box = Container(
+        padding: EdgeInsets.symmetric(horizontal: fit.chipPadH, vertical: fit.chipPadV),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(fs * 0.45),
+          border: Border.all(color: edge, width: 2),
+          boxShadow: [BoxShadow(color: edge.withAlpha(70), offset: const Offset(0, 3))],
+        ),
+        child: Text(opts[i], textAlign: TextAlign.center, style: px(fs, w: 700, color: C.onBubble, height: 1.2)),
+      );
+      return Semantics(
+        container: true,
+        button: true,
+        enabled: open,
+        label: !open && right ? '${opts[i]}, the right answer' : opts[i],
+        excludeSemantics: true,
+        onTap: open ? () => _answerQuiz(i) : null,
+        child: Opacity(
+          opacity: fade,
+          child: open
+              ? MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _answerQuiz(i), child: box),
+                )
+              : box,
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(top: fit.chipsTop),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: fit.chipGap,
+        runSpacing: fit.chipGap * 0.9,
+        children: [for (var i = 0; i < opts.length; i++) chip(i)],
+      ),
+    );
   }
 
   Widget _bubble() {
@@ -886,8 +989,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final headY = _pivot.dy - _spriteH;
     final minRoom = base * 6;
     final bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
-    final tag = l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag;
-    final fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3));
+    final tag = l.isQuiz
+        ? '${l.tag} · ${_quizTag(l)}'
+        : (l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag);
+    final fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), l.options);
     final fs = fit.fs, tagFs = fit.tagFs, u = fit.pad;
 
     return Positioned(
@@ -904,8 +1009,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
             alignment: Alignment.bottomCenter,
             child: Semantics(
               liveRegion: true,
-              label: '${l.tag}. ${l.text}',
-              child: ExcludeSemantics(
+              label: l.isQuiz ? '$tag. ${l.text}' : '${l.tag}. ${l.text}',
+              child: _MaybeExclude(
+                exclude: !l.isQuiz,
                 // Sizes in [fit] already include the phone's font-size setting.
                 child: MediaQuery.withNoTextScaling(
                   // fitBubble measures with the bare px() style, so render
@@ -935,16 +1041,21 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                                     Container(width: tagFs * 0.55, height: tagFs * 0.55, color: l.dot == C.bubble ? C.mute : l.dot),
                                     SizedBox(width: tagFs * 0.45),
                                     Flexible(
-                                      child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(tagFs, w: 700, color: C.onBubbleMute)),
+                                      child: ExcludeSemantics(
+                                        child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(tagFs, w: 700, color: C.onBubbleMute)),
+                                      ),
                                     ),
                                   ],
                                 ),
                                 SizedBox(height: fs * 0.12),
-                                Text(l.text,
-                                    textAlign: TextAlign.center,
-                                    maxLines: fit.maxLines,
-                                    overflow: fit.maxLines == null ? null : TextOverflow.ellipsis,
-                                    style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
+                                ExcludeSemantics(
+                                  child: Text(l.text,
+                                      textAlign: TextAlign.center,
+                                      maxLines: fit.maxLines,
+                                      overflow: fit.maxLines == null ? null : TextOverflow.ellipsis,
+                                      style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
+                                ),
+                                if (l.isQuiz) _quizChips(l, fit),
                               ],
                             ),
                           ),
@@ -962,6 +1073,17 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       ),
     );
   }
+}
+
+/// Leaves a quiz's answer buttons reachable by screen readers; every other
+/// bubble is read out once through its live region.
+class _MaybeExclude extends StatelessWidget {
+  final bool exclude;
+  final Widget child;
+  const _MaybeExclude({required this.exclude, required this.child});
+
+  @override
+  Widget build(BuildContext context) => exclude ? ExcludeSemantics(child: child) : child;
 }
 
 /// Speech-bubble tail: a pixel staircase triangle pointing down.

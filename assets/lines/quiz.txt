@@ -1,0 +1,338 @@
+# Quiz: question || right answer || wrong answer || wrong answer
+# The app shuffles the three options. Keep answers short (26 characters at most)
+# and stick to settled facts that won't change.
+
+# Geography
+What is the capital of Australia? || Canberra || Sydney || Melbourne
+What is the capital of Canada? || Ottawa || Toronto || Vancouver
+Which is the largest ocean? || Pacific || Atlantic || Indian
+Which is the smallest country in the world? || Vatican City || Monaco || San Marino
+Which is the largest hot desert? || Sahara || Gobi || Kalahari
+Mount Everest sits on the border of Nepal and which country? || China || India || Bhutan
+Which continent has the most countries? || Africa || Asia || Europe
+What is the capital of Brazil? || Brasília || Rio de Janeiro || São Paulo
+Which river flows through Baghdad? || Tigris || Euphrates || Jordan
+Which is the largest island in the world? || Greenland || New Guinea || Borneo
+What is the capital of New Zealand? || Wellington || Auckland || Christchurch
+Lake Titicaca lies on the border of Peru and which country? || Bolivia || Chile || Ecuador
+Which is the longest mountain range on land? || Andes || Rockies || Himalayas
+Which country used to be called Abyssinia? || Ethiopia || Eritrea || Somalia
+Which sea has no coastline at all? || Sargasso Sea || Red Sea || Coral Sea
+Victoria Falls is on which river? || Zambezi || Nile || Congo
+Which is the deepest lake in the world? || Lake Baikal || Lake Tanganyika || Lake Superior
+Which country has the longest coastline? || Canada || Russia || Australia
+Which Indian state has the longest coastline? || Gujarat || Kerala || Tamil Nadu
+Which strait separates Asia from North America? || Bering Strait || Strait of Malacca || Bass Strait
+The Danube flows through which of these capitals? || Budapest || Prague || Warsaw
+Mount Kilimanjaro is in which country? || Tanzania || Kenya || Uganda
+Which desert is one of the driest places on Earth? || Atacama || Thar || Mojave
+The Great Barrier Reef is off the coast of which country? || Australia || Indonesia || Fiji
+Which country's flag isn't a rectangle? || Nepal || Bhutan || Sri Lanka
+Angkor Wat is in which country? || Cambodia || Thailand || Laos
+Machu Picchu is in which country? || Peru || Chile || Bolivia
+Petra, the rose-red city, is in which country? || Jordan || Egypt || Syria
+Which Indian city is called the Pink City? || Jaipur || Udaipur || Jodhpur
+Which African country has the most people? || Nigeria || Ethiopia || Egypt
+Which is the tallest waterfall in the world? || Angel Falls || Niagara Falls || Victoria Falls
+Which is the second-highest mountain on Earth? || K2 || Kangchenjunga || Lhotse
+Which is the world's largest desert, counting cold ones? || Antarctica || Sahara || Arctic
+Which is the longest river in India? || Ganga || Godavari || Yamuna
+Which country has the most islands? || Sweden || Indonesia || Philippines
+Which mountain range separates Europe from Asia? || Urals || Alps || Carpathians
+Which two countries share the longest border? || Canada and USA || Russia and China || India and Bangladesh
+Which is the largest lake in Africa? || Lake Victoria || Lake Chad || Lake Malawi
+
+# Science
+What is the chemical symbol for gold? || Au || Ag || Gd
+What is the hardest natural substance? || Diamond || Quartz || Granite
+How many bones does an adult human have? || 206 || 186 || 226
+Light travels at roughly what speed? || 300,000 km/s || 30,000 km/s || 3,000 km/s
+What is the chemical symbol for iron? || Fe || Ir || In
+Who came up with the theory of general relativity? || Albert Einstein || Isaac Newton || Niels Bohr
+Who discovered penicillin? || Alexander Fleming || Louis Pasteur || Joseph Lister
+Which force keeps the planets orbiting the Sun? || Gravity || Magnetism || Friction
+Which planet has the most famous rings? || Saturn || Uranus || Neptune
+What is the most common element in the universe? || Hydrogen || Helium || Oxygen
+What is the largest organ of the human body? || Skin || Liver || Brain
+What kind of energy does a moving object have? || Kinetic || Potential || Nuclear
+Which metal is liquid at room temperature? || Mercury || Lead || Tin
+Who is best known for creating the periodic table? || Dmitri Mendeleev || Marie Curie || John Dalton
+Marie Curie won Nobel Prizes in physics and what? || Chemistry || Medicine || Peace
+Which planet spins on its side? || Uranus || Neptune || Mars
+Which is the hottest planet? || Venus || Mercury || Mars
+Which star is closest to Earth? || The Sun || Proxima Centauri || Sirius
+How long does sunlight take to reach Earth? || About 8 minutes || About 8 seconds || About 8 hours
+The study of earthquakes is called what? || Seismology || Meteorology || Ecology
+In which year did humans first land on the Moon? || 1969 || 1965 || 1972
+What is the pH of pure water? || 7 || 0 || 14
+Which scientist gave us three laws of motion? || Isaac Newton || Galileo Galilei || Johannes Kepler
+What is the SI unit of force? || Newton || Joule || Watt
+What is the SI unit of electrical resistance? || Ohm || Volt || Ampere
+Sound travels fastest through which of these? || Steel || Air || Water
+Which instrument measures air pressure? || Barometer || Thermometer || Hygrometer
+What is dry ice made of? || Carbon dioxide || Nitrogen || Oxygen
+Which Indian scientist won the 1930 Nobel Prize in Physics? || C. V. Raman || Homi Bhabha || J. C. Bose
+What is Saturn's largest moon? || Titan || Europa || Ganymede
+What is the largest moon in the solar system? || Ganymede || Titan || Callisto
+Which planet has a giant storm called the Great Red Spot? || Jupiter || Mars || Saturn
+What does DNA stand for? || Deoxyribonucleic acid || Dinitrogen acid || Dual nucleic acid
+Who is known as the father of the computer? || Charles Babbage || Alan Turing || Bill Gates
+How many chromosomes do humans usually have? || 46 || 23 || 48
+What is the chemical symbol for potassium? || K || P || Po
+Which colour of visible light bends the most in a prism? || Violet || Red || Green
+Which blood vessels carry blood away from the heart? || Arteries || Veins || Capillaries
+Which scientist is known for the theory of evolution? || Charles Darwin || Gregor Mendel || Louis Pasteur
+Who is known as the father of genetics? || Gregor Mendel || Charles Darwin || James Watson
+What is the powerhouse of the cell? || Mitochondria || Nucleus || Ribosome
+What kind of lens is thicker in the middle? || Convex || Concave || Flat
+Which layer of the atmosphere holds the ozone layer? || Stratosphere || Troposphere || Mesosphere
+Which planet has the longest day? || Venus || Jupiter || Mercury
+
+# Space
+What was the first artificial satellite? || Sputnik 1 || Explorer 1 || Vostok 1
+What is India's first Mars mission called? || Mangalyaan || Chandrayaan || Aryabhata
+Which planet has the giant volcano Olympus Mons? || Mars || Venus || Jupiter
+What does a light-year measure? || Distance || Time || Brightness
+Which dwarf planet used to count as the ninth planet? || Pluto || Ceres || Eris
+How long does the Moon take to orbit Earth? || About 27 days || About 7 days || About 365 days
+What sits at the centre of the Milky Way? || A black hole || A giant star || Empty space
+Which big space telescope launched in 2021? || James Webb || Hubble || Kepler
+Chandrayaan-3 landed near which part of the Moon? || South pole || North pole || Equator
+
+# Animals
+What is the largest animal ever known? || Blue whale || African elephant || Whale shark
+What is the fastest land animal? || Cheetah || Lion || Pronghorn
+How many hearts does an octopus have? || 3 || 1 || 2
+What is a baby kangaroo called? || Joey || Kit || Cub
+What is a group of lions called? || Pride || Pack || Herd
+What is a group of crows called? || Murder || Parliament || Gaggle
+Which mammal can truly fly? || Bat || Flying squirrel || Sugar glider
+What is the national animal of India? || Tiger || Lion || Elephant
+What is the national bird of India? || Peacock || Parrot || Eagle
+What kind of animal is a Komodo dragon? || Lizard || Snake || Crocodile
+Which bird can fly backwards? || Hummingbird || Kingfisher || Swift
+Which mammal lays eggs? || Platypus || Koala || Armadillo
+What is a male duck called? || Drake || Gander || Cob
+What is a baby swan called? || Cygnet || Gosling || Duckling
+Which is the largest big cat? || Tiger || Lion || Jaguar
+An elephant's pregnancy lasts about how long? || 22 months || 9 months || 14 months
+Which is the only continent with no native ants? || Antarctica || Australia || Europe
+How many eyes does a honeybee have? || 5 || 2 || 4
+Which is our closest living animal relative? || Chimpanzee || Gorilla || Orangutan
+What colour is a polar bear's skin? || Black || White || Pink
+Which is the longest venomous snake? || King cobra || Black mamba || Rattlesnake
+Which bird is the fastest in a dive? || Peregrine falcon || Golden eagle || Swift
+Which animal has the longest lifespan of these? || Giant tortoise || Elephant || Parrot
+Which sea animal has no brain, heart or bones? || Jellyfish || Octopus || Squid
+Which animal is the largest living reptile? || Saltwater crocodile || Komodo dragon || Anaconda
+What is the largest fish in the sea? || Whale shark || Great white shark || Blue whale
+What is the world's largest living rodent? || Capybara || Beaver || Porcupine
+Which bird lays the biggest eggs? || Ostrich || Emu || Eagle
+Gir National Park is the home of which animal? || Asiatic lion || Bengal tiger || One-horned rhino
+Kaziranga is famous for which animal? || One-horned rhino || Asiatic lion || Snow leopard
+
+# History
+Who was the first President of the United States? || George Washington || Abraham Lincoln || John Adams
+Who was India's first Prime Minister? || Jawaharlal Nehru || Sardar Patel || Rajendra Prasad
+Which Mughal emperor had the Taj Mahal built? || Shah Jahan || Akbar || Humayun
+Which ancient wonder stood in Alexandria? || The Lighthouse || The Colossus || The Hanging Gardens
+Who was the first woman to fly solo across the Atlantic? || Amelia Earhart || Bessie Coleman || Harriet Quimby
+Who was the first emperor of Rome? || Augustus || Julius Caesar || Nero
+Who built the first printing press with metal type in Europe? || Johannes Gutenberg || Leonardo da Vinci || Galileo Galilei
+Who was known as the Maid of Orléans? || Joan of Arc || Marie Antoinette || Catherine de' Medici
+Which empire did Genghis Khan found? || Mongol || Ottoman || Persian
+Who was the first Mughal emperor? || Babur || Akbar || Aurangzeb
+Which emperor took up Buddhism after the Kalinga war? || Ashoka || Chandragupta || Harsha
+Who led the Salt March in 1930? || Mahatma Gandhi || Bhagat Singh || Subhas Chandra Bose
+Who first sailed from Europe to India around Africa? || Vasco da Gama || Christopher Columbus || Ferdinand Magellan
+Who was India's first woman Prime Minister? || Indira Gandhi || Sarojini Naidu || Pratibha Patil
+Ancient Egyptians wrote in which picture script? || Hieroglyphs || Runes || Cuneiform
+Who was Britain's Prime Minister for most of World War II? || Winston Churchill || Neville Chamberlain || Clement Attlee
+Who was the first person to reach the South Pole? || Roald Amundsen || Robert Scott || Ernest Shackleton
+Who first reached the top of Everest in 1953? || Hillary and Tenzing || Mallory and Irvine || Messner and Habeler
+Rani Lakshmibai was queen of which kingdom? || Jhansi || Mysore || Awadh
+Where was Napoleon finally defeated in 1815? || Waterloo || Austerlitz || Trafalgar
+Who founded the Maurya Empire? || Chandragupta Maurya || Ashoka || Bindusara
+Who was the first Indian in space? || Rakesh Sharma || Kalpana Chawla || Sunita Williams
+Who was granted the first US patent for the telephone? || Alexander Graham Bell || Thomas Edison || Nikola Tesla
+Which ancient civilisation built Mohenjo-daro? || Indus Valley || Mesopotamian || Egyptian
+Who was the main author of the US Declaration of Independence? || Thomas Jefferson || George Washington || Benjamin Franklin
+Who was the first President of India? || Rajendra Prasad || S. Radhakrishnan || Zakir Husain
+Who wrote India's national anthem? || Rabindranath Tagore || Bankim Chandra Chatterjee || Sarojini Naidu
+Who is known as the Iron Man of India? || Sardar Patel || Lal Bahadur Shastri || Bal Gangadhar Tilak
+Who was the chief architect of India's Constitution? || B. R. Ambedkar || Jawaharlal Nehru || Rajendra Prasad
+Which Maratha king was crowned at Raigad in 1674? || Shivaji || Sambhaji || Baji Rao I
+Which ancient Indian university was in today's Bihar? || Nalanda || Takshashila || Ujjain
+Who was the pharaoh whose tomb was found almost intact in 1922? || Tutankhamun || Ramesses II || Cleopatra
+Who wrote "The Communist Manifesto" with Friedrich Engels? || Karl Marx || Lenin || Stalin
+
+# Art and books
+Who painted the Mona Lisa? || Leonardo da Vinci || Michelangelo || Raphael
+Who painted The Starry Night? || Vincent van Gogh || Claude Monet || Pablo Picasso
+Who painted the Sistine Chapel ceiling? || Michelangelo || Raphael || Donatello
+Who wrote Pride and Prejudice? || Jane Austen || Charlotte Brontë || Emily Brontë
+Who wrote "Gitanjali"? || Rabindranath Tagore || Premchand || R. K. Narayan
+Who wrote "1984"? || George Orwell || Aldous Huxley || Ray Bradbury
+Who created Sherlock Holmes? || Arthur Conan Doyle || Agatha Christie || Edgar Allan Poe
+Who is said to have written "The Odyssey"? || Homer || Virgil || Sophocles
+Who wrote "Don Quixote"? || Miguel de Cervantes || Lope de Vega || García Márquez
+Salvador Dalí is linked with which art movement? || Surrealism || Cubism || Impressionism
+Pablo Picasso helped start which art style? || Cubism || Pop art || Baroque
+Who painted "The Scream"? || Edvard Munch || Gustav Klimt || Egon Schiele
+Who sculpted "The Thinker"? || Auguste Rodin || Michelangelo || Donatello
+Who painted "Girl with a Pearl Earring"? || Johannes Vermeer || Rembrandt || Peter Paul Rubens
+Who wrote "The Little Prince"? || Saint-Exupéry || Jules Verne || Victor Hugo
+Who wrote "Les Misérables"? || Victor Hugo || Alexandre Dumas || Émile Zola
+Who wrote "Malgudi Days"? || R. K. Narayan || Ruskin Bond || Mulk Raj Anand
+Andy Warhol is famous for which art style? || Pop art || Cubism || Surrealism
+How many lines does a sonnet usually have? || 14 || 12 || 16
+A haiku has how many syllables in all? || 17 || 14 || 21
+Who wrote "Frankenstein"? || Mary Shelley || Bram Stoker || Emily Brontë
+Who painted "The Last Supper"? || Leonardo da Vinci || Michelangelo || Caravaggio
+Claude Monet helped start which art style? || Impressionism || Cubism || Realism
+Who wrote "The Room on the Roof"? || Ruskin Bond || R. K. Narayan || Anita Desai
+Who wrote "Godaan"? || Munshi Premchand || Harivansh Rai Bachchan || Mahadevi Verma
+Who wrote "The God of Small Things"? || Arundhati Roy || Kiran Desai || Anita Desai
+Which Dutch painter is famous for "The Night Watch"? || Rembrandt || Vermeer || Van Gogh
+
+# Music
+How many keys does a standard piano have? || 88 || 76 || 96
+Which composer kept writing music after going deaf? || Beethoven || Mozart || Bach
+Which instrument did Ravi Shankar play? || Sitar || Sarod || Tabla
+Zakir Hussain was a master of which instrument? || Tabla || Sitar || Flute
+Which orchestra instrument is plucked and has 47 strings? || Harp || Cello || Lute
+Which country was Mozart born in? || Austria || Germany || Italy
+Which A. R. Rahman song won an Oscar in 2009? || Jai Ho || Chaiyya Chaiyya || Dil Se Re
+Which woodwind instrument uses a double reed? || Oboe || Flute || Clarinet
+What does "forte" mean in music? || Loud || Soft || Fast
+Who was called the Queen of Soul? || Aretha Franklin || Whitney Houston || Diana Ross
+Which bowed instrument is played sitting, between the knees? || Cello || Viola || Violin
+Which instrument did Bismillah Khan make famous? || Shehnai || Flute || Santoor
+Which instrument is Shivkumar Sharma known for? || Santoor || Sitar || Veena
+Who composed "The Four Seasons"? || Antonio Vivaldi || J. S. Bach || G. F. Handel
+What is a song for a single singer in an opera called? || Aria || Chorus || Overture
+
+# Sport
+How long is a marathon? || 42.195 km || 40 km || 45 km
+How many rings are on the Olympic flag? || 5 || 4 || 6
+In tennis, what does a score of zero mean? || Love || Nil || Duck
+In cricket, what is a score of zero called? || Duck || Love || Nil
+How many pieces does each chess player start with? || 16 || 12 || 20
+Which is the only chess piece that can jump over others? || Knight || Bishop || Rook
+How many points is a basketball shot from beyond the arc? || 3 || 2 || 4
+Which Grand Slam is played on clay? || French Open || Wimbledon || US Open
+In which country was judo created? || Japan || China || Korea
+How many players does a kabaddi team have on court? || 7 || 6 || 11
+Who won India's first individual Olympic gold? || Abhinav Bindra || Neeraj Chopra || Leander Paes
+Neeraj Chopra won Olympic gold in which event? || Javelin throw || Shot put || Long jump
+How long is an Olympic swimming pool? || 50 m || 25 m || 100 m
+Which country hosted the first modern Olympics in 1896? || Greece || France || Britain
+What colour jersey does the Tour de France leader wear? || Yellow || Green || Pink
+Which martial art's name means "the gentle way"? || Judo || Karate || Kung fu
+How long is a cricket pitch? || 22 yards || 20 yards || 25 yards
+Which country has won the most Olympic hockey golds? || India || Netherlands || Australia
+Who is known as the Flying Sikh? || Milkha Singh || Bishan Singh Bedi || Harbhajan Singh
+In which sport is the Ryder Cup played? || Golf || Tennis || Sailing
+What does "LBW" stand for in cricket? || Leg before wicket || Long ball wide || Left bat wicket
+What is the highest possible break in snooker (no fouls)? || 147 || 100 || 180
+
+# Food
+Which spice is the most expensive by weight? || Saffron || Vanilla || Cardamom
+Which nut is used to make marzipan? || Almond || Cashew || Walnut
+What is tofu made from? || Soybeans || Rice || Chickpeas
+Hummus is mainly made from which legume? || Chickpeas || Lentils || Kidney beans
+Which fruit is called the king of fruits in India? || Mango || Jackfruit || Banana
+Tequila is made from which plant? || Agave || Sugarcane || Cactus
+Which country grows the most coffee? || Brazil || Colombia || Ethiopia
+Which fruit wears its seeds on the outside? || Strawberry || Raspberry || Kiwi
+Darjeeling is famous for growing what? || Tea || Coffee || Spices
+Which vegetable is used to make sauerkraut? || Cabbage || Cucumber || Beetroot
+Pho is a noodle soup from which country? || Vietnam || Thailand || China
+Which country grows the most mangoes? || India || Mexico || Brazil
+Which Italian city is pizza Margherita linked with? || Naples || Rome || Milan
+Chocolate is made from the beans of which tree? || Cacao || Coffee || Carob
+Which Indian state is famous for dhokla? || Gujarat || Punjab || Kerala
+Idli and dosa batter is made from rice and which lentil? || Urad dal || Moong dal || Masoor dal
+Which grain is used to make most beer? || Barley || Rice || Wheat
+Which fruit is a cross between a pomelo and an orange? || Grapefruit || Lime || Tangerine
+
+# Words and languages
+Which language has the most native speakers? || Mandarin Chinese || English || Spanish
+What is a word that reads the same backwards called? || Palindrome || Anagram || Acronym
+What does the "e" in "e-mail" stand for? || Electronic || Express || External
+What does "www" stand for? || World Wide Web || World Web Wire || Wide Web World
+Which script is Hindi written in? || Devanagari || Gurmukhi || Tamil
+Which language does "arigato" come from? || Japanese || Korean || Chinese
+Which word means a fear of spiders? || Arachnophobia || Claustrophobia || Acrophobia
+In which country is Swahili widely spoken? || Kenya || Nigeria || Ghana
+Words starting with the same sound make a what? || Alliteration || Rhyme || Metaphor
+What is a word that sounds like what it describes? || Onomatopoeia || Oxymoron || Hyperbole
+"Listen" is an anagram of which word? || Silent || Tinsel || Enlist
+Which is the most used letter in English? || E || A || T
+What does "namaste" literally mean? || I bow to you || Good morning || Welcome home
+Gurmukhi script is used to write which language? || Punjabi || Hindi || Marathi
+
+# Numbers
+What is the square root of 144? || 12 || 14 || 16
+What is 15% of 200? || 30 || 15 || 25
+What is pi to two decimal places? || 3.14 || 3.16 || 3.12
+The angles in a triangle add up to how many degrees? || 180 || 360 || 90
+What is the only even prime number? || 2 || 4 || 0
+What is 50 in Roman numerals? || L || C || D
+How many zeros are in one million? || 6 || 7 || 5
+How many minutes are in a day? || 1,440 || 1,200 || 1,600
+What is 2 to the power of 10? || 1,024 || 1,000 || 2,048
+Which Indian mathematician wrote the Aryabhatiya? || Aryabhata || Brahmagupta || Bhaskara
+What is an eight-sided shape called? || Octagon || Hexagon || Heptagon
+What is the next prime number after 7? || 11 || 9 || 13
+How many edges does a cube have? || 12 || 8 || 6
+What is a triangle with all sides equal called? || Equilateral || Isosceles || Scalene
+What do the numbers 1 to 10 add up to? || 55 || 50 || 45
+Srinivasa Ramanujan is famous for what? || Mathematics || Astronomy || Poetry
+What is 12 squared? || 144 || 124 || 122
+What is 1,000 in Roman numerals? || M || K || D
+What is half of a half? || A quarter || A third || An eighth
+What is the next number: 1, 1, 2, 3, 5, 8...? || 13 || 11 || 12
+
+# Tech and inventions
+Who co-founded Microsoft with Paul Allen? || Bill Gates || Steve Jobs || Larry Page
+Who co-founded Apple with Steve Wozniak? || Steve Jobs || Bill Gates || Tim Cook
+What does CPU stand for? || Central Processing Unit || Computer Power Unit || Core Program Unit
+What does USB stand for? || Universal Serial Bus || United System Bus || Universal Signal Box
+Who invented the World Wide Web? || Tim Berners-Lee || Vint Cerf || Alan Turing
+What does PDF stand for? || Portable Document Format || Printed Data File || Public Digital Form
+Ada Lovelace is often called the first what? || Computer programmer || Astronaut || Woman doctor
+In which year did the first iPhone come out? || 2007 || 2005 || 2010
+Which programming language is named after a comedy group? || Python || Java || Ruby
+Who invented the phonograph? || Thomas Edison || Graham Bell || Nikola Tesla
+Who invented dynamite? || Alfred Nobel || Thomas Edison || James Watt
+Whose improved steam engine powered the Industrial Revolution? || James Watt || George Stephenson || Isaac Newton
+
+# Myths and legends
+In Greek myths, who is king of the gods? || Zeus || Poseidon || Hades
+Which Norse god swings a hammer? || Thor || Odin || Loki
+In Greek myth, who flew too close to the sun? || Icarus || Hermes || Perseus
+Which mythical bird rises from its own ashes? || Phoenix || Griffin || Roc
+In Greek myth, who had snakes for hair? || Medusa || Athena || Pandora
+Which hero did twelve labours in Greek myth? || Heracles || Achilles || Odysseus
+What did Pandora open, in the Greek myth? || A jar || A door || A book
+
+# Films
+Which film won the very first Best Picture Oscar? || Wings || Sunrise || Metropolis
+The Oscar-winning song "Naatu Naatu" is from which film? || RRR || Baahubali || Pushpa
+Who directed "Pather Panchali"? || Satyajit Ray || Raj Kapoor || Guru Dutt
+How many Oscars did "Titanic" win? || 11 || 9 || 14
+Which silent film star played "The Tramp"? || Charlie Chaplin || Buster Keaton || Harold Lloyd
+What was India's first full-length feature film? || Raja Harishchandra || Alam Ara || Mother India
+What was India's first talkie film? || Alam Ara || Raja Harishchandra || Kismet
+
+# Around the world
+What is the currency of Bangladesh? || Taka || Rupee || Ringgit
+Which two paint colours mix to make green? || Blue and yellow || Red and blue || Red and yellow
+Measured from its base, which mountain is the tallest? || Mauna Kea || Mount Everest || K2
+What is India's national flower? || Lotus || Rose || Marigold
+What is the currency of South Africa? || Rand || Shilling || Naira
+Chaturanga, an early form of chess, began where? || India || Persia || China
+Which famous clock tower's bell is called Big Ben? || Elizabeth Tower || Eiffel Tower || Tower of London
+Which wonder of the world is in Agra? || Taj Mahal || Red Fort || Qutub Minar
+Christ the Redeemer statue overlooks which city? || Rio de Janeiro || São Paulo || Lima

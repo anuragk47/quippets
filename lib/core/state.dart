@@ -7,6 +7,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 String dayKey(DateTime d) =>
     '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
+/// A saved "says" with Quiz added if it has the rest of Brainy (facts, new
+/// words, history) but no quiz yet. Quiz is the last kind of line, so it goes
+/// at the end and the string stays in the same order the app saves it in.
+String withQuiz(String says) {
+  final parts = says.split('+');
+  if (parts.contains('quiz') || !['fact', 'word', 'day'].every(parts.contains)) return says;
+  return '$says+quiz';
+}
+
 /// Everything the person owns, saved locally (localStorage on web).
 /// Keys follow the App logic board on the design canvas.
 class AppState extends ChangeNotifier {
@@ -33,6 +42,9 @@ class AppState extends ChangeNotifier {
   // First-run tips on the pet page: set when onboarding step 2 finishes,
   // cleared when the tips are done or skipped. Older saves never get them.
   bool tipsPending = false;
+  // Quiz joined Brainy (19 Dec 2026). Pets already on all of Brainy get it
+  // once, on the first load after the update; after that it's their choice.
+  bool quizAdded = true;
 
   // Line memory, shared by everything that picks lines.
   Map<String, List<int>> bags = {};
@@ -66,6 +78,11 @@ class AppState extends ChangeNotifier {
     boopsDay = (j['boopsDay'] as String?) ?? '';
     // Sounds stopped being a choice (19 Dec 2026): those pets go back to Random.
     says = m<String>('says')..updateAll((_, v) => v == 'sound' ? 'random' : v);
+    quizAdded = (j['quizAdded'] as bool?) ?? false;
+    if (!quizAdded) {
+      says.updateAll((_, v) => withQuiz(v));
+      quizAdded = true;
+    }
     lastPet = j['lastPet'] as String?;
     sound = (j['sound'] as bool?) ?? true;
     haptics = (j['haptics'] as bool?) ?? true;
@@ -97,6 +114,7 @@ class AppState extends ChangeNotifier {
         'pickedPets': pickedPets,
         'sawGetApp': sawGetApp,
         'tipsPending': tipsPending,
+        'quizAdded': quizAdded,
         'bags': bags,
         'lastIdx': lastIdx,
         'bagN': bagN,
@@ -289,6 +307,7 @@ class AppState extends ChangeNotifier {
     pickedPets = false;
     sawGetApp = false;
     tipsPending = false;
+    quizAdded = true;
     bags = {};
     lastIdx = {};
     bagN = {};
