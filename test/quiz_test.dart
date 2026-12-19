@@ -106,4 +106,41 @@ void main() {
     expect(find.text('Oslo'), findsOneWidget);
     await done(tester);
   });
+
+  // Short stages (small phones, landscape) and long questions: the whole
+  // question shows, the buttons stay inside the bubble and a tap answers.
+  const long = Line('quiz', Color(0xFF4FD1C5), 'Who was the main author of the US Declaration of Independence?',
+      cat: Cat.quiz, options: ['Benjamin Franklin', 'Thomas Jefferson', 'George Washington'], correct: 1);
+  const smallest = Line('quiz', Color(0xFF4FD1C5), 'Which is the smallest country in the world?',
+      cat: Cat.quiz, options: ['Vatican City', 'Monaco', 'San Marino'], correct: 0);
+  for (final (w, h) in [(360.0, 300.0), (360.0, 380.0), (390.0, 420.0), (412.0, 340.0), (900.0, 320.0)]) {
+    for (final q in [long, smallest]) {
+      testWidgets('fits and answers on a ${w.toInt()}x${h.toInt()} stage: ${q.options![q.correct]}', (tester) async {
+        await tester.binding.setSurfaceSize(Size(w + 40, h + 40));
+        await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: w,
+                height: h,
+                child: PetStage(pet: cat, displayName: 'Cat', nextLine: () => q, cheesyLine: () => q, onBoop: () {}),
+              ),
+            ),
+          ),
+        ));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tapAt(tester.getCenter(find.byType(PetStage)) + Offset(0, h * 0.35));
+        await settle(tester);
+        // Not cut short: the question's Text has no line limit.
+        final text = tester.widget<Text>(find.text(q.text));
+        expect(text.maxLines, isNull, reason: 'question cut with …');
+        await tester.tap(find.text(q.options![q.correct]));
+        await settle(tester);
+        expect(find.textContaining('you got it!'), findsOneWidget);
+        await done(tester);
+        await tester.binding.setSurfaceSize(null);
+      });
+    }
+  }
 }
+

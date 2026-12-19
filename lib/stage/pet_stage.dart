@@ -987,7 +987,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // pet, keep space for a few lines and let it overlap.
     final gap = 32 * _f + 8;
     final headY = _pivot.dy - _spriteH;
-    final minRoom = base * 6;
+    // A quiz needs room for its question and three buttons: rather than cut
+    // the question (or let the buttons spill outside the bubble, where taps
+    // miss them), it may come down over the pet's head.
+    final minRoom = l.isQuiz ? base * 15 : base * 6;
     final bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
     final tag = l.isQuiz
         ? '${l.tag} · ${_quizTag(l)}'
