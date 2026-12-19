@@ -4,7 +4,9 @@ import '../core/app.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/tokens.dart';
+import '../stage/face.dart' show Mood;
 import 'kit.dart';
+import 'personality_face.dart';
 
 /// What a pet says, while the personality sheet is open. Changes save as
 /// they're made; [fellBack] is set when the last tick was taken off and the
@@ -35,23 +37,25 @@ class SaysController extends ValueNotifier<Says> {
 /// The personality sheet: Random on top (either-or, round), then every
 /// personality as an open card with its traits as tick boxes (square, any
 /// mix). Ticking a personality picks all its traits; picking anything turns
-/// Random off; unpicking the last one turns it back on.
+/// Random off; unpicking the last one turns it back on. Beside each one,
+/// [pet] shows the face (and sometimes the outfit) that goes with it.
 class SaysPicker extends StatelessWidget {
   final SaysController says;
-  const SaysPicker({super.key, required this.says});
+  final Pet pet;
+  const SaysPicker({super.key, required this.says, required this.pet});
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<Says>(
         valueListenable: says,
         builder: (context, v, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _RandomTile(on: v.isRandom, onTap: says.pickRandom),
+          _RandomTile(pet: pet, on: v.isRandom, onTap: says.pickRandom),
           const SizedBox(height: 20),
           Text('Or build a personality', style: px(15, w: 700)),
           const SizedBox(height: 2),
           Text('Pick a whole personality, or mix traits from different ones.', style: px(13, color: C.mute, height: 1.35)),
           const SizedBox(height: 12),
           for (final p in personalities) ...[
-            _PersonalityCard(p: p, picked: v.cats, onAll: () => says.toggleAll(p), onCat: says.toggle),
+            _PersonalityCard(pet: pet, p: p, picked: v.cats, onAll: () => says.toggleAll(p), onCat: says.toggle),
             const SizedBox(height: 10),
           ],
         ]),
@@ -60,9 +64,10 @@ class SaysPicker extends StatelessWidget {
 
 /// Round = pick one of (Random or your mix). Square boxes below = tick any.
 class _RandomTile extends StatelessWidget {
+  final Pet pet;
   final bool on;
   final VoidCallback onTap;
-  const _RandomTile({required this.on, required this.onTap});
+  const _RandomTile({required this.pet, required this.on, required this.onTap});
 
   @override
   Widget build(BuildContext context) => Pressable(
@@ -71,7 +76,7 @@ class _RandomTile extends StatelessWidget {
         radius: 14,
         color: on ? C.raised : C.surface,
         border: Border.all(color: on ? C.accent : C.surface, width: 2),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        padding: const EdgeInsets.fromLTRB(14, 6, 10, 6),
         semanticLabel: on ? 'Random, on' : 'Random. Turns off your mix',
         child: Row(children: [
           Container(
@@ -88,6 +93,8 @@ class _RandomTile extends StatelessWidget {
               Text(catMeta[Cat.random]!.desc, style: px(13, color: C.mute, height: 1.3)),
             ]),
           ),
+          const SizedBox(width: 8),
+          PersonalityFace(pet, mood: Mood.dizzy),
         ]),
       );
 }
@@ -121,11 +128,12 @@ class _Box extends StatelessWidget {
 /// One personality, always open: its own tick box (all, some or none of its
 /// traits) and below it each trait with its own tick box, all on one left edge.
 class _PersonalityCard extends StatelessWidget {
+  final Pet pet;
   final Personality p;
   final Set<Cat> picked;
   final VoidCallback onAll;
   final ValueChanged<Cat> onCat;
-  const _PersonalityCard({required this.p, required this.picked, required this.onAll, required this.onCat});
+  const _PersonalityCard({required this.pet, required this.p, required this.picked, required this.onAll, required this.onCat});
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +152,7 @@ class _PersonalityCard extends StatelessWidget {
           title: p.name,
           sub: p.vibe,
           big: true,
+          trailing: PersonalityFace(pet, mood: p.mood, wear: p.wear),
           checked: t == _Tick.all,
           semantics: '${p.name}, ${p.vibe}. ${t == _Tick.all ? 'All picked' : (t == _Tick.some ? '$n of ${p.cats.length} picked' : 'Not picked')}',
           onTap: onAll,
@@ -172,10 +181,11 @@ class _TickRow extends StatelessWidget {
   final String title;
   final String sub;
   final bool big;
+  final Widget? trailing;
   final bool checked;
   final String semantics;
   final VoidCallback onTap;
-  const _TickRow({required this.box, required this.title, required this.sub, this.big = false, required this.checked, required this.semantics, required this.onTap});
+  const _TickRow({required this.box, required this.title, required this.sub, this.big = false, this.trailing, required this.checked, required this.semantics, required this.onTap});
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -188,7 +198,7 @@ class _TickRow extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: big ? 56 : 48),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 14, vertical: big ? 8 : 6),
+                padding: EdgeInsets.fromLTRB(14, trailing == null ? (big ? 8 : 6) : 4, trailing == null ? 14 : 10, trailing == null ? (big ? 8 : 6) : 4),
                 child: Row(children: [
                   SizedBox(width: 24, child: Center(child: box)),
                   const SizedBox(width: 12),
@@ -198,6 +208,7 @@ class _TickRow extends StatelessWidget {
                       Text(sub, style: px(big ? 13 : 12, color: C.mute, height: 1.3)),
                     ]),
                   ),
+                  if (trailing != null) ...[const SizedBox(width: 8), trailing!],
                 ]),
               ),
             ),
