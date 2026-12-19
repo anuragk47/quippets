@@ -35,9 +35,8 @@ One Flutter codebase for the web app (live now), Android and iOS. The Android ap
 | `android/`, `ios/` | Platform projects. The Android home-screen widget is native Kotlin in `android/app/src/main/kotlin/` |
 | `tools/` | Scripts that rebuild pet files, faces, sounds and the README buttons; `tools/bench/` has the web benchmark and preview screenshots; `tools/android_ci.sh` drives the Android emulator in CI |
 | `docs/readme/` | Buttons and screenshots for this README (`tools/build_readme_buttons.py`, `tools/readme_shots.py`) |
-| `prototype/` | The original single-file web toys |
 | `docs/` | Implementation plan |
-| `.github/workflows/` | `deploy-web.yml` publishes the site and `android.yml` builds the APK on every push to `main`; `preview.yml` screenshots other branches; `perf.yml` runs the web benchmark on demand |
+| `.github/workflows/` | `deploy-web.yml` publishes the site, `android.yml` builds the APK and `ios.yml` builds the iOS app on every push to `main`; `preview.yml` screenshots other branches; `perf.yml` runs the web benchmark on demand |
 
 ## Testing switches
 

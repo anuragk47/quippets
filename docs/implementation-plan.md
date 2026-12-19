@@ -1,6 +1,6 @@
 # Quippets: implementation plan
 
-Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the "Pixel pets app screens" design canvas (Flow, States, Components & tokens, Motion & sound, Widgets & logic pages). Behaviour reference: `prototype/index.html` in this repo.
+Quippets was called "Pixel pets" until 13 Dec 2026. Design source of truth: the "Pixel pets app screens" design canvas (Flow, States, Components & tokens, Motion & sound, Widgets & logic pages). Behaviour reference: the original single-file web prototype (removed from the repo on 19 Dec 2026; still in git history).
 
 ## Status
 
