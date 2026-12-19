@@ -476,6 +476,12 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   /// face gets bored, then sad, and blinks and glances around meanwhile.
   /// For testing: ?mood=<name> holds that face (see tools/petfaces.py).
   static final String? _forcedMood = Uri.base.queryParameters['mood'];
+  // ?quizlog=1: logs quiz buttons, taps and answers to the console (CI tests).
+  static final bool _quizLog = Uri.base.queryParameters['quizlog'] == '1';
+  final List<GlobalKey> _chipKeys = List.generate(4, (_) => GlobalKey());
+  void _qlog(String m) {
+    if (_quizLog) debugPrint('QUIZ ${_now.round()} $m');
+  }
 
   String _pickMood() {
     if (_forcedMood != null) return _forcedMood!;
@@ -663,6 +669,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
     // An unanswered quiz: a boop shows the right answer, like a riddle.
     final shown = _line;
+    _qlog('boop quiz=${shown?.isQuiz} pick=$_quizPick');
     if (shown != null && shown.isQuiz && _quizPick == null) {
       _quizPick = -1;
       _feelAfterBoop(Mood.joy, idleFor, comboHit);
@@ -684,6 +691,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   /// Tapped one of the quiz's answers.
   void _answerQuiz(int i) {
     final l = _line;
+    _qlog('answer-tap i=$i quiz=${l?.isQuiz} pick=$_quizPick');
     if (l == null || !l.isQuiz || _quizPick != null) return;
     _interact();
     _quizPick = i;
@@ -848,6 +856,14 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                   children: [
                     Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _painter))),
                     _bubble(),
+                    if (_quizLog)
+                      Positioned.fill(
+                        child: Listener(
+                          behavior: HitTestBehavior.translucent,
+                          onPointerDown: (e) => _qlog('down ${e.position.dx.round()},${e.position.dy.round()} ${e.kind.name}'),
+                          onPointerUp: (e) => _qlog('up ${e.position.dx.round()},${e.position.dy.round()}'),
+                        ),
+                      ),
                     if (_badge != null)
                       Positioned(
                         top: 12,
@@ -906,6 +922,18 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final opts = l.options!;
     final open = _quizPick == null;
     final fs = fit.chipFs;
+    if (_quizLog) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final rects = <String>[];
+        for (var i = 0; i < opts.length; i++) {
+          final b = _chipKeys[i].currentContext?.findRenderObject() as RenderBox?;
+          if (b == null || !b.attached) continue;
+          final o = b.localToGlobal(Offset.zero);
+          rects.add('${o.dx.round()},${o.dy.round()},${b.size.width.round()},${b.size.height.round()}');
+        }
+        _qlog('chips open=$open pick=$_quizPick correct=${l.correct} rects=${rects.join(';')}');
+      });
+    }
     Widget chip(int i) {
       final right = i == l.correct;
       final picked = i == _quizPick;
@@ -934,6 +962,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
         child: Text(opts[i], textAlign: TextAlign.center, style: px(fs, w: 700, color: C.onBubble, height: 1.2)),
       );
       return Semantics(
+        key: _chipKeys[i],
         container: true,
         button: true,
         enabled: open,

@@ -46,6 +46,7 @@ jobs:
           (cd ../../build/web && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
           node face_shots.mjs http://localhost:8080/
+          node quiz_taps.mjs http://localhost:8080/ || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
