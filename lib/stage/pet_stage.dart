@@ -409,7 +409,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // Rebuild widgets only when the overlay (bubble pop-in, badge, sleep
     // note, cursor) actually changes, not 60 times a second.
     final lt = _now - _lineT0;
-    final sig = Object.hash(_line, _line == null ? 0 : (lt < 0 ? -1 : (lt < 200 ? (lt / 200 * 3).floor() : 3)), _quizPick, _badge, _sleeping, _dragging, _size);
+    // (`?? -9`: null and 0 have the same hash in Dart, so picking the first
+    // quiz answer used to look like no change and never redraw.)
+    final sig = Object.hash(_line, _line == null ? 0 : (lt < 0 ? -1 : (lt < 200 ? (lt / 200 * 3).floor() : 3)), _quizPick ?? -9, _badge, _sleeping, _dragging, _size);
     if (sig != _overlaySig) {
       _overlaySig = sig;
       setState(() {});
@@ -671,7 +673,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final shown = _line;
     _qlog('boop quiz=${shown?.isQuiz} pick=$_quizPick');
     if (shown != null && shown.isQuiz && _quizPick == null) {
-      _quizPick = -1;
+      setState(() => _quizPick = -1);
       _feelAfterBoop(Mood.joy, idleFor, comboHit);
       return;
     }
@@ -694,7 +696,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _qlog('answer-tap i=$i quiz=${l?.isQuiz} pick=$_quizPick');
     if (l == null || !l.isQuiz || _quizPick != null) return;
     _interact();
-    _quizPick = i;
+    setState(() => _quizPick = i);
     Sfx.i.tick();
     if (i == l.correct) {
       Sfx.i.play('combo', volume: .5);
@@ -898,15 +900,13 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   // The bubble rebuilds a few times while it pops in; measure each line once.
-  Object? _fitKey;
-  BubbleFit? _fit;
+  final Map<int, BubbleFit> _fits = {};
+  Object? _needKey;
+  double _need = 0;
   BubbleFit _fitFor(String text, String tag, double base, double roomW, double roomH, TextScaler scaler, List<String>? options) {
     final key = Object.hash(text, tag, base, roomW, roomH, scaler, options == null ? null : Object.hashAll(options));
-    if (key != _fitKey || _fit == null) {
-      _fitKey = key;
-      _fit = fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler, options: options);
-    }
-    return _fit!;
+    if (_fits.length > 8) _fits.clear();
+    return _fits[key] ??= fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler, options: options);
   }
 
   String _quizTag(Line l) {
@@ -1014,17 +1014,29 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // chase hops and tosses), leaving room for a hop. Grows upwards and
     // never closer than 12px to the top; if there's barely room above the
     // pet, keep space for a few lines and let it overlap.
-    final gap = 32 * _f + 8;
+    // A quiz sits closer to the head (less room kept for a hop) so its
+    // question and buttons fit above the pet.
+    final gap = (l.isQuiz ? 14 : 32) * _f + 8;
     final headY = _pivot.dy - _spriteH;
-    // A quiz needs room for its question and three buttons: rather than cut
-    // the question (or let the buttons spill outside the bubble, where taps
-    // miss them), it may come down over the pet's head.
-    final minRoom = l.isQuiz ? base * 15 : base * 6;
-    final bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
+    final minRoom = base * 6;
+    var bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
     final tag = l.isQuiz
         ? '${l.tag} · ${_quizTag(l)}'
         : (l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag);
-    final fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), l.options);
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    var fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, scaler, l.options);
+    if (l.isQuiz && fit.maxLines != null) {
+      // Even small text doesn't fit above the head (short screens): rather
+      // than cut the question or push buttons out of the bubble, come down
+      // over the pet, only as far as needed.
+      final needKey = Object.hash(l.text, tag, base, _size, scaler);
+      if (needKey != _needKey) {
+        _needKey = needKey;
+        _need = fitBubble(text: l.text, tag: tag, base: base, roomW: _size.width - 24, roomH: double.infinity, stageW: _size.width, scaler: scaler, options: l.options, maxSize: min(14.0, base)).height;
+      }
+      bottom = (_size.height - 12 - _need - 2).clamp(0.0, bottom).toDouble();
+      fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, scaler, l.options);
+    }
     final fs = fit.fs, tagFs = fit.tagFs, u = fit.pad;
 
     return Positioned(

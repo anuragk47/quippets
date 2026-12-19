@@ -142,5 +142,66 @@ void main() {
       });
     }
   }
+
+  // The first answer used to never turn green or red: "unanswered" (null) and
+  // "picked answer 0" hash the same, so the stage thought nothing changed.
+  // Wait in real time first, so the bubble's pop-in is over and can't cause
+  // the redraw by chance.
+  testWidgets('picking the first answer shows the result', (tester) async {
+    const first = Line('quiz', Color(0xFF4FD1C5), 'What is the capital of Norway?',
+        cat: Cat.quiz, options: ['Oslo', 'Bergen', 'Stockholm'], correct: 0);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: SizedBox(width: 390, height: 640, child: PetStage(pet: cat, displayName: 'Cat', nextLine: () => first, cheesyLine: () => first, onBoop: () {})),
+        ),
+      ),
+    ));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tapAt(tester.getCenter(find.byType(PetStage)) + const Offset(0, 200));
+    await settle(tester);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await settle(tester);
+    expect(find.textContaining('tap an answer'), findsOneWidget);
+    await tester.tap(find.text('Oslo'));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.textContaining('you got it!'), findsOneWidget);
+    await done(tester);
+  });
+
+  // On a phone-sized stage the quiz sits above the pet, not over it.
+  for (final (w, h) in [(372.0, 385.0), (390.0, 420.0), (412.0, 460.0)]) {
+    for (final q in [long, smallest]) {
+      testWidgets('stays above the pet on a ${w.toInt()}x${h.toInt()} stage: ${q.options![q.correct]}', (tester) async {
+        await tester.binding.setSurfaceSize(Size(w + 40, h + 40));
+        await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(width: w, height: h, child: PetStage(pet: cat, displayName: 'Cat', nextLine: () => q, cheesyLine: () => q, onBoop: () {})),
+            ),
+          ),
+        ));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tapAt(tester.getCenter(find.byType(PetStage)) + Offset(0, h * 0.35));
+        await settle(tester);
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+        await settle(tester);
+        // Where the pet's head rests (same maths as the stage).
+        final cell = ((w * 0.46 < h * 0.42 ? w * 0.46 : h * 0.42) / 16).floorToDouble().clamp(3.0, 999.0);
+        final pivotY = h - (h * 0.09 > 18 ? h * 0.09 : 18);
+        final stageTop = tester.getTopLeft(find.byType(PetStage)).dy;
+        final headY = stageTop + pivotY - cell * cat.gridH;
+        var lowest = 0.0;
+        for (final o in q.options!) {
+          final b = tester.getRect(find.text(o)).bottom;
+          if (b > lowest) lowest = b;
+        }
+        expect(lowest, lessThanOrEqualTo(headY), reason: 'answer buttons over the pet');
+        expect(tester.widget<Text>(find.text(q.text)).maxLines, isNull);
+        await done(tester);
+        await tester.binding.setSurfaceSize(null);
+      });
+    }
+  }
 }
 
