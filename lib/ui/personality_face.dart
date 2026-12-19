@@ -125,8 +125,8 @@ double _under(_Occ occ, double x) {
   return bottom + 1.0;
 }
 
-/// The pixels for [wear]: party_hat, sparkles, tie (or a coffee mug for a
-/// pet with no body to wear it on), shades_chain, glasses.
+/// The pixels for [wear]: party_hat, sparkles, tie (with a shirt collar),
+/// shades_chain, glasses.
 List<WearPx> wearPixels(Pet pet, String? wear) {
   final face = pet.face;
   if (wear == null) return const [];
@@ -203,36 +203,28 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
   }
 
   if (wear == 'tie') {
+    // A shirt collar and tie: worn on the body when there's room, else
+    // hanging under the head like the chain.
     final n = _neck(face, occ);
-    if (_room(occ, n.x, n.y) >= 4) {
-      const art = ['.kk.', '.kk.', '.tt.', 'tttt', 'tttt', 'tttt', '.tt.'];
-      final cx = (n.x * 2).round(), ay = (n.y * 2).round() + 1;
-      final tie = <int, Color>{};
-      for (var y = 0; y < art.length; y++) {
-        for (var x = 0; x < art[y].length; x++) {
-          if (art[y][x] == '.') continue;
-          tie[(cx - 2 + x) * 1000 + ay + y] = art[y][x] == 'k' ? const Color(0xFFB23A2E) : const Color(0xFFE8553F);
-        }
-      }
-      for (final k in tie.keys) {
-        final x = k ~/ 1000, y = k % 1000;
-        for (final d in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
-          if (!tie.containsKey((x + d.$1) * 1000 + y + d.$2)) put(x + d.$1, y + d.$2, _ink, clip: true);
-        }
-      }
-      tie.forEach((k, c) => put(k ~/ 1000, k % 1000, c, clip: true));
-      return out;
-    }
-    // No body to wear a tie on: a mug of office coffee beside it instead.
-    const mug = ['.s..s...', '..s..s..', 'KKKKKK..', 'KWWWWKKK', 'KWrrWK.K', 'KWWWWKKK', 'KWWWWK..', '.KKKK...'];
-    const colors = {'s': Color(0xFFC8C2DA), 'K': _ink, 'W': Color(0xFFF4EFFC), 'r': Color(0xFFE8553F)};
-    final x0 = pet.gridW * 2, y0 = pet.gridH * 2 - mug.length;
-    for (var y = 0; y < mug.length; y++) {
-      for (var x = 0; x < mug[y].length; x++) {
-        final c = colors[mug[y][x]];
-        if (c != null) put(x0 + x, y0 + y, c);
+    final worn = _room(occ, n.x, n.y) >= 4;
+    const art = ['WW.kk.WW', '.WWkkWW.', '...tt...', '..tttt..', '..tttt..', '..tttt..', '...tt...'];
+    const colors = {'k': Color(0xFFB23A2E), 't': Color(0xFFE8553F), 'W': Color(0xFFF4EFFC)};
+    final cx = (n.x * 2).round();
+    final ay = worn ? (n.y * 2).round() + 1 : (_under(occ, n.x) * 2).round() - 2;
+    final tie = <int, Color>{};
+    for (var y = 0; y < art.length; y++) {
+      for (var x = 0; x < art[y].length; x++) {
+        final c = colors[art[y][x]];
+        if (c != null) tie[(cx - 4 + x) * 1000 + ay + y] = c;
       }
     }
+    for (final k in tie.keys) {
+      final x = k ~/ 1000, y = k % 1000;
+      for (final d in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+        if (!tie.containsKey((x + d.$1) * 1000 + y + d.$2)) put(x + d.$1, y + d.$2, _ink, clip: worn);
+      }
+    }
+    tie.forEach((k, c) => put(k ~/ 1000, k % 1000, c, clip: worn));
     return out;
   }
 
