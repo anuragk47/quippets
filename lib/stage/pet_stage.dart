@@ -931,7 +931,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
           final o = b.localToGlobal(Offset.zero);
           rects.add('${o.dx.round()},${o.dy.round()},${b.size.width.round()},${b.size.height.round()}');
         }
-        _qlog('chips open=$open pick=$_quizPick correct=${l.correct} rects=${rects.join(';')}');
+        final stage = context.findRenderObject() as RenderBox?;
+        final head = stage == null || !stage.attached ? -1 : stage.localToGlobal(Offset(0, _pivot.dy - _spriteH)).dy.round();
+        _qlog('chips open=$open pick=$_quizPick correct=${l.correct} head=$head rects=${rects.join(';')}');
       });
     }
     Widget chip(int i) {

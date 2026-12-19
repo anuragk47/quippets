@@ -10,6 +10,7 @@ fs.mkdirSync('shots', { recursive: true });
 const browser = await chromium.launch();
 const report = [];
 let fails = 0;
+let overlaps = 0;
 
 for (const [W, H] of [[390, 844], [360, 740], [412, 915]]) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2.75, isMobile: true, hasTouch: true });
@@ -30,6 +31,9 @@ for (const [W, H] of [[390, 844], [360, 740], [412, 915]]) {
     const chips = [...log].reverse().find((l) => l.includes('chips open=true'));
     if (!chips) { report.push(`${W}x${H} r${round}: no open quiz after boop`); continue; }
     const rects = chips.split('rects=')[1].split(';').filter(Boolean).map((r) => r.split(',').map(Number));
+    const head = Number((chips.match(/head=(-?\d+)/) || [])[1]);
+    const lowest = Math.max(...rects.map(([, y, , h]) => y + h));
+    if (lowest > head) { overlaps++; report.push(`${W}x${H} r${round}: buttons ${lowest - head}px over the pet`); if (overlaps <= 3) await page.screenshot({ path: `shots/quiz-overlap-${W}-${round}.png` }); }
     const i = round % rects.length;
     const [x, y, w, h] = rects[i];
     // Somewhere inside the button, not always the middle.
@@ -53,5 +57,5 @@ for (const [W, H] of [[390, 844], [360, 740], [412, 915]]) {
   await ctx.close();
 }
 await browser.close();
-fs.writeFileSync('shots/quiz-taps.txt', `fails: ${fails}\n` + report.join('\n'));
-console.log(`quiz taps: ${fails} failed`);
+fs.writeFileSync('shots/quiz-taps.txt', `fails: ${fails}, overlaps: ${overlaps}\n` + report.join('\n'));
+console.log(`quiz taps: ${fails} failed, ${overlaps} over the pet`);
