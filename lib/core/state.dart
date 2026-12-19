@@ -64,7 +64,8 @@ class AppState extends ChangeNotifier {
     boops = m<int>('boops');
     boopsToday = m<int>('boopsToday');
     boopsDay = (j['boopsDay'] as String?) ?? '';
-    says = m<String>('says');
+    // Sounds stopped being a choice (19 Dec 2026): those pets go back to Random.
+    says = m<String>('says')..updateAll((_, v) => v == 'sound' ? 'random' : v);
     lastPet = j['lastPet'] as String?;
     sound = (j['sound'] as bool?) ?? true;
     haptics = (j['haptics'] as bool?) ?? true;

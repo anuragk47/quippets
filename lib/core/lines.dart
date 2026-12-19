@@ -37,8 +37,9 @@ const catMeta = <Cat, CatMeta>{
 
 Cat catFromName(String? n) => Cat.values.firstWhere((c) => c.name == n, orElse: () => Cat.random);
 
-/// A personality: a few kinds of lines that go together. Every category is in
-/// exactly one. Order = order in the "They say" sheet.
+/// A personality: a few kinds of lines that go together. Every category but
+/// Sounds is in exactly one (sounds come with petting, tossing and waking,
+/// not as something to pick). Order = order in the sheet.
 /// [look] is how the pet looks beside it in the sheet: a mood from [Mood]
 /// (lib/stage/face.dart) and an optional accessory (see personality_face.dart).
 class Personality {
@@ -58,7 +59,6 @@ const personalities = <Personality>[
   Personality('Corporate buddy', 'Speaks fluent jargon, means none of it', [Cat.office], mood: 'bored', wear: 'tie'),
   Personality('Rapper', 'Small pet, big bars', [Cat.rap], mood: 'joy', wear: 'shades_chain'),
   Personality('Brainy', 'Facts, words and history', [Cat.fact, Cat.word, Cat.day], mood: 'curious', wear: 'glasses'),
-  Personality('Just a pet', 'Only their own noises', [Cat.sound], mood: 'happy'),
 ];
 
 /// What a pet says: Random, or any mix of categories, which the app calls
@@ -75,7 +75,8 @@ class Says {
 
   factory Says.parse(String? raw) {
     if (raw == null || raw.isEmpty) return random;
-    final picked = raw.split('+').map((n) => catFromName(n.trim())).where((c) => c != Cat.random).toSet();
+    // Sounds aren't a choice any more: a pet saved on "sound" goes back to Random.
+    final picked = raw.split('+').map((n) => catFromName(n.trim())).where((c) => c != Cat.random && c != Cat.sound).toSet();
     return Says(picked);
   }
 
@@ -84,18 +85,16 @@ class Says {
 
   String encode() => isRandom ? Cat.random.name : ordered.map((c) => c.name).join('+');
 
-  /// Short name for the pet page: "Random", "Puns", "Sassy",
-  /// "Sassy + Brainy", "Sassy + Fun facts", "Puns + Hot takes", or
-  /// "Custom mix" when it would take more than two names.
+  /// Name for the pet page and the sheet's footer: "Random", a personality
+  /// ("Rapper"), two whole personalities ("Sassy + Brainy"), or "Custom"
+  /// for anything else (a single trait, a personality plus a trait, or more
+  /// than two personalities).
   String get label {
     if (isRandom) return catMeta[Cat.random]!.label;
-    final o = ordered;
-    if (o.length == 1) return catMeta[o.first]!.label;
-    // Whole personalities by name, then any loose kinds of lines by label.
-    final whole = personalities.where((p) => p.cats.length > 1 && p.cats.every(cats.contains)).toList();
-    final inWhole = whole.expand((p) => p.cats).toSet();
-    final parts = [...whole.map((p) => p.name), ...o.where((c) => !inWhole.contains(c)).map((c) => catMeta[c]!.label)];
-    return parts.length <= 2 ? parts.join(' + ') : 'Custom mix';
+    final whole = personalities.where((p) => p.cats.every(cats.contains)).toList();
+    final covered = whole.expand((p) => p.cats).toSet();
+    if (covered.length != cats.length || whole.isEmpty || whole.length > 2) return 'Custom';
+    return whole.map((p) => p.name).join(' + ');
   }
 
   @override

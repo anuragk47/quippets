@@ -157,18 +157,16 @@ class _PersonalityCard extends StatelessWidget {
           semantics: '${p.name}, ${p.vibe}. ${t == _Tick.all ? 'All picked' : (t == _Tick.some ? '$n of ${p.cats.length} picked' : 'Not picked')}',
           onTap: onAll,
         ),
-        if (p.cats.length > 1) ...[
-          Container(height: 2, color: C.raised, margin: const EdgeInsets.fromLTRB(14, 2, 14, 4)),
-          for (final c in p.cats)
-            _TickRow(
-              box: _Box(picked.contains(c) ? _Tick.all : _Tick.none, size: 20),
-              title: catMeta[c]!.label,
-              sub: catMeta[c]!.desc,
-              checked: picked.contains(c),
-              semantics: '${catMeta[c]!.label}. ${catMeta[c]!.desc}',
-              onTap: () => onCat(c),
-            ),
-        ],
+        Container(height: 2, color: C.raised, margin: const EdgeInsets.fromLTRB(14, 2, 14, 4)),
+        for (final c in p.cats)
+          _TickRow(
+            box: _Box(picked.contains(c) ? _Tick.all : _Tick.none, size: 20),
+            title: catMeta[c]!.label,
+            sub: catMeta[c]!.desc,
+            checked: picked.contains(c),
+            semantics: '${catMeta[c]!.label}. ${catMeta[c]!.desc}',
+            onTap: () => onCat(c),
+          ),
       ]),
     );
   }
@@ -231,7 +229,7 @@ class SaysSummary extends StatelessWidget {
           if (says.fellBack) {
             sub = "Nothing's picked, so it's back to Random.";
           } else if (v.isRandom) {
-            sub = 'Every trait except Sounds.';
+            sub = 'A bit of every personality.';
           } else if (v.cats.length == 1) {
             sub = catMeta[v.cats.first]!.desc;
           } else {
