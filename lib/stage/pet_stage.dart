@@ -908,44 +908,51 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
               child: ExcludeSemantics(
                 // Sizes in [fit] already include the phone's font-size setting.
                 child: MediaQuery.withNoTextScaling(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Container(
-                          constraints: BoxConstraints(maxWidth: fit.maxW),
-                          padding: EdgeInsets.fromLTRB(u * 0.85, u * 0.45, u * 0.85, u * 0.6),
-                          decoration: BoxDecoration(
-                            color: C.bubble,
-                            borderRadius: BorderRadius.circular(u * 0.6),
-                            boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(width: tagFs * 0.55, height: tagFs * 0.55, color: l.dot == C.bubble ? C.mute : l.dot),
-                                  SizedBox(width: tagFs * 0.45),
-                                  Flexible(
-                                    child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(tagFs, w: 700, color: C.onBubbleMute)),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: fs * 0.12),
-                              Text(l.text,
-                                  textAlign: TextAlign.center,
-                                  maxLines: fit.maxLines,
-                                  overflow: fit.maxLines == null ? null : TextOverflow.ellipsis,
-                                  style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
-                            ],
+                  // fitBubble measures with the bare px() style, so render
+                  // with exactly that: without this reset the M3 theme's
+                  // bodyMedium (letterSpacing 0.25, height 1.43) leaks in,
+                  // lines wrap wider than measured and spill past the tail.
+                  child: DefaultTextStyle(
+                    style: const TextStyle(),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Container(
+                            constraints: BoxConstraints(maxWidth: fit.maxW),
+                            padding: EdgeInsets.fromLTRB(u * 0.85, u * 0.45, u * 0.85, u * 0.6),
+                            decoration: BoxDecoration(
+                              color: C.bubble,
+                              borderRadius: BorderRadius.circular(u * 0.6),
+                              boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(width: tagFs * 0.55, height: tagFs * 0.55, color: l.dot == C.bubble ? C.mute : l.dot),
+                                    SizedBox(width: tagFs * 0.45),
+                                    Flexible(
+                                      child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(tagFs, w: 700, color: C.onBubbleMute)),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: fs * 0.12),
+                                Text(l.text,
+                                    textAlign: TextAlign.center,
+                                    maxLines: fit.maxLines,
+                                    overflow: fit.maxLines == null ? null : TextOverflow.ellipsis,
+                                    style: px(fs, w: 600, color: C.onBubble, height: 1.3)),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      // Tail pointing down at the pet.
-                      CustomPaint(size: Size(u * 0.9, u * 0.5), painter: const _TailPainter(C.bubble)),
-                    ],
+                        // Tail pointing down at the pet.
+                        CustomPaint(size: Size(u * 0.9, u * 0.5), painter: const _TailPainter(C.bubble)),
+                      ],
+                    ),
                   ),
                 ),
               ),
