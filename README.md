@@ -1,12 +1,18 @@
-# Quippets
+<p align="center">
+  <img src="docs/readme/icon.png" alt="Quippets app icon: a pixel-art ginger cat on a dark navy square" width="160" height="160">
+</p>
 
-Playful pixel pets you can boop, pet and toss around. They say the funniest things.
+<h1 align="center">Quippets</h1>
+
+<p align="center"><b>Playful pixel pets you can boop, pet and toss around. They say the funniest things.</b></p>
 
 <p align="center">
   <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="74"></a>&nbsp;
   <a href="https://anuragk47.github.io/quippets/guide/#android"><img src="docs/readme/btn-android.svg" alt="Join the Android beta on Google Play" width="252" height="74"></a>&nbsp;
   <a href="https://anuragk47.github.io/quippets/guide/#ios"><img src="docs/readme/btn-ios.svg" alt="iOS app: coming soon" width="252" height="74"></a>
 </p>
+
+<p align="center">Free · open source · no ads · Web, Android (early access on Google Play) · iOS coming soon · <a href="https://anuragk47.github.io/quippets/guide/">guide</a></p>
 
 <p align="center">
   <img src="docs/readme/shot-pick.png" alt="Pick your pets: a grid of pixel pets, with limited Christmas specials on top and a penguin saying hello" width="195">
