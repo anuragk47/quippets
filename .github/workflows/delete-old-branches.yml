@@ -1,0 +1,45 @@
+name: Delete old branches
+
+# One-off: deletes branches that are merged or no longer needed (listed
+# below), then deletes this workflow file. Run it from the Actions tab.
+# main and the ci/preview, ci/android-shots, ci/ios-shots, ci/perf branches
+# are not in the list and are never touched.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Delete branches
+        run: |
+          for b in app-icon beta-sheet beta-sheet-copy bigger-bubble-text bundle-licences \
+            credits credits-copy expressions first-run-tips fix/bubble-overflow fix-says-sheet \
+            guide-no-jump ios-app join-guide material-ui more-copy open-source-licences \
+            personalities-office-rap personality personality-cleanup personality-open play-bundle \
+            privacy-policy readme-guide readme-icon readme-tagline settings-order share-faces \
+            step2-compact this-week-history voices-preview-site widget-one-icon-sound-grid \
+            widget-sharp swipe-check pets-with-voices \
+            ci/android-shots-bigger-bubble-text ci/android-shots-personality \
+            ci/android-shots-step2-compact ci/android-shots-widget-one-icon-sound-grid \
+            ci/android-shots-widget-sharp ci/ios-shots-ios-app \
+            cleanup delete-old-branches; do
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$b" >/dev/null 2>&1; then
+              echo "deleted $b"
+            else
+              echo "skipped $b (already gone)"
+            fi
+          done
+
+      - name: Remove this workflow
+        run: |
+          path=.github/workflows/delete-old-branches.yml
+          sha=$(gh api "repos/$REPO/contents/$path?ref=main" -q .sha) || exit 0
+          gh api -X DELETE "repos/$REPO/contents/$path" \
+            -f message="Remove the one-off Delete old branches workflow" -f sha="$sha" -f branch=main

@@ -108,7 +108,6 @@ struct WideWidgetView: View {
     let model: WideModel
 
     private static let bubble = Color(hex: "#F4EFFC")
-    private static let onBubble = Color(hex: "#1A1430")
 
     var body: some View {
         GeometryReader { g in

@@ -4,12 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Experimental branches are built into sub-folders of the site (see
-  # "Experimental builds" below); redeploy when one passes its checks.
-  workflow_run:
-    workflows: [Branch preview]
-    types: [completed]
-    branches: [pets-with-voices]
 
 permissions:
   contents: read
@@ -42,21 +36,6 @@ jobs:
 
       - name: Build
         run: flutter build web --release --base-href /${{ github.event.repository.name }}/
-
-      # Experimental branches, each in its own folder of the same site:
-      #   pets-with-voices -> /quippets/voices/
-      # They share the main site's saved pets (same browser storage).
-      # Skipped if the branch is gone.
-      - name: Experimental builds
-        run: |
-          set -e
-          for pair in pets-with-voices:voices; do
-            branch="${pair%%:*}"; dir="${pair##*:}"
-            git fetch --depth=1 origin "$branch" || { echo "No $branch, skipping"; continue; }
-            git worktree add "/tmp/$dir" FETCH_HEAD
-            (cd "/tmp/$dir" && flutter pub get && flutter build web --release --base-href "/${{ github.event.repository.name }}/$dir/")
-            rm -rf "build/web/$dir" && cp -r "/tmp/$dir/build/web" "build/web/$dir"
-          done
 
       - uses: actions/upload-pages-artifact@v3
         with:
