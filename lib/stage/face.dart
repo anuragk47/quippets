@@ -362,7 +362,7 @@ const emoteShapes = <String, List<String>>{
   'heart': heartShape,
   'dots': ['X.X.X'],
   'note': noteShape,
-  'bulb': ['.XXX.', 'XXXXX', 'XXXXX', '.XXX.', '..X..', '.XXX.'],
+  'bulb': ['.XXX.', 'XXXXX', 'XXXXX', 'XXXXX', '.XXX.', '.....', '.XXX.'],
   'fire': ['..X..', '.XX..', '.XXX.', 'XXXX.', 'XXXXX', '.XXX.'],
 };
 

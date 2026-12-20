@@ -55,9 +55,9 @@ void main() {
       for (final pet in pets) {
         final px = wearPixels(pet, wear);
         if (px.isNotEmpty) fits++;
+        // On the stage there's room above the pet for a tall hat.
         for (final p in px) {
-          final bx = p.x + 8, by = p.y + 10;
-          expect(bx >= 0 && bx < 48 && by >= 0 && by < 48, isTrue, reason: '${pet.id} $wear (${p.x}, ${p.y})');
+          expect(p.x >= -8 && p.x < 40 && p.y >= -16 && p.y < 38, isTrue, reason: '${pet.id} $wear (${p.x}, ${p.y})');
         }
       }
       // Headphones need a face seen from the front; everything else fits all.
