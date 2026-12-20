@@ -25,6 +25,8 @@ void main() {
         await l.load();
         final d = FontLoader('QuippetsDigits')..addFont(rootBundle.load('assets/fonts/QuippetsDigits-Regular.ttf'));
         await d.load();
+        final b = FontLoader('QuippetsDigitsBold')..addFont(rootBundle.load('assets/fonts/QuippetsDigits-Bold.ttf'));
+        await b.load();
         SharedPreferences.setMockInitialValues({});
         Pp.state = await AppState.load();
         Pp.reg = await PetRegistry.load();
