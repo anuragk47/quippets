@@ -175,6 +175,17 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
       final w = gw + 2, h = max(4, gh);
       boxes.add((x: (e.at.dx * 2 - w / 2).round(), y: (e.at.dy * 2 - h / 2).round(), w: w, h: h));
     }
+    // On a dark face (penguin) frames are drawn light so they still show:
+    // dark on both sides of the lenses.
+    final skin = {for (final c in pet.cells) c.x * 1000 + c.y: c.color};
+    bool darkAt(int hx, int hy) {
+      final c = skin[(hx / 2).floor() * 1000 + (hy / 2).floor()];
+      return c != null && c.computeLuminance() < .06;
+    }
+
+    final lo = boxes.reduce((a, b) => a.x < b.x ? a : b), hi = boxes.reduce((a, b) => a.x > b.x ? a : b);
+    final midY = lo.y + lo.h ~/ 2;
+    final frame = darkAt(lo.x - 2, midY) && darkAt(hi.x + hi.w + 1, midY) ? const Color(0xFFC9C3E0) : _ink;
     for (final b in boxes) {
       if (hearts) {
         // A heart over each eye, at least 7 wide.
@@ -197,9 +208,9 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
         for (var x = b.x; x < b.x + b.w; x++) {
           final edge = x == b.x || x == b.x + b.w - 1 || y == b.y || y == b.y + b.h - 1;
           if (dark) {
-            put(x, y, x == b.x + 1 && y == b.y + 1 ? _white : _ink);
+            put(x, y, x == b.x + 1 && y == b.y + 1 ? _white : (edge ? frame : _ink));
           } else if (edge) {
-            put(x, y, _ink);
+            put(x, y, frame);
           }
         }
       }
@@ -208,14 +219,14 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
       boxes.sort((a, b) => a.x.compareTo(b.x));
       final a = boxes[0], b = boxes[1];
       for (var x = a.x + a.w; x < b.x; x++) {
-        put(x, a.y + (dark && !hearts ? 0 : 1), _ink);
+        put(x, a.y + (dark && !hearts ? 0 : 1), hearts ? _ink : frame);
       }
     } else {
       // Seen side-on: an arm back towards the ear.
       final b = boxes.first;
       final from = face.mirror ? b.x + b.w : b.x - 4;
       for (var x = from; x < from + 4; x++) {
-        put(x, b.y + (hearts ? 1 : 0), _ink);
+        put(x, b.y + (hearts ? 1 : 0), hearts ? _ink : frame);
       }
     }
     if (wear != Wear.shadesChain) return out;
