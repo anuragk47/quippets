@@ -14,7 +14,7 @@ class StoreLinks {
   /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
   static const String androidBetaGuide = 'guide/#android';
 
-  static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
+  static const String? ios = 'https://apps.apple.com/app/id0'; // e.g. 'https://apps.apple.com/app/id...'
 
   /// Settings > About the app > "Rate on Play Store". Opens the Play Store
   /// app straight on Quippets; [android] is the fallback if it can't.
