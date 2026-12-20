@@ -17,6 +17,7 @@ import '../core/widget_bridge.dart';
 import 'particles.dart';
 import 'scene.dart';
 import 'raster.dart';
+import 'wear.dart';
 
 typedef LineSource = Line Function();
 
@@ -93,6 +94,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (_move != null || _burst != null || _flying || _dragging || _petting || _returnFrom != null) return 2;
     if ((_lean - _leanTarget).abs() > .05 || _dragTilt.abs() > .05) return 2;
     if (_line != null && _now - _lineT0 < 220) return 2;
+    if (_wearShown != null && _now - _wearShownT0 < 260) return 2; // putting it on
     var level = _scene.activity;
     for (final p in _parts) {
       if (p.kind != 'z') return 2;
@@ -135,6 +137,11 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       }
     }));
   }
+
+  /// What the pet wears, recorded once per wear and size: the [head] part
+  /// (hats, glasses) or the rest (chain, tie).
+  ui.Picture wearPicture(String wear, double cell, double pad, {required bool head}) =>
+      _spritePics.putIfAbsent('${widget.pet.id}|$cell|$pad|wear:$wear:$head', () => recordWear(widget.pet, wear, cell, pad, head: head));
 
   /// The face for a mood, recorded once per mood and size.
   ui.Picture? facePicture(String mood, double cell, double pad) {
@@ -204,6 +211,26 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   double _dragT0 = 0;
   bool _hovering = false;
 
+  // ---------- what it wears ----------
+  String? _wear; // put on for a line, until _wearUntil
+  double _wearUntil = 0;
+  String? _wearShown; // on the pet this frame
+  double _wearShownT0 = 0;
+  final Map<String, bool> _fits = {};
+
+  /// Wears [wear] for [ms] (null takes off whatever it had on).
+  void _putOn(String? wear, double ms) {
+    if (wear != null && !(_fits[wear] ??= wearFits(widget.pet, wear))) wear = null;
+    _wear = wear;
+    _wearUntil = _now + ms;
+  }
+
+  String? _pickWear() {
+    if (_burst != null) return null;
+    if (_sleeping) return Wear.nightcap;
+    return _now < _wearUntil ? _wear : null;
+  }
+
   final SceneFx _scene = SceneFx();
   double _daylight = sceneDaylight();
   double _lastDaylight = 0;
@@ -253,6 +280,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _moodUntil = 0;
       _moodQueue = const [];
       _shown = Mood.neutral;
+      _wear = null;
+      _wearShown = null;
+      _fits.clear();
     }
   }
 
@@ -529,6 +559,16 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _shown = m;
       _faceNow[widget.pet.id] = m;
     }
+    final w = _pickWear();
+    if (w != _wearShown) {
+      _wearShown = w;
+      _wearShownT0 = _now;
+      if (w == null) {
+        _wearNow.remove(widget.pet.id);
+      } else {
+        _wearNow[widget.pet.id] = w;
+      }
+    }
     if (_reduce || _burst != null) return;
     final face = widget.pet.face;
     if (_shown == Mood.sad && face != null && _now - _lastTear > 1100) {
@@ -552,32 +592,77 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     String pick(List<String> o) => o[_rng.nextInt(o.length)];
     switch (l.cat) {
       case Cat.pun:
-        return pick([Mood.joy, Mood.joy, Mood.wink]);
+        return pick([Mood.joy, Mood.laugh, Mood.laugh, Mood.wink, Mood.cheeky]);
       case Cat.fortune:
-        return pick([Mood.excited, Mood.curious]);
+        return pick([Mood.excited, Mood.curious, Mood.mischief]);
       case Cat.quote:
-        return Mood.bliss;
+        return pick([Mood.bliss, Mood.bliss, Mood.cool]);
       case Cat.pep:
-        return Mood.excited;
+        return pick([Mood.excited, Mood.excited, Mood.joy]);
       case Cat.roast:
-        return pick([Mood.smug, Mood.smug, Mood.wink]);
+        return pick([Mood.smug, Mood.mischief, Mood.sassy, Mood.cheeky, Mood.wink]);
       case Cat.take:
-        return pick([Mood.smug, Mood.grumpy]);
+        return pick([Mood.smug, Mood.sassy, Mood.cool, Mood.grumpy, Mood.mischief]);
       case Cat.cheesy:
-        return Mood.love;
+        return pick([Mood.love, Mood.love, Mood.shy]);
       case Cat.fact:
-        return pick([Mood.surprised, Mood.excited]);
+        return pick([Mood.surprised, Mood.excited, Mood.idea]);
       case Cat.word:
       case Cat.day:
+        return pick([Mood.curious, Mood.curious, Mood.idea]);
       case Cat.riddle:
       case Cat.quiz:
-        return Mood.curious;
+        return pick([Mood.curious, Mood.idea]);
       case Cat.office:
-        return pick([Mood.smug, Mood.smug, Mood.bored, Mood.wink, Mood.grumpy]);
+        return pick([Mood.smug, Mood.bored, Mood.wink, Mood.grumpy, Mood.nervous, Mood.sassy]);
       case Cat.rap:
-        return pick([Mood.joy, Mood.excited, Mood.smug]);
+        return pick([Mood.cool, Mood.cool, Mood.joy, Mood.mischief, Mood.smug]);
       default:
         return pick([Mood.happy, Mood.happy, Mood.joy, Mood.wink, Mood.excited]);
+    }
+  }
+
+  /// What the pet puts on for a line, if anything. About half the time, so
+  /// it stays a surprise; some go with the face it pulls.
+  String? _wearFor(Line l, String mood) {
+    final r = _rng.nextDouble();
+    String? one(List<(double, String)> odds) {
+      var acc = 0.0;
+      for (final (p, w) in odds) {
+        acc += p;
+        if (r < acc) return w;
+      }
+      return null;
+    }
+
+    switch (l.cat) {
+      case Cat.rap:
+        return one([(.5, Wear.shadesChain), (.25, Wear.headphones)]);
+      case Cat.roast:
+        return one([(.25, Wear.shades), (.2, mood == Mood.mischief ? Wear.crown : Wear.shadesChain)]);
+      case Cat.take:
+        return one([(.3, Wear.shades), (.25, Wear.crown)]);
+      case Cat.office:
+        return one([(.6, Wear.tie)]);
+      case Cat.fact:
+      case Cat.word:
+      case Cat.day:
+        return one([(.35, Wear.glasses), (.15, Wear.gradCap)]);
+      case Cat.quiz:
+      case Cat.riddle:
+        return one([(.25, Wear.gradCap), (.25, Wear.glasses)]);
+      case Cat.fortune:
+        return one([(.4, Wear.wizardHat), (.15, Wear.sparkles)]);
+      case Cat.quote:
+        return one([(.25, Wear.wizardHat), (.25, Wear.sparkles)]);
+      case Cat.pep:
+        return one([(.2, Wear.sparkles), (.15, Wear.crown)]);
+      case Cat.cheesy:
+        return one([(.45, Wear.heartShades)]);
+      case Cat.pun:
+        return one([(.3, Wear.partyHat)]);
+      default:
+        return null;
     }
   }
 
@@ -627,6 +712,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _scene.boop(_pivot + _off);
       Sfx.i.play('yawn', volume: .6);
       _show(Line('just woke up', catMeta[Cat.sound]!.dot, _wakeLines[_rng.nextInt(_wakeLines.length)]));
+      _putOn(Wear.nightcap, 1800); // takes a moment to come off
       _feel(Mood.sleepy, 1400, then: [(Mood.blink, 140), (Mood.neutral, 120), (Mood.blink, 140), (Mood.happy, 900)]);
       return;
     }
@@ -640,6 +726,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _spawn('star', big: true);
       Sfx.i.play('boom', volume: .6);
       _show(const Line('surprise', Color(0xFFFFCF4A), 'ta-da!'));
+      _putOn(Wear.partyHat, 3400);
       // The face comes back after the pixels do (about 1.1s).
       _feel(Mood.dizzy, 2500, then: [(Mood.joy, 900)]);
       return;
@@ -687,7 +774,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final l = widget.nextLine();
     _show(l);
     if (l.answer != null) _pendingAnswer = l.answer;
-    _feelAfterBoop(_moodFor(l), idleFor, comboHit);
+    final mood = _moodFor(l);
+    _putOn(comboHit ? Wear.partyHat : _wearFor(l, mood), _lineDur.clamp(2200.0, 4200.0).toDouble());
+    _feelAfterBoop(mood, idleFor, comboHit);
   }
 
   /// Tapped one of the quiz's answers.
@@ -704,6 +793,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _spawn('spark', big: true);
       _scene.boop(_pivot + _off);
       _lineFace[widget.pet.id] = Mood.joy;
+      _putOn(_rng.nextBool() ? Wear.gradCap : Wear.partyHat, 2600);
       _feel(Mood.excited, 900, then: [(Mood.joy, 1600)]);
     } else {
       Sfx.i.play('thud', volume: .4);
@@ -766,6 +856,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     Sfx.i.play(widget.pet.sound);
     _start(widget.pet.signature == 'teleport' ? 'float' : 'squash');
     _show(widget.cheesyLine());
+    _putOn(_rng.nextDouble() < .5 ? Wear.heartShades : null, 3300);
     _feel(Mood.love, 2400, then: [(Mood.bliss, 900)]);
   }
 
@@ -1239,9 +1330,26 @@ class _StagePainter extends CustomPainter {
       final pad = (rot != 0 || sx != 1 || sy != 1 || split) ? .6 : 0.0; // hide seams when transformed
       canvas.translate(-w / 2, -h);
       final facePic = s.facePicture(mood, cell, pad);
+      final wear = s._wearShown;
+      // Hats and glasses come down onto the head as they're put on.
+      final drop = (wear == null || s._reduce) ? 0.0 : pow(1 - min(1.0, (s._now - s._wearShownT0) / 220), 2) * -cell * 1.5;
+      void wearOn({required bool head}) {
+        if (wear == null) return;
+        if (head && drop != 0) {
+          canvas.save();
+          canvas.translate(0, drop.toDouble());
+          canvas.drawPicture(s.wearPicture(wear, cell, pad, head: true));
+          canvas.restore();
+        } else {
+          canvas.drawPicture(s.wearPicture(wear, cell, pad, head: head));
+        }
+      }
+
       if (!split) {
         s.spritePicture(cell, pad).draw(canvas);
         if (facePic != null) canvas.drawPicture(facePic);
+        wearOn(head: false);
+        wearOn(head: true);
       } else {
         final hr = face!.head!;
         final hx = mo.dx * cell, hy = mo.dy * cell;
@@ -1253,12 +1361,14 @@ class _StagePainter extends CustomPainter {
           canvas.translate(-pv.dx, -pv.dy);
           s.spritePicture(cell, pad, 'head').draw(canvas);
           if (facePic != null) canvas.drawPicture(facePic);
+          wearOn(head: true);
           canvas.restore();
         }
 
         if (face.behind) head();
         s.spritePicture(cell, pad, 'body').draw(canvas);
         paintNeck(canvas, paint, pet, hr, cell, hx, hy, face.neck);
+        wearOn(head: false);
         if (!face.behind) head();
       }
       canvas.restore();
@@ -1338,6 +1448,10 @@ void paintNeck(Canvas canvas, Paint paint, Pet pet, Rect hr, double cell, double
 /// with its last line. Kept up to date by the pet stage.
 final Map<String, String> _faceNow = {};
 final Map<String, String> _lineFace = {};
+final Map<String, String> _wearNow = {};
+
+/// What the pet has on right now (a hat, shades...), for the share card.
+String? shareWearOf(String petId) => _wearNow[petId];
 
 /// The face to put on a share card: what the pet shows right now when
 /// that's a real feeling, else the reaction to the line it just said
@@ -1353,7 +1467,7 @@ String shareMoodOf(String petId) {
 /// its feet at [feet]. A still pose (the head settled where the mood puts
 /// it), used for the share card. [upright] keeps the head where it is in the
 /// sprite (the personality sheet, where accessories are drawn on top).
-void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {bool upright = false}) {
+void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {bool upright = false, String? wear}) {
   final w = cell * pet.gridW, h = cell * pet.gridH;
   final face = pet.face;
   final paint = Paint()..isAntiAlias = false;
@@ -1384,6 +1498,13 @@ void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {boo
   }
 
   final facePic = (face != null && face.shows(mood)) ? face.record(mood, cell, pad) : null;
+  void wearOn({required bool head}) {
+    if (wear == null) return;
+    final pic = recordWear(pet, wear, cell, pad, head: head);
+    c.drawPicture(pic);
+    pic.dispose();
+  }
+
   c.save();
   c.translate(feet.dx + dx, feet.dy + dy - h / 2);
   c.rotate(rot);
@@ -1393,6 +1514,8 @@ void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {boo
   if (!split) {
     sprite('all');
     if (facePic != null) c.drawPicture(facePic);
+    wearOn(head: false);
+    wearOn(head: true);
   } else {
     final hr = face!.head!;
     final hx = mo.dx * cell, hy = mo.dy * cell;
@@ -1404,12 +1527,14 @@ void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {boo
       c.translate(-pv.dx, -pv.dy);
       sprite('head');
       if (facePic != null) c.drawPicture(facePic);
+      wearOn(head: true);
       c.restore();
     }
 
     if (face.behind) head();
     sprite('body');
     paintNeck(c, paint, pet, hr, cell, hx, hy, face.neck);
+    wearOn(head: false);
     if (!face.behind) head();
   }
   c.restore();
