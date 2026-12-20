@@ -216,11 +216,11 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   double _wearUntil = 0;
   String? _wearShown; // on the pet this frame
   double _wearShownT0 = 0;
-  final Map<String, bool> _fits = {};
+  final Map<String, bool> _wearFits = {};
 
   /// Wears [wear] for [ms] (null takes off whatever it had on).
   void _putOn(String? wear, double ms) {
-    if (wear != null && !(_fits[wear] ??= wearFits(widget.pet, wear))) wear = null;
+    if (wear != null && !(_wearFits[wear] ??= wearFits(widget.pet, wear))) wear = null;
     _wear = wear;
     _wearUntil = _now + ms;
   }
@@ -282,7 +282,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _shown = Mood.neutral;
       _wear = null;
       _wearShown = null;
-      _fits.clear();
+      _wearFits.clear();
     }
   }
 
