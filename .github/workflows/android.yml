@@ -29,6 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # tools/version.sh counts commits for the build number
+
+      - name: Check the version is the same everywhere
+        run: tools/version.sh check
 
       - uses: actions/setup-java@v4
         with:
@@ -77,14 +82,14 @@ jobs:
       - name: Build APKs
         run: |
           # One APK per CPU type instead of one with all three (51 MB -> ~19 MB).
-          flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
-          flutter build apk --debug --build-number=${{ github.run_number }}
+          flutter build apk --release --split-per-abi $(tools/version.sh flags)
+          flutter build apk --debug $(tools/version.sh flags)
 
       # Google Play takes an app bundle signed with the upload key (the same
       # repository secrets). Skipped until the key is set up.
       - name: Build app bundle for Google Play
         if: hashFiles('android/key.properties') != ''
-        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release $(tools/version.sh flags)
 
       - name: Upload app bundle
         if: hashFiles('android/key.properties') != ''
@@ -112,7 +117,7 @@ jobs:
           # quippets-32bit.apk: older 32-bit-only phones.
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk quippets.apk
           cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk quippets-32bit.apk
-          VERSION="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//') (build ${{ github.run_number }})"
+          VERSION="$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//') (build $(tools/version.sh number))"
           if [ -f android/key.properties ]; then
             UPDATE="Newer builds install over this one and keep your pets."
           else

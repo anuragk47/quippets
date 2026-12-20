@@ -7,10 +7,17 @@ import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import 'kit.dart';
 import 'widget_ui.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 
-/// Keep in step with pubspec.yaml `version`.
+/// The same on Android, iOS and the web. Change it with
+/// `tools/version.sh set <version>`, which also updates pubspec.yaml.
 const appVersion = '0.1.0';
+
+String get _platformName => kIsWeb
+    ? 'web'
+    : defaultTargetPlatform == TargetPlatform.iOS
+        ? 'iOS'
+        : 'Android';
 
 class SettingsScreen extends StatelessWidget {
   final VoidCallback onChangePets;
@@ -227,7 +234,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Quippets  \u00b7  Version $appVersion (${kIsWeb ? 'web' : 'Android'})', style: px(12, w: 600, color: C.mute)),
+              Text('Quippets  \u00b7  Version $appVersion ($_platformName)', style: px(12, w: 600, color: C.mute)),
               const SizedBox(height: 2),
               Text('Your pets are saved ${kIsWeb ? 'in this browser' : 'on this phone'}. Save a backup to keep them safe.', style: px(11, color: C.mute)),
             ]),

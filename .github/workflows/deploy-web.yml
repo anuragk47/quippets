@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # tools/version.sh counts commits for the build number
 
       - uses: subosito/flutter-action@v2
         with:
@@ -35,7 +37,7 @@ jobs:
       - run: flutter test
 
       - name: Build
-        run: flutter build web --release --base-href /${{ github.event.repository.name }}/
+        run: flutter build web --release $(tools/version.sh flags) --base-href /${{ github.event.repository.name }}/
 
       - uses: actions/upload-pages-artifact@v3
         with:
