@@ -100,7 +100,11 @@ object WidgetStore {
         val first = arr.optJSONObject(0) ?: return null
         val rest = JSONArray()
         for (i in 1 until arr.length()) rest.put(arr.get(i))
-        p.edit().putString(key, rest.toString()).apply()
+        val e = p.edit().putString(key, rest.toString())
+        // Hand the line's fingerprint back to the app: it counts as seen now.
+        val id = first.optString("id", "")
+        if (id.isNotEmpty()) e.putString("seen", (p.getString("seen", "") ?: "") + id + " ")
+        e.apply()
         return Line.from(first)
     }
 
@@ -118,6 +122,14 @@ object WidgetStore {
     fun addBoop(ctx: Context, pet: String) {
         val p = prefs(ctx)
         p.edit().putInt("boops.$pet", p.getInt("boops.$pet", 0) + 1).apply()
+    }
+
+    /** Fingerprints of queued lines shown since the app last asked; clears them. */
+    fun takeSeen(ctx: Context): List<String> {
+        val p = prefs(ctx)
+        val raw = p.getString("seen", "") ?: ""
+        p.edit().remove("seen").apply()
+        return raw.split(' ').filter { it.isNotEmpty() }
     }
 
     /** Boops made on widgets since the app last asked; clears them. */

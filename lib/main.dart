@@ -86,7 +86,7 @@ class _BootState extends State<Boot> {
     Pp.reg = await regF;
     Pp.lib = await libF;
     Pp.state.dropMissing((id) => Pp.reg.byId(id) != null);
-    Pp.picker = LinePicker(Pp.lib, Pp.state);
+    Pp.picker = LinePicker(Pp.lib, Pp.state, petById: Pp.reg.byId);
     Sfx.i.init();
     // Web: decode your pets' sounds right after the first tap.
     Sfx.i.warmUp = () => Pp.state.adopted.map((id) => Pp.reg.byId(id)?.sound).whereType<String>();

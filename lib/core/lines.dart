@@ -118,7 +118,11 @@ class Line {
   /// the line is shown as [flatText] and answered like a riddle.
   final List<String>? options;
   final int correct;
-  const Line(this.tag, this.dot, this.text, {this.answer, this.cat, this.options, this.correct = 0});
+
+  /// The line's fingerprint ([lineId]), for lines from the copy. Widgets
+  /// hand it back when they show the line, so it counts as seen then.
+  final String? id;
+  const Line(this.tag, this.dot, this.text, {this.answer, this.cat, this.options, this.correct = 0, this.id});
 
   bool get isQuiz => options != null;
 
@@ -139,6 +143,23 @@ class Line {
   }
 }
 
+/// A line's fingerprint: a hash of its words (lowercased, punctuation and
+/// spacing ignored), so it stays the same wherever the line sits in its file
+/// and through punctuation fixes, and changes when the wording changes.
+/// FNV-1a, 32 bits, in base 36. Written with shifts so it gives the same
+/// answer on the web (where ints are doubles) as in the apps.
+String lineId(String text) {
+  final words = _wordRe.allMatches(text.toLowerCase()).map((m) => m[0]).join(' ');
+  var h = 0x811c9dc5;
+  for (final c in words.codeUnits) {
+    h ^= c;
+    h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) & 0xFFFFFFFF;
+  }
+  return h.toRadixString(36);
+}
+
+final _wordRe = RegExp(r'[\p{L}\p{N}]+', unicode: true);
+
 class _DayEntry {
   final int month;
   final int day;
@@ -146,6 +167,7 @@ class _DayEntry {
   final String text;
   const _DayEntry(this.month, this.day, this.year, this.text);
   int get doy => DateTime(2001, month, day).difference(DateTime(2001, 1, 1)).inDays;
+  String get id => lineId('$month $day $year $text');
 }
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -158,7 +180,17 @@ class LineLibrary {
   final List<_DayEntry> days;
   final List<List<String>> quizzes; // [question, right answer, wrong, wrong]
 
-  LineLibrary(this.plain, this.riddles, this.words, this.days, this.quizzes);
+  LineLibrary(this.plain, this.riddles, this.words, this.days, this.quizzes)
+      : plainIds = {for (final e in plain.entries) e.key: [for (final t in e.value) lineId(t)]},
+        riddleIds = [for (final r in riddles) lineId(r.join(' '))],
+        wordIds = [for (final w in words) lineId(w[0])],
+        quizIds = [for (final q in quizzes) lineId('${q[0]} ${q[1]}')];
+
+  // Fingerprints, in the same order as the lists above.
+  final Map<Cat, List<String>> plainIds;
+  final List<String> riddleIds;
+  final List<String> wordIds;
+  final List<String> quizIds;
 
   static Future<List<String>> _read(String name) async {
     final raw = await rootBundle.loadString('assets/lines/$name.txt');
@@ -218,45 +250,119 @@ class LineLibrary {
 }
 
 /// Picks lines. All the 'no repeats' rules live here and nowhere else.
+///
+/// Every line has a fingerprint ([lineId]) and [AppState.seen] remembers when
+/// each one was last shown. A pick is a random line you haven't seen yet;
+/// once you've seen them all, a random one from the half you saw longest ago,
+/// so nothing comes back soon. New lines from an app update are the only
+/// unseen ones, so they show up first. Lines waiting in a home-screen
+/// widget's queue are [reserved]: the app skips them while it can, and they
+/// count as seen only when the widget shows them.
 class LinePicker {
   final LineLibrary lib;
   final AppState s;
-  final Random _rng = Random();
+  final Pet? Function(String id)? petById;
+  final Random _rng;
 
-  LinePicker(this.lib, this.s);
+  LinePicker(this.lib, this.s, {this.petById, Random? rng}) : _rng = rng ?? Random();
+
+  /// A pet's own puns and facts (about itself) are this many times as likely
+  /// as any one shared line, so they turn up often without wearing out.
+  static const ownWeight = 3.0;
+
+  /// In Random, a category you've read every line of is picked this much as
+  /// often as one with lines still to read.
+  static const readWeight = 0.35;
+
+  /// Fingerprints of lines sitting in widget queues ([setReserved]).
+  final Set<String> reserved = {};
 
   static const _randomPool = [
     Cat.fortune, Cat.pun, Cat.quote, Cat.pep, Cat.roast, Cat.take, Cat.cheesy,
     Cat.fact, Cat.word, Cat.day, Cat.riddle, Cat.office, Cat.rap, Cat.quiz,
   ];
 
-  Line _line(Cat c, String text, {String? answer, String? tag}) =>
-      Line(tag ?? catMeta[c]!.tag, catMeta[c]!.dot, text, answer: answer, cat: c);
+  // A pet's own lines as fingerprints, worked out once per pet.
+  final Map<String, ({List<String> puns, List<String> facts, List<String> sounds})> _petIds = {};
+  ({List<String> puns, List<String> facts, List<String> sounds}) _own(Pet p) => _petIds[p.id] ??= (
+        puns: [for (final t in p.puns) lineId(t)],
+        facts: [for (final t in p.facts) lineId(t)],
+        // Sounds are short and shared ("Meow!"), so they're kept per pet.
+        sounds: [for (final t in p.sounds) lineId('${p.id} $t')],
+      );
 
-  /// Shuffle bag: every index once before any repeats, and a new bag never
-  /// starts with the one just shown. If the list grew since the bag was made
-  /// (an app update added lines), the new lines are shuffled into the current
-  /// bag so they show up soon instead of after the old bag runs out.
-  int _draw(String key, int n) {
-    if (n <= 1) return 0;
-    var bag = s.bags[key];
-    final built = s.bagN[key];
-    if (bag != null && bag.isNotEmpty && built != null && built < n && !bag.any((i) => i >= n)) {
-      bag = [...bag, for (var i = built; i < n; i++) i]..shuffle(_rng);
-    } else if (bag == null || bag.isEmpty || bag.any((i) => i >= n) || built == null || built > n) {
-      // (built == null: a bag saved before sizes were tracked, so rebuild it once.)
-      bag = List<int>.generate(n, (i) => i)..shuffle(_rng);
-      if (bag.last == s.lastIdx[key]) {
-        final t = bag.removeLast();
-        bag.insert(0, t);
+  Line _line(Cat c, String text, String? id, {String? answer}) =>
+      Line(catMeta[c]!.tag, catMeta[c]!.dot, text, answer: answer, cat: c, id: id);
+
+  /// Marks a line as shown just now.
+  void _mark(String id) => s.seen[id] = ++s.seenN;
+
+  /// Sets a line aside for a widget. [_resAt] remembers when, so a small
+  /// pool that's all queued (a pet's sounds) still goes round in turn.
+  void _reserve(String id) {
+    reserved.add(id);
+    _resAt[id] = s.seenN + ++_resN;
+  }
+
+  final Map<String, int> _resAt = {};
+  int _resN = 0;
+
+  /// When a line was last shown or queued; -1 if never.
+  int _recent(String id) => max(s.seen[id] ?? -1, _resAt[id] ?? -1);
+
+  /// What's waiting in widget queues now (WidgetSync calls this on every
+  /// sync). Lines that left the queues unread are free again.
+  void setReserved(Set<String> ids) {
+    reserved
+      ..clear()
+      ..addAll(ids);
+    _resAt.removeWhere((id, _) => !ids.contains(id));
+  }
+
+  /// Lines a widget showed (it hands back their fingerprints).
+  void markSeen(Iterable<String> ids) {
+    for (final id in ids) {
+      reserved.remove(id);
+      _mark(id);
+    }
+    s.touch(notify: false);
+  }
+
+  /// Picks one of [ids] (each with a weight, 1 if [weights] is null) and
+  /// returns its index. With [reserve], the line is set aside for a widget
+  /// instead of marked as seen.
+  int _choose(List<String> ids, {List<double>? weights, bool reserve = false}) {
+    if (ids.length <= 1) {
+      if (ids.isNotEmpty) reserve ? _reserve(ids[0]) : _mark(ids[0]);
+      return 0;
+    }
+    var pool = [for (var i = 0; i < ids.length; i++) if (!reserved.contains(ids[i])) i];
+    if (pool.isEmpty) pool = [for (var i = 0; i < ids.length; i++) i];
+    var choices = [for (final i in pool) if (_recent(ids[i]) < 0) i];
+    if (choices.isEmpty) {
+      // Seen them all: pick from the half seen longest ago.
+      pool.sort((a, b) => _recent(ids[a]).compareTo(_recent(ids[b])));
+      choices = pool.sublist(0, (pool.length / 2).ceil());
+    }
+    var pick = choices[_rng.nextInt(choices.length)];
+    final w = weights;
+    if (w != null) {
+      final total = choices.fold<double>(0, (t, i) => t + w[i]);
+      var r = _rng.nextDouble() * total;
+      for (final i in choices) {
+        r -= w[i];
+        if (r <= 0) {
+          pick = i;
+          break;
+        }
       }
     }
-    final v = bag.removeLast();
-    s.bags[key] = bag;
-    s.bagN[key] = n;
-    s.lastIdx[key] = v;
-    return v;
+    reserve ? _reserve(ids[pick]) : _mark(ids[pick]);
+    return pick;
   }
+
+  /// True if [ids] has a line not seen and not waiting in a widget.
+  bool _fresh(List<String> ids) => ids.any((id) => !s.seen.containsKey(id) && !reserved.contains(id));
 
   bool _has(Pet pet, Cat x) {
     if (x == Cat.sound) return true;
@@ -264,11 +370,35 @@ class LinePicker {
     return lib.count(x) > 0;
   }
 
+  final Map<String, List<String>> _mixed = {}; // a pet's own + shared puns/facts
+
+  List<String> _idsOf(Pet pet, Cat c) {
+    switch (c) {
+      case Cat.pun:
+        return _mixed['pun:${pet.id}'] ??= [..._own(pet).puns, ...?lib.plainIds[Cat.pun]];
+      case Cat.fact:
+        return _mixed['fact:${pet.id}'] ??= [..._own(pet).facts, ...?lib.plainIds[Cat.fact]];
+      case Cat.riddle:
+        return lib.riddleIds;
+      case Cat.word:
+        return lib.wordIds;
+      case Cat.quiz:
+        return lib.quizIds;
+      case Cat.day:
+        return [for (final e in _week()) e.id];
+      default:
+        return lib.plainIds[c] ?? const [];
+    }
+  }
+
   /// The next line for [mode]. Random: any category but Sounds, never the
-  /// same category twice in a row, history at most once a day. A mix: one of
-  /// the picked categories, each as likely as the others (so a small one like
-  /// riddles isn't drowned out), never the same one twice in a row.
-  Line next(Pet pet, Says mode, String displayName) {
+  /// same category twice in a row, history at most once a day, and categories
+  /// you've read all of come up less. A mix: one of the picked categories,
+  /// each as likely as the others (so a small one like riddles isn't drowned
+  /// out), never the same one twice in a row. With [reserve] the line goes to
+  /// a widget's queue (see [reserved]).
+  Line next(Pet pet, Says mode, String displayName, {bool reserve = false}) {
+    if (s.bags.isNotEmpty) _migrate();
     final today = dayKey(DateTime.now());
     Cat c;
     if (mode.cats.length == 1) {
@@ -286,63 +416,80 @@ class LinePicker {
         if (x == Cat.pun) return pet.puns.isNotEmpty || lib.count(x) > 0;
         return lib.count(x) > 0;
       }).toList();
-      c = pool.isEmpty ? Cat.sound : pool[_rng.nextInt(pool.length)];
+      if (pool.isEmpty) {
+        c = Cat.sound;
+      } else {
+        final w = [for (final x in pool) _fresh(_idsOf(pet, x)) ? 1.0 : readWeight];
+        var r = _rng.nextDouble() * w.fold<double>(0, (a, b) => a + b);
+        var i = 0;
+        while (i < pool.length - 1 && (r -= w[i]) > 0) {
+          i++;
+        }
+        c = pool[i];
+      }
       s.lastCat[pet.id] = c.name;
     }
-    final line = _pick(pet, c, displayName);
+    final line = _pick(pet, c, displayName, reserve: reserve);
     if (c == Cat.day) s.shownOn['day:${pet.id}'] = today;
     s.touch(notify: false);
     return line;
   }
 
-  Line _pick(Pet pet, Cat c, String displayName) {
-    final fallback = _line(Cat.sound, pet.soundLine);
-    if (c == Cat.sound || c == Cat.random) {
-      if (pet.sounds.length < 2) return fallback;
-      return _line(Cat.sound, pet.sounds[_draw('sound:${pet.id}', pet.sounds.length)]);
+  Line _pick(Pet pet, Cat c, String displayName, {bool reserve = false}) {
+    final own = _own(pet);
+    Line sound() {
+      if (pet.sounds.isEmpty) return _line(Cat.sound, pet.soundLine, null);
+      final i = _choose(own.sounds, reserve: reserve);
+      return _line(Cat.sound, pet.sounds[i], own.sounds[i]);
     }
-    if (c == Cat.pun) {
-      // About 40% the pet's own puns (about itself, often at its own expense),
-      // the rest from the shared pool of wordplay about everything else.
-      final general = lib.plain[Cat.pun] ?? const <String>[];
-      if (pet.puns.isNotEmpty && (general.isEmpty || _rng.nextDouble() < 0.4)) {
-        return _line(c, pet.puns[_draw('pun:${pet.id}', pet.puns.length)]);
-      }
-      if (general.isEmpty) return fallback;
-      return _line(c, general[_draw('pun', general.length)]);
-    }
-    if (c == Cat.fact) {
-      final general = lib.plain[Cat.fact] ?? const <String>[];
-      if (pet.facts.isNotEmpty && (general.isEmpty || _rng.nextDouble() < 0.3)) {
-        return _line(c, pet.facts[_draw('pfact:${pet.id}', pet.facts.length)]);
-      }
-      if (general.isEmpty) return fallback;
-      return _line(c, general[_draw('fact', general.length)]);
+
+    if (c == Cat.sound || c == Cat.random) return sound();
+    if (c == Cat.pun || c == Cat.fact) {
+      // The pet's own lines and the shared ones in one pool; its own weigh more.
+      final mine = c == Cat.pun ? pet.puns : pet.facts;
+      final shared = lib.plain[c] ?? const <String>[];
+      if (mine.isEmpty && shared.isEmpty) return sound();
+      final ids = _idsOf(pet, c);
+      final w = [for (var i = 0; i < ids.length; i++) i < mine.length ? ownWeight : 1.0];
+      final i = _choose(ids, weights: w, reserve: reserve);
+      final id = ids[i];
+      return _line(c, i < mine.length ? mine[i] : shared[i - mine.length], id);
     }
     if (c == Cat.riddle) {
-      if (lib.riddles.isEmpty) return fallback;
-      final r = lib.riddles[_draw('riddle', lib.riddles.length)];
-      return _line(c, r[0], answer: r.length > 1 ? r[1] : '');
+      if (lib.riddles.isEmpty) return sound();
+      final i = _choose(lib.riddleIds, reserve: reserve);
+      final r = lib.riddles[i];
+      return _line(c, r[0], lib.riddleIds[i], answer: r.length > 1 ? r[1] : '');
     }
     if (c == Cat.quiz) {
-      if (lib.quizzes.isEmpty) return fallback;
-      final q = lib.quizzes[_draw('quiz', lib.quizzes.length)];
+      if (lib.quizzes.isEmpty) return sound();
+      final i = _choose(lib.quizIds, reserve: reserve);
+      final q = lib.quizzes[i];
       // The right answer is listed first in the file; shuffle where it sits.
       final order = List<int>.generate(q.length - 1, (i) => i + 1)..shuffle(_rng);
       return Line(catMeta[c]!.tag, catMeta[c]!.dot, q[0],
-          cat: c, options: [for (final i in order) q[i]], correct: order.indexOf(1));
+          cat: c, options: [for (final i in order) q[i]], correct: order.indexOf(1), id: lib.quizIds[i]);
     }
     if (c == Cat.word) {
-      if (lib.words.isEmpty) return fallback;
-      // Shuffle bag: a different word on every boop, no repeats until all have been shown.
-      final w = lib.words[_draw('word', lib.words.length)];
+      if (lib.words.isEmpty) return sound();
+      final i = _choose(lib.wordIds, reserve: reserve);
+      final w = lib.words[i];
       final word = w[0].isEmpty ? w[0] : '${w[0][0].toUpperCase()}${w[0].substring(1)}';
-      return _line(c, '$word: ${w.length > 1 ? w[1] : ''}.');
+      return _line(c, '$word: ${w.length > 1 ? w[1] : ''}.', lib.wordIds[i]);
     }
-    if (c == Cat.day) return _onThisDay(pet);
+    if (c == Cat.day) {
+      final week = _week();
+      if (week.isEmpty) return sound();
+      final ids = [for (final e in week) e.id];
+      final i = _choose(ids, reserve: reserve);
+      final e = week[i];
+      return _line(Cat.day, '${e.day} ${_months[e.month - 1]} ${e.year}: ${e.text}', ids[i]);
+    }
     final list = lib.plain[c] ?? const <String>[];
-    if (list.isEmpty) return fallback;
-    var text = list[_draw(c.name, list.length)];
+    if (list.isEmpty) return sound();
+    final ids = lib.plainIds[c]!;
+    final i = _choose(ids, reserve: reserve);
+    var text = list[i];
     if (const {Cat.roast, Cat.office, Cat.rap}.contains(c)) {
       text = text
           .replaceAll('{boops}', '${s.todayBoops(pet.id)}')
@@ -351,36 +498,81 @@ class LinePicker {
     }
     // Rap verses are written "line one / line two" and show on two lines.
     if (c == Cat.rap) text = text.replaceAll(' / ', '\n');
-    return _line(c, text);
+    return _line(c, text, ids[i]);
   }
 
-  /// History from within a week either side of today. Shuffle bag per day,
-  /// so a pet goes through every entry in the window before repeating.
-  Line _onThisDay(Pet pet) {
-    if (lib.days.isEmpty) return _line(Cat.sound, pet.soundLine);
+  /// History from within a week either side of today.
+  List<_DayEntry> _week() {
+    if (lib.days.isEmpty) return const [];
     final now = DateTime.now();
     final doy = DateTime(2001, now.month, now.day).difference(DateTime(2001, 1, 1)).inDays;
+    if (_weekDoy == doy && _weekCache != null) return _weekCache!;
     int dist(_DayEntry e) {
       final raw = (e.doy - doy).abs();
       return min(raw, 365 - raw);
     }
 
-    String fmt(_DayEntry e) => '${e.day} ${_months[e.month - 1]} ${e.year}: ${e.text}';
     var week = lib.days.where((e) => dist(e) <= 7).toList();
     if (week.isEmpty) {
       // Shouldn't happen with the current file; fall back to the closest entries.
       final closest = lib.days.map(dist).reduce(min);
       week = lib.days.where((e) => dist(e) == closest).toList();
     }
-    // Drop bags from earlier days so storage doesn't grow.
-    final key = 'week:$doy';
-    bool stale(String k) => (k.startsWith('week:') && k != key) || k.startsWith('day:');
-    s.bags.removeWhere((k, _) => stale(k));
-    s.bagN.removeWhere((k, _) => stale(k));
-    s.lastIdx.removeWhere((k, _) => stale(k));
-    return _line(Cat.day, fmt(week[_draw(key, week.length)]));
+    _weekDoy = doy;
+    return _weekCache = week;
   }
 
+  int? _weekDoy;
+  List<_DayEntry>? _weekCache;
+
+  /// Turns shuffle bags (before 21 Dec 2026) into [AppState.seen]: every
+  /// line already drawn from a bag counts as seen, the last one drawn most
+  /// recently. Bags made for a list that has since changed size can't be
+  /// matched to lines any more and are dropped. Runs once, and again if an
+  /// old backup is loaded.
+  void _migrate() {
+    List<String>? idsFor(String key) {
+      final cut = key.indexOf(':');
+      if (cut < 0) {
+        switch (key) {
+          case 'riddle':
+            return lib.riddleIds;
+          case 'word':
+            return lib.wordIds;
+          case 'quiz':
+            return lib.quizIds;
+        }
+        final c = Cat.values.where((x) => x.name == key);
+        return c.isEmpty ? null : lib.plainIds[c.first];
+      }
+      final pet = petById?.call(key.substring(cut + 1));
+      if (pet == null) return null;
+      switch (key.substring(0, cut)) {
+        case 'pun':
+          return _own(pet).puns;
+        case 'pfact':
+          return _own(pet).facts;
+        case 'sound':
+          return _own(pet).sounds;
+      }
+      return null; // week:<day> bags: history moves on daily anyway
+    }
+
+    for (final e in s.bags.entries) {
+      final ids = idsFor(e.key);
+      if (ids == null || s.bagN[e.key] != ids.length) continue;
+      final left = e.value.toSet();
+      final last = s.lastIdx[e.key];
+      for (var i = 0; i < ids.length; i++) {
+        if (!left.contains(i) && i != last) s.seen.putIfAbsent(ids[i], () => ++s.seenN);
+      }
+      if (last != null && last < ids.length) _mark(ids[last]);
+    }
+    s.bags = {};
+    s.bagN = {};
+    s.lastIdx = {};
+    s.touch(notify: false);
+  }
 
   Line cheesy(Pet pet) => _pick(pet, Cat.cheesy, pet.name);
 

@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check for near-duplicate lines
+        run: python3 tools/check_lines.py
       - uses: subosito/flutter-action@v2
         with:
           # Pinned so builds don't change under us; bump on purpose.

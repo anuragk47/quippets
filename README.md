@@ -169,7 +169,9 @@ Every category is a plain text file in `assets/lines/`, one line each (`#` start
 
 For the built-in pets, edit `tools/petdata.py` (base copy) or `tools/petcopy.py` (extra puns and sounds) and run `python3 tools/build_pets.py` to regenerate the JSON files.
 
-Lines never repeat until every line in that category has been shown (a shuffle bag per category, shared by all pets). When an update adds lines, they are shuffled into the current bag, so new copy shows up straight away.
+The app remembers each line by a fingerprint of its words and when it was last shown, shared by all pets. It picks a random line you haven't seen; once you've seen a whole category, a random one from the half you saw longest ago. So you can add, reorder, delete or reword lines freely: new and reworded lines are the unseen ones and show up first. A pet's own puns and facts sit in the same pool as the shared ones, three times as likely as any one shared line. Lines queued for a home-screen widget count as seen only when the widget shows them.
+
+Before a line goes in, `python3 tools/check_lines.py` (run by CI) checks it doesn't read like a repeat of another one (90% the same after ignoring case and punctuation). Pairs that predate the check are listed in `tools/line_dupes_known.txt`.
 
 Rules for each category are on the "What pets say" board of the design canvas. Check fun facts and "This week in history" entries against a reliable source before release.
 

@@ -9,7 +9,7 @@ import 'models.dart';
 import 'widget_bridge.dart';
 
 /// Keeps the home-screen widgets fed. The app owns every line-picking rule
-/// (Random, shuffle bags, riddles, new words); it writes the next lines
+/// (Random, what's been seen, riddles, new words); it writes the next lines
 /// for each pet into a queue that the widget simply pops.
 class WidgetSync with WidgetsBindingObserver {
   WidgetSync._();
@@ -17,8 +17,14 @@ class WidgetSync with WidgetsBindingObserver {
 
   /// Lines queued per pet and "They say" choice. Big enough that the widget
   /// rarely runs dry between app opens (it falls back to the pet's own sounds
-  /// when it does); ~20 KB per queue.
-  static const queueSize = 200;
+  /// when it does); ~10 KB per queue. Queued lines are only set aside
+  /// ([LinePicker.reserved]); they count as seen when the widget shows them,
+  /// so a queue thrown away doesn't use any lines up.
+  static const queueSize = 100;
+
+  /// Part of every queue's signature: bump it to rebuild all queues once
+  /// (v2: lines carry their fingerprint, 21 Dec 2026).
+  static const _queueFormat = 'v2';
   Timer? _debounce;
   bool _running = false;
   final Map<String, String> _pushed = {}; // last values sent, to skip no-op writes and redraws
@@ -50,6 +56,7 @@ class WidgetSync with WidgetsBindingObserver {
         // the question with A) B) C) choices, and the right one on the next tap.
         'text': l.flatText,
         if (l.flatAnswer != null) 'answer': l.flatAnswer,
+        if (l.id != null) 'id': l.id,
       };
 
   /// Pull widget boops in, then push state and top up every queue.
@@ -64,6 +71,9 @@ class WidgetSync with WidgetsBindingObserver {
       boops.forEach((id, n) {
         if (n > 0) s.addBoops(id, n);
       });
+      // ...and lines a widget showed count as seen.
+      final shown = await WidgetBridge.takeSeen();
+      if (shown.isNotEmpty) Pp.picker.markSeen(shown);
 
       // 2. Which pets need lines, in which category.
       final widgets = await WidgetBridge.widgets();
@@ -88,31 +98,41 @@ class WidgetSync with WidgetsBindingObserver {
       final now = DateTime.now();
       final today = '${now.year}-${now.month}-${now.day}';
       final active = <String>[];
+      // First read what's still queued, so it's set aside again; lines in
+      // queues that get rebuilt or dropped go back to the pool. Then top up.
+      final reserved = <String>{};
+      final todo = <({Pet pet, String cat, Says mode, String name, String sig, List<Object?> list})>[];
       for (final e in needs.entries) {
         final pet = Pp.reg.byId(e.key);
         if (pet == null) continue;
         final name = s.nameOf(pet.id, pet.name);
         for (final cat in e.value) {
-          final key = 'queue.${pet.id}.$cat';
-          active.add(key);
+          active.add('queue.${pet.id}.$cat');
           final mode = Says.parse(cat);
-          final sig = mode.cats.contains(Cat.day) ? '$name|$today' : name;
+          final sig = '$_queueFormat|${mode.cats.contains(Cat.day) ? '$name|$today' : name}';
           final fresh = await WidgetBridge.get('qsig.${pet.id}.$cat') != sig;
-          final existing = fresh ? null : await WidgetBridge.get(key);
+          final existing = fresh ? null : await WidgetBridge.get('queue.${pet.id}.$cat');
           final list = existing == null ? <Object?>[] : (jsonDecode(existing) as List).toList();
-          // The shuffle bags show every line once before any comes back, so
-          // small pools (a pet's sounds, this week's history) go round again
-          // in a new order, like in the app. Just never the same line twice
-          // in a row where one round ends and the next begins.
-          while (list.length < queueSize) {
-            var l = Pp.picker.next(pet, mode, name);
-            final last = list.isEmpty ? null : (list.last as Map)['text'];
-            if (l.text == last) l = Pp.picker.next(pet, mode, name);
-            list.add(_lineJson(l));
+          for (final l in list) {
+            final id = (l as Map)['id'];
+            if (id is String) reserved.add(id);
           }
-          out[key] = jsonEncode(list);
-          out['qsig.${pet.id}.$cat'] = sig;
+          todo.add((pet: pet, cat: cat, mode: mode, name: name, sig: sig, list: list));
         }
+      }
+      Pp.picker.setReserved(reserved);
+      for (final q in todo) {
+        final list = q.list;
+        // Small pools (a pet's sounds, this week's history) go round again,
+        // least recently seen first; just never the same line twice in a row.
+        while (list.length < queueSize) {
+          var l = Pp.picker.next(q.pet, q.mode, q.name, reserve: true);
+          final last = list.isEmpty ? null : (list.last as Map)['text'];
+          if (l.text == last) l = Pp.picker.next(q.pet, q.mode, q.name, reserve: true);
+          list.add(_lineJson(l));
+        }
+        out['queue.${q.pet.id}.${q.cat}'] = jsonEncode(list);
+        out['qsig.${q.pet.id}.${q.cat}'] = q.sig;
       }
       // Drop queues nobody uses any more (pet swapped out, "They say" changed).
       final before = await WidgetBridge.get('queues');
