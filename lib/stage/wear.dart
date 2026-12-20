@@ -283,49 +283,64 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
 
   if (wear == Wear.crown) {
     art(const [
-      'Y...Y...Y',
-      'YY.YWY.YY',
-      'YYYYYYYYY',
-      'YrYYbYYrY',
-      'DDDDDDDDD',
+      'Y.....Y.....Y',
+      'YY...YYY...YY',
+      'YYY.YYWYY.YYY',
+      'YYYYYYYYYYYYY',
+      'YYrYYYbYYYrYY',
+      'YYYYYYYYYYYYY',
+      'DDDDDDDDDDDDD',
     ], const {'Y': _gold, 'D': _goldDark, 'W': Color(0xFFFFF1B0), 'r': Color(0xFFFF3B5C), 'b': Color(0xFF5EC8FF)}, bx, by - 1);
     return out;
   }
 
   if (wear == Wear.gradCap) {
     art(const [
-      '.....nn.....',
-      '...nnnnnn...',
-      '.nnnnnnnnnny',
-      '...nnnnnn..y',
-      '...NNNNNN..y',
-      '...NNNNNN..Y',
-    ], const {'n': Color(0xFF3A3358), 'N': Color(0xFF2B2540), 'y': _gold, 'Y': _goldDark}, bx, by);
+      '.......nn.......',
+      '.....nnnnnn.....',
+      '...nnnnnnnnnn...',
+      '.nnnnnnnnnnnnnn.',
+      'nnnnnnnmnnnnnnnn',
+      '.nnnnnnnnnnnnnny',
+      '...nnnnnnnnnn..y',
+      '....NNNNNNNN...y',
+      '....NNNNNNNN..yy',
+      '....NNNNNNNN..yy',
+    ], const {'n': Color(0xFF4A4270), 'N': Color(0xFF2E2850), 'm': _gold, 'y': _gold}, bx, by);
     return out;
   }
 
   if (wear == Wear.wizardHat) {
     art(const [
-      '......pp...',
-      '.....ppp...',
-      '.....pPp...',
-      '....ppppp..',
-      '....pypPp..',
-      '...pppppppp',
-      '...pPpppypp',
-      'PPPPPPPPPPPP',
+      '.........pp.....',
+      '........ppp.....',
+      '.......pppp.....',
+      '.......pPpp.....',
+      '......ppppp.....',
+      '......pypPpp....',
+      '.....pppppppp...',
+      '.....pPppyppp...',
+      '....pppppppppp..',
+      '....ppyppppPpp..',
+      '...pppppppppppp.',
+      'PPPPPPPPPPPPPPPP',
+      '.PPPPPPPPPPPPPP.',
     ], const {'p': Color(0xFF7B5CD6), 'P': Color(0xFF5A3FB0), 'y': _gold}, bx, by);
     return out;
   }
 
   if (wear == Wear.nightcap) {
     art(const [
-      '..........WW',
-      '........bbWW',
-      '......bBbb..',
-      '....bBbBb...',
-      '..bBbBbBbb..',
-      '.WWWWWWWWWW.',
+      '..............WW',
+      '.............WWW',
+      '...........bbWW.',
+      '.........bBbb...',
+      '.......bBbBbb...',
+      '.....bBbBbBbb...',
+      '...bBbBbBbBbbb..',
+      '..bBbBbBbBbBbbb.',
+      '.WWWWWWWWWWWWWW.',
+      '.WWWWWWWWWWWWWW.',
     ], const {'b': Color(0xFF5EC8FF), 'B': Color(0xFF3D8FD6), 'W': Color(0xFFF4EFFC)}, bx, by);
     return out;
   }
@@ -343,30 +358,41 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
     }
     final lx = l * 2 - 2, rx = r * 2 + 2; // cup centres, half cells
     final cy = ey * 2 + 1;
-    const cup = ['KKK', 'KpK', 'KpK', 'KpK', 'KpK', 'KKK'];
-    for (final x0 in [lx - 1, rx - 1]) {
-      for (var y = 0; y < cup.length; y++) {
-        for (var x = 0; x < 3; x++) {
-          put(x0 + x, cy - 3 + y, cup[y][x] == 'K' ? _ink : const Color(0xFFFF5C8A));
-        }
-      }
-    }
-    // The band: a curve from the top of each cup up over the head.
-    final topY = hat.top * 2 - 2;
+    // The band first: a curve from the top of each cup up over the head,
+    // light grey with an ink edge so it shows on dark pets and backdrops.
+    const band = Color(0xFFC9C3E0);
+    final topY = hat.top * 2 - 3;
     final mid = (lx + rx) / 2, half = (rx - lx) / 2;
+    final line = <int>{};
     int? last;
     for (var x = lx; x <= rx; x++) {
       final t = (x - mid) / half;
-      final y = (topY + (cy - 3 - topY) * t * t).round();
-      put(x, y, _ink);
-      put(x, y - 1, const Color(0xFF3A3358));
+      final y = (topY + (cy - 4 - topY) * t * t).round();
+      line.add((x + 500) * 1000 + y + 500);
       if (last != null) {
         for (var yy = min(last, y) + 1; yy < max(last, y); yy++) {
-          put(x, yy, _ink);
-          put(x + (x < mid ? -1 : 1), yy, const Color(0xFF3A3358));
+          line.add((x + 500) * 1000 + yy + 500);
         }
       }
       last = y;
+    }
+    for (final k in line) {
+      for (final d in const [1000, -1000, 1, -1]) {
+        if (!line.contains(k + d)) put((k + d) ~/ 1000 - 500, (k + d) % 1000 - 500, _ink);
+      }
+    }
+    for (final k in line) {
+      put(k ~/ 1000 - 500, k % 1000 - 500, band);
+    }
+    const cup = ['.KKK.', 'KKppK', 'KpppK', 'KpWpK', 'KpppK', 'KpppK', 'KKppK', '.KKK.'];
+    for (final (x0, flip) in [(lx - 2, false), (rx - 2, true)]) {
+      for (var y = 0; y < cup.length; y++) {
+        for (var x = 0; x < 5; x++) {
+          final ch = cup[y][flip ? 4 - x : x];
+          if (ch == '.') continue;
+          put(x0 + x, cy - 4 + y, ch == 'K' ? _ink : (ch == 'W' ? const Color(0xFFFFB3D1) : const Color(0xFFFF5C8A)));
+        }
+      }
     }
     return out;
   }
