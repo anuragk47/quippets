@@ -299,6 +299,7 @@ class PxIcon extends StatelessWidget {
   const PxIcon(this.name, {super.key, this.size = 20, this.color = C.ink});
 
   static const masks = <String, List<String>>{
+    'star': ['...XX...', '...XX...', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '.XXXXXX.', '.XX..XX.', 'XX....XX'],
     'gear': ['..XXXX..', '.XX..XX.', 'XX.XX.XX', 'X.X..X.X', 'X.X..X.X', 'XX.XX.XX', '.XX..XX.', '..XXXX..'],
     'grid': ['XXX..XXX', 'XXX..XXX', 'XXX..XXX', '........', '........', 'XXX..XXX', 'XXX..XXX', 'XXX..XXX'],
     'plus': ['...XX...', '...XX...', '...XX...', 'XXXXXXXX', 'XXXXXXXX', '...XX...', '...XX...', '...XX...'],

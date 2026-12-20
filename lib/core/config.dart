@@ -15,6 +15,14 @@ class StoreLinks {
   static const String androidBetaGuide = 'guide/#android';
 
   static const String? ios = null; // e.g. 'https://apps.apple.com/app/id...'
+
+  /// Settings > About the app > "Rate on Play Store". Opens the Play Store
+  /// app straight on Quippets; [android] is the fallback if it can't.
+  static const String androidRate = 'market://details?id=com.anuragk.quippets';
+
+  /// "Rate on App Store": the listing with the review box open. Null (and the
+  /// button hidden on iOS) until [ios] is filled in after App Store approval.
+  static String? get iosRate => ios == null ? null : '$ios?action=write-review';
 }
 
 /// Where shared pictures point people.

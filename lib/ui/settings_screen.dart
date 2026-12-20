@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app.dart';
 import '../core/backup_file.dart';
+import '../core/config.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import 'kit.dart';
@@ -137,6 +138,10 @@ class SettingsScreen extends StatelessWidget {
                     'No feeding, no guilt. They just like being booped.',
                     style: px(14, color: C.mute, height: 1.5),
                   ),
+                  if (_RateButton.shown) ...[
+                    const SizedBox(height: 14),
+                    const _RateButton(),
+                  ],
                 ]),
               ),
               div,
@@ -316,6 +321,40 @@ class SettingsScreen extends StatelessWidget {
 }
 
 void _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+/// "Rate on Play Store" (Android) or "Rate on App Store" (iOS, once the App
+/// Store link is in [StoreLinks.ios]). Not shown on the web.
+class _RateButton extends StatelessWidget {
+  const _RateButton();
+
+  static bool get shown => WidgetBridge.supported && (!WidgetBridge.isIOS || StoreLinks.iosRate != null);
+
+  Future<void> _rate(BuildContext context) async {
+    Future<bool> go(String url) async {
+      try {
+        return await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    // Android: the Play Store app first, then the listing in the browser.
+    final ok = WidgetBridge.isIOS
+        ? await go(StoreLinks.iosRate!)
+        : (await go(StoreLinks.androidRate) || await go(StoreLinks.android));
+    if (!ok && context.mounted) toast(context, 'Couldn\'t open the store.');
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: double.infinity,
+        child: SecondaryButton(
+          WidgetBridge.isIOS ? 'Rate on App Store' : 'Rate on Play Store',
+          icon: const PxIcon('star', size: 14, color: C.accent),
+          onTap: () => _rate(context),
+        ),
+      );
+}
 
 
 /// One credit in Settings: a title, a line about it, and its links.
