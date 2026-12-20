@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # tools/version.sh counts commits for the build number
 
       - uses: subosito/flutter-action@v2
         with:
@@ -54,7 +56,7 @@ jobs:
       - name: Build for the simulator
         run: |
           set -o pipefail
-          flutter build ios --simulator --debug --build-number=${{ github.run_number }} 2>&1 | tee shots/build-simulator.log
+          flutter build ios --simulator --debug $(tools/version.sh flags) 2>&1 | tee shots/build-simulator.log
 
       - name: Run on a simulator
         run: bash tools/ios_ci.sh
@@ -62,7 +64,7 @@ jobs:
       - name: Build for devices (release, unsigned)
         run: |
           set -o pipefail
-          flutter build ios --release --no-codesign --build-number=${{ github.run_number }} 2>&1 | tee shots/build-release.log
+          flutter build ios --release --no-codesign $(tools/version.sh flags) 2>&1 | tee shots/build-release.log
 
       - name: Push screenshots and logs to ci/ios-shots
         if: always()
