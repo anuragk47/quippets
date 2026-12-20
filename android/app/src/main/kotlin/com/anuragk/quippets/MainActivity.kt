@@ -75,6 +75,7 @@ class MainActivity : FlutterActivity() {
                         })
                     }
                     "takeBoops" -> result.success(WidgetStore.takeBoops(this))
+                    "takeSeen" -> result.success(WidgetStore.takeSeen(this))
                     "phoneQuiet" -> result.success(PhoneQuiet.toMap(this))
                     "saveFile" -> {
                         val name = call.argument<String>("name") ?: "quippets-backup.json"

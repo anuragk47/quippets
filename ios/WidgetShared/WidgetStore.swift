@@ -4,7 +4,7 @@ import Foundation
 /// App Group. Same keys as Android's WidgetStore (lib/core/widget_bridge.dart
 /// has the contract):
 /// - written by the app: `state`, `queue.<pet>.<cat>`, `qsig.*`, `queues`
-/// - written by the widget: `boops.<pet>` (taken by the app), and per pet
+/// - written by the widget: `boops.<pet>` and `seen` (taken by the app), and per pet
 ///   `line.<pet>`, `answer.<pet>`, `taps.<pet>`, `react.<pet>`.
 /// On iOS a widget's pet comes from its configuration (Edit Widget), so the
 /// widget's own keys are per pet rather than per widget.
@@ -59,6 +59,8 @@ enum WidgetStore {
         var dot: String
         var text: String
         var answer: String?
+        /// The line's fingerprint; handed back to the app when shown.
+        var id: String?
     }
 
     static let soundDot = "#7CD4FF"
@@ -73,6 +75,10 @@ enum WidgetStore {
         let first = list.removeFirst()
         if let out = try? JSONEncoder().encode(list), let s = String(data: out, encoding: .utf8) {
             defaults.set(s, forKey: key)
+        }
+        // Hand the line's fingerprint back to the app: it counts as seen now.
+        if let id = first.id, !id.isEmpty {
+            defaults.set((defaults.string(forKey: "seen") ?? "") + id + " ", forKey: "seen")
         }
         return first
     }
@@ -130,6 +136,13 @@ enum WidgetStore {
 
     static func addBoop(pet: String) {
         defaults.set(defaults.integer(forKey: "boops.\(pet)") + 1, forKey: "boops.\(pet)")
+    }
+
+    /// Fingerprints of queued lines shown since the app last asked; clears them.
+    static func takeSeen() -> [String] {
+        let raw = defaults.string(forKey: "seen") ?? ""
+        defaults.removeObject(forKey: "seen")
+        return raw.split(separator: " ").map(String.init)
     }
 
     /// Boops made on widgets since the app last asked; clears them.

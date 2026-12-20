@@ -29,6 +29,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Check for near-duplicate lines
+        run: python3 tools/check_lines.py
+
       - run: flutter pub get
 
       - name: Analyze (errors fail the build; warnings don't)

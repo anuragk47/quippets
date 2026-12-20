@@ -9,7 +9,10 @@ import 'lines.dart';
 /// - `state`: JSON of adopted pets, nicknames, what each pet says, last pet,
 ///   widgetSound and widgetHaptics (written by the app).
 /// - `queue.<petId>.<category>`: JSON list of upcoming lines (written by the
-///   app, popped by the widget). Each line is {tag, dot, text, answer?}.
+///   app, popped by the widget). Each line is {tag, dot, text, answer?, id?};
+///   id is the line's fingerprint (see lineId in lines.dart).
+/// - `seen`: fingerprints of queued lines the widget showed, space-separated
+///   (written by the widget, taken and reset by the app: they count as seen).
 /// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there; Android.
 ///   On iOS each widget's pet comes from its own configuration).
 /// - `boops.<petId>`: boops made on widgets, merged into the app and reset.
@@ -118,6 +121,14 @@ class WidgetBridge {
     if (!supported) return const {};
     final raw = await _safe(() => _ch.invokeMethod<Map<Object?, Object?>>('takeBoops')) ?? const {};
     return raw.map((k, v) => MapEntry(k as String, (v as num).toInt()));
+  }
+
+  /// Fingerprints of queued lines that widgets showed since the last call
+  /// (and resets them), so they count as seen.
+  static Future<List<String>> takeSeen() async {
+    if (!supported) return const [];
+    final raw = await _safe(() => _ch.invokeMethod<List<Object?>>('takeSeen')) ?? const [];
+    return raw.whereType<String>().toList();
   }
 
   /// Opens the system "save file" screen for a backup.

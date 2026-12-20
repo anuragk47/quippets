@@ -46,10 +46,18 @@ class AppState extends ChangeNotifier {
   // once, on the first load after the update; after that it's their choice.
   bool quizAdded = true;
 
-  // Line memory, shared by everything that picks lines.
+  // Line memory, shared by everything that picks lines (see LinePicker).
+  // seen: a line's fingerprint -> when it was last shown, counted in lines
+  // shown ([seenN] goes up by one each time). Lines are found by what they
+  // say, not where they sit in a file, so new, moved or deleted lines don't
+  // disturb it.
+  Map<String, int> seen = {};
+  int seenN = 0;
+  // Shuffle bags from before 21 Dec 2026, only read so LinePicker can turn
+  // them into [seen] once (also when an old backup is loaded). Then emptied.
   Map<String, List<int>> bags = {};
   Map<String, int> lastIdx = {};
-  Map<String, int> bagN = {}; // list size each bag was built for, so new lines join old bags
+  Map<String, int> bagN = {};
   Map<String, String> lastCat = {}; // pet id -> last category shown in Random
   Map<String, String> shownOn = {}; // 'day:pet' -> day shown
 
@@ -92,6 +100,8 @@ class AppState extends ChangeNotifier {
     pickedPets = (j['pickedPets'] as bool?) ?? adopted.isNotEmpty;
     sawGetApp = (j['sawGetApp'] as bool?) ?? false;
     tipsPending = (j['tipsPending'] as bool?) ?? false;
+    seen = m<int>('seen');
+    seenN = (j['seenN'] as int?) ?? 0;
     bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
     lastIdx = m<int>('lastIdx');
     bagN = m<int>('bagN');
@@ -115,9 +125,9 @@ class AppState extends ChangeNotifier {
         'sawGetApp': sawGetApp,
         'tipsPending': tipsPending,
         'quizAdded': quizAdded,
-        'bags': bags,
-        'lastIdx': lastIdx,
-        'bagN': bagN,
+        'seen': seen,
+        'seenN': seenN,
+        if (bags.isNotEmpty) ...{'bags': bags, 'lastIdx': lastIdx, 'bagN': bagN},
         'lastCat': lastCat,
         'shownOn': shownOn,
       };
@@ -308,6 +318,8 @@ class AppState extends ChangeNotifier {
     sawGetApp = false;
     tipsPending = false;
     quizAdded = true;
+    seen = {};
+    seenN = 0;
     bags = {};
     lastIdx = {};
     bagN = {};

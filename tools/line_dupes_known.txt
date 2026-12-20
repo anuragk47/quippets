@@ -1,0 +1,27 @@
+# Near-duplicate line pairs that were already there (tools/check_lines.py).
+# Remove a pair once one of its lines is rewritten or deleted.
+04 16 1867 wilbur wright one of the first to fly a powered aeroplane was born || 08 19 1871 orville wright one of the first to fly a powered aeroplane was born
+boa tiful day isnt it || moo tiful day isnt it
+butterflies taste with their feet || butterflies taste with their feet
+cats spend around two thirds of their lives asleep || cats spend around two thirds of their lives asleep
+having a whale of a time || im having a whale of a time
+hippos cant really swim they walk along riverbeds || hippos cant really swim they walk or bounce along riverbeds
+how does the moon cut his hair eclipse it || how does the moon cut its hair eclipse it
+ice ice baby || ice ice baby
+ice to meet you || ice to meet you
+im not lazy im energy efficient || im not lazy im energy efficient
+im snout of this world || snout of this world
+im udderly delighted || udderly delighted
+jellyfish have no brain heart or bones || jellyfish have no brain heart or bones
+polar bears have black skin under their fur || polar bears have black skin under their fur
+snakes smell with their tongues || snakes smell with their tongues
+snip snap thats a wrap || snip snap thats a wrap
+tail me more || tail me more
+twinkle twinkle little me || twinkle twinkle little me
+why did the cookie cry its mother was a wafer so long || why did the cookie cry its mum was a wafer too long
+why did the golfer bring two pairs of trousers in case he got a hole in one || why did the golfer wear two pairs of trousers in case he got a hole in one
+why do seagulls fly over the sea because if they flew over the bay theyd be bagels || why do seagulls fly over the sea if they flew over the bay theyd be bagels
+wing it it works for me || wing it works for me
+you will find a coin in an unexpected place || you will find calm in an unexpected place
+your pace is the right pace || your pace is the right pace
+youre like a perfect nap rare and wonderful || youre like a perfect weekend rare and wonderful
