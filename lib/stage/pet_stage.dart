@@ -140,7 +140,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   /// What the pet wears, recorded once per wear and size: the [head] part
-  /// (hats, glasses) or the rest (chain, tie).
+  /// (hats, glasses) or the rest (a chain).
   ui.Picture wearPicture(String wear, double cell, double pad, {required bool head}) =>
       _spritePics.putIfAbsent('${widget.pet.id}|$cell|$pad|wear:$wear:$head', () => recordWear(widget.pet, wear, cell, pad, head: head));
 

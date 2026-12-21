@@ -243,7 +243,7 @@ object WidgetRenderer {
         drawIcon(cv, dp, w - (4 + 38) * dp, 4 * dp, iconOpen)
 
         // ---- Boops so far, under the bubble (as on the pet's page) ----
-        if (boops != null && mode == Mode.NORMAL) drawBoops(ctx, cv, dp, w.toFloat(), h.toFloat(), boops)
+        if (boops != null && boops > 0 && mode == Mode.NORMAL) drawBoops(ctx, cv, dp, w.toFloat(), h.toFloat(), boops)
 
         @Suppress("UNUSED_VARIABLE") val keep = spriteCx
         return bmp

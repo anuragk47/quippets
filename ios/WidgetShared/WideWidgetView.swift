@@ -183,7 +183,7 @@ struct WideWidgetView: View {
                         .transition(.push(from: .bottom))
                 }
 
-                if let n = model.boops, model.mode == .normal {
+                if let n = model.boops, n > 0, model.mode == .normal {
                     BoopChip(count: n)
                         .frame(width: w - 12, height: h - 6, alignment: .bottomTrailing)
                         .contentTransition(.numericText())

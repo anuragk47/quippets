@@ -53,8 +53,8 @@ void main() {
       (Mood.neutral, null), (Mood.asleep, Wear.nightcap), (Mood.bored, null), (Mood.sleepy, Wear.nightcap),
       (Mood.dizzy, null), (Mood.cool, Wear.shadesChain), (Mood.laugh, Wear.partyHat), (Mood.curious, Wear.wizardHat),
     ];
-    final pets = ['cat', 'owl', 'fish', 'penguin'].map(_pet).toList();
-    final cw = WidgetArt.w * WidgetArt.cell, ch = WidgetArt.h * WidgetArt.cell;
+    final pets = [for (final id in const ['cat', 'owl', 'fish', 'penguin']) _pet(id)];
+    const cw = WidgetArt.w * WidgetArt.cell, ch = WidgetArt.h * WidgetArt.cell;
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
     c.drawRect(Rect.fromLTWH(0, 0, cw * poses.length, ch * pets.length), Paint()..color = const Color(0xFF3A6B8C));
