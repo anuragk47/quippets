@@ -23,7 +23,7 @@ class WidgetArt {
   static const feetX = 13.0, feetY = 27.0;
 
   /// Bump to redraw every picture (when faces or accessories change).
-  static const version = '2';
+  static const version = '3';
 
   /// Poses every widget pet always has: idle, asleep, bored, just woken,
   /// dizzy after five fast taps.
