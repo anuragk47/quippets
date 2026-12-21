@@ -277,7 +277,8 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
     final worn = _room(occ, n.x, n.y) >= 4;
     final cx = (n.x * 2).round();
     final from = eyes.length == 1 ? eyes.first.at.dy : n.y - 1;
-    final ay = ((worn ? n.y : _under(occ, n.x, from)) * 2).round() - 1;
+    // Under a chin, the card is pinned up over it so it doesn't dangle in the air.
+    final ay = worn ? (n.y * 2).round() - 1 : (_under(occ, n.x, from) * 2).round() - 7;
     const cord = Color(0xFF3D8FD6), cordDark = Color(0xFF2A6AA8);
     for (var i = 0; i <= 4; i++) {
       // Two strands, from 5 out at the neck to 1 out at the clip.
