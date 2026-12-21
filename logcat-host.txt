@@ -1,0 +1,15 @@
+--------- beginning of system
+12-21 03:46:18.831   523   551 W ActivityManager: Slow operation: 196ms so far, now at startProcess: returned from zygote!
+12-21 03:46:18.834   523   551 W ActivityManager: Slow operation: 198ms so far, now at startProcess: done updating battery stats
+12-21 03:46:18.834   523   551 W ActivityManager: Slow operation: 198ms so far, now at startProcess: building log message
+12-21 03:46:18.834   523   551 W ActivityManager: Slow operation: 198ms so far, now at startProcess: starting to update pids map
+12-21 03:46:18.834   523   551 W ActivityManager: Slow operation: 198ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+12-21 03:46:19.618  5361  5361 I QuippetsGallery: bound=true id=2
+12-21 03:46:20.843   523   594 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.UiIntentOperationService in 1000ms for start-requested
+12-21 03:46:20.910   523   594 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-21 03:46:20.910   523   594 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@959c791
+12-21 03:46:22.232  5361  5361 I QuippetsGallery: tap 1 clicked=true
+12-21 03:46:23.431  5361  5361 I QuippetsGallery: tap 2 clicked=true
+12-21 03:46:24.631  5361  5361 I QuippetsGallery: tap 3 clicked=true
+12-21 03:46:25.830  5361  5361 I QuippetsGallery: tap 4 clicked=true
