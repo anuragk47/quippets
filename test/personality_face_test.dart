@@ -22,6 +22,7 @@ void main() {
       .map((f) => Pet.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>, 'test'))
       .toList()
     ..sort((a, b) => a.id.compareTo(b.id));
+  const newMoods = [Mood.laugh, Mood.cool, Mood.mischief, Mood.sassy, Mood.cheeky, Mood.shy, Mood.nervous, Mood.idea];
   final looks = [
     (mood: Mood.dizzy, wear: null as String?),
     for (final p in personalities) (mood: p.mood, wear: p.wear),
@@ -47,6 +48,56 @@ void main() {
       }
     }
   });
+
+  test('every accessory stays near the pet and fits (almost) every pet', () {
+    for (final wear in Wear.all) {
+      var fits = 0;
+      for (final pet in pets) {
+        final px = wearPixels(pet, wear);
+        if (px.isNotEmpty) fits++;
+        // On the stage there's room above the pet for a tall hat.
+        for (final p in px) {
+          expect(p.x >= -8 && p.x < 40 && p.y >= -16 && p.y < 38, isTrue, reason: '${pet.id} $wear (${p.x}, ${p.y})');
+        }
+      }
+      // Headphones need a face seen from the front; everything else fits all.
+      expect(fits, wear == Wear.headphones ? greaterThan(pets.length ~/ 2) : pets.length, reason: wear);
+    }
+  });
+
+  test('the new reaction faces are real moods', () {
+    for (final m in newMoods) {
+      expect(FaceGlyphs.moods.containsKey(m), isTrue, reason: m);
+      expect(moodMotion(m, 300), isNotNull);
+    }
+  });
+
+  Future<void> sheet(String name, List<({String mood, String? wear})> cols) async {
+    const box = 96.0;
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    final w = box * cols.length, h = box * pets.length;
+    c.drawRect(Rect.fromLTWH(0, 0, w, h), Paint()..color = const Color(0xFF241E38));
+    for (var i = 0; i < pets.length; i++) {
+      for (var j = 0; j < cols.length; j++) {
+        c.save();
+        c.translate(j * box, i * box);
+        paintPersonalityFace(c, const Size(box, box), pets[i], cols[j].mood, cols[j].wear);
+        c.restore();
+      }
+    }
+    final img = await rec.endRecording().toImage(w.toInt(), h.toInt());
+    final png = await img.toByteData(format: ui.ImageByteFormat.png);
+    expect(png, isNotNull);
+    final out = Platform.environment['SHARE_SHOTS'];
+    if (out != null) {
+      Directory(out).createSync(recursive: true);
+      File('$out/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+    }
+  }
+
+  test('accessory sheet', () => sheet('wear-sheet', [for (final w in Wear.all) (mood: Mood.neutral, wear: w)]));
+  test('new faces sheet', () => sheet('mood-sheet', [for (final m in newMoods) (mood: m, wear: null)]));
 
   test('contact sheet', () async {
     const box = 96.0;

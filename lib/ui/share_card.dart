@@ -11,7 +11,8 @@ import '../core/models.dart';
 import '../core/share_image.dart';
 import '../core/tokens.dart';
 import '../stage/face.dart' show emoteFor;
-import '../stage/pet_stage.dart' show paintPetPose, shareMoodOf;
+import '../stage/pet_stage.dart' show paintPetPose, shareMoodOf, shareWearOf;
+import '../stage/wear.dart' show wearPixels;
 import '../stage/scene.dart';
 import 'kit.dart';
 
@@ -40,8 +41,9 @@ ValueNotifier<Line?> lastLineOf(String petId) => _lastLines.putIfAbsent(petId, (
 
 /// Draws the share card: the pet in its habitat with its speech bubble,
 /// its name, and the Quippets wordmark with the link.
-/// [mood] is the face to draw (see [shareMoodOf]).
-Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood = 'neutral'}) async {
+/// [mood] is the face to draw (see [shareMoodOf]), [wear] what it has on
+/// (see [shareWearOf]).
+Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood = 'neutral', String? wear}) async {
   final rec = ui.PictureRecorder();
   final c = Canvas(rec, const Rect.fromLTWH(0, 0, _cardW, _cardH));
   c.drawRect(const Rect.fromLTWH(0, 0, _cardW, _cardH), Paint()..color = C.bg);
@@ -65,10 +67,12 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   final paint = Paint()..isAntiAlias = false;
   paint.color = C.shadow;
   c.drawOval(Rect.fromCenter(center: Offset(pivot.dx, pivot.dy + 4), width: sw * .62, height: max(6.0, sw * .075)), paint);
-  // Top of the pet, raised when a sign (! ? heart ...) floats above its head.
-  final oy = (pivot.dy - sh).roundToDouble() - (emoteFor(mood) != null ? cell * 3 : 0);
-  // With the face, head pose and sign it has on its page right now.
-  paintPetPose(c, pet, cell, Offset(pivot.dx.roundToDouble(), pivot.dy.roundToDouble()), mood);
+  // Top of the pet, raised when a sign (! ? heart ...) floats above its head
+  // or it has a hat on.
+  final hatTop = wearPixels(pet, wear).fold<int>(0, (a, p) => min(a, p.y)) / 2; // cells, <= 0
+  final oy = (pivot.dy - sh).roundToDouble() - max(emoteFor(mood) != null ? cell * 3 : 0.0, -hatTop * cell);
+  // With the face, head pose, sign and accessory it has on its page right now.
+  paintPetPose(c, pet, cell, Offset(pivot.dx.roundToDouble(), pivot.dy.roundToDouble()), mood, wear: wear);
 
   // Speech bubble with a tail, just above the pet's head.
   final riddle = line.answer != null || line.isQuiz;
@@ -187,12 +191,12 @@ class _ShareButtonState extends State<ShareButton> {
 
   Line get _current => _line.value ?? (_sound ??= soundLineFor(widget.pet));
   // The face is part of the card, so a new face means a new picture.
-  String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}|${shareMoodOf(widget.pet.id)}';
+  String get _key => '${widget.pet.id}|${widget.name}|${_current.tag}|${_current.text}|${sceneDaylight() > .5}|${shareMoodOf(widget.pet.id)}|${shareWearOf(widget.pet.id)}';
 
   Future<Uint8List> _prepare() async {
     final key = _key;
     if (_png != null && _pngKey == key) return _png!;
-    final png = await renderShareCard(widget.pet, widget.name, _current, mood: shareMoodOf(widget.pet.id));
+    final png = await renderShareCard(widget.pet, widget.name, _current, mood: shareMoodOf(widget.pet.id), wear: shareWearOf(widget.pet.id));
     if (_key == key) {
       _png = png;
       _pngKey = key;

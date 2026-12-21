@@ -331,6 +331,15 @@ MOODS = {
     'look_l':    {'eyes': 'look_l'},
     'look_r':    {'eyes': 'look_r'},
     'look_u':    {'eyes': 'look_u'},
+    # Added 21 Dec 2026, for reactions to lines (no new glyphs).
+    'laugh':     {'eyes': 'happy', 'mouth': 'o', 'blush': True},
+    'cool':      {'eyes': 'half', 'mouth': 'smirk'},
+    'mischief':  {'eyes': 'grumpy', 'mouth': 'grin'},
+    'sassy':     {'eyes': 'smug', 'mouth': 'tongue'},
+    'cheeky':    {'eyes': ['open', 'happy'], 'mouth': 'grin'},
+    'shy':       {'eyes': 'half', 'mouth': 'smile', 'blush': True},
+    'nervous':   {'eyes': 'wide', 'mouth': 'flat'},
+    'idea':      {'eyes': 'sparkle', 'mouth': 'o'},
 }
 
 

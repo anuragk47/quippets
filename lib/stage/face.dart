@@ -50,6 +50,15 @@ abstract class Mood {
   static const lookL = 'look_l';
   static const lookR = 'look_r';
   static const lookU = 'look_u';
+  // Reactions to lines (21 Dec 2026).
+  static const laugh = 'laugh';
+  static const cool = 'cool';
+  static const mischief = 'mischief';
+  static const sassy = 'sassy';
+  static const cheeky = 'cheeky';
+  static const shy = 'shy';
+  static const nervous = 'nervous';
+  static const idea = 'idea';
 }
 
 class FaceEye {
@@ -318,6 +327,27 @@ class PetFace {
       return (dx: .25 * e, dy: 0.0, rot: 3 * e);
     case Mood.lookU:
       return (dx: 0.0, dy: -.2 * e, rot: 0.0);
+    case Mood.laugh:
+      // Shaking with laughter: quick little hops and a wobble.
+      return (dx: 0.0, dy: -.35 * s(60).abs() * e, rot: 5 * s(95) * e);
+    case Mood.cool:
+      // A slow nod, chin up.
+      return (dx: 0.0, dy: -.2 * e + .12 * s(300).abs(), rot: -4 * e);
+    case Mood.mischief:
+      return (dx: .1 * s(140) * e, dy: -.1 * e, rot: -6 * e + 2 * s(200));
+    case Mood.sassy:
+      // Head toss.
+      final toss = t < 240 ? sin(t / 240 * pi) : 0.0;
+      return (dx: 0.0, dy: -.15 * e, rot: 10 * e - 8 * toss);
+    case Mood.cheeky:
+      return (dx: 0.0, dy: -.25 * s(140).abs() * e, rot: -6 * e);
+    case Mood.shy:
+      return (dx: -.15 * e, dy: .25 * e, rot: -9 * e + 1.5 * s(700));
+    case Mood.nervous:
+      return (dx: .08 * s(45), dy: .05 * e, rot: 2 * s(60));
+    case Mood.idea:
+      final up = t < 120 ? t / 120 : max(.5, 1 - (t - 120) / 800);
+      return (dx: 0.0, dy: -.6 * up, rot: 0.0);
     default:
       return (dx: 0.0, dy: 0.0, rot: 0.0);
   }
@@ -332,6 +362,8 @@ const emoteShapes = <String, List<String>>{
   'heart': heartShape,
   'dots': ['X.X.X'],
   'note': noteShape,
+  'bulb': ['.XXX.', 'XXXXX', 'XXXXX', 'XXXXX', '.XXX.', '.....', '.XXX.'],
+  'fire': ['..X..', '.XX..', '.XXX.', 'XXXX.', 'XXXXX', '.XXX.'],
 };
 
 const emoteColors = <String, Color>{
@@ -342,6 +374,8 @@ const emoteColors = <String, Color>{
   'heart': Color(0xFFFF5C8A),
   'dots': Color(0xFFF4EFFC),
   'note': Color(0xFF7CD4FF),
+  'bulb': Color(0xFFFFE066),
+  'fire': Color(0xFFFF7A2E),
 };
 
 /// The sign a mood shows next to the head, if any.
@@ -353,4 +387,7 @@ String? emoteFor(String mood) => const {
       Mood.love: 'heart',
       Mood.bored: 'dots',
       Mood.joy: 'note',
+      Mood.nervous: 'sweat',
+      Mood.idea: 'bulb',
+      Mood.mischief: 'fire',
     }[mood];
