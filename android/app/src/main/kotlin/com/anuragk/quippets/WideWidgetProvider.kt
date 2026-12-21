@@ -29,6 +29,9 @@ class WideWidgetProvider : AppWidgetProvider() {
         private const val BURST_TAPS = 5
         private const val BURST_WINDOW_MS = 1700L
 
+        private val main = Handler(Looper.getMainLooper())
+        private val playing = mutableMapOf<Int, Pair<Any, android.content.BroadcastReceiver.PendingResult>>()
+
         private val SOUND_DOT = 0xFF7CD4FF.toInt()
         private val SURPRISE_DOT = 0xFFFFCF4A.toInt()
 
@@ -49,8 +52,39 @@ class WideWidgetProvider : AppWidgetProvider() {
             return Pair(if (w > 0) w.toFloat() else 320f, if (h > 0) h.toFloat() else 150f)
         }
 
-        /** What the widget shows: its pet, the mode and the line in the bubble. */
-        private data class View(val pet: WPet?, val mode: WidgetRenderer.Mode, val line: WidgetStore.Line?, val bubble: Boolean, val label: String)
+        /** What the widget shows: its pet, the mode, the line in the bubble,
+         *  the pet's face and accessory, and its boops so far. */
+        private data class View(
+            val pet: WPet?,
+            val mode: WidgetRenderer.Mode,
+            val line: WidgetStore.Line?,
+            val bubble: Boolean,
+            val label: String,
+            val face: String = "neutral",
+            val wear: String? = null,
+            val boops: Int? = null,
+        )
+
+        private const val HOUR = 3_600_000L
+        private const val REACT_MS = 2600L
+        private val happyFaces = listOf("happy", "joy", "love", "excited", "laugh")
+
+        /**
+         * The face the pet has when nobody's booping: a reaction while it
+         * lasts, else bored after 3 hours alone and asleep after 8 (or at
+         * night after half an hour), in a nightcap.
+         */
+        fun pose(ctx: Context, id: Int, petId: String): Pair<String, String?> {
+            val now = System.currentTimeMillis()
+            WidgetStore.reaction(ctx, id)?.let { if (it.until > now) return it.face to it.wear }
+            val last = WidgetStore.lastActive(ctx, petId)
+            if (last <= 0L) return "neutral" to null
+            val idle = now - last
+            val night = Scene.daylight() < .25f
+            if (idle > 8 * HOUR || (night && idle > HOUR / 2)) return "asleep" to "nightcap"
+            if (idle > 3 * HOUR) return "bored" to null
+            return "neutral" to null
+        }
 
         private fun resolve(ctx: Context, id: Int): View {
             val st = WidgetStore.state(ctx)
@@ -74,18 +108,34 @@ class WideWidgetProvider : AppWidgetProvider() {
             val name = st.nameOf(pet.id, pet.name)
             val line = WidgetStore.currentLine(ctx, id)
                 ?: WidgetStore.Line("sound", SOUND_DOT, pet.hello.ifBlank { pet.soundLine }, null)
-            return View(pet, WidgetRenderer.Mode.NORMAL, line, true, "$name says: ${line.text}. Tap to boop.")
+            val (face, wear) = pose(ctx, id, pet.id)
+            val asleep = if (face == "asleep") " $name is asleep." else ""
+            return View(
+                pet, WidgetRenderer.Mode.NORMAL, line, true, "$name says: ${line.text}.$asleep Tap to boop.",
+                face, wear, WidgetStore.boopTotal(ctx, pet.id),
+            )
         }
 
-        fun draw(ctx: Context, m: AppWidgetManager, id: Int, frame: WidgetRenderer.Frame) {
+        /**
+         * Draws one widget. [partial]: only swap the picture (animation frames),
+         * so the launcher keeps the views and their tap targets as they are; a
+         * full update rebuilds them, and some launchers (OnePlus) open the app
+         * for a tap that lands while that happens.
+         */
+        fun draw(ctx: Context, m: AppWidgetManager, id: Int, frame: WidgetRenderer.Frame, partial: Boolean = false) {
             val v = resolve(ctx, id)
             val (wDp, hDp) = sizeDp(m, id)
             val scale = WidgetRenderer.scaleFor(ctx.resources.displayMetrics.density, wDp, hDp)
-            val bmp = WidgetRenderer.render(ctx, wDp, hDp, scale, v.pet, v.line, v.bubble, v.mode, frame, Scene.daylight())
+            val art = v.pet?.let { p -> WidgetStore.artFile(ctx, p.id, v.face, v.wear)?.let { WidgetRenderer.loadArt(it) } }
+            val bmp = WidgetRenderer.render(ctx, wDp, hDp, scale, v.pet, v.line, v.bubble, v.mode, frame, Scene.daylight(), art, v.boops)
 
             val rv = RemoteViews(ctx.packageName, R.layout.widget_wide)
             rv.setImageViewBitmap(R.id.canvas, WidgetRenderer.forLauncher(bmp))
             rv.setContentDescription(R.id.canvas, v.label)
+            if (partial) {
+                m.partiallyUpdateAppWidget(id, rv)
+                return
+            }
 
             val petId = v.pet?.id ?: ""
             val tap = when (v.mode) {
@@ -97,6 +147,9 @@ class WideWidgetProvider : AppWidgetProvider() {
                 WidgetRenderer.Mode.SWAPPED -> link(ctx, "quippets://customise/$id", id * 10 + 3)
                 WidgetRenderer.Mode.EMPTY -> link(ctx, "quippets://home", id * 10 + 4)
             }
+            // The whole widget boops (root too, so no spot is left without a
+            // tap target: launchers may open the app for those).
+            rv.setOnClickPendingIntent(R.id.root, tap)
             rv.setOnClickPendingIntent(R.id.canvas, tap)
             rv.setOnClickPendingIntent(R.id.hit_open, link(ctx, openUri(petId, if (v.mode == WidgetRenderer.Mode.NORMAL) v.line else null), id * 10 + 2))
             m.updateAppWidget(id, rv)
@@ -128,6 +181,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             val pet = PetData.byId(ctx, petId) ?: return emptyList()
             val prefs = WidgetStore.prefs(ctx)
             val now = System.currentTimeMillis()
+            val wasAsleep = pose(ctx, id, pet.id).first == "asleep"
 
             // Five fast taps = pixel burst.
             val taps = (prefs.getString("taps.$id", "") ?: "").split(',')
@@ -144,6 +198,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             val seed = Random.nextInt()
             if (burst) {
                 WidgetStore.setLine(ctx, id, WidgetStore.Line("surprise", SURPRISE_DOT, "ta-da!", null))
+                WidgetStore.setReaction(ctx, id, WidgetStore.Reaction("dizzy", null, now + 2000))
                 return listOf(
                     0L to WidgetRenderer.Frame(scatter = .35f, seed = seed, particles = 0f),
                     130L to WidgetRenderer.Frame(scatter = .75f, seed = seed, particles = .3f),
@@ -151,6 +206,7 @@ class WideWidgetProvider : AppWidgetProvider() {
                     520L to WidgetRenderer.Frame(scatter = .45f, seed = seed, particles = .9f),
                     700L to WidgetRenderer.Frame(scatter = .12f, seed = seed),
                     860L to WidgetRenderer.Frame.idle,
+                    2060L to WidgetRenderer.Frame.idle, // dizzy wears off
                 )
             }
 
@@ -176,12 +232,20 @@ class WideWidgetProvider : AppWidgetProvider() {
                 }
             }
             WidgetStore.setLine(ctx, id, line)
+            // React with the line's face and accessory (picked by the app with
+            // the line); a pet that was asleep wakes up first, nightcap on.
+            WidgetStore.setReaction(
+                ctx, id,
+                if (wasAsleep) WidgetStore.Reaction("sleepy", "nightcap", now + REACT_MS)
+                else WidgetStore.Reaction(line.face ?: happyFaces.random(), line.wear, now + REACT_MS),
+            )
             return listOf(
                 0L to WidgetRenderer.Frame(sx = 1.14f, sy = .84f, particles = 0f, seed = seed), // A: squash
                 110L to WidgetRenderer.Frame(sx = .92f, sy = 1.1f, lift = 16f, particles = .35f, seed = seed), // B: jump
                 250L to WidgetRenderer.Frame(sx = 1f, sy = 1f, lift = 6f, particles = .7f, seed = seed),
                 360L to WidgetRenderer.Frame(sx = 1.08f, sy = .93f, particles = .95f, seed = seed), // C: land
                 480L to WidgetRenderer.Frame.idle,
+                REACT_MS + 60L to WidgetRenderer.Frame.idle, // back to its resting face
             )
         }
     }
@@ -210,16 +274,32 @@ class WideWidgetProvider : AppWidgetProvider() {
                     return
                 }
                 // Keep the receiver alive while the frames play (well under 10s).
+                // A new tap cuts the last one's frames short, so two never mix.
                 val pending = goAsync()
-                val h = Handler(Looper.getMainLooper())
+                val token = Any()
+                synchronized(playing) {
+                    playing.remove(id)?.let { (oldToken, oldPending) ->
+                        main.removeCallbacksAndMessages(oldToken)
+                        oldPending.finish()
+                    }
+                    playing[id] = token to pending
+                }
                 frames.forEachIndexed { i, (delay, frame) ->
-                    h.postDelayed({
+                    val last = i == frames.lastIndex
+                    main.postAtTime({
                         try {
-                            draw(ctx, m, id, frame)
+                            // First and last frames are full updates (tap targets,
+                            // description); the ones between only swap the picture.
+                            draw(ctx, m, id, frame, partial = i != 0 && !last)
                         } finally {
-                            if (i == frames.lastIndex) pending.finish()
+                            if (last) {
+                                synchronized(playing) {
+                                    if (playing[id]?.first === token) playing.remove(id)
+                                }
+                                pending.finish()
+                            }
                         }
-                    }, delay)
+                    }, token, android.os.SystemClock.uptimeMillis() + delay)
                 }
             }
             ACTION_PINNED -> {

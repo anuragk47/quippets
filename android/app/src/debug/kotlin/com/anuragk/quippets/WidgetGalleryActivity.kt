@@ -80,7 +80,7 @@ class WidgetGalleryActivity : Activity() {
         val wDp = 320f
         val hDp = 150f
         val scale = WidgetRenderer.scaleFor(resources.displayMetrics.density, wDp, hDp)
-        val bmp = WidgetRenderer.render(this, wDp, hDp, scale, pet, line, true, mode, frame, d)
+        val bmp = WidgetRenderer.render(this, wDp, hDp, scale, pet, line, true, mode, frame, d, boops = 1234)
         root.addView(ImageView(this).apply {
             setImageBitmap(bmp)
             scaleType = ImageView.ScaleType.FIT_XY

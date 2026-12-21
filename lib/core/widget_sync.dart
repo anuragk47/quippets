@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../stage/reactions.dart';
 import 'app.dart';
 import 'lines.dart';
 import 'models.dart';
+import 'widget_art.dart';
 import 'widget_bridge.dart';
 
 /// Keeps the home-screen widgets fed. The app owns every line-picking rule
@@ -23,8 +26,8 @@ class WidgetSync with WidgetsBindingObserver {
   static const queueSize = 100;
 
   /// Part of every queue's signature: bump it to rebuild all queues once
-  /// (v2: lines carry their fingerprint, 21 Dec 2026).
-  static const _queueFormat = 'v2';
+  /// (v2: lines carry their fingerprint; v3: and the pose to show, 21 Dec 2026).
+  static const _queueFormat = 'v3';
   Timer? _debounce;
   bool _running = false;
   final Map<String, String> _pushed = {}; // last values sent, to skip no-op writes and redraws
@@ -49,7 +52,12 @@ class WidgetSync with WidgetsBindingObserver {
 
   static String _hex(Color c) => '#${c.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}';
 
-  Map<String, Object?> _lineJson(Line l) => {
+  final _rng = Random();
+
+  Map<String, Object?> _lineJson(Line l) {
+    final face = moodFor(l, _rng);
+    final wear = wearFor(l, face, _rng);
+    return {
         'tag': l.tag,
         'dot': _hex(l.dot),
         // Widgets can't show answer buttons, so a quiz goes as a riddle:
@@ -57,7 +65,11 @@ class WidgetSync with WidgetsBindingObserver {
         'text': l.flatText,
         if (l.flatAnswer != null) 'answer': l.flatAnswer,
         if (l.id != null) 'id': l.id,
+        // The pose the widget shows with it (pictures: WidgetArt).
+        'face': face,
+        if (wear != null) 'wear': wear,
       };
+  }
 
   /// Pull widget boops in, then push state and top up every queue.
   Future<void> sync() async {
@@ -82,11 +94,14 @@ class WidgetSync with WidgetsBindingObserver {
       for (final id in s.adopted) {
         need(id, Says.parse(s.says[id]).encode());
       }
+      final onWidgets = <String>{};
+      final poses = <String, Set<(String, String?)>>{};
       for (final w in widgets) {
         // The native side reports who lives on each widget (Android: its
         // saved config; iOS: the widget's Edit Widget choice).
         final pet = w.pet;
         if (pet == null || !s.isAdopted(pet)) continue;
+        onWidgets.add(pet);
         need(pet, Says.parse(s.says[pet]).encode()); // same setting as the app
       }
 
@@ -133,6 +148,15 @@ class WidgetSync with WidgetsBindingObserver {
         }
         out['queue.${q.pet.id}.${q.cat}'] = jsonEncode(list);
         out['qsig.${q.pet.id}.${q.cat}'] = q.sig;
+        // Pictures for every pose in the queue, for pets that live on a widget.
+        if (onWidgets.contains(q.pet.id)) {
+          final set = poses[q.pet.id] ??= {};
+          for (final l in list) {
+            final m = l as Map;
+            final face = m['face'];
+            if (face is String) set.add((face, m['wear'] as String?));
+          }
+        }
       }
       // Drop queues nobody uses any more (pet swapped out, "They say" changed).
       final before = await WidgetBridge.get('queues');
@@ -147,6 +171,23 @@ class WidgetSync with WidgetsBindingObserver {
         }
       }
       out['queues'] = jsonEncode(active);
+
+      // Boops so far (the widget adds its own untaken ones), and when the app
+      // last saw each pet booped, so widget pets get bored or doze off when
+      // nobody's been round.
+      out['boopTotals'] = jsonEncode(s.boops);
+      final active0 = _lastActive ??= await _readLastActive();
+      final nowMs = now.millisecondsSinceEpoch;
+      for (final e in s.boops.entries) {
+        if (_seenTotals[e.key] != null && e.value > _seenTotals[e.key]!) active0[e.key] = nowMs;
+      }
+      _seenTotals
+        ..clear()
+        ..addAll(s.boops);
+      for (final p in s.adopted) {
+        active0.putIfAbsent(p, () => nowMs); // just adopted: wide awake
+      }
+      out['lastActive'] = jsonEncode(active0);
 
       // 4. The state the widget needs to draw.
       out['state'] = jsonEncode({
@@ -164,11 +205,31 @@ class WidgetSync with WidgetsBindingObserver {
       if (changed.isNotEmpty) {
         await WidgetBridge.put(changed);
         _pushed.addAll(changed);
-        if (changed.containsKey('state')) await WidgetBridge.refresh();
+        if (changed.containsKey('state') || changed.containsKey('boopTotals')) await WidgetBridge.refresh();
       }
       WidgetBridge.changes.value++;
+      // Draw any new pet pictures after the queues are out (in the
+      // background), then redraw the widgets with them.
+      if (poses.isNotEmpty) {
+        unawaited(WidgetArt.update(poses, Pp.reg.byId).then((drew) {
+          if (drew) WidgetBridge.refresh();
+        }));
+      }
     } finally {
       _running = false;
+    }
+  }
+
+  Map<String, int>? _lastActive;
+  final Map<String, int> _seenTotals = {};
+
+  Future<Map<String, int>> _readLastActive() async {
+    try {
+      final raw = await WidgetBridge.get('lastActive');
+      if (raw == null || raw.isEmpty) return {};
+      return (jsonDecode(raw) as Map).map((k, v) => MapEntry(k as String, (v as num).toInt()));
+    } catch (_) {
+      return {};
     }
   }
 

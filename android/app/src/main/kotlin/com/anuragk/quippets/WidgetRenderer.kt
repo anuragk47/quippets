@@ -128,6 +128,8 @@ object WidgetRenderer {
         mode: Mode,
         frame: Frame,
         daylight: Float,
+        art: Bitmap? = null,
+        boops: Int? = null,
     ): Bitmap {
         val w = max(1, (wDp * scale).roundToInt())
         val h = max(1, (hDp * scale).roundToInt())
@@ -174,6 +176,20 @@ object WidgetRenderer {
             cv.drawRect(cx - shw / 2, feet - cell * .5f, cx + shw / 2, feet + cell * .7f, p)
 
             val alpha = if (mode == Mode.EMPTY) .35f else if (mode == Mode.SWAPPED) .5f else 1f
+            if (art != null && frame.scatter == 0f) {
+                // The app's own picture of the pet in this pose (face, accessory,
+                // sign), ART_CELL px a cell: scaled to this cell size, feet on the floor.
+                val k = cell / ART_CELL
+                val ox = (cx - ART_FEET_X * cell).roundToInt().toFloat()
+                val oy = (feet - frame.lift * dp - ART_FEET_Y * cell).roundToInt().toFloat()
+                cv.save()
+                cv.scale(frame.sx, frame.sy, cx, feet - frame.lift * dp)
+                cv.translate(ox, oy)
+                cv.scale(k, k)
+                val ap = Paint().apply { isFilterBitmap = false; this.alpha = (alpha * 255).roundToInt() }
+                cv.drawBitmap(art, 0f, 0f, ap)
+                cv.restore()
+            } else {
             cv.save()
             cv.translate(cx, feet - frame.lift * dp)
             cv.scale(frame.sx, frame.sy)
@@ -195,6 +211,7 @@ object WidgetRenderer {
                 cv.drawRect(x, y, x + cell, y + cell, p)
             }
             cv.restore()
+            }
 
             // Particles rising from the pet.
             if (frame.particles >= 0f) {
@@ -225,8 +242,47 @@ object WidgetRenderer {
         // ---- Open icon (its tap area is a view at the same spot) ----
         drawIcon(cv, dp, w - (4 + 38) * dp, 4 * dp, iconOpen)
 
+        // ---- Boops so far, under the bubble (as on the pet's page) ----
+        if (boops != null && mode == Mode.NORMAL) drawBoops(ctx, cv, dp, w.toFloat(), h.toFloat(), boops)
+
         @Suppress("UNUSED_VARIABLE") val keep = spriteCx
         return bmp
+    }
+
+    /** Pictures drawn by the app are this many px a sprite cell, with the
+     *  pet's feet at (ART_FEET_X, ART_FEET_Y) cells (lib/core/widget_art.dart). */
+    private const val ART_CELL = 8f
+    private const val ART_FEET_X = 13f
+    private const val ART_FEET_Y = 27f
+
+    private val artCache = object : android.util.LruCache<String, Bitmap>(12) {}
+
+    /** A picture from the app, decoded once (it only changes when redrawn under a new name). */
+    fun loadArt(f: java.io.File): Bitmap? {
+        val key = "${f.path}|${f.lastModified()}"
+        artCache.get(key)?.let { return it }
+        val opts = android.graphics.BitmapFactory.Options().apply { inScaled = false }
+        val b = android.graphics.BitmapFactory.decodeFile(f.path, opts) ?: return null
+        artCache.put(key, b)
+        return b
+    }
+
+    /** "123 boops" in a small chip at the bottom right. */
+    private fun drawBoops(ctx: Context, cv: Canvas, dp: Float, w: Float, h: Float, n: Int) {
+        val num = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 700); textSize = 12.5f * dp; color = 0xFFFFCF4A.toInt() }
+        val word = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 600); textSize = 11f * dp; color = 0xE6FFFFFF.toInt() }
+        val a = String.format("%,d", n)
+        val b = if (n == 1) " boop" else " boops"
+        val tw = num.measureText(a) + word.measureText(b)
+        val ch = 20 * dp
+        val right = w - 12 * dp
+        val bottom = h - 6 * dp
+        val r = RectF(right - tw - 16 * dp, bottom - ch, right, bottom)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x4D000000 }
+        cv.drawRoundRect(r, 7 * dp, 7 * dp, p)
+        val base = r.centerY() + 4.3f * dp
+        cv.drawText(a, r.left + 8 * dp, base, num)
+        cv.drawText(b, r.left + 8 * dp + num.measureText(a), base, word)
     }
 
     private fun drawIcon(cv: Canvas, dp: Float, x: Float, y: Float, mask: List<String>) {
