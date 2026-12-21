@@ -5,7 +5,8 @@ import Foundation
 /// has the contract):
 /// - written by the app: `state`, `queue.<pet>.<cat>`, `qsig.*`, `queues`
 /// - written by the widget: `boops.<pet>` and `seen` (taken by the app), and per pet
-///   `line.<pet>`, `answer.<pet>`, `taps.<pet>`, `react.<pet>`.
+///   `line.<pet>`, `answer.<pet>`, `taps.<pet>`, `react.<pet>`, `lastTap.<pet>`.
+/// - pictures of each pose, drawn by the app, in the App Group's `widget_art`.
 /// On iOS a widget's pet comes from its configuration (Edit Widget), so the
 /// widget's own keys are per pet rather than per widget.
 enum WidgetStore {
@@ -61,6 +62,9 @@ enum WidgetStore {
         var answer: String?
         /// The line's fingerprint; handed back to the app when shown.
         var id: String?
+        /// The face and accessory the pet shows it with (picked by the app).
+        var face: String?
+        var wear: String?
     }
 
     static let soundDot = "#7CD4FF"
@@ -121,6 +125,7 @@ enum WidgetStore {
         var until: Double // seconds since 1970
         var pose: String
         var seed: Int
+        var wear: String?
     }
 
     static func reaction(pet: String) -> Reaction? {
@@ -136,6 +141,39 @@ enum WidgetStore {
 
     static func addBoop(pet: String) {
         defaults.set(defaults.integer(forKey: "boops.\(pet)") + 1, forKey: "boops.\(pet)")
+        defaults.set(Date().timeIntervalSince1970 * 1000, forKey: "lastTap.\(pet)")
+    }
+
+    private static func jsonMap(_ key: String) -> [String: Any] {
+        guard let raw = defaults.string(forKey: key), let data = raw.data(using: .utf8),
+              let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return [:] }
+        return j
+    }
+
+    /// All the pet's boops: what the app counted plus widget boops it hasn't taken yet.
+    static func boopTotal(pet: String) -> Int {
+        let app = (jsonMap("boopTotals")[pet] as? NSNumber)?.intValue ?? 0
+        return app + defaults.integer(forKey: "boops.\(pet)")
+    }
+
+    /// When the pet was last booped, here or in the app (ms since 1970; 0 = never seen).
+    static func lastActive(pet: String) -> Double {
+        let app = (jsonMap("lastActive")[pet] as? NSNumber)?.doubleValue ?? 0
+        return max(app, defaults.double(forKey: "lastTap.\(pet)"))
+    }
+
+    // MARK: Pictures from the app
+
+    /// Where the app draws each pet's poses (lib/core/widget_art.dart).
+    static var artDir: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent("widget_art")
+    }
+
+    /// The app-drawn picture of a pose, if it's there.
+    static func artPath(pet: String, face: String, wear: String?) -> String? {
+        guard let dir = artDir else { return nil }
+        let path = dir.appendingPathComponent("\(pet)/\(face)__\(wear ?? "none").png").path
+        return FileManager.default.fileExists(atPath: path) ? path : nil
     }
 
     /// Fingerprints of queued lines shown since the app last asked; clears them.

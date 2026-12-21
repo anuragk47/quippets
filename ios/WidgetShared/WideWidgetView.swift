@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Everything one Wide widget frame shows.
 struct WideModel: Hashable {
@@ -7,12 +8,18 @@ struct WideModel: Hashable {
     var pet: WPet?
     var mode: Mode
     var line: WidgetStore.Line?
-    /// idle, or the reaction face after a boop (happy, joy, love, ..., dizzy).
+    /// idle, or the face it has on (a reaction after a boop, or bored / asleep
+    /// when left alone), and what it's wearing.
     var pose: String = "idle"
+    var wear: String?
     var seed: Int = 0
     var phase: SkyPhase = .day
-
-    var reacting: Bool { pose != "idle" }
+    /// Reacting to a boop (it jumps, particles fly).
+    var reacting = false
+    /// The app's picture of this pose, if it drew one (else the bundled art).
+    var art: String?
+    /// Boops so far, shown under the bubble.
+    var boops: Int?
     var habitat: String { pet?.habitat ?? "land" }
 
     /// quippets://pet/<id> plus the line on show, so the app keeps saying it.
@@ -119,6 +126,7 @@ struct WideWidgetView: View {
             let left: CGFloat = 14
             let feet = h - 12
             let lift: CGFloat = model.reacting ? 6 : 0
+            let ac: CGFloat = cell // the app's pictures: 26 × 30 cells, feet at (13, 27)
             let bubbleLeft = left + sw + 10
             let maxW = min(w - 12 - bubbleLeft, 236)
             let topLimit: CGFloat = 46
@@ -137,17 +145,27 @@ struct WideWidgetView: View {
                     .offset(x: shadowX, y: feet - cell * 0.5)
 
                 if let pet = model.pet {
-                    Image(pet.image(model.pose))
-                        .resizable()
-                        .interpolation(.none)
-                        .frame(width: sw, height: sw)
-                        .opacity(petOpacity)
-                        .id(model.pose + "\(model.seed)")
-                        .transition(.asymmetric(
-                            insertion: .scale(scale: 0.86, anchor: .bottom).combined(with: .opacity),
-                            removal: .opacity))
-                        .offset(x: left, y: petY)
-                        .accessibilityHidden(true)
+                    Group {
+                        if let path = model.art, let img = UIImage(contentsOfFile: path) {
+                            Image(uiImage: img)
+                                .resizable()
+                                .interpolation(.none)
+                                .frame(width: ac * 26, height: ac * 30)
+                                .offset(x: left + sw / 2 - ac * 13, y: feet - lift - ac * 27)
+                        } else {
+                            Image(pet.image(WideModel.bundled(model.pose, reacting: model.reacting)))
+                                .resizable()
+                                .interpolation(.none)
+                                .frame(width: sw, height: sw)
+                                .offset(x: left, y: petY)
+                        }
+                    }
+                    .opacity(petOpacity)
+                    .id(model.pose + (model.wear ?? "") + "\(model.seed)")
+                    .transition(.asymmetric(
+                        insertion: .scale(scale: 0.86, anchor: .bottom).combined(with: .opacity),
+                        removal: .opacity))
+                    .accessibilityHidden(true)
 
                     if model.reacting && model.pose != "dizzy" {
                         Particles(kind: pet.particles, seed: model.seed, cell: max(2, floor(cell / 2)))
@@ -164,11 +182,36 @@ struct WideWidgetView: View {
                         .id(line)
                         .transition(.push(from: .bottom))
                 }
+
+                if let n = model.boops, n > 0, model.mode == .normal {
+                    BoopChip(count: n)
+                        .frame(width: w - 12, height: h - 6, alignment: .bottomTrailing)
+                        .contentTransition(.numericText())
+                }
             }
             .frame(width: w, height: h, alignment: .topLeading)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.accessibilityLabel)
+    }
+}
+
+/// "123 boops" in a small chip, as on the pet's page.
+private struct BoopChip: View {
+    let count: Int
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Text(count.formatted())
+                .font(WidgetFonts.font(size: 12.5, weight: 700))
+                .foregroundStyle(Color(hex: "#FFCF4A"))
+            Text(count == 1 ? " boop" : " boops")
+                .font(WidgetFonts.font(size: 11, weight: 600))
+                .foregroundStyle(Color.white.opacity(0.9))
+        }
+        .padding(.horizontal, 8)
+        .frame(height: 20)
+        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.black.opacity(0.3)))
     }
 }
 
@@ -344,8 +387,37 @@ extension WideModel {
         var m = WideModel(pet: pet, mode: .normal, line: line, phase: phase)
         if let r = WidgetStore.reaction(pet: id), r.until > date.timeIntervalSince1970 {
             m.pose = r.pose
+            m.wear = r.wear
             m.seed = r.seed
+            m.reacting = true
+        } else {
+            let rest = resting(pet: id, at: date)
+            m.pose = rest.face
+            m.wear = rest.wear
         }
+        let face = m.pose == "idle" ? "neutral" : m.pose
+        m.art = WidgetStore.artPath(pet: id, face: face, wear: m.wear)
+        m.boops = WidgetStore.boopTotal(pet: id)
         return m
+    }
+
+    /// The face a pet has when nobody's booping: bored after 3 hours alone,
+    /// asleep after 8 (or at night after half an hour), in a nightcap.
+    /// Same rules as Android's WideWidgetProvider.pose.
+    static func resting(pet: String, at date: Date) -> (face: String, wear: String?) {
+        let last = WidgetStore.lastActive(pet: pet)
+        guard last > 0 else { return ("idle", nil) }
+        let idle = date.timeIntervalSince1970 - last / 1000
+        let night = SkyPhase.daylight(date) < 0.25
+        if idle > 8 * 3600 || (night && idle > 1800) { return ("asleep", "nightcap") }
+        if idle > 3 * 3600 { return ("bored", nil) }
+        return ("idle", nil)
+    }
+
+    /// The closest bundled picture, when the app hasn't drawn this pose.
+    static func bundled(_ pose: String, reacting: Bool) -> String {
+        let have: Set<String> = ["idle", "happy", "joy", "love", "bliss", "excited", "surprised", "dizzy"]
+        if have.contains(pose) { return pose }
+        return reacting ? "happy" : "idle"
     }
 }

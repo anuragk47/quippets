@@ -54,6 +54,9 @@ struct WideProvider: AppIntentTimelineProvider {
         }
         // The scene follows the clock: day, dusk and night.
         dates += SkyPhase.changes(after: now)
+        // Left alone, the pet gets bored and dozes off: look again every half
+        // hour for the next 12 hours.
+        dates += (1...24).map { now.addingTimeInterval(Double($0) * 1800) }
         dates.sort()
         let entries = dates.map { WideEntry(date: $0, model: .resolve(configured: pet, at: $0)) }
         return Timeline(entries: entries, policy: .atEnd)
@@ -105,12 +108,13 @@ struct BoopIntent: AppIntent {
 
 enum WidgetBoop {
     static let reactions = ["happy", "joy", "love", "bliss", "excited", "surprised"]
-    static let reactSeconds = 1.5
+    static let reactSeconds = 2.4
 
     /// Picks the next line and the pet's reaction; the timeline then shows it.
     static func boop(pet petId: String, now: Date) {
         let st = WidgetStore.state()
         guard st.isAdopted(petId), let pet = WidgetPets.byId(petId) else { return }
+        let wasAsleep = WideModel.resting(pet: petId, at: now).face == "asleep"
         WidgetStore.addBoop(pet: petId)
         let seed = Int.random(in: 0..<1_000_000)
 
@@ -130,7 +134,7 @@ enum WidgetBoop {
         } else if let q = WidgetStore.popLine(pet: petId, cat: st.says[petId] ?? "random") {
             if let a = q.answer {
                 WidgetStore.setPendingAnswer(pet: petId, a)
-                line = .init(tag: "\(q.tag) · tap to answer", dot: q.dot, text: q.text, answer: a)
+                line = .init(tag: "\(q.tag) · tap to answer", dot: q.dot, text: q.text, answer: a, face: q.face, wear: q.wear)
             } else {
                 line = q
             }
@@ -139,7 +143,11 @@ enum WidgetBoop {
             line = .init(tag: "sound", dot: WidgetStore.soundDot, text: s.randomElement() ?? "...")
         }
         WidgetStore.setLine(pet: petId, line)
+        // React with the line's face and accessory (picked by the app with the
+        // line); a pet that was asleep wakes up first, nightcap on.
+        let pose = wasAsleep ? "sleepy" : (line.face ?? reactions.randomElement() ?? "happy")
+        let wear = wasAsleep ? "nightcap" : line.wear
         WidgetStore.setReaction(pet: petId, .init(until: now.timeIntervalSince1970 + reactSeconds,
-                                                  pose: reactions.randomElement() ?? "happy", seed: seed))
+                                                  pose: pose, seed: seed, wear: wear))
     }
 }

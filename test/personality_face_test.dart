@@ -43,7 +43,7 @@ void main() {
           expect(bx >= 0 && bx < 48 && by >= 0 && by < 48, isTrue, reason: '${pet.id} ${l.wear} (${px.x}, ${px.y})');
         }
       }
-      for (final wear in ['shades_chain', 'glasses', 'party_hat', 'tie']) {
+      for (final wear in ['shades_chain', 'glasses', 'party_hat', 'sparkles']) {
         expect(wearPixels(pet, wear), isNotEmpty, reason: '${pet.id} $wear');
       }
     }

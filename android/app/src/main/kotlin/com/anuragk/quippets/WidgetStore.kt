@@ -77,9 +77,21 @@ object WidgetStore {
         return p
     }
 
-    data class Line(val tag: String, val dot: Int, val text: String, val answer: String?) {
+    /** A line, with the face and accessory the pet shows it with (set by the app). */
+    data class Line(
+        val tag: String,
+        val dot: Int,
+        val text: String,
+        val answer: String?,
+        val face: String? = null,
+        val wear: String? = null,
+    ) {
         fun toJson(): String = JSONObject().put("tag", tag).put("dot", String.format("#%06X", 0xFFFFFF and dot))
-            .put("text", text).apply { if (answer != null) put("answer", answer) }.toString()
+            .put("text", text).apply {
+                if (answer != null) put("answer", answer)
+                if (face != null) put("face", face)
+                if (wear != null) put("wear", wear)
+            }.toString()
 
         companion object {
             fun from(j: JSONObject) = Line(
@@ -87,6 +99,8 @@ object WidgetStore {
                 parseColor(j.optString("dot", "#A79FC4")),
                 j.optString("text", ""),
                 if (j.has("answer")) j.optString("answer") else null,
+                if (j.has("face")) j.optString("face") else null,
+                if (j.has("wear")) j.optString("wear") else null,
             )
         }
     }
@@ -121,8 +135,56 @@ object WidgetStore {
 
     fun addBoop(ctx: Context, pet: String) {
         val p = prefs(ctx)
-        p.edit().putInt("boops.$pet", p.getInt("boops.$pet", 0) + 1).apply()
+        p.edit()
+            .putInt("boops.$pet", p.getInt("boops.$pet", 0) + 1)
+            .putLong("lastTap.$pet", System.currentTimeMillis())
+            .apply()
     }
+
+    /** All the pet's boops: what the app counted plus widget boops it hasn't taken yet. */
+    fun boopTotal(ctx: Context, pet: String): Int {
+        val p = prefs(ctx)
+        val app = try { JSONObject(p.getString("boopTotals", "{}") ?: "{}").optInt(pet, 0) } catch (_: Exception) { 0 }
+        return app + p.getInt("boops.$pet", 0)
+    }
+
+    /** When the pet was last booped, here or in the app (epoch ms; 0 = never seen). */
+    fun lastActive(ctx: Context, pet: String): Long {
+        val p = prefs(ctx)
+        val app = try { JSONObject(p.getString("lastActive", "{}") ?: "{}").optLong(pet, 0L) } catch (_: Exception) { 0L }
+        return maxOf(app, p.getLong("lastTap.$pet", 0L))
+    }
+
+    /** A face (and accessory) a widget shows until [until] (epoch ms). */
+    data class Reaction(val face: String, val wear: String?, val until: Long)
+
+    fun reaction(ctx: Context, id: Int): Reaction? {
+        val raw = prefs(ctx).getString("react.$id", null) ?: return null
+        return try {
+            val j = JSONObject(raw)
+            Reaction(j.getString("face"), if (j.has("wear")) j.getString("wear") else null, j.getLong("until"))
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun setReaction(ctx: Context, id: Int, r: Reaction?) {
+        val e = prefs(ctx).edit()
+        if (r == null) {
+            e.remove("react.$id")
+        } else {
+            e.putString("react.$id", JSONObject().put("face", r.face).put("until", r.until).apply { if (r.wear != null) put("wear", r.wear) }.toString())
+        }
+        e.apply()
+    }
+
+    /** The app-drawn picture of a pose (lib/core/widget_art.dart), if it's there. */
+    fun artFile(ctx: Context, pet: String, face: String, wear: String?): java.io.File? {
+        val f = java.io.File(artDir(ctx), "$pet/${face}__${wear ?: "none"}.png")
+        return if (f.isFile) f else null
+    }
+
+    fun artDir(ctx: Context) = java.io.File(ctx.filesDir, "widget_art")
 
     /** Fingerprints of queued lines shown since the app last asked; clears them. */
     fun takeSeen(ctx: Context): List<String> {
@@ -149,7 +211,7 @@ object WidgetStore {
 
     fun forget(ctx: Context, id: Int) {
         prefs(ctx).edit()
-            .remove("cfg.$id").remove("line.$id").remove("answer.$id").remove("taps.$id")
+            .remove("cfg.$id").remove("line.$id").remove("answer.$id").remove("taps.$id").remove("react.$id")
             .apply()
     }
 

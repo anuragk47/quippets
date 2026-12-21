@@ -90,6 +90,8 @@ final class QuippetsChannel: NSObject, FlutterPlugin, FlutterSceneLifeCycleDeleg
             result(WidgetStore.takeBoops())
         case "takeSeen":
             result(WidgetStore.takeSeen())
+        case "artDir":
+            result(WidgetStore.artDir?.path)
         case "phoneQuiet":
             // The silent switch mutes the app's sounds (ambient audio session).
             result(["sound": true, "haptics": true])

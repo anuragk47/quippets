@@ -11,7 +11,6 @@ import 'face.dart';
 abstract class Wear {
   static const partyHat = 'party_hat';
   static const sparkles = 'sparkles';
-  static const tie = 'tie';
   static const shadesChain = 'shades_chain';
   static const shades = 'shades';
   static const glasses = 'glasses';
@@ -23,13 +22,13 @@ abstract class Wear {
   static const headphones = 'headphones';
 
   static const all = [
-    partyHat, sparkles, tie, shadesChain, shades, glasses, heartShades,
+    partyHat, sparkles, shadesChain, shades, glasses, heartShades,
     crown, gradCap, wizardHat, nightcap, headphones,
   ];
 }
 
 /// One accessory pixel, in half sprite cells from the sprite's top left.
-/// [clip]: only drawn over the pet (a chain or tie worn on its body).
+/// [clip]: only drawn over the pet (a chain worn on its body).
 /// [head]: moves with the head (hats, glasses), else with the body.
 class WearPx {
   final int x;
@@ -92,14 +91,19 @@ int _room(_Occ occ, double x, double y) {
   return n;
 }
 
-/// The row just under the pet's lowest cell near column [x] (for a head
-/// with no body, things worn round the neck hang below it).
-double _under(_Occ occ, double x) {
-  var bottom = -1;
-  for (final p in occ.all) {
-    if ((p.x + .5 - x).abs() < 1 && p.y > bottom) bottom = p.y;
+/// The row just under the head at column [x], going down from row [from]
+/// (for a head with no body below, a chain hangs from there: under the
+/// chin, or under a snake's jaw, not under the whole pet).
+double _under(_Occ occ, double x, double from) {
+  final cx = x.floor();
+  var y = from.floor();
+  while (y < 40 && !occ.has(cx, y)) {
+    y++; // start inside the pet
   }
-  return bottom + 1.0;
+  while (y < 40 && occ.has(cx, y)) {
+    y++;
+  }
+  return y.toDouble();
 }
 
 /// Where a hat sits: the middle of the head (between the eyes) and the top
@@ -183,9 +187,23 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
       return c != null && c.computeLuminance() < .06;
     }
 
-    final lo = boxes.reduce((a, b) => a.x < b.x ? a : b), hi = boxes.reduce((a, b) => a.x > b.x ? a : b);
-    final midY = lo.y + lo.h ~/ 2;
-    final frame = darkAt(lo.x - 2, midY) && darkAt(hi.x + hi.w + 1, midY) ? const Color(0xFFC9C3E0) : _ink;
+    // Look at the pet under each frame's edge (outlines and eye whites
+    // aside): mostly dark (penguin, ladybug) means light frames.
+    var nDark = 0, nLit = 0;
+    for (final b in boxes) {
+      for (var x = b.x - 1; x <= b.x + b.w; x++) {
+        for (final y in [b.y - 1, b.y + b.h]) {
+          final c = skin[(x / 2).floor() * 1000 + (y / 2).floor()];
+          if (c == null) continue;
+          if (darkAt(x, y)) {
+            nDark++;
+          } else {
+            nLit++;
+          }
+        }
+      }
+    }
+    final frame = nDark > nLit * 2 ? const Color(0xFFC9C3E0) : _ink;
     for (final b in boxes) {
       if (hearts) {
         // A heart over each eye, at least 7 wide.
@@ -235,7 +253,8 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
     final n = _neck(face, occ);
     final worn = _room(occ, n.x, n.y) >= 3;
     final cx = (n.x * 2).round();
-    final ay = ((worn ? n.y : _under(occ, n.x)) * 2).round() - 1;
+    final from = eyes.length == 1 ? eyes.first.at.dy : n.y - 1;
+    final ay = ((worn ? n.y : _under(occ, n.x, from)) * 2).round() - 1;
     const hw = 6;
     for (var i = -hw; i <= hw; i++) {
       final dy = (3 * (1 - (i / hw) * (i / hw))).round();
@@ -246,32 +265,6 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
       put(cx - 1, y, y == ay + 4 ? const Color(0xFFFFF1B0) : _gold, clip: worn, head: false);
       put(cx, y, _gold, clip: worn, head: false);
     }
-    return out;
-  }
-
-  if (wear == Wear.tie) {
-    // A shirt collar and tie: worn on the body when there's room, else
-    // hanging under the head like the chain.
-    final n = _neck(face, occ);
-    final worn = _room(occ, n.x, n.y) >= 4;
-    const rows = ['WW.kk.WW', '.WWkkWW.', '...tt...', '..tttt..', '..tttt..', '..tttt..', '...tt...'];
-    const colors = {'k': Color(0xFFB23A2E), 't': Color(0xFFE8553F), 'W': Color(0xFFF4EFFC)};
-    final cx = (n.x * 2).round();
-    final ay = worn ? (n.y * 2).round() + 1 : (_under(occ, n.x) * 2).round() - 2;
-    final tie = <int, Color>{};
-    for (var y = 0; y < rows.length; y++) {
-      for (var x = 0; x < rows[y].length; x++) {
-        final c = colors[rows[y][x]];
-        if (c != null) tie[(cx - 4 + x) * 1000 + ay + y] = c;
-      }
-    }
-    for (final k in tie.keys) {
-      final x = k ~/ 1000, y = k % 1000;
-      for (final d in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
-        if (!tie.containsKey((x + d.$1) * 1000 + y + d.$2)) put(x + d.$1, y + d.$2, _ink, clip: worn, head: false);
-      }
-    }
-    tie.forEach((k, c) => put(k ~/ 1000, k % 1000, c, clip: worn, head: false));
     return out;
   }
 

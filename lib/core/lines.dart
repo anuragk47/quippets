@@ -57,7 +57,7 @@ const personalities = <Personality>[
   Personality('Sassy', 'Teasing and strong opinions', [Cat.roast, Cat.take], mood: 'smug'),
   Personality('Sweetheart', 'Kind words and cheering you on', [Cat.cheesy, Cat.pep], mood: 'love'),
   Personality('Mystic', 'Wisdom and little predictions', [Cat.fortune, Cat.quote], mood: 'bliss', wear: 'sparkles'),
-  Personality('Corporate buddy', 'Speaks fluent jargon, means none of it', [Cat.office], mood: 'bored', wear: 'tie'),
+  Personality('Corporate buddy', 'Speaks fluent jargon, means none of it', [Cat.office], mood: 'bored'),
   Personality('Rapper', 'Small pet, big bars', [Cat.rap], mood: 'joy', wear: 'shades_chain'),
   Personality('Brainy', 'Facts, quizzes, words and history', [Cat.fact, Cat.quiz, Cat.word, Cat.day], mood: 'curious', wear: 'glasses'),
 ];

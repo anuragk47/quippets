@@ -11,6 +11,12 @@ import 'lines.dart';
 /// - `queue.<petId>.<category>`: JSON list of upcoming lines (written by the
 ///   app, popped by the widget). Each line is {tag, dot, text, answer?, id?};
 ///   id is the line's fingerprint (see lineId in lines.dart).
+/// - `boopTotals`: {pet: boops counted by the app}; a widget adds its own
+///   untaken `boops.<pet>` and shows the total.
+/// - `lastActive`: {pet: epoch ms the app last saw it booped}; widgets also
+///   keep their own `lastTap.<pet>` and get bored or doze off without either.
+/// - Queued lines also carry `face` and `wear`, the pose the pet reacts with
+///   (pictures drawn by the app: lib/core/widget_art.dart).
 /// - `seen`: fingerprints of queued lines the widget showed, space-separated
 ///   (written by the widget, taken and reset by the app: they count as seen).
 /// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there; Android.
@@ -121,6 +127,13 @@ class WidgetBridge {
     if (!supported) return const {};
     final raw = await _safe(() => _ch.invokeMethod<Map<Object?, Object?>>('takeBoops')) ?? const {};
     return raw.map((k, v) => MapEntry(k as String, (v as num).toInt()));
+  }
+
+  /// Where widgets look for the app-drawn pet pictures (WidgetArt):
+  /// Android: the app's files; iOS: the App Group container.
+  static Future<String?> artDir() async {
+    if (!supported) return null;
+    return _safe(() => _ch.invokeMethod<String>('artDir'));
   }
 
   /// Fingerprints of queued lines that widgets showed since the last call
