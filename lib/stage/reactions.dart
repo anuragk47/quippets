@@ -61,7 +61,7 @@ String? wearFor(Line l, String mood, Random rng) {
     case Cat.take:
       return one([(.3, Wear.shades), (.25, Wear.crown)]);
     case Cat.office:
-      return one([(.3, Wear.glasses), (.15, Wear.shades)]);
+      return one([(.45, Wear.badge), (.15, Wear.glasses)]);
     case Cat.fact:
     case Cat.word:
     case Cat.day:

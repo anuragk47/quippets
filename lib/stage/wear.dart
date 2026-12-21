@@ -20,10 +20,11 @@ abstract class Wear {
   static const wizardHat = 'wizard_hat';
   static const nightcap = 'nightcap';
   static const headphones = 'headphones';
+  static const badge = 'badge';
 
   static const all = [
     partyHat, sparkles, shadesChain, shades, glasses, heartShades,
-    crown, gradCap, wizardHat, nightcap, headphones,
+    crown, gradCap, wizardHat, nightcap, headphones, badge,
   ];
 }
 
@@ -265,6 +266,59 @@ List<WearPx> wearPixels(Pet pet, String? wear) {
       put(cx - 1, y, y == ay + 4 ? const Color(0xFFFFF1B0) : _gold, clip: worn, head: false);
       put(cx, y, _gold, clip: worn, head: false);
     }
+    return out;
+  }
+
+  if (wear == Wear.badge) {
+    // An office ID card on a lanyard: the cord comes down from either side
+    // of the neck to a clip, the card hangs from it. On the body when there's
+    // room, else under the chin like the chain.
+    final n = _neck(face, occ);
+    final worn = _room(occ, n.x, n.y) >= 4;
+    final cx = (n.x * 2).round();
+    final from = eyes.length == 1 ? eyes.first.at.dy : n.y - 1;
+    final ay = ((worn ? n.y : _under(occ, n.x, from)) * 2).round() - 1;
+    const cord = Color(0xFF3D8FD6), cordDark = Color(0xFF2A6AA8);
+    for (var i = 0; i <= 4; i++) {
+      // Two strands, from 5 out at the neck to 1 out at the clip.
+      final dx = 5 - i;
+      put(cx - dx - 1, ay + i, i.isEven ? cord : cordDark, head: false);
+      put(cx + dx, ay + i, i.isEven ? cord : cordDark, head: false);
+    }
+    const card = [
+      '..gg...',
+      'WWWWWWW',
+      'BBBBBBB',
+      'WppWddW',
+      'WppWWWW',
+      'WWWdddW',
+      'WWWWWWW',
+    ];
+    const colors = {
+      'g': Color(0xFFB9B3D1),
+      'W': Color(0xFFF4EFFC),
+      'B': Color(0xFF3D8FD6),
+      'p': Color(0xFFF2B48A),
+      'd': Color(0xFF8A86A0),
+    };
+    final left = cx - 3, top = ay + 4;
+    final px = <int, Color>{};
+    for (var y = 0; y < card.length; y++) {
+      for (var x = 0; x < card[y].length; x++) {
+        final c = colors[card[y][x]];
+        if (c != null) px[(left + x + 500) * 1000 + top + y + 500] = c;
+      }
+    }
+    for (final k in px.keys) {
+      for (final d in const [1000, -1000, 1, -1]) {
+        final kk = k + d;
+        if (!px.containsKey(kk) && card[0].length > 0) {
+          final y = kk % 1000 - 500;
+          if (y > top) put(kk ~/ 1000 - 500, y, _ink, head: false); // no outline over the clip's top
+        }
+      }
+    }
+    px.forEach((k, c) => put(k ~/ 1000 - 500, k % 1000 - 500, c, head: false));
     return out;
   }
 
