@@ -49,10 +49,8 @@ void main() {
     'iphone-large': (Size(440, 956), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
     'iphone-medium': (Size(402, 874), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
     // iPhone Duo reports the strip with its camera and status as a right inset.
-    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(top: 24, bottom: 24), ios),
-    'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, bottom: 24), ios),
-    'duo-outer-inset': (Size(466, 678), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
-    'duo-inner-inset': (Size(951, 669), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
+    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
+    'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
     'ipad': (Size(1376, 1032), 2, EdgeInsets.only(top: 32, bottom: 20), ios),
     'android': (Size(412, 860), 3, EdgeInsets.only(top: 44, bottom: 24), android),
     'tablet-7': (Size(600, 960), 2.5, EdgeInsets.only(top: 32, bottom: 24), android),
@@ -223,6 +221,8 @@ void main() {
     testWidgets('$name: pets', (tester) async {
       await show(tester, ['cat', 'whale', 'alien']);
       await boop(tester, 'cat', _l(Cat.pun, 'That boop was purr-fect.'), moods: {'joy', 'laugh'}, as: 'cat');
+      await show(tester, ['whale', 'cat', 'alien'], boops: 262);
+      await boop(tester, 'whale', _l(Cat.pun, 'Whale hello there!'), moods: {'joy', 'laugh'}, as: 'whale');
       await leave(tester);
     }, timeout: const Timeout(Duration(minutes: 15)));
 
