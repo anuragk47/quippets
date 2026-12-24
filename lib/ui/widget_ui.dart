@@ -96,7 +96,7 @@ Future<void> addAWidget(BuildContext context) async {
   );
 }
 
-/// Adds a Wide widget for [pet]: Android asks the launcher to place one;
+/// Adds a widget for [pet]: Android asks the launcher to place a Wide one;
 /// iOS doesn't let apps add widgets, so it shows how.
 Future<void> addToHomeScreen(BuildContext context, Pet pet) async {
   if (WidgetBridge.isIOS) return showAddWidgetHowTo(context, pet);
@@ -104,7 +104,7 @@ Future<void> addToHomeScreen(BuildContext context, Pet pet) async {
   if (!ok && context.mounted) toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
 }
 
-/// iOS: how to add the Wide widget and put [pet] on it. With [choices], you
+/// iOS: how to add a widget and put [pet] on it. With [choices], you
 /// first pick who it's for, and the steps follow.
 Future<void> showAddWidgetHowTo(BuildContext context, Pet pet, {List<Pet> choices = const [], Set<String> placed = const {}}) {
   const steps = [
