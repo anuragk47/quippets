@@ -411,7 +411,7 @@ class _BoopButtonState extends State<_BoopButton> with SingleTickerProviderState
             builder: (context, child) {
               final t = _pop.isAnimating ? (_pop.value / .45).clamp(0.0, 1.0) : 1.0;
               final up = t < .3 ? t / .3 : 1 - Curves.easeOut.transform((t - .3) / .7);
-              return Transform.scale(scale: 1 + .28 * up, child: child);
+              return Transform.scale(scale: 1 + .18 * up, child: child);
             },
             child: number,
           ),
