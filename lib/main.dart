@@ -14,6 +14,8 @@ import 'core/tokens.dart';
 import 'core/web_ready.dart';
 import 'core/widget_bridge.dart';
 import 'core/widget_sync.dart';
+import 'games/day.dart';
+import 'games/packs.dart';
 import 'ui/frame_hud.dart';
 import 'ui/onboarding.dart';
 import 'ui/shell.dart';
@@ -44,7 +46,7 @@ void _registerLicences() {
     const bundled = {
       'Pixbits (pet art, Jahanvi Singh)': 'THIRD_PARTY_LICENSE_PIXBITS.txt',
       'Pixelify Sans (font)': 'assets/fonts/OFL.txt',
-      'Silkscreen (Quippets Digits font)': 'assets/fonts/OFL-Silkscreen.txt',
+      'Silkscreen (Quippets Digits and Letters fonts)': 'assets/fonts/OFL-Silkscreen.txt',
     };
     for (final e in bundled.entries) {
       yield LicenseEntryWithLineBreaks([e.key], await rootBundle.loadString(e.value));
@@ -100,7 +102,7 @@ class _BootState extends State<Boot> {
     Pp.reg = await regF;
     Pp.lib = await libF;
     Pp.state.dropMissing((id) => Pp.reg.byId(id) != null);
-    Pp.picker = LinePicker(Pp.lib, Pp.state, petById: Pp.reg.byId);
+    Pp.picker = LinePicker(Pp.lib, Pp.state, petById: Pp.reg.byId)..secretWords = (forWidget) => Packs.answersAhead(forWidget ? 21 : 2);
     Sfx.i.init();
     // Web: decode your pets' sounds right after the first tap.
     Sfx.i.warmUp = () => Pp.state.adopted.map((id) => Pp.reg.byId(id)?.sound).whereType<String>();
@@ -117,7 +119,11 @@ class _BootState extends State<Boot> {
     // Android: feed the home-screen widgets (no-op on web).
     unawaited(WidgetSync.i.start());
     // Hide the web page's pixel loader once the first real screen has drawn.
-    WidgetsBinding.instance.addPostFrameCallback((_) => signalReady());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      signalReady();
+      Today.i.watch();
+      unawaited(Packs.loadWords());
+    });
   }
 
   @override

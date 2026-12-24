@@ -9,6 +9,7 @@ import '../core/models.dart';
 import '../core/state.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
+import '../games/ui/play_sheet.dart' show leavePlay;
 import 'all_screen.dart';
 import 'first_run_tips.dart';
 import 'floating_footer.dart';
@@ -83,6 +84,7 @@ class _ShellState extends State<Shell> {
     final u = WidgetBridge.link.value;
     if (u == null || !mounted) return;
     WidgetBridge.link.value = null;
+    leavePlay();
     final parts = [u.host, ...u.pathSegments].where((p) => p.isNotEmpty).toList();
     if (parts.length < 2) return;
     if (parts[0] == 'pet') {

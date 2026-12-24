@@ -29,6 +29,7 @@ flutter:
     - assets/pets/core/
     - assets/pets/christmas/
     - assets/lines/
+    - assets/games/
     - assets/sounds/
     # Licence texts shipped inside the app (shown on Settings > Open-source licences).
     - THIRD_PARTY_LICENSE_PIXBITS.txt
@@ -45,3 +46,7 @@ flutter:
     - family: QuippetsDigitsBold
       fonts:
         - asset: assets/fonts/QuippetsDigits-Bold.ttf
+    # A to Z only, also from Silkscreen: Chewed word and the Quiz (Pixelify's C reads as O).
+    - family: QuippetsLetters
+      fonts:
+        - asset: assets/fonts/QuippetsLetters-Regular.ttf

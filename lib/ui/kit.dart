@@ -24,6 +24,9 @@ class Pressable extends StatefulWidget {
   final String? semanticLabel;
   final bool selected;
 
+  /// No edge underneath: a tap target that isn't a raised button.
+  final bool flat;
+
   const Pressable({
     super.key,
     required this.child,
@@ -36,6 +39,7 @@ class Pressable extends StatefulWidget {
     this.border,
     this.semanticLabel,
     this.selected = false,
+    this.flat = false,
   });
 
   @override
@@ -83,7 +87,7 @@ class _PressableState extends State<Pressable> {
               color: _down ? widget.pressedColor : widget.color,
               borderRadius: BorderRadius.circular(widget.radius),
               border: _focus ? Border.all(color: C.accent, width: 3) : widget.border,
-              boxShadow: enabled ? [BoxShadow(color: C.edge, offset: Offset(0, _down ? 1 : 3))] : null,
+              boxShadow: enabled && !widget.flat ? [BoxShadow(color: C.edge, offset: Offset(0, _down ? 1 : 3))] : null,
             ),
             alignment: Alignment.center,
             child: widget.child,
@@ -321,6 +325,16 @@ class PxIcon extends StatelessWidget {
     'claude': ['..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '..XX.XXXXXX.XX..', '..XX.XXXXXX.XX..', 'XXXXXXXXXXXXXXXX', 'XXXXXXXXXXXXXXXX', '..XXXXXXXXXXXX..', '..XXXXXXXXXXXX..', '...X.X....X.X...', '...X.X....X.X...'],
     'heart': ['........', '.XX..XX.', 'XXXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '..XXXX..', '...XX...'],
     'check': ['........', '.......X', '......XX', 'X....XX.', 'XX..XX..', '.XXXX...', '..XX....', '........'],
+    // For the games in Play.
+    'swap': ['..X.....', '.XXXXXX.', '.XXXXXX.', '..X.....', '.....X..', '.XXXXXX.', '.XXXXXX.', '.....X..'],
+    'del': ['........', '..XXXXXX', '.XX.XX.X', 'XXXX..XX', 'XXXX..XX', '.XX.XX.X', '..XXXXXX', '........'],
+    'nose': ['........', '..XXXX..', '.XXXXXX.', 'XX.XX.XX', 'XX.XX.XX', '.XXXXXX.', '..XXXX..', '........'],
+    'belt': ['..XXXX..', '..X..X..', '..X..X..', '.XXXXXX.', '.XXXXXX.', '.XXXXXX.', '.XXXXXX.', '.XXXXXX.'],
+    'wheel': ['..XXXX..', '.X....X.', 'X......X', 'XXXXXXXX', 'X.XXXX.X', 'X..XX..X', '.X.XX.X.', '..XXXX..'],
+    'bang': ['...XX...', '...XX...', '...XX...', '...XX...', '...XX...', '........', '...XX...', '...XX...'],
+    'burp': ['........', '...XXX..', '..XXXXX.', '.XXXXXXX', 'XXXXXXXX', 'XXXXXXXX', '.XXXXXX.', '........'],
+    'again': ['.XXXXX..', 'XXXXXXX.', '.X....X.', '.....XXX', 'XXX.....', '.X....X.', '.XXXXXXX', '..XXXXX.'],
+    'pad': ['..........', '..........', '.XXXXXXXX.', 'XX.XXXX.XX', 'X...XXXXXX', 'XX.XXX.XXX', 'XXX....XXX', 'XX......XX', '..........', '..........'],
     'close': ['X......X', '.X....X.', '..X..X..', '...XX...', '...XX...', '..X..X..', '.X....X.', 'X......X'],
   };
 
@@ -426,21 +440,34 @@ void toast(BuildContext context, String msg) {
 /// and above the keyboard.
 ///
 /// [footer], if given, stays pinned under the scroll (e.g. a Done button).
-Future<T?> showPxSheet<T>(BuildContext context, {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer}) {
+/// [trailing] sits at the right of the title. [side] is the space left and
+/// right of everything.
+Future<T?> showPxSheet<T>(BuildContext context,
+    {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer, Widget? trailing, double side = 26}) {
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
     const bottom = 26.0;
     // Phones on their side: nothing is pinned, or the list would have no room.
     final pinned = footer != null && MediaQuery.of(ctx).size.height >= 500;
     return Padding(
-        padding: const EdgeInsets.fromLTRB(26, 12, 26, 0),
+        padding: EdgeInsets.fromLTRB(side, 12, side, 0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (!wide)
               Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 18), decoration: BoxDecoration(color: C.quietEdge, borderRadius: BorderRadius.circular(3)))),
-            Text(title, style: px(24, w: 700, color: C.accent, height: 1.1)),
+            if (trailing == null)
+              Text(title, style: px(24, w: 700, color: C.accent, height: 1.1))
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Row(children: [
+                  Expanded(child: Text(title, style: px(24, w: 700, color: C.accent, height: 1.1))),
+                  trailing,
+                  if (wide) const CloseSheet(),
+                ]),
+              ),
             const SizedBox(height: 18),
             Flexible(
               child: SingleChildScrollView(
@@ -491,6 +518,26 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
     barrierColor: C.scrim,
     builder: (ctx) => _PullToClose(builder: (physics) => content(ctx, physics: physics)),
   );
+}
+
+/// The × at the top right of a pop-up.
+class CloseSheet extends StatelessWidget {
+  const CloseSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(left: 4),
+        child: Pressable(
+          onTap: () => Navigator.of(context).maybePop(),
+          height: 44,
+          radius: 22,
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          color: Colors.transparent,
+          flat: true,
+          semanticLabel: 'Close',
+          child: const PxIcon('close', size: 14, color: C.mute),
+        ),
+      );
 }
 
 /// The sheet's background, plus pull-down-to-close from inside its scroll.

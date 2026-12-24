@@ -274,6 +274,10 @@ class LinePicker {
   /// often as one with lines still to read.
   static const readWeight = 0.35;
 
+  /// Words not to give away: Chewed word's answers for the next few days
+  /// (further ahead for lines that wait in a widget's queue). Set at boot.
+  Set<String> Function(bool forWidget)? secretWords;
+
   /// Fingerprints of lines sitting in widget queues ([setReserved]).
   final Set<String> reserved = {};
 
@@ -330,13 +334,14 @@ class LinePicker {
 
   /// Picks one of [ids] (each with a weight, 1 if [weights] is null) and
   /// returns its index. With [reserve], the line is set aside for a widget
-  /// instead of marked as seen.
-  int _choose(List<String> ids, {List<double>? weights, bool reserve = false}) {
+  /// instead of marked as seen. [skip] are lines not to show for now.
+  int _choose(List<String> ids, {List<double>? weights, bool reserve = false, Set<String> skip = const {}}) {
     if (ids.length <= 1) {
       if (ids.isNotEmpty) reserve ? _reserve(ids[0]) : _mark(ids[0]);
       return 0;
     }
-    var pool = [for (var i = 0; i < ids.length; i++) if (!reserved.contains(ids[i])) i];
+    var pool = [for (var i = 0; i < ids.length; i++) if (!reserved.contains(ids[i]) && !skip.contains(ids[i])) i];
+    if (pool.isEmpty) pool = [for (var i = 0; i < ids.length; i++) if (!skip.contains(ids[i])) i];
     if (pool.isEmpty) pool = [for (var i = 0; i < ids.length; i++) i];
     var choices = [for (final i in pool) if (_recent(ids[i]) < 0) i];
     if (choices.isEmpty) {
@@ -463,16 +468,12 @@ class LinePicker {
     }
     if (c == Cat.quiz) {
       if (lib.quizzes.isEmpty) return sound();
-      final i = _choose(lib.quizIds, reserve: reserve);
-      final q = lib.quizzes[i];
-      // The right answer is listed first in the file; shuffle where it sits.
-      final order = List<int>.generate(q.length - 1, (i) => i + 1)..shuffle(_rng);
-      return Line(catMeta[c]!.tag, catMeta[c]!.dot, q[0],
-          cat: c, options: [for (final i in order) q[i]], correct: order.indexOf(1), id: lib.quizIds[i]);
+      return _quizLine(reserve: reserve);
     }
     if (c == Cat.word) {
       if (lib.words.isEmpty) return sound();
-      final i = _choose(lib.wordIds, reserve: reserve);
+      final secret = secretWords?.call(reserve) ?? const <String>{};
+      final i = _choose(lib.wordIds, reserve: reserve, skip: {for (final w in secret) lineId(w)});
       final w = lib.words[i];
       final word = w[0].isEmpty ? w[0] : '${w[0][0].toUpperCase()}${w[0].substring(1)}';
       return _line(c, '$word: ${w.length > 1 ? w[1] : ''}.', lib.wordIds[i]);
@@ -499,6 +500,25 @@ class LinePicker {
     // Rap verses are written "line one / line two" and show on two lines.
     if (c == Cat.rap) text = text.replaceAll(' / ', '\n');
     return _line(c, text, ids[i]);
+  }
+
+  Line _quizLine({bool reserve = false}) {
+    final i = _choose(lib.quizIds, reserve: reserve);
+    final q = lib.quizzes[i];
+    // The right answer is listed first in the file; shuffle where it sits.
+    final order = List<int>.generate(q.length - 1, (i) => i + 1)..shuffle(_rng);
+    return Line(catMeta[Cat.quiz]!.tag, catMeta[Cat.quiz]!.dot, q[0],
+        cat: Cat.quiz, options: [for (final i in order) q[i]], correct: order.indexOf(1), id: lib.quizIds[i]);
+  }
+
+  /// The next question for the Quiz in Play. The same questions and the same
+  /// memory as pets with a Quiz trait: one seen here counts as seen there.
+  /// Doesn't touch what any pet says next.
+  Line quiz() {
+    if (s.bags.isNotEmpty) _migrate();
+    final l = _quizLine();
+    s.touch(notify: false);
+    return l;
   }
 
   /// History from within a week either side of today.

@@ -7,6 +7,7 @@ import '../core/models.dart';
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import '../core/widget_sync.dart';
+import '../games/ui/play_sheet.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
 import 'pet_layout.dart';
@@ -15,7 +16,7 @@ import 'share_card.dart';
 import 'widget_ui.dart';
 
 /// A pet's page: its habitat fills the screen, the pet stands on it, and one
-/// card holds its name, boops, personality, share and one action.
+/// card holds its name, boops, share, personality, Play and one action.
 /// [viewMode] = not adopted yet (opened from All pets): you can boop it and
 /// change what it says, then adopt or swap.
 class PetScreen extends StatefulWidget {
@@ -152,17 +153,20 @@ class _PetScreenState extends State<PetScreen> {
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.3,
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
                   decoration: floating(cardRadius),
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     _Header(pet: pet, name: name, viewMode: viewMode),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     Row(children: [
                       Expanded(
                         child: KeyedSubtree(key: widget.personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
                       ),
-                      const SizedBox(width: 8),
-                      ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
+                      // Games are played with a pet of yours.
+                      if (!viewMode) ...[
+                        const SizedBox(width: 8),
+                        Expanded(child: PlayTile(pet: pet)),
+                      ],
                     ]),
                     if (viewMode)
                       Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
@@ -253,48 +257,52 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Pp.state;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+      padding: const EdgeInsets.only(left: 6),
       child: Row(children: [
         Expanded(
-          child: viewMode
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24)),
-                  const SizedBox(height: 3),
-                  Text('Not adopted yet', style: px(13, color: C.mute, height: 1.2)),
-                ])
-              : Row(children: [
-                  Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))),
-                  Semantics(
-                    button: true,
-                    label: 'Give a nickname',
-                    child: Tooltip(
-                      message: 'Give a nickname',
-                      excludeFromSemantics: true,
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: InkWell(
-                          onTap: () => _nickname(context, pet),
-                          borderRadius: BorderRadius.circular(12),
-                          child: const SizedBox(width: 44, height: 36, child: Center(child: PxIcon('pencil', size: 16, color: C.mute))),
-                        ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (viewMode)
+              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))
+            else
+              Row(children: [
+                Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))),
+                Semantics(
+                  button: true,
+                  label: 'Give a nickname',
+                  child: Tooltip(
+                    message: 'Give a nickname',
+                    excludeFromSemantics: true,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(
+                        onTap: () => _nickname(context, pet),
+                        borderRadius: BorderRadius.circular(12),
+                        child: const SizedBox(width: 44, height: 30, child: Center(child: PxIcon('pencil', size: 16, color: C.mute))),
                       ),
                     ),
                   ),
-                ]),
+                ),
+              ]),
+            SizedBox(height: viewMode ? 4 : 1),
+            if (viewMode)
+              Text('Not adopted yet', style: px(13, color: C.mute, height: 1.2))
+            else
+              // Only this counter rebuilds on a boop.
+              ValueListenableBuilder<int>(
+                valueListenable: s.boopTick,
+                builder: (context, _, __) {
+                  final boops = s.boops[pet.id] ?? 0;
+                  return Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                    Text('$boops', style: px(14, w: 700, color: C.accent, height: 1.2)),
+                    const SizedBox(width: 5),
+                    Text(boops == 1 ? 'boop' : 'boops', style: px(14, color: C.mute, height: 1.2)),
+                  ]);
+                },
+              ),
+          ]),
         ),
         const SizedBox(width: 8),
-        // Only this counter rebuilds on a boop.
-        ValueListenableBuilder<int>(
-          valueListenable: s.boopTick,
-          builder: (context, _, __) {
-            final boops = s.boops[pet.id] ?? 0;
-            return Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-              Text('$boops', style: px(24, w: 700, color: C.accent, height: 1)),
-              const SizedBox(width: 6),
-              Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
-            ]);
-          },
-        ),
+        ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 48, radius: 16, color: C.raised),
       ]),
     );
   }
@@ -357,6 +365,7 @@ class _SaysRow extends StatelessWidget {
         onTap: onTap,
         height: 52,
         radius: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         semanticLabel: 'Personality: $label. Change',
         // "Personality" on top, the choice below, so long names like
         // "This week in history" fit (and end in "…" if they ever don't).

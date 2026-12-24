@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check for near-duplicate lines
         run: python3 tools/check_lines.py
+      - name: Check every daily puzzle
+        run: python3 tools/check_games.py
       - uses: subosito/flutter-action@v2
         with:
           # Pinned so builds don't change under us; bump on purpose.
@@ -27,8 +29,15 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - run: flutter test
+        run: |
+          mkdir -p tools/bench/shots
+          set -o pipefail
+          flutter analyze --no-fatal-infos --no-fatal-warnings | tee tools/bench/shots/analyze.txt
+      # The logs go out with the screenshots, so a failed run can be read there too.
+      - name: Test
+        run: |
+          set -o pipefail
+          flutter test --reporter expanded | tee tools/bench/shots/test.txt
         env:
           SHARE_SHOTS: tools/bench/shots  # share cards and app layouts, pushed with the other shots
       - run: flutter build web --release --base-href /
