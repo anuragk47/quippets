@@ -12,6 +12,8 @@ import Foundation
 enum WidgetStore {
     static let group = "group.com.anuragk.quippets"
     static let widgetKind = "QuippetsWide"
+    /// The "pet" of a widget added before any were adopted: whoever's around.
+    static let autoPet = "auto"
 
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 
@@ -48,7 +50,7 @@ enum WidgetStore {
     /// The pet a widget shows: its own setting, else the last pet, else the
     /// first adopted one.
     static func petFor(configured: String?, _ st: AppState) -> String? {
-        if let c = configured { return c }
+        if let c = configured, c != autoPet { return c }
         if let l = st.lastPet, st.isAdopted(l) { return l }
         return st.adopted.first
     }

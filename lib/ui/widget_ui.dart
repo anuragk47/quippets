@@ -110,7 +110,7 @@ Future<void> showAddWidgetHowTo(BuildContext context, Pet pet, {List<Pet> choice
   const steps = [
     'Touch and hold an empty spot on your home screen until the apps jiggle.',
     'Tap Edit at the top, then Add Widget (or the + button).',
-    'Search for Quippets, pick Wide, and tap Add Widget.',
+    'Search for Quippets, swipe to the size you like, and tap Add Widget.',
   ];
   return showPxSheet<void>(
     context,

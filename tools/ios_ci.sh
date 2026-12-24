@@ -28,11 +28,12 @@ xcrun simctl install "$UDID" "$APP"
 shot() { xcrun simctl io "$UDID" screenshot "shots/$1.png" >/dev/null 2>&1; echo "shot $1"; }
 
 # Widget gallery: every state the Wide widget can be in.
-for page in 1 2 3; do
+for page in 1 2 3 4 5 6; do
   xcrun simctl launch "$UDID" $BUNDLE -quippetsWidgetGallery $page
   sleep 10
   shot "widget-gallery-$page"
-  xcrun simctl terminate "$UDID" $BUNDLE || true
+  # Nothing left to close means the page crashed.
+  xcrun simctl terminate "$UDID" $BUNDLE || CRASHED="${CRASHED:-} $page"
   sleep 1
 done
 
@@ -60,4 +61,10 @@ shot app-from-widget-cold
 GROUP=$(xcrun simctl get_app_container "$UDID" $BUNDLE groups 2>/dev/null | head -1 | awk '{print $2}')
 echo "group container: $GROUP" > shots/app-group.txt
 find "$GROUP" -name '*.plist' -exec plutil -p {} \; >> shots/app-group.txt 2>&1 || true
+if [ -n "${CRASHED:-}" ]; then
+  sleep 10 # crash reports take a moment to appear
+  cp ~/Library/Logs/DiagnosticReports/Runner*.ips shots/ 2>/dev/null || true
+  echo "::error::Widget gallery crashed on page(s):$CRASHED"
+  exit 1
+fi
 exit 0
