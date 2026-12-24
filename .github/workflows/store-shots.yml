@@ -1,0 +1,44 @@
+name: Store screenshots
+
+# Sharp captures of the app at each store device's size, for the Play Store
+# and App Store listings. Pushed to the ci/store-shots branch.
+on:
+  push:
+    branches: [store-shots]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Capture
+        run: |
+          mkdir -p shots
+          H=$((10#$(date -u +%H)))
+          # A made-up time zone where it is noon (or 11 pm) right now.
+          tz() { local o=$((H - $1)); [ $o -gt 12 ] && o=$((o - 24)); [ $o -lt -12 ] && o=$((o + 24)); [ $o -ge 0 ] && echo "XXX+$o" || echo "XXX$o"; }
+          for t in day night; do
+            [ $t = day ] && Z=$(tz 12) || Z=$(tz 23)
+            echo "$t: TZ=$Z $(TZ=$Z date)"
+            TZ=$Z STORE_SHOTS=$PWD/shots STORE_TIME=$t flutter test --reporter expanded test/store_shots_test.dart > shots/log-$t.txt 2>&1 || echo "$t failed"
+            tail -40 shots/log-$t.txt
+          done
+      - name: Push to ci/store-shots
+        if: always()
+        run: |
+          cd shots
+          git init -q -b ci/store-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Store captures for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci/store-shots
