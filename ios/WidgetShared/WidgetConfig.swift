@@ -8,21 +8,29 @@ struct PetEntity: AppEntity {
 
     var id: String
     var name: String
+    private var picture: String
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)", image: .init(named: "pet_\(id)_idle"))
+        DisplayRepresentation(title: "\(name)", image: .init(named: "pet_\(picture)_idle"))
     }
 
     init(id: String, state st: WidgetStore.AppState = WidgetStore.state()) {
         self.id = id
-        name = st.nameOf(id)
+        if id == WidgetStore.autoPet {
+            let now = WidgetStore.petFor(configured: nil, st)
+            name = now.map { st.nameOf($0) } ?? "Your pet"
+            picture = now ?? "cat"
+        } else {
+            name = st.nameOf(id)
+            picture = id
+        }
     }
 }
 
 struct PetQuery: EntityQuery {
     func entities(for identifiers: [String]) async throws -> [PetEntity] {
         let st = WidgetStore.state()
-        return identifiers.filter { WidgetPets.byId($0) != nil }.map { PetEntity(id: $0, state: st) }
+        return identifiers.filter { $0 == WidgetStore.autoPet || WidgetPets.byId($0) != nil }.map { PetEntity(id: $0, state: st) }
     }
 
     func suggestedEntities() async throws -> [PetEntity] {
@@ -30,9 +38,10 @@ struct PetQuery: EntityQuery {
         return st.adopted.filter { WidgetPets.byId($0) != nil }.map { PetEntity(id: $0, state: st) }
     }
 
+    /// Never empty: Edit Widget would show a bare "Pet" instead of a name.
     func defaultResult() async -> PetEntity? {
         let st = WidgetStore.state()
-        return WidgetStore.petFor(configured: nil, st).map { PetEntity(id: $0, state: st) }
+        return PetEntity(id: WidgetStore.petFor(configured: nil, st) ?? WidgetStore.autoPet, state: st)
     }
 }
 

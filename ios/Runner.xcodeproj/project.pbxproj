@@ -24,9 +24,8 @@
 		A7C0DE000000000000000016 /* WidgetConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000007 /* WidgetConfig.swift */; };
 		A7C0DE000000000000000017 /* WidgetArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000008 /* WidgetArt.xcassets */; };
 		A7C0DE000000000000000018 /* widget_pets.json in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000009 /* widget_pets.json */; };
-		A7C0DE000000000000000019 /* PixelifySans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000A /* PixelifySans.ttf */; };
-		A7C0DE00000000000000001A /* QuippetsDigits-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000B /* QuippetsDigits-Regular.ttf */; };
-		A7C0DE00000000000000001B /* QuippetsDigits-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000C /* QuippetsDigits-Bold.ttf */; };
+		A7C0DE000000000000000019 /* QuippetsWidget-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000A /* QuippetsWidget-SemiBold.ttf */; };
+		A7C0DE00000000000000001A /* QuippetsWidget-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000B /* QuippetsWidget-Bold.ttf */; };
 		A7C0DE00000000000000001C /* QuippetsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000D /* QuippetsWidget.swift */; };
 		A7C0DE00000000000000001D /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000004 /* WidgetStore.swift */; };
 		A7C0DE00000000000000001E /* WidgetPets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000005 /* WidgetPets.swift */; };
@@ -34,9 +33,8 @@
 		A7C0DE000000000000000020 /* WidgetConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000007 /* WidgetConfig.swift */; };
 		A7C0DE000000000000000021 /* WidgetArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000008 /* WidgetArt.xcassets */; };
 		A7C0DE000000000000000022 /* widget_pets.json in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000009 /* widget_pets.json */; };
-		A7C0DE000000000000000023 /* PixelifySans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000A /* PixelifySans.ttf */; };
-		A7C0DE000000000000000024 /* QuippetsDigits-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000B /* QuippetsDigits-Regular.ttf */; };
-		A7C0DE000000000000000025 /* QuippetsDigits-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000C /* QuippetsDigits-Bold.ttf */; };
+		A7C0DE000000000000000023 /* QuippetsWidget-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000A /* QuippetsWidget-SemiBold.ttf */; };
+		A7C0DE000000000000000024 /* QuippetsWidget-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7C0DE00000000000000000B /* QuippetsWidget-Bold.ttf */; };
 		A7C0DE000000000000000026 /* QuippetsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A7C0DE000000000000000010 /* QuippetsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -108,9 +106,8 @@
 		A7C0DE000000000000000007 /* WidgetConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetConfig.swift; sourceTree = "<group>"; };
 		A7C0DE000000000000000008 /* WidgetArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WidgetArt.xcassets; sourceTree = "<group>"; };
 		A7C0DE000000000000000009 /* widget_pets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = widget_pets.json; sourceTree = "<group>"; };
-		A7C0DE00000000000000000A /* PixelifySans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = PixelifySans.ttf; sourceTree = "<group>"; };
-		A7C0DE00000000000000000B /* QuippetsDigits-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = QuippetsDigits-Regular.ttf; sourceTree = "<group>"; };
-		A7C0DE00000000000000000C /* QuippetsDigits-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = QuippetsDigits-Bold.ttf; sourceTree = "<group>"; };
+		A7C0DE00000000000000000A /* QuippetsWidget-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "QuippetsWidget-SemiBold.ttf"; sourceTree = "<group>"; };
+		A7C0DE00000000000000000B /* QuippetsWidget-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "QuippetsWidget-Bold.ttf"; sourceTree = "<group>"; };
 		A7C0DE00000000000000000D /* QuippetsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuippetsWidget.swift; sourceTree = "<group>"; };
 		A7C0DE00000000000000000E /* QuippetsWidget/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A7C0DE00000000000000000F /* QuippetsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuippetsWidget.entitlements; sourceTree = "<group>"; };
@@ -215,9 +212,8 @@
 		A7C0DE000000000000000028 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				A7C0DE00000000000000000A /* PixelifySans.ttf */,
-				A7C0DE00000000000000000B /* QuippetsDigits-Regular.ttf */,
-				A7C0DE00000000000000000C /* QuippetsDigits-Bold.ttf */,
+				A7C0DE00000000000000000A /* QuippetsWidget-SemiBold.ttf */,
+				A7C0DE00000000000000000B /* QuippetsWidget-Bold.ttf */,
 			);
 			name = Fonts;
 			path = "../assets/fonts";
@@ -360,9 +356,8 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 							A7C0DE000000000000000017 /* WidgetArt.xcassets in Resources */,
 				A7C0DE000000000000000018 /* widget_pets.json in Resources */,
-				A7C0DE000000000000000019 /* PixelifySans.ttf in Resources */,
-				A7C0DE00000000000000001A /* QuippetsDigits-Regular.ttf in Resources */,
-				A7C0DE00000000000000001B /* QuippetsDigits-Bold.ttf in Resources */,
+				A7C0DE000000000000000019 /* QuippetsWidget-SemiBold.ttf in Resources */,
+				A7C0DE00000000000000001A /* QuippetsWidget-Bold.ttf in Resources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -372,9 +367,8 @@
 			files = (
 				A7C0DE000000000000000021 /* WidgetArt.xcassets in Resources */,
 				A7C0DE000000000000000022 /* widget_pets.json in Resources */,
-				A7C0DE000000000000000023 /* PixelifySans.ttf in Resources */,
-				A7C0DE000000000000000024 /* QuippetsDigits-Regular.ttf in Resources */,
-				A7C0DE000000000000000025 /* QuippetsDigits-Bold.ttf in Resources */,
+				A7C0DE000000000000000023 /* QuippetsWidget-SemiBold.ttf in Resources */,
+				A7C0DE000000000000000024 /* QuippetsWidget-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
