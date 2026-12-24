@@ -194,7 +194,7 @@ void main() {
       await show(tester, ['cat', 'whale', 'alien']);
       await boop(tester, 'cat', _l(Cat.pun, 'That boop was purr-fect.'), moods: {'joy', 'laugh'}, as: 'cat');
       await show(tester, ['frog', 'cat', 'bee'], modes: {'frog': 'rap'}, boops: 340);
-      await boop(tester, 'frog', _l(Cat.rap, "Big dreams fit in a tiny head\nI rap them all before bed"), moods: {'cool', 'joy', 'smug', 'mischief'}, wear: 'shades_chain', as: 'frog');
+      await boop(tester, 'frog', _l(Cat.rap, "Tiny body, giant soul\nevery boop puts me in control"), moods: {'cool', 'joy', 'smug', 'mischief'}, wear: 'shades_chain', as: 'frog');
       await show(tester, ['whale', 'cat', 'alien'], boops: 262);
       await boop(tester, 'whale', _l(Cat.pun, 'Whale hello there!'), moods: {'joy', 'laugh'}, as: 'whale');
       await show(tester, ['fox', 'cat', 'whale'], modes: {'fox': 'fortune+quote'}, boops: 204);
