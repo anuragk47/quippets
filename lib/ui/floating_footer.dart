@@ -39,6 +39,7 @@ class FloatingFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width;
+    final pad = MediaQuery.viewPaddingOf(context);
     final gap = _gap(context);
     return Positioned(
       left: 0,
@@ -48,10 +49,10 @@ class FloatingFooter extends StatelessWidget {
       child: Stack(children: [
         const Positioned.fill(child: BottomFade()),
         Positioned(
-          left: 0,
-          right: 0,
+          left: pad.left,
+          right: pad.right,
           bottom: gap,
-          child: Center(heightFactor: 1, child: SizedBox(width: min(width ?? (w < 600 ? 344 : 400), w - 32), child: child)),
+          child: Center(heightFactor: 1, child: SizedBox(width: min(width ?? (w < 600 ? 344 : 400), w - pad.horizontal - 32), child: child)),
         ),
       ]),
     );

@@ -389,8 +389,8 @@ void toast(BuildContext context, String msg) {
       final mq = MediaQuery.of(context);
       return Positioned(
         top: kIsWeb ? 64 : mq.padding.top + 8,
-        left: 20,
-        right: 20,
+        left: 20 + mq.padding.left,
+        right: 20 + mq.padding.right,
         child: IgnorePointer(
           child: Center(
             child: Semantics(
@@ -502,7 +502,8 @@ Future<T?> showPxSheet<T>(BuildContext context,
       builder: (ctx) => Dialog(
         backgroundColor: C.bg,
         alignment: duo ? Alignment.centerRight : Alignment.center,
-        insetPadding: duo ? EdgeInsets.fromLTRB(40, 24, 90 + mq.padding.right, 24) : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        // The dialog already keeps clear of the safe area.
+        insetPadding: duo ? EdgeInsets.fromLTRB(40, 24, math.max(6, 90 - mq.padding.right), 24) : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius), side: const BorderSide(color: C.surfaceEdge)),
         child: ConstrainedBox(constraints: BoxConstraints(maxWidth: duo ? 368 : 480), child: Padding(padding: const EdgeInsets.only(top: 16), child: content(ctx))),
       ),

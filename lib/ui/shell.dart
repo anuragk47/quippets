@@ -270,7 +270,7 @@ class _ShellState extends State<Shell> {
                 selected: onPet ? 'pet:$_petId' : (_tab == NavTab.settings ? 'settings' : 'all'),
                 vertical: l.side,
                 labels: l.labels,
-                maxExtent: l.side ? l.size.height - l.navBottom - 8 : l.size.width - 16,
+                maxExtent: l.side ? l.size.height - l.navBottom - l.navTop : l.size.width - 16,
               ),
             ),
           ),
