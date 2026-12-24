@@ -306,7 +306,9 @@ class _PickScreenState extends State<PickScreen> {
             ]),
           ),
         ),
-        if (_sayPet != null) _bubble(),
+        // Positioned, so the page keeps its size: a Stack fits itself to any
+        // child that isn't.
+        if (_sayPet != null) Positioned(left: 0, top: 0, child: _bubble()),
       ]),
     );
   }

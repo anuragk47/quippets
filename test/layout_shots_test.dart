@@ -211,6 +211,15 @@ void main() {
 
       await show(tester, const PickScreen());
       await shot(tester, 'pick');
+      // Picking a pet makes it say hello; nothing else on the page moves.
+      final title = tester.getTopLeft(find.text('Pick your pets'));
+      final footer = tester.getRect(find.byType(PrimaryButton));
+      await tester.tap(find.byType(PetCard).first);
+      await settle(tester, 6);
+      expect(find.text('Adopt 1 pet'), findsOneWidget);
+      expect(tester.getTopLeft(find.text('Pick your pets')), title);
+      expect(tester.getRect(find.byType(PrimaryButton)), footer);
+      await shot(tester, 'picked');
       pets(['cat', 'whale', 'alien']);
       await show(tester, const GetAppScreen());
       expect(find.text('Maybe later'), findsOneWidget);
