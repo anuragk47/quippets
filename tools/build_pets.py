@@ -24,7 +24,7 @@ def write(folder,slug,v):
 core=[write('core',k,v) for k,v in CORE.items()]
 xm=[write('christmas',k,v) for k,v in XMAS.items()]
 idx={'collections':[
- {'id':'christmas','name':'Christmas specials','blurb':'The holiday gang, here all year.','showcase':True,'badge':'Christmas','pets':xm,'badgeColor':'#E0533D','badgeIcon':'flake'},
+ {'id':'christmas','name':'Christmas specials','blurb':'The holiday gang, here all year.','showcase':True,'pets':xm},
  {'id':'core','name':'Everyone','blurb':'','showcase':False,'pets':core}]}
 json.dump(idx,open(out+'/index.json','w'),indent=1)
 json.dump(petfaces.table(),open(out+'/faces.json','w'),separators=(',',':'))

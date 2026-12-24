@@ -5,7 +5,7 @@ import 'package:quippets/core/registry.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Christmas pets are here all year, tagged Christmas', () async {
+  test('Christmas pets are here all year, with no tag', () async {
     final reg = await PetRegistry.load();
     for (final now in [DateTime(2026, 12, 24), DateTime(2027, 1, 7), DateTime(2027, 7, 1)]) {
       final pets = reg.visible(now, const <String>{});
@@ -13,7 +13,7 @@ void main() {
       final xmas = pets.where((p) => p.collectionId == 'christmas').toList();
       expect(xmas.length, 5);
       for (final p in xmas) {
-        expect(reg.badgeFor(p, now), 'Christmas');
+        expect(reg.badgeFor(p, now), isNull);
       }
     }
   });

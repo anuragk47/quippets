@@ -5,16 +5,13 @@
    "name": "Christmas specials",
    "blurb": "The holiday gang, here all year.",
    "showcase": true,
-   "badge": "Christmas",
    "pets": [
     "christmas/elf.json",
     "christmas/reindeer.json",
     "christmas/gingerbread-man.json",
     "christmas/polar-bear.json",
     "christmas/snowman.json"
-   ],
-   "badgeColor": "#E0533D",
-   "badgeIcon": "flake"
+   ]
   },
   {
    "id": "core",
