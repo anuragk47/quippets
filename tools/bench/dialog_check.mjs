@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const [,, name, url] = process.argv;
+fs.mkdirSync('shots', { recursive: true });
+const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), JSON.stringify(JSON.stringify({ adopted: ['cat', 'whale', 'alien'], nicknames: {}, boops: {}, says: {}, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true, quizAdded: true })));
+const page = await ctx.newPage();
+await page.goto(url + '?time=day', { waitUntil: 'load' });
+await page.waitForTimeout(9000);
+await page.locator('flt-semantics-placeholder').dispatchEvent('click').catch(() => {});
+await page.waitForTimeout(800);
+await page.getByRole('button', { name: /^Personality/ }).first().click();
+await page.waitForTimeout(2500);
+const dump = await page.evaluate(() => {
+  const out = []; const walk = (e, d) => { if (e.tagName?.toLowerCase().startsWith('flt-semantics')) out.push('  '.repeat(d) + `${e.id} ${e.getAttribute('role') || '-'} "${(e.getAttribute('aria-label') || '').slice(0, 50)}" ${e.children.length}`); for (const c of e.children) walk(c, d + 1); };
+  walk(document.querySelector('flt-semantics-host'), 0); return out.join('\n');
+});
+fs.writeFileSync(`shots/dialog-${name}.txt`, dump);
+await page.screenshot({ path: `shots/dialog-${name}.png` });
+await browser.close();
