@@ -1,0 +1,13 @@
+--------- beginning of system
+12-24 13:40:47.772   520   543 W ActivityManager: setHasOverlayUi called on unknown pid: 5672
+12-24 13:40:47.858   520   551 W ActivityManager: Slow operation: 86ms so far, now at startProcess: returned from zygote!
+12-24 13:40:47.939   520   551 W ActivityManager: Slow operation: 167ms so far, now at startProcess: done updating battery stats
+12-24 13:40:47.939   520   551 W ActivityManager: Slow operation: 167ms so far, now at startProcess: building log message
+12-24 13:40:47.939   520   551 W ActivityManager: Slow operation: 168ms so far, now at startProcess: starting to update pids map
+12-24 13:40:47.939   520   551 W ActivityManager: Slow operation: 168ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+12-24 13:40:48.441  5838  5838 I QuippetsGallery: bound=true id=2
+12-24 13:40:51.008  5838  5838 I QuippetsGallery: tap 1 clicked=true
+12-24 13:40:52.206  5838  5838 I QuippetsGallery: tap 2 clicked=true
+12-24 13:40:53.405  5838  5838 I QuippetsGallery: tap 3 clicked=true
+12-24 13:40:54.605  5838  5838 I QuippetsGallery: tap 4 clicked=true

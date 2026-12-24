@@ -1,0 +1,5 @@
+--------- beginning of main
+12-24 13:41:12.945  6219  6242 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-24 13:41:13.008  6219  6252 I flutter : The Dart VM service is listening on http://127.0.0.1:39139/R9WkkZNNqkA=/
+12-24 13:42:53.112  6783  6806 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-24 13:42:53.155  6783  6812 I flutter : The Dart VM service is listening on http://127.0.0.1:43949/8ahB7codiEA=/
