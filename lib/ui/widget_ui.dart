@@ -42,7 +42,14 @@ class HomeOffer extends StatelessWidget {
                         child: Row(children: [
                           const PxIcon('plus', size: 14, color: C.accent),
                           const SizedBox(width: 10),
-                          Expanded(child: Text('Add $name to home screen', maxLines: 1, overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
+                          // Long names shrink a little rather than being cut off.
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text('Add $name to home screen', maxLines: 1, style: px(15, w: 600)),
+                            ),
+                          ),
                         ]),
                       ),
                     ),

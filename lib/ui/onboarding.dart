@@ -351,6 +351,21 @@ class _GetAppScreenState extends State<GetAppScreen> {
     final body = app
         ? '$who a spot on your home screen. You can add $what and boop them whenever.'
         : '$who a spot on your home screen. Get the app to add $what and boop them whenever.';
+    // Phones on their side: the buttons share one row.
+    final short = MediaQuery.sizeOf(context).height < 500;
+    final footerH = short ? 52.0 : 110.0;
+    final add = PrimaryButton('Add $name to home screen', height: 52, radius: 999, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: pet == null ? null : () async {
+      await addToHomeScreen(context, pet);
+      Pp.state.finishGetApp();
+    });
+    final later = SecondaryButton('Maybe later', height: short ? 52 : 48, radius: 999, onTap: Pp.state.finishGetApp);
+    const stores = StoreButtons(fill: true, radius: 999);
+    final go = PrimaryButton('Continue on web', height: 52, radius: 999, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp);
+    final footer = short
+        ? Row(children: app
+            ? [Expanded(child: later), const SizedBox(width: 10), Expanded(flex: 2, child: add)]
+            : [const Expanded(flex: 3, child: stores), const SizedBox(width: 10), Expanded(flex: 2, child: go)])
+        : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: app ? [add, const SizedBox(height: 10), later] : [stores, const SizedBox(height: 10), go]);
     return Scaffold(
       body: Stack(children: [
         Positioned.fill(
@@ -359,7 +374,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
-                child: ListView(padding: EdgeInsets.fromLTRB(20, 32, 20, FloatingFooter.space(context, 110)), children: [
+                child: ListView(padding: EdgeInsets.fromLTRB(20, 32, 20, FloatingFooter.space(context, footerH)), children: [
                   Text('Step 2 of 2', style: px(13, color: C.mute)),
                   const SizedBox(height: 6),
                   Text('Move them in', style: titleStyle(36)),
@@ -384,24 +399,7 @@ class _GetAppScreenState extends State<GetAppScreen> {
             ),
           ),
         ),
-        FloatingFooter(
-          height: 110,
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (app) ...[
-              if (pet != null)
-                PrimaryButton('Add $name to home screen', height: 52, radius: 999, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
-                  await addToHomeScreen(context, pet);
-                  Pp.state.finishGetApp();
-                }),
-              const SizedBox(height: 10),
-              SecondaryButton('Maybe later', height: 48, radius: 999, onTap: Pp.state.finishGetApp),
-            ] else ...[
-              const StoreButtons(fill: true, radius: 999),
-              const SizedBox(height: 10),
-              PrimaryButton('Continue on web', height: 52, radius: 999, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),
-            ],
-          ]),
-        ),
+        FloatingFooter(height: footerH, width: short ? 560 : null, child: footer),
       ]),
     );
   }

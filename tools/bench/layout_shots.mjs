@@ -26,7 +26,8 @@ async function open(name, w, h, extra = {}, query = '') {
     try {
       await page.getByRole('button', { name: label }).first().click({ timeout: 6000 });
     } catch (e) {
-      errors.push(`${name}: no "${label}" button`);
+      const names = await page.evaluate(() => [...document.querySelectorAll('[role=button],[role=dialog]')].map((e) => `${e.getAttribute('role')}:${e.getAttribute('aria-label') || e.textContent}`.slice(0, 40)).slice(0, 14));
+      errors.push(`${name}: "${label}": ${String(e).slice(0, 700)}\n  has ${names.join(' | ')}`);
     }
     await page.waitForTimeout(800);
   };

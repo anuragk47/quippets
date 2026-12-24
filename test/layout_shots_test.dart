@@ -13,6 +13,7 @@ import 'package:quippets/core/sfx.dart';
 import 'package:quippets/core/state.dart';
 import 'package:quippets/core/tokens.dart';
 import 'package:quippets/stage/pet_stage.dart';
+import 'package:quippets/ui/all_screen.dart';
 import 'package:quippets/ui/kit.dart';
 import 'package:quippets/ui/onboarding.dart';
 import 'package:quippets/ui/shell.dart';
@@ -143,21 +144,22 @@ void main() {
       await tester.tap(icon('grid'));
       await settle(tester);
       await shot(tester, 'all');
-      await tester.tap(find.text('Dog').first, warnIfMissed: false);
+      // The first pet that isn't yours.
+      final card = tester.widgetList<PetCard>(find.byType(PetCard)).firstWhere((c) => !c.mine).pet;
+      await tester.tap(find.text(card.name).first);
       await settle(tester);
-      if (find.text('Not adopted yet').evaluate().isNotEmpty) {
-        await shot(tester, 'view');
-        await tester.tap(find.text('Adopt Dog'));
-        await settle(tester);
-        expect(find.text('Who goes back?'), findsOneWidget);
-        await shot(tester, 'swap');
-        await tester.tap(find.text('Not now'));
-        await settle(tester);
-        // Swipe back from the left edge.
-        await tester.flingFrom(Offset(12, size.height * .3), Offset(size.width * .6, 0), 1200);
-        await settle(tester);
-        expect(find.text('Not adopted yet'), findsNothing);
-      }
+      expect(find.text('Not adopted yet'), findsOneWidget);
+      await shot(tester, 'view');
+      await tester.tap(find.text('Adopt ${card.name}'));
+      await settle(tester);
+      expect(find.text('Who goes back?'), findsOneWidget);
+      await shot(tester, 'swap');
+      await tester.tap(find.text('Not now'));
+      await settle(tester);
+      // Swipe back from the left edge.
+      await tester.flingFrom(Offset(12, size.height * .3), Offset(size.width * .6, 0), 1200);
+      await settle(tester);
+      expect(find.text('Not adopted yet'), findsNothing);
       await tester.tap(icon('gear'));
       await settle(tester);
       expect(find.text('Change my pets'), findsOneWidget);
@@ -177,6 +179,33 @@ void main() {
       await tester.tap(find.text('Got it'));
       await settle(tester);
       expect(Pp.state.tipsPending, isFalse);
+
+      // The nickname sheet stays above the keyboard.
+      await tester.tap(icon('pencil'));
+      await settle(tester);
+      if (size.height >= 600) {
+        tester.view.viewInsets = FakeViewPadding(bottom: size.height * .38);
+        await settle(tester);
+        expect(tester.getBottomLeft(find.text('Cancel')).dy, lessThan(size.height * .62));
+      }
+      await shot(tester, 'nickname');
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.ensureVisible(find.text('Cancel'));
+      await settle(tester);
+      await tester.tap(find.text('Cancel'));
+      await settle(tester);
+
+      // A free spot: adopts straight away, says so, and opens the new pet.
+      await tester.tap(icon('grid'));
+      await settle(tester);
+      final next = tester.widgetList<PetCard>(find.byType(PetCard)).firstWhere((c) => !c.mine).pet;
+      await tester.tap(find.text(next.name).first);
+      await settle(tester);
+      await tester.tap(find.text('Adopt ${next.name}'));
+      await settle(tester);
+      expect(Pp.state.adopted, ['cat', next.id]);
+      expect(find.text('${next.name} joined your pets'), findsOneWidget);
+      await shot(tester, 'adopted');
 
       await show(tester, const PickScreen());
       await shot(tester, 'pick');

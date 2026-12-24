@@ -135,7 +135,7 @@ class PetLayout {
     // Leave room above the pet for a quiz; on short screens settle for less
     // (a long quiz then comes down over the pet a little).
     final room = h - top - feet;
-    final pet = min(cap, max(96.0, max(_snap(room - 190), min(160.0, _snap(room - 110)))));
+    final pet = min(cap, max(96.0, max(_snap(room - 190), min(160.0, _snap(room - 135)))));
     final ground = max(feet + 20, h * (beside ? .25 : .38));
 
     return PetLayout._(

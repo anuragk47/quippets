@@ -430,6 +430,8 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
     const bottom = 26.0;
+    // Phones on their side: nothing is pinned, or the list would have no room.
+    final pinned = footer != null && MediaQuery.of(ctx).size.height >= 500;
     return Padding(
         padding: const EdgeInsets.fromLTRB(26, 12, 26, 0),
         child: Column(
@@ -443,15 +445,17 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
             Flexible(
               child: SingleChildScrollView(
                 physics: physics,
-                padding: EdgeInsets.only(bottom: footer == null ? bottom : 18),
-                child: body(ctx),
+                padding: EdgeInsets.only(bottom: pinned ? 18 : bottom),
+                child: footer == null || pinned
+                    ? body(ctx)
+                    : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [body(ctx), const SizedBox(height: 18), footer(ctx)]),
               ),
             ),
-            if (footer != null)
+            if (pinned)
               Container(
                 decoration: const BoxDecoration(border: Border(top: BorderSide(color: C.raised))),
                 padding: const EdgeInsets.only(top: 14, bottom: bottom),
-                child: footer(ctx),
+                child: footer!(ctx),
               ),
           ],
         ),

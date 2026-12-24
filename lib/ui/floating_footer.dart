@@ -24,8 +24,9 @@ class BottomFade extends StatelessWidget {
 /// the navigation pill, while the page scrolls underneath and fades out.
 class FloatingFooter extends StatelessWidget {
   final double height;
+  final double? width;
   final Widget child;
-  const FloatingFooter({super.key, required this.height, required this.child});
+  const FloatingFooter({super.key, required this.height, this.width, required this.child});
 
   static double _gap(BuildContext context) {
     final b = MediaQuery.viewPaddingOf(context).bottom;
@@ -50,7 +51,7 @@ class FloatingFooter extends StatelessWidget {
           left: 0,
           right: 0,
           bottom: gap,
-          child: Center(heightFactor: 1, child: SizedBox(width: w < 600 ? min(344, w - 32) : 400, child: child)),
+          child: Center(heightFactor: 1, child: SizedBox(width: min(width ?? (w < 600 ? 344 : 400), w - 32), child: child)),
         ),
       ]),
     );
