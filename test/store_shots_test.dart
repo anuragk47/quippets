@@ -19,13 +19,13 @@ import 'package:quippets/games/rules.dart';
 import 'package:quippets/games/ui/game_kit.dart';
 import 'package:quippets/games/ui/lineup_screen.dart';
 import 'package:quippets/stage/pet_stage.dart';
+import 'package:quippets/ui/personality_face.dart';
 import 'package:quippets/ui/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Sharp captures of the app for the store listings, at each store device's
 /// size. Only runs with STORE_SHOTS=<dir> (see store-shots.yml).
-/// STORE_TIME=day|night picks which pets are captured; the workflow sets TZ
-/// so the habitats' clock matches.
+/// The workflow sets TZ so the habitats' clock says noon.
 
 /// Says one chosen line.
 class _Says extends LinePicker {
@@ -43,19 +43,24 @@ void main() {
     test('store shots', () {}, skip: 'set STORE_SHOTS');
     return;
   }
-  final night = Platform.environment['STORE_TIME'] == 'night';
   TestWidgetsFlutterBinding.ensureInitialized();
   const ios = TargetPlatform.iOS, android = TargetPlatform.android;
   const devices = <String, (Size, double, EdgeInsets, TargetPlatform)>{
     'iphone-large': (Size(440, 956), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
     'iphone-medium': (Size(402, 874), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
-    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(top: 24, bottom: 20), ios),
-    'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, bottom: 20), ios),
-    'ipad': (Size(1376, 1032), 2, EdgeInsets.only(top: 24, bottom: 20), ios),
-    'android': (Size(412, 860), 3, EdgeInsets.only(top: 36, bottom: 24), android),
-    'tablet-7': (Size(600, 960), 2.5, EdgeInsets.only(top: 28, bottom: 24), android),
-    'tablet-10': (Size(1280, 800), 2, EdgeInsets.only(top: 28, bottom: 24), android),
-    'chromebook': (Size(1440, 900), 2, EdgeInsets.zero, android),
+    // iPhone Duo reports the strip with its camera and status as a right inset.
+    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(top: 24, bottom: 24), ios),
+    'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, bottom: 24), ios),
+    'duo-outer-inset': (Size(466, 678), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
+    'duo-inner-inset': (Size(951, 669), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
+    'ipad': (Size(1376, 1032), 2, EdgeInsets.only(top: 32, bottom: 20), ios),
+    'android': (Size(412, 860), 3, EdgeInsets.only(top: 44, bottom: 24), android),
+    'tablet-7': (Size(600, 960), 2.5, EdgeInsets.only(top: 32, bottom: 24), android),
+    'tablet-10': (Size(1280, 800), 2, EdgeInsets.only(top: 32, bottom: 24), android),
+    // Between the window's caption bar and the shelf.
+    'chromebook': (Size(1440, 820), 2, EdgeInsets.zero, android),
+    // Home Space's default panel.
+    'xr': (Size(1024, 720), 3, EdgeInsets.zero, android),
   };
 
   late Packs packs;
@@ -77,14 +82,48 @@ void main() {
       ..haptics = false;
     GameDay.clock = () => DateTime(2026, 12, 24, 12);
     Today.i.check();
-    // As it looks after 6 January: no Christmas pets.
-    final all = await PetRegistry.load();
-    final cols = all.collections.where((c) => !c.hideOutsideWindow).toList();
-    Pp.reg = PetRegistry(cols, {for (final c in cols) for (final id in c.petIds) id: all.byId(id)!});
+    Pp.reg = await PetRegistry.load();
     Pp.lib = await LineLibrary.load();
     Pp.state = await AppState.load();
     Pp.picker = says = _Says(Pp.lib, Pp.state, petById: Pp.reg.byId);
     packs = await Packs.load();
+  });
+
+  // Pets on a clear background, with the faces and outfits of the personality
+  // sheet, for the personality and speech bubble pictures.
+  testWidgets('avatars', (tester) async {
+    Future<void> art(String as, String id, String mood, String? wear) async {
+      await tester.runAsync(() async {
+        const px = 720.0;
+        final rec = ui.PictureRecorder();
+        paintPersonalityFace(Canvas(rec), const Size(px, px), Pp.reg.byId(id)!, mood, wear);
+        final img = await rec.endRecording().toImage(px.toInt(), px.toInt());
+        final data = await img.toByteData(format: ui.ImageByteFormat.png);
+        img.dispose();
+        Directory('$out/art').createSync(recursive: true);
+        File('$out/art/$as.png').writeAsBytesSync(data!.buffer.asUint8List());
+      });
+    }
+
+    for (final p in personalities) {
+      await art('cat-${p.name.toLowerCase().replaceAll(' ', '-')}', 'cat', p.mood, p.wear);
+    }
+    for (final (id, mood, wear) in [
+      ('reindeer', 'joy', null),
+      ('whale', 'curious', null),
+      ('frog', 'cool', 'shades_chain'),
+      ('fox', 'excited', 'wizard_hat'),
+      ('penguin', 'smug', 'badge'),
+      ('owl', 'curious', 'grad_cap'),
+      ('snowman', 'joy', null),
+      ('koala', 'love', 'heart_shades'),
+      ('dog', 'joy', 'party_hat'),
+      ('elf', 'wink', null),
+      ('turtle', 'curious', 'glasses'),
+      ('bear', 'smug', 'crown'),
+    ]) {
+      await art('say-$id', id, mood, wear);
+    }
   });
 
   final shotKey = GlobalKey();
@@ -181,24 +220,9 @@ void main() {
       await save(tester, '$as-c');
     }
 
-    if (night) {
-      testWidgets('$name: night', (tester) async {
-        await show(tester, ['alien', 'owl', 'whale'], boops: 512);
-        await boop(tester, 'alien', _l(Cat.pun, 'Take me to your booper.'), moods: {'joy', 'laugh', 'wink', 'cheeky'}, as: 'alien');
-        await leave(tester);
-      }, timeout: const Timeout(Duration(minutes: 10)));
-      return;
-    }
-
     testWidgets('$name: pets', (tester) async {
       await show(tester, ['cat', 'whale', 'alien']);
       await boop(tester, 'cat', _l(Cat.pun, 'That boop was purr-fect.'), moods: {'joy', 'laugh'}, as: 'cat');
-      await show(tester, ['frog', 'cat', 'bee'], modes: {'frog': 'rap'}, boops: 340);
-      await boop(tester, 'frog', _l(Cat.rap, "Tiny body, giant soul\nevery boop puts me in control"), moods: {'cool', 'joy', 'smug', 'mischief'}, wear: 'shades_chain', as: 'frog');
-      await show(tester, ['whale', 'cat', 'alien'], boops: 262);
-      await boop(tester, 'whale', _l(Cat.pun, 'Whale hello there!'), moods: {'joy', 'laugh'}, as: 'whale');
-      await show(tester, ['fox', 'cat', 'whale'], modes: {'fox': 'fortune+quote'}, boops: 204);
-      await boop(tester, 'fox', _l(Cat.fortune, 'You will discover a new favourite snack.'), moods: {'excited', 'curious', 'mischief'}, wear: 'wizard_hat', as: 'fox');
       await leave(tester);
     }, timeout: const Timeout(Duration(minutes: 15)));
 
