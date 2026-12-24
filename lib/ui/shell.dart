@@ -13,6 +13,8 @@ import 'all_screen.dart';
 import 'first_run_tips.dart';
 import 'floating_footer.dart';
 import 'kit.dart';
+import 'nav_pill.dart';
+import 'page_slide.dart';
 import 'pet_layout.dart';
 import 'pet_screen.dart';
 import 'settings_screen.dart';
@@ -36,6 +38,8 @@ class _ShellState extends State<Shell> {
   String? _petId;
   String? _viewing; // a not-adopted pet opened from All pets
   final GlobalKey<_SlideOverState> _slideKey = GlobalKey();
+  final GlobalKey<PageSlideState> _pagesKey = GlobalKey();
+  PageMove _pageMove = PageMove.slide;
   // The card of a pet opened from All pets: swiping back can start on it.
   final GlobalKey _viewCardKey = GlobalKey();
   // The adopted pet's stage, card and personality row, for the first-run tips.
@@ -100,7 +104,26 @@ class _ShellState extends State<Shell> {
     }
   }
 
-  void _openPet(String id) {
+  /// A page's place in the navigation: your pets, All pets, Settings.
+  int _place(NavTab tab, String? petId) {
+    final pets = Pp.state.adopted;
+    return switch (tab) {
+      NavTab.pet => pets.indexOf(petId ?? ''),
+      NavTab.all => pets.length,
+      NavTab.settings => pets.length + 1,
+    };
+  }
+
+  /// Pages move the way the navigation's highlight does.
+  void _moveTo(NavTab tab, [String? petId]) {
+    final d = _place(tab, petId) - _place(_tab, _petId);
+    if (d != 0) _pagesKey.currentState?.capture(_pageMove, d.sign);
+  }
+
+  /// [move] is off where the page is already on screen (just adopted) or the
+  /// app is only just opening (a link).
+  void _openPet(String id, {bool move = false}) {
+    if (move) _moveTo(NavTab.pet, id);
     setState(() {
       _tab = NavTab.pet;
       _petId = id;
@@ -109,18 +132,26 @@ class _ShellState extends State<Shell> {
     Pp.state.setLastPet(id);
   }
 
-  void _openFromAll(String id) {
+  void _openFromAll(String id, {bool move = false}) {
     if (Pp.state.isAdopted(id)) {
-      _openPet(id);
+      _openPet(id, move: move);
     } else {
       setState(() => _viewing = id);
     }
   }
 
-  void _goAll() => setState(() {
-        _tab = NavTab.all;
-        _viewing = null;
-      });
+  void _goAll() {
+    _moveTo(NavTab.all);
+    setState(() {
+      _tab = NavTab.all;
+      _viewing = null;
+    });
+  }
+
+  void _goSettings() {
+    _moveTo(NavTab.settings);
+    setState(() => _tab = NavTab.settings);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -175,44 +206,53 @@ class _ShellState extends State<Shell> {
     final v = onPet || _tab == NavTab.settings ? null : _viewing;
     // Pet pages show the Quippets name on the web only.
     final petHeader = kIsWeb ? _Header(size: l.size, onPet: true, stores: l.storeButtons) : null;
+    _pageMove = l.side || l.labels ? PageMove.fade : PageMove.slide;
     return Scaffold(
       // Sheets with a text field make room for the keyboard themselves.
       resizeToAvoidBottomInset: false,
       body: Stack(fit: StackFit.expand, children: [
-        if (onPet)
-          Positioned.fill(
-            key: const ValueKey('page-pet'),
-            child: PetScreen(
-              key: ValueKey('pet-$_petId'),
-              petId: _petId!,
-              layout: l,
-              header: petHeader,
-              stageKey: _tipStageKey,
-              cardKey: _tipCardKey,
-              personalityKey: _tipPersonalityKey,
-            ),
-          )
-        else
-          Positioned.fill(key: const ValueKey('page-list'), child: RepaintBoundary(child: _list(l))),
-        if (v != null)
-          Positioned.fill(
-            key: const ValueKey('page-view'),
-            child: _SlideOver(
-              key: _slideKey,
-              cardKey: _viewCardKey,
-              onDismissed: () => setState(() => _viewing = null),
-              child: PetScreen(
-                key: ValueKey('view-$v'),
-                petId: v,
-                viewMode: true,
-                layout: l,
-                header: petHeader,
-                cardKey: _viewCardKey,
-                onBack: () => _slideKey.currentState?.dismiss(),
-                onAdopted: _openPet,
-              ),
-            ),
+        Positioned.fill(
+          key: const ValueKey('pages'),
+          child: PageSlide(
+            key: _pagesKey,
+            child: Stack(fit: StackFit.expand, children: [
+              if (onPet)
+                Positioned.fill(
+                  key: const ValueKey('page-pet'),
+                  child: PetScreen(
+                    key: ValueKey('pet-$_petId'),
+                    petId: _petId!,
+                    layout: l,
+                    header: petHeader,
+                    stageKey: _tipStageKey,
+                    cardKey: _tipCardKey,
+                    personalityKey: _tipPersonalityKey,
+                  ),
+                )
+              else
+                Positioned.fill(key: const ValueKey('page-list'), child: RepaintBoundary(child: ColoredBox(color: C.bg, child: _list(l)))),
+              if (v != null)
+                Positioned.fill(
+                  key: const ValueKey('page-view'),
+                  child: _SlideOver(
+                    key: _slideKey,
+                    cardKey: _viewCardKey,
+                    onDismissed: () => setState(() => _viewing = null),
+                    child: PetScreen(
+                      key: ValueKey('view-$v'),
+                      petId: v,
+                      viewMode: true,
+                      layout: l,
+                      header: petHeader,
+                      cardKey: _viewCardKey,
+                      onBack: () => _slideKey.currentState?.dismiss(),
+                      onAdopted: _openPet,
+                    ),
+                  ),
+                ),
+            ]),
           ),
+        ),
         Positioned(
           key: const ValueKey('nav'),
           left: l.side ? null : 0,
@@ -223,20 +263,31 @@ class _ShellState extends State<Shell> {
             heightFactor: 1,
             // Its own layer: nothing here changes while a page scrolls or a pet plays.
             child: RepaintBoundary(
-              child: _NavPill(
-              tab: onPet ? NavTab.pet : _tab,
-              petId: _petId,
-              vertical: l.side,
-              labels: l.labels,
-              maxExtent: l.side ? l.size.height - l.navBottom - 8 : l.size.width - 16,
-              onPet: _openPet,
-              onAll: _goAll,
-              onSettings: () => setState(() => _tab = NavTab.settings),
-            )),
+              child: NavPill(
+                items: _navItems(),
+                selected: onPet ? 'pet:$_petId' : (_tab == NavTab.settings ? 'settings' : 'all'),
+                vertical: l.side,
+                labels: l.labels,
+                maxExtent: l.side ? l.size.height - l.navBottom - 8 : l.size.width - 16,
+              ),
+            ),
           ),
         ),
       ]),
     );
+  }
+
+  List<NavItem> _navItems() {
+    final s = Pp.state;
+    final pets = s.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
+    return [
+      for (final p in pets)
+        NavItem(id: 'pet:${p.id}', label: s.nameOf(p.id, p.name), icon: (_) => PetSprite(p, size: 32), onTap: () => _openPet(p.id, move: true), labelLeft: 11),
+      if (pets.length < AppState.maxPets)
+        NavItem(id: null, label: 'Adopt a pet', icon: (_) => const PxIcon('plus', size: 14, color: C.mute), onTap: _goAll),
+      NavItem(id: 'all', label: 'All pets', icon: (on) => PxIcon('grid', size: 20, color: on ? C.accent : C.mute), onTap: _goAll),
+      NavItem(id: 'settings', label: 'Settings', icon: (on) => PxIcon('gear', size: 22, color: on ? C.accent : C.mute), onTap: _goSettings),
+    ];
   }
 
   /// All pets and Settings: the header, then a list that scrolls under the pill.
@@ -244,7 +295,7 @@ class _ShellState extends State<Shell> {
     final wide = l.size.width >= 1200;
     final content = _tab == NavTab.settings
         ? SettingsScreen(wide: wide, bottom: l.listBottom, onChangePets: _goAll)
-        : AllScreen(wide: wide, bottom: l.listBottom, onOpen: _openFromAll);
+        : AllScreen(wide: wide, bottom: l.listBottom, onOpen: (id) => _openFromAll(id, move: true));
     Widget column(double maxWidth, Widget child) => Padding(
           padding: EdgeInsets.only(right: l.listRight),
           child: Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child)),
@@ -321,187 +372,6 @@ class _Header extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The navigation: your pets, All pets and Settings in one floating pill.
-/// Icons only on phones, with names on iPad and desktop. The page you're on
-/// has a wide yellow outline.
-class _NavPill extends StatelessWidget {
-  final NavTab tab;
-  final String? petId;
-  final bool vertical;
-  final bool labels;
-  final double maxExtent;
-  final ValueChanged<String> onPet;
-  final VoidCallback onAll;
-  final VoidCallback onSettings;
-  const _NavPill({
-    required this.tab,
-    required this.petId,
-    required this.vertical,
-    required this.labels,
-    required this.maxExtent,
-    required this.onPet,
-    required this.onAll,
-    required this.onSettings,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Pp.state;
-    final pets = s.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
-    Widget item({required Widget icon, required String label, required bool selected, required VoidCallback onTap, bool pet = false}) => _PillItem(
-          icon: icon,
-          label: label,
-          selected: selected,
-          onTap: onTap,
-          vertical: vertical,
-          labelled: labels,
-          labelLeft: pet ? 11 : 16,
-        );
-    final items = <Widget>[
-      for (final p in pets)
-        item(
-          icon: PetSprite(p, size: 32),
-          label: s.nameOf(p.id, p.name),
-          selected: tab == NavTab.pet && petId == p.id,
-          onTap: () => onPet(p.id),
-          pet: true,
-        ),
-      if (pets.length < AppState.maxPets)
-        Padding(
-          padding: vertical ? const EdgeInsets.only(top: 6, bottom: 4) : const EdgeInsets.only(left: 8, right: 4),
-          child: CustomPaint(
-            painter: const _DashedPill(),
-            child: _PillItem(
-              icon: const PxIcon('plus', size: 14, color: C.mute),
-              label: 'Adopt a pet',
-              selected: false,
-              onTap: onAll,
-              vertical: vertical,
-              labelled: false,
-            ),
-          ),
-        ),
-      Container(
-        width: vertical ? 24 : 2,
-        height: vertical ? 2 : 24,
-        margin: vertical ? const EdgeInsets.symmetric(vertical: 4) : const EdgeInsets.symmetric(horizontal: 4),
-        color: C.surfaceEdge,
-      ),
-      item(
-        icon: PxIcon('grid', size: 20, color: tab == NavTab.all ? C.accent : C.mute),
-        label: 'All pets',
-        selected: tab == NavTab.all,
-        onTap: onAll,
-      ),
-      item(
-        icon: PxIcon('gear', size: 22, color: tab == NavTab.settings ? C.accent : C.mute),
-        label: 'Settings',
-        selected: tab == NavTab.settings,
-        onTap: onSettings,
-      ),
-    ];
-    final gap = vertical || labels ? 4.0 : 0.0;
-    final spaced = [
-      for (var i = 0; i < items.length; i++) ...[
-        if (i > 0 && gap > 0) SizedBox(width: vertical ? 0 : gap, height: vertical ? gap : 0),
-        items[i],
-      ],
-    ];
-    return ConstrainedBox(
-      constraints: vertical ? BoxConstraints(maxHeight: max(0, maxExtent)) : BoxConstraints(maxWidth: max(0, maxExtent)),
-      // Very narrow windows and very long names: the whole pill shrinks.
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: MediaQuery.withNoTextScaling(
-          child: DecoratedBox(
-            decoration: floating(vertical ? 35 : 999),
-            child: Material(
-              type: MaterialType.transparency,
-              child: Padding(
-                padding: EdgeInsets.all(labels ? 8 : 6),
-                child: Flex(direction: vertical ? Axis.vertical : Axis.horizontal, mainAxisSize: MainAxisSize.min, children: spaced),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PillItem extends StatelessWidget {
-  final Widget icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final bool vertical;
-  final bool labelled;
-  final double labelLeft;
-  const _PillItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    required this.vertical,
-    required this.labelled,
-    this.labelLeft = 16,
-  });
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        selected: selected,
-        button: true,
-        label: label,
-        child: ExcludeSemantics(
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(999),
-            child: Container(
-              width: labelled ? null : (vertical ? 56 : 64),
-              height: labelled ? 56 : (vertical ? 46 : 48),
-              padding: labelled ? EdgeInsets.only(left: labelLeft, right: 18) : null,
-              alignment: labelled ? null : Alignment.center,
-              // The outline is drawn on top, so being selected moves nothing.
-              decoration: BoxDecoration(color: selected ? C.raised : null, borderRadius: BorderRadius.circular(999)),
-              foregroundDecoration: selected ? BoxDecoration(borderRadius: BorderRadius.circular(999), border: Border.all(color: C.accent, width: 2)) : null,
-              child: labelled
-                  ? Row(mainAxisSize: MainAxisSize.min, children: [
-                      icon,
-                      const SizedBox(width: 8),
-                      Text(label, style: px(15, w: 600, color: selected ? C.ink : C.mute)),
-                    ])
-                  : icon,
-            ),
-          ),
-        ),
-      );
-}
-
-/// The empty spot's dashed outline.
-class _DashedPill extends CustomPainter {
-  const _DashedPill();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = (Offset.zero & size).deflate(1);
-    final path = Path()..addRRect(RRect.fromRectAndRadius(r, Radius.circular(r.shortestSide / 2)));
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = const Color(0xFF7A6FA8);
-    for (final m in path.computeMetrics()) {
-      final n = (m.length / 9).round();
-      final step = m.length / n;
-      for (var i = 0; i < n; i++) {
-        canvas.drawPath(m.extractPath(i * step, i * step + step * .55), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedPill old) => false;
 }
 
 /// A page that slides in from the right over All pets, and slides away on a

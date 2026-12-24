@@ -20,6 +20,8 @@ class HomeOffer extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: WidgetBridge.changes,
       builder: (context, _, __) => FutureBuilder<Set<String>>(
+        // What we knew last, so the row doesn't pop in after the page.
+        initialData: WidgetSync.i.placed,
         future: WidgetSync.i.petsOnWidgets(),
         builder: (context, snap) {
           if (!snap.hasData || snap.data!.contains(pet.id)) return const SizedBox.shrink();
