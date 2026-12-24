@@ -180,12 +180,17 @@ class SceneFx {
 
   static double unitFor(Size s) => max(2.0, (s.height / 90).floorToDouble());
 
-  /// Advance by [dt] ms. [now] is the stage clock in ms.
-  void step(double dt, double now, Size size, String hab, double floorFrac, bool reduce, double daylight) {
+  /// Fits the scene to the stage, so it's right even before the first [step].
+  void place(Size size, String hab, double floorFrac) {
     _layout(hab);
     _size = size;
     _u = unitFor(size);
     _floorTop = (size.height * floorFrac / _u).round() * _u;
+  }
+
+  /// Advance by [dt] ms. [now] is the stage clock in ms.
+  void step(double dt, double now, Size size, String hab, double floorFrac, bool reduce, double daylight) {
+    place(size, hab, floorFrac);
     _now = now;
     final k = dt / 16.7;
     rustle = max(0, rustle - dt / 1100);

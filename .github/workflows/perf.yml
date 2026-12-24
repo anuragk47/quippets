@@ -10,7 +10,7 @@ on:
         required: true
         default: run
       url:
-        description: Site to test
+        description: Site to test, or "branch" to build and test this branch
         required: false
         default: https://anuragk47.github.io/quippets/
 
@@ -31,9 +31,21 @@ jobs:
           npm init -y >/dev/null
           npm i playwright@1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
+      - uses: subosito/flutter-action@v2
+        if: inputs.url == 'branch'
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Build this branch
+        if: inputs.url == 'branch'
+        run: |
+          flutter build web --release --base-href /
+          (cd build/web && python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 2
       - name: Run benchmark
         working-directory: tools/bench
-        run: node web_bench.mjs "${{ inputs.url }}" "${{ inputs.label }}" 3
+        run: node web_bench.mjs "${{ inputs.url == 'branch' && 'http://localhost:8080/' || inputs.url }}" "${{ inputs.label }}" 3
       - name: Push results to ci/perf
         if: always()
         run: |

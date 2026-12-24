@@ -130,6 +130,14 @@ async function once(browser, i) {
     await page.waitForTimeout(ms);
   }); out[r[0]] = r[1];
   if (i === 0) await page.screenshot({ path: `results/${label}-wake.png` });
+  // Switching between tabs: pet, pet, settings, all pets, pet...
+  const slot = (n) => W / 2 + (n - 2) * 64;
+  await page.mouse.click(slot(0), H - 55);
+  await page.waitForTimeout(1200);
+  r = await measure('tabs', async () => {
+    for (const n of [1, 2, 4, 3, 0, 4, 0, 2]) { await page.mouse.click(slot(n), H - 55); await page.waitForTimeout(600); }
+  }); out[r[0]] = r[1];
+  if (i === 0) await page.screenshot({ path: `results/${label}-tabs.png` });
   if (i === 0) fs.writeFileSync(`results/${label}-console.txt`, consoleLines.join('\n'));
   await ctx.close();
   return { readyMs: Math.round(ready), loadMs, ...out };

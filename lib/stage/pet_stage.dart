@@ -895,6 +895,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final hab = habitatColor(widget.pet.habitat);
     return LayoutBuilder(builder: (context, box) {
       _size = Size(box.maxWidth, box.maxHeight);
+      // Drawn before it first moves (while its page slides in).
+      _scene.place(_size, widget.pet.habitat, widget.frame?.horizon ?? .74);
       return FocusableActionDetector(
         actions: {
           ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {

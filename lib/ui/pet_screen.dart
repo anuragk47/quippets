@@ -59,9 +59,9 @@ class PetScreen extends StatefulWidget {
 class _PetScreenState extends State<PetScreen> {
   final _stage = GlobalKey(); // the pet carries on when the glide restarts
 
-  /// Pets that live on a home-screen widget; null until first asked. Kept
-  /// between pages, so the pet starts in the right place on the next one.
-  static Set<String>? _onWidgets;
+  /// Pets that live on a home-screen widget: what we knew last, so the pet
+  /// starts in the right place. Null until first asked.
+  Set<String>? _onWidgets = WidgetSync.i.placed;
 
   @override
   void initState() {
