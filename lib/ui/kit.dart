@@ -374,7 +374,7 @@ void toast(BuildContext context, String msg) {
     builder: (context) {
       final mq = MediaQuery.of(context);
       return Positioned(
-        top: mq.padding.top + (mq.padding.top > 0 ? 8 : 64),
+        top: kIsWeb ? 64 : mq.padding.top + 8,
         left: 20,
         right: 20,
         child: IgnorePointer(
@@ -455,7 +455,7 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
               Container(
                 decoration: const BoxDecoration(border: Border(top: BorderSide(color: C.raised))),
                 padding: const EdgeInsets.only(top: 14, bottom: bottom),
-                child: footer!(ctx),
+                child: footer(ctx),
               ),
           ],
         ),

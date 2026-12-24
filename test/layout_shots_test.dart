@@ -138,6 +138,8 @@ void main() {
       await settle(tester);
       expect(find.text('Or build a personality'), findsOneWidget);
       await shot(tester, 'personality');
+      await tester.ensureVisible(find.text('Done'));
+      await settle(tester);
       await tester.tap(find.text('Done'));
       await settle(tester);
 
