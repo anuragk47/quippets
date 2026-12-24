@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.widget.RemoteViews
 import kotlin.random.Random
 
@@ -34,6 +35,13 @@ class WideWidgetProvider : AppWidgetProvider() {
 
         private val SOUND_DOT = 0xFF7CD4FF.toInt()
         private val SURPRISE_DOT = 0xFFFFCF4A.toInt()
+
+        private const val TAG = "QuippetsWidget"
+
+        /** Timings for tools/android_ci.sh; off unless `setprop log.tag.QuippetsWidget DEBUG`. */
+        private fun trace(what: String) {
+            if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, what)
+        }
 
         fun component(ctx: Context) = ComponentName(ctx, WideWidgetProvider::class.java)
 
@@ -268,6 +276,7 @@ class WideWidgetProvider : AppWidgetProvider() {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
                 if (id == AppWidgetManager.INVALID_APPWIDGET_ID) return
                 val m = AppWidgetManager.getInstance(ctx)
+                trace("boop received")
                 val frames = boop(ctx, id)
                 if (frames.isEmpty()) {
                     draw(ctx, m, id, WidgetRenderer.Frame.idle)
@@ -291,6 +300,7 @@ class WideWidgetProvider : AppWidgetProvider() {
                             // First and last frames are full updates (tap targets,
                             // description); the ones between only swap the picture.
                             draw(ctx, m, id, frame, partial = i != 0 && !last)
+                            trace("frame $i shown")
                         } finally {
                             if (last) {
                                 synchronized(playing) {
