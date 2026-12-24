@@ -23,4 +23,5 @@ Analyzing quippets...
    info • Use 'isNotEmpty' instead of 'length' to test whether the collection is empty. Try rewriting the expression to use 'isNotEmpty' • lib/stage/wear.dart:316:36 • prefer_is_empty
 warning • Unused import: 'kit.dart'. Try removing the import directive • lib/ui/nav_pill.dart:7:8 • unused_import
    info • The parameter name 'old' doesn't match the name 'oldWidget' in the overridden method. Try changing the name to 'oldWidget' • lib/ui/nav_pill.dart:90:32 • avoid_renaming_method_parameters
+warning • Unused import: 'package:quippets/games/ui/lineup_screen.dart'. Try removing the import directive • test/store_shots_test.dart:20:8 • unused_import
 
