@@ -441,15 +441,17 @@ void toast(BuildContext context, String msg) {
 ///
 /// [footer], if given, stays pinned under the scroll (e.g. a Done button).
 /// [trailing] sits at the right of the title. [side] is the space left and
-/// right of everything.
+/// right of everything. [maxText] caps large text where rows must stay rows.
 Future<T?> showPxSheet<T>(BuildContext context,
-    {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer, Widget? trailing, double side = 26}) {
+    {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer, Widget? trailing, double side = 26, double maxText = double.infinity}) {
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
     const bottom = 26.0;
     // Phones on their side: nothing is pinned, or the list would have no room.
     final pinned = footer != null && MediaQuery.of(ctx).size.height >= 500;
-    return Padding(
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: maxText,
+      child: Padding(
         padding: EdgeInsets.fromLTRB(side, 12, side, 0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -486,6 +488,7 @@ Future<T?> showPxSheet<T>(BuildContext context,
               ),
           ],
         ),
+      ),
     );
   }
 

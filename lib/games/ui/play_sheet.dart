@@ -88,6 +88,7 @@ Future<void> openPlay(BuildContext context, Pet host) async {
         context,
         title: 'Play',
         side: 20,
+        maxText: 1.3, // as on the pet's card
         trailing: PlayBuilder(builder: (context, today) => Text(today.heading, style: px(14, color: G.mute))),
         body: (ctx) => PlayBuilder(builder: (ctx, today) => _PlayList(today)),
       );
