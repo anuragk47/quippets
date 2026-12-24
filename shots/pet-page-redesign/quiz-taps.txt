@@ -1,0 +1,363 @@
+fails: 1, overlaps: 0
+390x844 r0 wait=150 chip=0 at 187,237 rect=146,226,162,37: FAIL
+    QUIZ 1640 chips open=true pick=null correct=2 head=314 rects=125,198,162,37;57,237,156,37;199,237,154,37
+    QUIZ 1701 chips open=true pick=null correct=2 head=314 rects=114,184,162,37;35,229,156,37;200,229,154,37
+    QUIZ 1701 down 187,237 touch
+    QUIZ 1701 up 187,237
+    QUIZ 1701 answer-tap i=1 quiz=true pick=null
+    QUIZ 1763 chips open=false pick=1 correct=2 head=314 rects=114,184,162,37;35,229,156,37;200,229,154,37
+390x844 r1 wait=250 chip=1 at 271,195 rect=203,179,114,38: ok
+    QUIZ 3427 down 271,195 touch
+    QUIZ 3427 up 271,195
+    QUIZ 3427 answer-tap i=1 quiz=true pick=null
+    QUIZ 3477 chips open=false pick=1 correct=1 head=314 rects=72,179,121,38;203,179,114,38;131,226,129,38
+390x844 r2 wait=400 chip=2 at 272,247 rect=240,226,72,38: ok
+    QUIZ 4672 down 272,247 touch
+    QUIZ 4672 up 272,247
+    QUIZ 4672 answer-tap i=2 quiz=true pick=null
+    QUIZ 4720 chips open=false pick=2 correct=2 head=314 rects=78,226,72,38;159,226,72,38;240,226,72,38
+390x844 r3 wait=700 chip=0 at 129,251 rect=113,226,53,38: ok
+    QUIZ 6233 down 129,251 touch
+    QUIZ 6233 up 129,251
+    QUIZ 6233 answer-tap i=0 quiz=true pick=null
+    QUIZ 6280 chips open=false pick=0 correct=1 head=314 rects=113,226,53,38;176,226,51,38;236,226,41,38
+390x844 r4 wait=1200 chip=1 at 235,243 rect=173,229,95,37: ok
+    QUIZ 8292 down 235,243 touch
+    QUIZ 8292 up 235,243
+    QUIZ 8292 answer-tap i=1 quiz=true pick=null
+    QUIZ 8345 chips open=false pick=1 correct=2 head=314 rects=38,229,126,37;173,229,95,37;276,229,76,37
+390x844 r5 wait=2500 chip=2 at 195,248 rect=133,229,123,37: ok
+    QUIZ 11609 down 195,248 touch
+    QUIZ 11609 up 195,248
+    QUIZ 11609 answer-tap i=2 quiz=true pick=null
+    QUIZ 11656 chips open=false pick=2 correct=2 head=314 rects=33,184,136,37;178,184,179,37;133,229,123,37
+390x844 r6 wait=150 chip=0 at 99,203 rect=65,179,96,38: ok
+    QUIZ 12625 down 99,203 touch
+    QUIZ 12625 up 99,203
+    QUIZ 12625 answer-tap i=0 quiz=true pick=null
+    QUIZ 12672 chips open=false pick=0 correct=1 head=314 rects=65,179,96,38;171,179,154,38;128,226,134,38
+390x844 r7 wait=250 chip=1 at 272,192 rect=186,179,123,38: ok
+    QUIZ 13637 down 272,192 touch
+    QUIZ 13637 up 272,192
+    QUIZ 13637 answer-tap i=1 quiz=true pick=null
+    QUIZ 13686 chips open=false pick=1 correct=1 head=314 rects=82,179,94,38;186,179,123,38;135,226,121,38
+390x844 r8 wait=400 chip=2 at 304,249 rect=244,234,109,33: ok
+    QUIZ 14923 down 304,249 touch
+    QUIZ 14923 up 304,249
+    QUIZ 14923 answer-tap i=2 quiz=true pick=null
+    QUIZ 14969 chips open=false pick=2 correct=2 head=314 rects=37,234,45,33;90,234,146,33;244,234,109,33
+390x844 r9 wait=700 chip=0 at 76,205 rect=34,184,104,37: ok
+    QUIZ 16499 down 76,205 touch
+    QUIZ 16499 up 76,205
+    QUIZ 16499 answer-tap i=0 quiz=true pick=null
+    QUIZ 16546 chips open=false pick=0 correct=1 head=314 rects=34,184,104,37;147,184,209,37;123,229,143,37
+390x844 r10 wait=1200 chip=1 at 184,237 rect=174,226,41,38: ok
+    QUIZ 18509 down 184,237 touch
+    QUIZ 18509 up 184,237
+    QUIZ 18509 answer-tap i=1 quiz=true pick=null
+    QUIZ 18555 chips open=false pick=1 correct=0 head=314 rects=124,226,41,38;174,226,41,38;225,226,41,38
+390x844 r11 wait=2500 chip=2 at 204,242 rect=146,226,97,38: ok
+    QUIZ 21794 down 204,242 touch
+    QUIZ 21794 up 204,242
+    QUIZ 21794 answer-tap i=2 quiz=true pick=null
+    QUIZ 21839 chips open=false pick=2 correct=0 head=314 rects=86,179,100,38;196,179,108,38;146,226,97,38
+390x844 r12 wait=150 chip=0 at 110,212 rect=49,194,135,33: ok
+    QUIZ 22748 down 110,212 touch
+    QUIZ 22748 up 110,212
+    QUIZ 22748 answer-tap i=0 quiz=true pick=null
+    QUIZ 22793 chips open=false pick=0 correct=1 head=314 rects=49,194,135,33;192,194,149,33;107,234,176,33
+390x844 r13 wait=250 chip=1 at 166,251 rect=132,226,112,38: ok
+    QUIZ 23826 down 166,251 touch
+    QUIZ 23826 up 166,251
+    QUIZ 23826 answer-tap i=1 quiz=true pick=null
+    QUIZ 23872 chips open=false pick=1 correct=0 head=314 rects=37,226,86,38;132,226,112,38;254,226,99,38
+390x844 r14 wait=400 chip=2 at 220,240 rect=113,226,164,38: ok
+    QUIZ 25054 down 220,240 touch
+    QUIZ 25054 up 220,240
+    QUIZ 25054 answer-tap i=2 quiz=true pick=null
+    QUIZ 25102 chips open=false pick=2 correct=2 head=314 rects=54,179,136,38;200,179,136,38;113,226,164,38
+390x844 r15 wait=700 chip=0 at 79,245 rect=36,226,85,38: ok
+    QUIZ 26645 down 79,245 touch
+    QUIZ 26645 up 79,245
+    QUIZ 26645 answer-tap i=0 quiz=true pick=null
+    QUIZ 26691 chips open=false pick=0 correct=2 head=314 rects=36,226,85,38;130,226,85,38;224,226,130,38
+390x844 r16 wait=1200 chip=1 at 187,250 rect=173,226,41,38: ok
+    QUIZ 28655 down 187,250 touch
+    QUIZ 28655 up 187,250
+    QUIZ 28655 answer-tap i=1 quiz=true pick=null
+    QUIZ 28702 chips open=false pick=1 correct=2 head=314 rects=125,226,39,38;173,226,41,38;224,226,41,38
+390x844 r17 wait=2500 chip=2 at 317,239 rect=228,226,127,38: ok
+    QUIZ 31934 down 317,239 touch
+    QUIZ 31934 up 317,239
+    QUIZ 31934 answer-tap i=2 quiz=true pick=null
+    QUIZ 31978 chips open=false pick=2 correct=0 head=314 rects=35,226,109,38;153,226,66,38;228,226,127,38
+390x844 r18 wait=150 chip=0 at 132,196 rect=35,179,176,38: ok
+    QUIZ 32870 down 132,196 touch
+    QUIZ 32870 up 132,196
+    QUIZ 32870 answer-tap i=0 quiz=true pick=null
+    QUIZ 32916 chips open=false pick=0 correct=2 head=314 rects=35,179,176,38;221,179,135,38;110,226,169,38
+390x844 r19 wait=250 chip=1 at 186,248 rect=147,226,98,38: ok
+    QUIZ 33960 down 186,248 touch
+    QUIZ 33960 up 186,248
+    QUIZ 33960 answer-tap i=1 quiz=true pick=null
+    QUIZ 34009 chips open=false pick=1 correct=0 head=314 rects=34,226,104,38;147,226,98,38;255,226,101,38
+390x844 r20 wait=400 chip=2 at 257,237 rect=237,226,78,38: ok
+    QUIZ 35131 down 257,237 touch
+    QUIZ 35131 up 257,237
+    QUIZ 35131 answer-tap i=2 quiz=true pick=null
+    QUIZ 35176 chips open=false pick=2 correct=2 head=314 rects=76,226,88,38;173,226,54,38;237,226,78,38
+390x844 r21 wait=700 chip=0 at 136,195 rect=47,179,149,38: ok
+    QUIZ 36782 down 136,195 touch
+    QUIZ 36782 up 136,195
+    QUIZ 36782 answer-tap i=0 quiz=true pick=null
+    QUIZ 36840 chips open=false pick=0 correct=1 head=314 rects=47,179,149,38;206,179,137,38;128,226,135,38
+390x844 r22 wait=1200 chip=1 at 192,247 rect=167,226,55,38: ok
+    QUIZ 38846 down 192,247 touch
+    QUIZ 38846 up 192,247
+    QUIZ 38846 answer-tap i=1 quiz=true pick=null
+    QUIZ 38891 chips open=false pick=1 correct=0 head=314 rects=103,226,55,38;167,226,55,38;232,226,55,38
+390x844 r23 wait=2500 chip=2 at 236,251 rect=208,226,94,38: ok
+    QUIZ 42158 down 236,251 touch
+    QUIZ 42158 up 236,251
+    QUIZ 42158 answer-tap i=2 quiz=true pick=null
+    QUIZ 42205 chips open=false pick=2 correct=1 head=314 rects=85,179,221,38;89,226,109,38;208,226,94,38
+360x740 r0 wait=150 chip=0 at 69,189 rect=52,178,69,37: ok
+    QUIZ 1962 down 69,189 touch
+    QUIZ 1962 up 69,189
+    QUIZ 1962 answer-tap i=0 quiz=true pick=null
+    QUIZ 2011 chips open=false pick=0 correct=0 head=258 rects=52,178,69,37;130,178,89,37;228,178,80,37
+360x740 r1 wait=250 chip=1 at 186,194 rect=154,178,53,37: ok
+    QUIZ 3003 down 186,194 touch
+    QUIZ 3003 up 186,194
+    QUIZ 3003 answer-tap i=1 quiz=true pick=null
+    QUIZ 3047 chips open=false pick=1 correct=0 head=258 rects=92,178,53,37;154,178,53,37;215,178,53,37
+360x740 r2 wait=400 chip=2 at 173,202 rect=112,184,136,33: ok
+    QUIZ 4162 down 173,202 touch
+    QUIZ 4162 up 173,202
+    QUIZ 4162 answer-tap i=2 quiz=true pick=null
+    QUIZ 4205 chips open=false pick=2 correct=2 head=258 rects=65,144,123,33;196,144,99,33;112,184,136,33
+360x740 r3 wait=700 chip=0 at 99,171 rect=62,152,122,29: ok
+    QUIZ 5673 down 99,171 touch
+    QUIZ 5673 up 99,171
+    QUIZ 5673 answer-tap i=0 quiz=true pick=null
+    QUIZ 5716 chips open=false pick=0 correct=0 head=258 rects=62,152,122,29;191,152,107,29;124,188,111,29
+360x740 r4 wait=1200 chip=1 at 220,199 rect=165,188,84,29: ok
+    QUIZ 7662 down 220,199 touch
+    QUIZ 7662 up 220,199
+    QUIZ 7662 answer-tap i=1 quiz=true pick=null
+    QUIZ 7703 chips open=false pick=1 correct=0 head=258 rects=31,188,126,29;165,188,84,29;256,188,73,29
+360x740 r5 wait=2500 chip=2 at 253,197 rect=226,178,53,37: ok
+    QUIZ 10953 down 253,197 touch
+    QUIZ 10953 up 253,197
+    QUIZ 10953 answer-tap i=2 quiz=true pick=null
+    QUIZ 10992 chips open=false pick=2 correct=0 head=258 rects=81,178,69,37;159,178,58,37;226,178,53,37
+360x740 r6 wait=150 chip=0 at 105,170 rect=57,152,136,29: ok
+    QUIZ 11891 down 105,170 touch
+    QUIZ 11891 up 105,170
+    QUIZ 11891 answer-tap i=0 quiz=true pick=null
+    QUIZ 11931 chips open=false pick=0 correct=1 head=258 rects=57,152,136,29;200,152,103,29;111,188,138,29
+360x740 r7 wait=250 chip=1 at 185,191 rect=149,178,52,37: ok
+    QUIZ 12880 down 185,191 touch
+    QUIZ 12880 up 185,191
+    QUIZ 12880 answer-tap i=1 quiz=true pick=null
+    QUIZ 12920 chips open=false pick=1 correct=0 head=258 rects=67,178,74,37;149,178,52,37;210,178,83,37
+360x740 r8 wait=400 chip=2 at 269,195 rect=226,178,79,37: ok
+    QUIZ 14051 down 269,195 touch
+    QUIZ 14051 up 269,195
+    QUIZ 14051 answer-tap i=2 quiz=true pick=null
+    QUIZ 14092 chips open=false pick=2 correct=1 head=258 rects=55,178,56,37;119,178,98,37;226,178,79,37
+360x740 r9 wait=700 chip=0 at 109,169 rect=58,152,127,29: ok
+    QUIZ 15538 down 109,169 touch
+    QUIZ 15538 up 109,169
+    QUIZ 15538 answer-tap i=0 quiz=true pick=null
+    QUIZ 15579 chips open=false pick=0 correct=0 head=258 rects=58,152,127,29;192,152,110,29;98,188,164,29
+360x740 r10 wait=1200 chip=1 at 228,154 rect=211,144,69,33: ok
+    QUIZ 17507 down 228,154 touch
+    QUIZ 17507 up 228,154
+    QUIZ 17507 answer-tap i=1 quiz=true pick=null
+    QUIZ 17547 chips open=false pick=1 correct=0 head=258 rects=81,144,122,33;211,144,69,33;128,184,103,33
+360x740 r11 wait=2500 chip=2 at 192,200 rect=123,188,115,29: ok
+    QUIZ 20778 down 192,200 touch
+    QUIZ 20778 up 192,200
+    QUIZ 20778 answer-tap i=2 quiz=true pick=null
+    QUIZ 20817 chips open=false pick=2 correct=0 head=258 rects=36,152,148,29;191,152,134,29;123,188,115,29
+360x740 r12 wait=150 chip=0 at 80,202 rect=52,184,62,33: ok
+    QUIZ 21726 down 80,202 touch
+    QUIZ 21726 up 80,202
+    QUIZ 21726 answer-tap i=0 quiz=true pick=null
+    QUIZ 21767 chips open=false pick=0 correct=2 head=258 rects=52,184,62,33;122,184,82,33;212,184,97,33
+360x740 r13 wait=250 chip=1 at 157,202 rect=133,178,81,37: ok
+    QUIZ 22753 down 157,202 touch
+    QUIZ 22753 up 157,202
+    QUIZ 22753 answer-tap i=1 quiz=true pick=null
+    QUIZ 22794 chips open=false pick=1 correct=0 head=258 rects=35,178,89,37;133,178,81,37;223,178,102,37
+360x740 r14 wait=400 chip=2 at 283,192 rect=236,178,73,37: ok
+    QUIZ 23928 down 283,192 touch
+    QUIZ 23928 up 283,192
+    QUIZ 23928 answer-tap i=2 quiz=true pick=null
+    QUIZ 23969 chips open=false pick=2 correct=0 head=258 rects=51,178,94,37;154,178,73,37;236,178,73,37
+360x740 r15 wait=700 chip=0 at 95,167 rect=54,152,82,29: ok
+    QUIZ 25400 down 95,167 touch
+    QUIZ 25400 up 95,167
+    QUIZ 25400 answer-tap i=0 quiz=true pick=null
+    QUIZ 25442 chips open=false pick=0 correct=0 head=258 rects=54,152,82,29;142,152,164,29;145,188,70,29
+360x740 r16 wait=1200 chip=1 at 161,206 rect=127,188,96,29: ok
+    QUIZ 27385 down 161,206 touch
+    QUIZ 27385 up 161,206
+    QUIZ 27385 answer-tap i=1 quiz=true pick=null
+    QUIZ 27425 chips open=false pick=1 correct=2 head=258 rects=33,188,87,29;127,188,96,29;230,188,98,29
+360x740 r17 wait=2500 chip=2 at 213,198 rect=100,188,161,29: ok
+    QUIZ 30648 down 213,198 touch
+    QUIZ 30648 up 213,198
+    QUIZ 30648 answer-tap i=2 quiz=true pick=null
+    QUIZ 30688 chips open=false pick=2 correct=1 head=258 rects=53,152,144,29;204,152,103,29;100,188,161,29
+360x740 r18 wait=150 chip=0 at 123,165 rect=73,152,91,29: ok
+    QUIZ 31583 down 123,165 touch
+    QUIZ 31583 up 123,165
+    QUIZ 31583 answer-tap i=0 quiz=true pick=null
+    QUIZ 31623 chips open=false pick=0 correct=1 head=258 rects=73,152,91,29;171,152,115,29;128,188,104,29
+360x740 r19 wait=250 chip=1 at 174,199 rect=160,178,36,37: ok
+    QUIZ 32601 down 174,199 touch
+    QUIZ 32601 up 174,199
+    QUIZ 32601 answer-tap i=1 quiz=true pick=null
+    QUIZ 32640 chips open=false pick=1 correct=2 head=258 rects=115,178,36,37;160,178,36,37;206,178,40,37
+360x740 r20 wait=400 chip=2 at 261,194 rect=242,184,76,33: ok
+    QUIZ 33757 down 261,194 touch
+    QUIZ 33757 up 261,194
+    QUIZ 33757 answer-tap i=2 quiz=true pick=null
+    QUIZ 33795 chips open=false pick=2 correct=1 head=258 rects=42,184,101,33;151,184,83,33;242,184,76,33
+360x740 r21 wait=700 chip=0 at 147,164 rect=65,152,137,29: ok
+    QUIZ 35241 down 147,164 touch
+    QUIZ 35241 up 147,164
+    QUIZ 35241 answer-tap i=0 quiz=true pick=null
+    QUIZ 35280 chips open=false pick=0 correct=0 head=258 rects=65,152,137,29;210,152,85,29;131,188,97,29
+360x740 r22 wait=1200 chip=1 at 162,202 rect=124,184,85,33: ok
+    QUIZ 37233 down 162,202 touch
+    QUIZ 37233 up 162,202
+    QUIZ 37233 answer-tap i=1 quiz=true pick=null
+    QUIZ 37272 chips open=false pick=1 correct=1 head=258 rects=51,184,65,33;124,184,85,33;217,184,92,33
+360x740 r23 wait=2500 chip=2 at 152,206 rect=110,184,141,33: ok
+    QUIZ 40527 down 152,206 touch
+    QUIZ 40527 up 152,206
+    QUIZ 40527 answer-tap i=2 quiz=true pick=null
+    QUIZ 40566 chips open=false pick=2 correct=1 head=258 rects=35,144,141,33;184,144,141,33;110,184,141,33
+412x915 r0 wait=150 chip=0 at 155,261 rect=104,250,205,38: ok
+    QUIZ 1982 down 155,261 touch
+    QUIZ 1982 up 155,261
+    QUIZ 1982 answer-tap i=0 quiz=true pick=null
+    QUIZ 2037 chips open=false pick=0 correct=1 head=385 rects=104,250,205,38;68,297,143,38;221,297,123,38
+412x915 r1 wait=250 chip=1 at 216,313 rect=151,297,108,38: ok
+    QUIZ 3113 down 216,313 touch
+    QUIZ 3113 up 216,313
+    QUIZ 3113 answer-tap i=1 quiz=true pick=null
+    QUIZ 3165 chips open=false pick=1 correct=2 head=385 rects=44,297,97,38;151,297,108,38;268,297,100,38
+412x915 r2 wait=400 chip=2 at 198,318 rect=127,297,158,38: ok
+    QUIZ 4395 down 198,318 touch
+    QUIZ 4395 up 198,318
+    QUIZ 4395 answer-tap i=2 quiz=true pick=null
+    QUIZ 4450 chips open=false pick=2 correct=2 head=385 rects=92,250,100,38;202,250,117,38;127,297,158,38
+412x915 r3 wait=700 chip=0 at 135,275 rect=110,250,82,38: ok
+    QUIZ 5982 down 135,275 touch
+    QUIZ 5982 up 135,275
+    QUIZ 5982 answer-tap i=0 quiz=true pick=null
+    QUIZ 6034 chips open=false pick=0 correct=0 head=385 rects=110,250,82,38;201,250,101,38;115,297,182,38
+412x915 r4 wait=1200 chip=1 at 214,311 rect=167,297,72,38: ok
+    QUIZ 8068 down 214,311 touch
+    QUIZ 8068 up 214,311
+    QUIZ 8068 answer-tap i=1 quiz=true pick=null
+    QUIZ 8117 chips open=false pick=1 correct=2 head=385 rects=86,297,72,38;167,297,72,38;249,297,76,38
+412x915 r5 wait=2500 chip=2 at 206,316 rect=124,297,164,38: ok
+    QUIZ 11392 down 206,316 touch
+    QUIZ 11392 up 206,316
+    QUIZ 11392 answer-tap i=2 quiz=true pick=null
+    QUIZ 11452 chips open=false pick=2 correct=2 head=385 rects=82,250,113,38;204,250,127,38;124,297,164,38
+412x915 r6 wait=150 chip=0 at 112,274 rect=58,250,154,38: ok
+    QUIZ 12526 down 112,274 touch
+    QUIZ 12526 up 112,274
+    QUIZ 12526 answer-tap i=0 quiz=true pick=null
+    QUIZ 12581 chips open=false pick=0 correct=0 head=385 rects=58,250,154,38;221,250,134,38;158,297,96,38
+412x915 r7 wait=250 chip=1 at 241,310 rect=172,297,98,38: ok
+    QUIZ 13672 down 241,310 touch
+    QUIZ 13672 up 241,310
+    QUIZ 13672 answer-tap i=1 quiz=true pick=null
+    QUIZ 13722 chips open=false pick=1 correct=1 head=385 rects=43,297,119,38;172,297,98,38;280,297,90,38
+412x915 r8 wait=400 chip=2 at 292,314 rect=251,297,74,38: ok
+    QUIZ 14945 down 292,314 touch
+    QUIZ 14945 up 292,314
+    QUIZ 14945 answer-tap i=2 quiz=true pick=null
+    QUIZ 14996 chips open=false pick=2 correct=1 head=385 rects=88,297,72,38;169,297,72,38;251,297,74,38
+412x915 r9 wait=700 chip=0 at 131,276 rect=71,255,150,37: ok
+    QUIZ 16461 down 131,276 touch
+    QUIZ 16461 up 131,276
+    QUIZ 16461 answer-tap i=0 quiz=true pick=null
+    QUIZ 16511 chips open=false pick=0 correct=0 head=385 rects=71,255,150,37;230,255,111,37;173,300,67,37
+412x915 r10 wait=1200 chip=1 at 192,308 rect=178,297,55,38: ok
+    QUIZ 18533 down 192,308 touch
+    QUIZ 18533 up 192,308
+    QUIZ 18533 answer-tap i=1 quiz=true pick=null
+    QUIZ 18583 chips open=false pick=1 correct=1 head=385 rects=114,297,55,38;178,297,55,38;243,297,55,38
+412x915 r11 wait=2500 chip=2 at 314,313 rect=250,297,106,38: ok
+    QUIZ 21908 down 314,313 touch
+    QUIZ 21908 up 314,313
+    QUIZ 21908 answer-tap i=2 quiz=true pick=null
+    QUIZ 21958 chips open=false pick=2 correct=2 head=385 rects=56,297,77,38;143,297,97,38;250,297,106,38
+412x915 r12 wait=150 chip=0 at 113,318 rect=80,297,74,38: ok
+    QUIZ 22923 down 113,318 touch
+    QUIZ 22923 up 113,318
+    QUIZ 22923 answer-tap i=0 quiz=true pick=null
+    QUIZ 22973 chips open=false pick=0 correct=0 head=385 rects=80,297,74,38;163,297,74,38;247,297,86,38
+412x915 r13 wait=250 chip=1 at 243,275 rect=215,250,93,38: ok
+    QUIZ 24044 down 243,275 touch
+    QUIZ 24044 up 243,275
+    QUIZ 24044 answer-tap i=1 quiz=true pick=null
+    QUIZ 24094 chips open=false pick=1 correct=2 head=385 rects=104,250,101,38;215,250,93,38;110,297,193,38
+412x915 r14 wait=400 chip=2 at 316,314 rect=231,300,130,37: ok
+    QUIZ 25278 down 316,314 touch
+    QUIZ 25278 up 316,314
+    QUIZ 25278 answer-tap i=2 quiz=true pick=null
+    QUIZ 25329 chips open=false pick=2 correct=0 head=385 rects=107,255,199,37;51,300,171,37;231,300,130,37
+412x915 r15 wait=700 chip=0 at 151,269 rect=54,250,193,38: ok
+    QUIZ 26850 down 151,269 touch
+    QUIZ 26850 up 151,269
+    QUIZ 26850 answer-tap i=0 quiz=true pick=null
+    QUIZ 26900 chips open=false pick=0 correct=0 head=385 rects=54,250,193,38;256,250,102,38;133,297,146,38
+412x915 r16 wait=1200 chip=1 at 173,321 rect=137,297,103,38: ok
+    QUIZ 28922 down 173,321 touch
+    QUIZ 28922 up 173,321
+    QUIZ 28922 answer-tap i=1 quiz=true pick=null
+    QUIZ 28972 chips open=false pick=1 correct=1 head=385 rects=52,297,76,38;137,297,103,38;249,297,111,38
+412x915 r17 wait=2500 chip=2 at 235,310 rect=133,297,146,38: ok
+    QUIZ 32298 down 235,310 touch
+    QUIZ 32298 up 235,310
+    QUIZ 32298 answer-tap i=2 quiz=true pick=null
+    QUIZ 32348 chips open=false pick=2 correct=1 head=385 rects=65,250,147,38;221,250,126,38;133,297,146,38
+412x915 r18 wait=150 chip=0 at 128,267 rect=38,250,164,38: ok
+    QUIZ 33221 down 128,267 touch
+    QUIZ 33221 up 128,267
+    QUIZ 33221 answer-tap i=0 quiz=true pick=null
+    QUIZ 33272 chips open=false pick=0 correct=1 head=385 rects=38,250,164,38;211,250,163,38;121,297,171,38
+412x915 r19 wait=250 chip=1 at 189,272 rect=121,250,171,38: ok
+    QUIZ 34317 down 189,272 touch
+    QUIZ 34317 up 189,272
+    QUIZ 34317 answer-tap i=1 quiz=true pick=null
+    QUIZ 34370 chips open=false pick=1 correct=0 head=385 rects=100,203,212,38;121,250,171,38;116,297,181,38
+412x915 r20 wait=400 chip=2 at 276,308 rect=254,297,88,38: ok
+    QUIZ 35556 down 276,308 touch
+    QUIZ 35556 up 276,308
+    QUIZ 35556 answer-tap i=2 quiz=true pick=null
+    QUIZ 35605 chips open=false pick=2 correct=0 head=385 rects=71,297,76,38;157,297,88,38;254,297,88,38
+412x915 r21 wait=700 chip=0 at 146,316 rect=106,300,66,37: ok
+    QUIZ 36990 down 146,316 touch
+    QUIZ 36990 up 146,316
+    QUIZ 36990 answer-tap i=0 quiz=true pick=null
+    QUIZ 37040 chips open=false pick=0 correct=1 head=385 rects=106,300,66,37;181,300,64,37;254,300,53,37
+412x915 r22 wait=1200 chip=1 at 204,318 rect=180,297,53,38: ok
+    QUIZ 39000 down 204,318 touch
+    QUIZ 39000 up 204,318
+    QUIZ 39000 answer-tap i=1 quiz=true pick=null
+    QUIZ 39049 chips open=false pick=1 correct=1 head=385 rects=117,297,53,38;180,297,53,38;242,297,53,38
+412x915 r23 wait=2500 chip=2 at 194,322 rect=175,297,62,38: ok
+    QUIZ 42381 down 194,322 touch
+    QUIZ 42381 up 194,322
+    QUIZ 42381 answer-tap i=2 quiz=true pick=null
+    QUIZ 42429 chips open=false pick=2 correct=2 head=385 rects=49,250,143,38;202,250,160,38;175,297,62,38

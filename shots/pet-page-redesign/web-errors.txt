@@ -1,0 +1,162 @@
+laptop: "Done": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Done' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+laptop: "All pets": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'All pets' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+laptop: "/^Dog/": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Dog/ }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+laptop: "Adopt Dog": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Adopt Dog' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+laptop: "Not now": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Not now' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+laptop: "Settings": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Settings' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "Done": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Done' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "All pets": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'All pets' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "/^Dog/": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Dog/ }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "Adopt Dog": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Adopt Dog' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "Not now": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Not now' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+desktop: "Settings": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Settings' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "Done": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Done' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "All pets": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'All pets' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "/^Dog/": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /^Dog/ }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "Adopt Dog": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Adopt Dog' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "Not now": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Not now' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
+short: "Settings": TimeoutError: locator.click: Timeout 6000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Settings' }).first()
+
+  has dialog:Random, on
+Random
+A bit of everyt | button:Random, on
+Random
+A bit of everyt
