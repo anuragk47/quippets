@@ -37,6 +37,16 @@ sleep 1.5; shot host-4-fourth-tap
 adb logcat -d -s QuippetsGallery:* AndroidRuntime:E ActivityManager:W > shots/logcat-host.txt
 adb shell am force-stop $PKG
 
+# How fast the widget answers: six taps 400 ms apart, first with the widget's
+# process just started. Compare "tap N" with "boop received" and "frame 0 shown".
+adb shell setprop log.tag.QuippetsWidget DEBUG
+adb logcat -c
+adb shell am start -W -n $PKG/.WidgetGalleryActivity --es mode host --ei taps 6 --ei gap 400
+sleep 12
+adb logcat -d -v time -s QuippetsGallery:* QuippetsWidget:* AndroidRuntime:E > shots/logcat-taps.txt
+cat shots/logcat-taps.txt
+adb shell am force-stop $PKG
+
 # The Flutter app itself (fresh install: onboarding).
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity

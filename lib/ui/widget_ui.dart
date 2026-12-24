@@ -16,60 +16,48 @@ class HomeOffer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!WidgetBridge.supported || Pp.state.hideHomeOffer) return const SizedBox.shrink();
-    return ValueListenableBuilder<int>(
-      valueListenable: WidgetBridge.changes,
-      builder: (context, _, __) => FutureBuilder<Set<String>>(
-        // What we knew last, so the row doesn't pop in after the page.
-        initialData: WidgetSync.i.placed,
-        future: WidgetSync.i.petsOnWidgets(),
-        builder: (context, snap) {
-          if (!snap.hasData || snap.data!.contains(pet.id)) return const SizedBox.shrink();
-          final name = Pp.state.nameOf(pet.id, pet.name);
-          return Container(
-            height: 48,
-            margin: const EdgeInsets.only(top: 12),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: C.quietEdge, width: 2)),
-            child: Material(
-              type: MaterialType.transparency,
-              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    child: InkWell(
-                      onTap: () => addToHomeScreen(context, pet),
-                      borderRadius: BorderRadius.circular(16),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 14),
-                        child: Row(children: [
-                          const PxIcon('plus', size: 14, color: C.accent),
-                          const SizedBox(width: 10),
-                          // Long names shrink a little rather than being cut off.
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Text('Add $name to home screen', maxLines: 1, style: px(15, w: 600)),
-                            ),
-                          ),
-                        ]),
+    final name = Pp.state.nameOf(pet.id, pet.name);
+    return Container(
+      height: 48,
+      margin: const EdgeInsets.only(top: 12),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: C.quietEdge, width: 2)),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: Semantics(
+              button: true,
+              child: InkWell(
+                onTap: () => addToHomeScreen(context, pet),
+                borderRadius: BorderRadius.circular(16),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 14),
+                  child: Row(children: [
+                    const PxIcon('plus', size: 14, color: C.accent),
+                    const SizedBox(width: 10),
+                    // Long names shrink a little rather than being cut off.
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text('Add $name to home screen', maxLines: 1, style: px(15, w: 600)),
                       ),
                     ),
-                  ),
+                  ]),
                 ),
-                Semantics(
-                  button: true,
-                  label: 'Don\'t show this again',
-                  child: InkWell(
-                    onTap: Pp.state.dismissHomeOffer,
-                    borderRadius: BorderRadius.circular(16),
-                    child: const SizedBox(width: 44, child: Center(child: PxIcon('close', size: 12, color: C.mute))),
-                  ),
-                ),
-              ]),
+              ),
             ),
-          );
-        },
+          ),
+          Semantics(
+            button: true,
+            label: 'Don\'t show this again',
+            child: InkWell(
+              onTap: Pp.state.dismissHomeOffer,
+              borderRadius: BorderRadius.circular(16),
+              child: const SizedBox(width: 44, child: Center(child: PxIcon('close', size: 12, color: C.mute))),
+            ),
+          ),
+        ]),
       ),
     );
   }

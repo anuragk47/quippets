@@ -21,7 +21,7 @@ import org.json.JSONObject
  * - "day" / "night": the widget drawn for five habitats.
  * - "states": empty, swapped-out, riddle and long-text states.
  * - "host": a real widget hosted here (needs `appwidget grantbind`), tapped
- *   "taps" times, so the full provider path runs.
+ *   "taps" times, "gap" ms apart, so the full provider path runs.
  */
 class WidgetGalleryActivity : Activity() {
     private val tag = "QuippetsGallery"
@@ -39,7 +39,7 @@ class WidgetGalleryActivity : Activity() {
         setContentView(root)
         seed()
         when (mode) {
-            "host" -> host(root, intent.getIntExtra("taps", 1))
+            "host" -> host(root, intent.getIntExtra("taps", 1), intent.getIntExtra("gap", 1200))
             "states" -> states(root)
             else -> habitats(root, if (mode == "night") 0f else 1f)
         }
@@ -117,7 +117,7 @@ class WidgetGalleryActivity : Activity() {
     }
 
     /** A real widget, bound and drawn by the provider, then tapped. */
-    private fun host(root: LinearLayout, taps: Int) {
+    private fun host(root: LinearLayout, taps: Int, gap: Int) {
         val host = AppWidgetHost(this, 4242)
         host.startListening()
         val m = AppWidgetManager.getInstance(this)
@@ -141,7 +141,7 @@ class WidgetGalleryActivity : Activity() {
                 val canvas = view.findViewById<ImageView>(R.id.canvas)
                 val clicked = canvas?.performClick()
                 Log.i(tag, "tap ${i + 1} clicked=$clicked")
-            }, 2500L + i * 1200L)
+            }, 2500L + i * gap.toLong())
         }
         (view.layoutParams as? ViewGroup.MarginLayoutParams)?.bottomMargin = dp(8f).toInt()
     }
