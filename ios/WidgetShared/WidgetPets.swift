@@ -51,29 +51,13 @@ enum WidgetPets {
     }
 }
 
-/// Pixelify Sans, with Quippets Digits for numbers (Pixelify's 5 reads as S),
-/// like the app and the Android widget.
+/// Pixelify Sans with the Quippets Digits numbers built in
+/// (tools/build_widget_fonts.py). iOS draws widgets in its own process, so the
+/// fonts have to be listed under UIAppFonts in Info.plist; ones registered in
+/// code only show up in the simulator.
 enum WidgetFonts {
-    private static let registered: Bool = {
-        for name in ["PixelifySans", "QuippetsDigits-Regular", "QuippetsDigits-Bold"] {
-            if let url = Bundle.main.url(forResource: name, withExtension: "ttf") {
-                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-            }
-        }
-        return true
-    }()
-
     static func font(size: CGFloat, weight: CGFloat) -> Font {
-        _ = registered
-        let wght: NSNumber = 0x7767_6874 // 'wght'
-        var pix = UIFontDescriptor(fontAttributes: [.name: "PixelifySans-Regular"])
-        pix = pix.addingAttributes([UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [wght: weight]])
-        let digits = UIFontDescriptor(fontAttributes: [.name: weight >= 600 ? "QuippetsDigitsBold" : "QuippetsDigits"])
-            .addingAttributes([.cascadeList: [pix]])
-        let ui = UIFont(descriptor: digits, size: size)
-        // If the digits font is missing, fall back to Pixelify alone.
-        if ui.fontName.hasPrefix("QuippetsDigits") { return Font(ui as CTFont) }
-        return Font(UIFont(descriptor: pix, size: size) as CTFont)
+        .custom(weight >= 700 ? "QuippetsWidget-Bold" : "QuippetsWidget-SemiBold", fixedSize: size)
     }
 }
 
