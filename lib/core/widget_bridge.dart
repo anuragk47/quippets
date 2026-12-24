@@ -21,6 +21,9 @@ import 'lines.dart';
 ///   (written by the widget, taken and reset by the app: they count as seen).
 /// - `cfg.<widgetId>`: JSON {pet} for one widget (who lives there; Android.
 ///   On iOS each widget's pet comes from its own configuration).
+/// - `line.<owner>` and `answer.<owner>`: the line on show and a riddle's
+///   waiting answer (owner: widget id on Android, pet id on iOS). Written by
+///   the widget on a tap, and by the app when the pet spoke there last.
 /// - `boops.<petId>`: boops made on widgets, merged into the app and reset.
 class WidgetBridge {
   static const _ch = MethodChannel('quippets/widget');
