@@ -17,449 +17,203 @@ Downloading packages...
 Got dependencies!
 14 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-00:00 +0: loading /home/runner/work/quippets/quippets/test/widget_said_test.dart
-00:00 +0: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days count calendar dates, whatever the clock does
-00:00 +1: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +2: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +3: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +4: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +5: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +6: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +7: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +8: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
-00:00 +8: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk no random fumbling breaks it
-00:00 +9: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +10: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +11: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +12: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +13: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +14: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:00 +15: /home/runner/work/quippets/quippets/test/widget_said_test.dart: iOS keeps lines per pet, and a line said mid-sync still goes out
-00:00 +16: /home/runner/work/quippets/quippets/test/widget_said_test.dart: a quiz goes over as a riddle
-00:00 +17: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (tearDownAll)
-00:00 +17: /home/runner/work/quippets/quippets/test/personality_face_test.dart: every personality has a real mood
-00:00 +18: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessories stay inside the 24×24-cell box for every pet
-00:00 +19: /home/runner/work/quippets/quippets/test/personality_face_test.dart: every accessory stays near the pet and fits (almost) every pet
-00:00 +20: /home/runner/work/quippets/quippets/test/personality_face_test.dart: the new reaction faces are real moods
-00:00 +21: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +22: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +23: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +24: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +25: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +26: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +27: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +28: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +29: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +30: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +31: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +32: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +33: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +34: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +35: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +36: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +37: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +38: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +39: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +40: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +41: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +42: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +43: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +44: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +45: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +46: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +47: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +48: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +49: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +50: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +51: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +52: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +53: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +54: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +55: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +56: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +57: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
-00:01 +58: /home/runner/work/quippets/quippets/test/personality_face_test.dart: new faces sheet
-00:01 +59: /home/runner/work/quippets/quippets/test/personality_face_test.dart: contact sheet
-00:01 +60: /home/runner/work/quippets/quippets/test/collection_test.dart: Christmas window wraps the new year
-00:02 +61: /home/runner/work/quippets/quippets/test/quiz_test.dart: widgets and share cards get the choices written out
-00:02 +62: /home/runner/work/quippets/quippets/test/quiz_test.dart: pets saved on all of Brainy get the quiz once, then it is their choice
-00:02 +63: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +64: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +65: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +66: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +67: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +68: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +69: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:02 +70: /home/runner/work/quippets/quippets/test/quiz_test.dart: a wrong answer says so
-00:02 +71: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
-00:02 +72: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Thomas Jefferson
-00:02 +73: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Vatican City
-00:02 +74: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Thomas Jefferson
-00:02 +75: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Thomas Jefferson
-00:02 +76: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Thomas Jefferson
-00:02 +77: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: who gets the tips pending tips survive a restart; start over clears them
-00:02 +78: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Vatican City
-00:02 +79: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:02 +80: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +81: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +82: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +83: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +84: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +85: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:03 +86: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:03 +87: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:03 +88: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:03 +89: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 372x385 stage: Vatican City
-00:04 +90: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
-00:04 +91: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
-00:04 +92: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
-00:04 +93: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
-00:04 +94: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
-00:04 +95: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
-00:04 +96: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Thomas Jefferson
-00:05 +97: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Vatican City
-00:07 +98: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (setUpAll)
-00:07 +98: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +99: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +100: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +101: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +102: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +103: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +104: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +105: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +106: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:08 +107: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +108: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +109: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +110: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +111: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +112: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +113: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +114: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +115: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +116: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +117: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:09 +118: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  iphone: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:09 +118 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: iphone: a whole day of games
-  
-00:09 +118 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +119 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +120 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +121 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +122 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +123 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +124 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +125 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:09 +126 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:10 +127 -1: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  iphone-se: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:11 +127 -2: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
-00:11 +127 -2: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: iphone-se: a whole day of games
-  
-00:11 +128 -2: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
-00:12 +129 -2: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
-00:13 +130 -2: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: one pet, tips and onboarding
-00:13 +131 -2: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: how to play and sharing
-00:13 +132 -2: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: pages
-00:14 +133 -2: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  duo-closed: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:14 +133 -3: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: one pet, tips and onboarding
-00:14 +133 -3: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: duo-closed: a whole day of games
-  
-00:14 +134 -3: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: one pet, tips and onboarding
-00:14 +135 -3: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
-00:15 +136 -3: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
-00:15 +137 -3: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
-00:15 +138 -3: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: pages
-00:16 +139 -3: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: pages
-00:16 +140 -3: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  duo-upright: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:16 +140 -4: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: one pet, tips and onboarding
-00:16 +140 -4: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: duo-upright: a whole day of games
-  
-00:16 +141 -4: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: how to play and sharing
-00:16 +142 -4: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: pages
-00:17 +143 -4: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  android: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:17 +143 -5: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
-00:17 +143 -5: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: android: a whole day of games
-  
-00:17 +144 -5: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
-00:18 +145 -5: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  android-360: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:18 +145 -6: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: pages
-00:18 +145 -6: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: android-360: a whole day of games
-  
-00:18 +146 -6: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: how to play and sharing
-00:18 +147 -6: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: one pet, tips and onboarding
-00:19 +147 -6: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  android-small-buttons: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:19 +147 -7: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: one pet, tips and onboarding
-00:19 +147 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: android-small-buttons: a whole day of games
-  
-00:19 +148 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: how to play and sharing
-00:19 +149 -7: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: pages
-00:19 +150 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
-00:20 +151 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
-00:20 +152 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
-00:20 +153 -7: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-small-buttons: one pet, tips and onboarding
-00:21 +154 -7: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-small-buttons: one pet, tips and onboarding
-00:21 +155 -7: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following assertion was thrown running a test:
-The finder "Found 0 widgets with text "Guess": []" (used in a call to "tap()") could not find any
-matching widgets.
-
-When the exception was thrown, this was the stack:
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
-#3      main.<anonymous closure>.<anonymous closure>.guess (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:183:22)
-<asynchronous suspension>
-#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:198:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  ipad-portrait: a whole day of games
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:21 +155 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
-00:21 +155 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games [E]
-  Test failed. See exception logs above.
-  The test description was: ipad-portrait: a whole day of games
-  
-00:22 +156 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
-00:22 +157 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:22 +158 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:23 +159 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:23 +160 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: one pet, tips and onboarding
-00:24 +161 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: one pet, tips and onboarding
-00:24 +162 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
-00:24 +163 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: pages
-00:24 +164 -8: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: pages
-00:24 +165 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
-00:25 +166 -8: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following StateError was thrown running a test:
-Bad state: No element
-
-When the exception was thrown, this was the stack:
-#0      Iterable.single (dart:core/iterable.dart:694:25)
-#1      WidgetController.state (package:flutter_test/src/controller.dart:931:42)
-#2      main.<anonymous closure> (file:///home/runner/work/quippets/quippets/test/games_screens_test.dart:421:24)
-<asynchronous suspension>
-#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-The test description was:
-  shared pictures
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:25 +166 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs a tap glides the highlight and slides the page, evenly
-00:25 +166 -9: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures [E]
-  Test failed. See exception logs above.
-  The test description was: shared pictures
-  
-00:25 +166 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs a tap glides the highlight and slides the page, evenly
-00:25 +167 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs dragging along the pill opens the page you let go on
-00:25 +168 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs a pet page arrives looking the way it stays
-00:25 +169 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs swiping across a pet page still only tosses the pet
-00:25 +170 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs reduce motion switches at once
-00:25 +171 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
-00:25 +172 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
-00:25 +173 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
-00:25 +174 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
-00:25 +175 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
-00:26 +176 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: big text still fits on a phone
-00:26 +177 -9: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: (tearDownAll)
-00:26 +177 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: short lines get bigger text than long ones
-00:26 +178 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: long lines step down to fit the room, never below 12
-00:26 +179 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: cut with … only when even 12px does not fit
-00:26 +180 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: sizes stay even and follow the font-size setting
-00:26 +181 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: widget sizes step down with length
-00:26 +182 -9: /home/runner/work/quippets/quippets/test/bubble_fit_test.dart: quiz answer buttons get room too
-00:26 +183 -9: Some tests failed.
-
-Failing tests:
-  /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
-  /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games
-  /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
-  /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
-  ... and 5 more
+00:00 +0: loading /home/runner/work/quippets/quippets/test/says_test.dart
+00:00 +0: /home/runner/work/quippets/quippets/test/says_test.dart: every kind of line but Sounds is in exactly one personality
+00:00 +1: /home/runner/work/quippets/quippets/test/says_test.dart: old saves still load, and picks save the same way every time
+00:00 +2: /home/runner/work/quippets/quippets/test/says_test.dart: labels name whole personalities, or say custom
+00:00 +3: /home/runner/work/quippets/quippets/test/says_test.dart: pets on all of Brainy get the quiz once
+00:00 +4: /home/runner/work/quippets/quippets/test/line_picker_test.dart: fingerprints ignore case, punctuation and spacing, not wording
+00:00 +5: /home/runner/work/quippets/quippets/test/line_picker_test.dart: every line once before any comes back
+00:00 +6: /home/runner/work/quippets/quippets/test/line_picker_test.dart: after a full round, nothing from the last half round comes back
+00:00 +7: /home/runner/work/quippets/quippets/test/line_picker_test.dart: new lines from an update come first; moved lines keep their history
+00:00 +8: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a pet's own puns mix in with the shared ones
+00:01 +9: /home/runner/work/quippets/quippets/test/line_picker_test.dart: widget lines are set aside, and count as seen only when shown
+00:01 +10: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a small pool all in the queue still goes round in turn
+00:01 +11: /home/runner/work/quippets/quippets/test/line_picker_test.dart: old shuffle bags turn into seen lines
+00:01 +12: /home/runner/work/quippets/quippets/test/line_picker_test.dart: seen lines survive a backup
+00:01 +13: /home/runner/work/quippets/quippets/test/line_picker_test.dart: the Quiz in Play shares its memory with the pets
+00:01 +14: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a word that Chewed word is about to use is kept back
+00:01 +15: /home/runner/work/quippets/quippets/test/line_picker_test.dart: games are saved, backed up and forgotten with everything else
+00:01 +16: /home/runner/work/quippets/quippets/test/backup_test.dart: backup round trip restores pets and boops
+00:01 +17: /home/runner/work/quippets/quippets/test/backup_test.dart: rejects files that are not backups and changes nothing
+00:01 +18: /home/runner/work/quippets/quippets/test/collection_test.dart: Christmas window wraps the new year
+00:05 +19: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +20: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +21: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +22: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +23: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +24: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +25: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +26: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +27: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
+00:06 +28: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat joy
+00:06 +29: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat love
+00:06 +30: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat dizzy
+00:06 +31: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: giraffe joy
+00:06 +32: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: giraffe sad
+00:06 +33: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: turtle scared
+00:06 +34: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: turtle curious
+00:06 +35: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days count calendar dates, whatever the clock does
+00:06 +36: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days the list starts again after the last puzzle
+00:06 +37: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days midnight and labels
+00:06 +38: /home/runner/work/quippets/quippets/test/games_rules_test.dart: the same date gives the same puzzles everywhere
+00:06 +39: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Secret line-up clues, a win and picking up where you left off
+00:06 +40: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Secret line-up five wrong guesses and they get away
+00:06 +41: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk the route wins, and home waits for every treat
+00:06 +42: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk sliding back, tapping a print, starting again and sniffing
+00:06 +43: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk no random fumbling breaks it
+00:06 +44: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Seating plan the answer keeps everyone happy, on every day
+00:06 +45: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Seating plan swapping, complaints, help and picking up again
+00:06 +46: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Chewed word right letters win, four burps lose
+00:06 +47: /home/runner/work/quippets/quippets/test/games_rules_test.dart: a save from another day, or a damaged one, starts afresh
+00:06 +48: /home/runner/work/quippets/quippets/test/games_rules_test.dart: the Play tile and sheet say how today is going
+00:07 +49: /home/runner/work/quippets/quippets/test/quiz_test.dart: widgets and share cards get the choices written out
+00:08 +50: /home/runner/work/quippets/quippets/test/quiz_test.dart: pets saved on all of Brainy get the quiz once, then it is their choice
+00:08 +51: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:08 +52: /home/runner/work/quippets/quippets/test/quiz_test.dart: a wrong answer says so
+00:08 +53: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
+00:08 +54: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Thomas Jefferson
+00:08 +55: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Vatican City
+00:08 +56: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Thomas Jefferson
+00:08 +57: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Vatican City
+00:08 +58: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 390x420 stage: Thomas Jefferson
+00:08 +59: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 390x420 stage: Vatican City
+00:08 +60: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 412x340 stage: Thomas Jefferson
+00:08 +61: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 412x340 stage: Vatican City
+00:08 +62: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 900x320 stage: Thomas Jefferson
+00:08 +63: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 900x320 stage: Vatican City
+00:09 +64: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
+00:09 +65: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
+00:09 +66: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
+00:09 +67: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
+00:09 +68: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:09 +69: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:09 +70: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
+00:09 +71: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
+00:10 +72: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
+00:10 +73: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
+00:10 +74: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Thomas Jefferson
+00:10 +75: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Vatican City
+00:11 +76: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (setUpAll)
+00:11 +76: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +77: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +78: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +79: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +80: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +81: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +82: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +83: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +84: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +85: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +86: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +87: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +88: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +89: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +90: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +91: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +92: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +93: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +94: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +95: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +96: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +97: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:13 +98: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +99: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +100: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +101: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +102: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +103: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +104: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +105: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +106: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +107: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +108: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +109: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +110: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +111: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +112: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +113: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +114: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +115: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +116: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +117: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +118: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +119: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:14 +120: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +121: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +122: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +123: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +124: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +125: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +126: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
+00:15 +127: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: a whole day of games
+00:16 +128: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: how to play and sharing
+00:16 +129: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
+00:18 +130: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
+00:18 +131: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
+00:19 +132: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
+00:19 +133: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: one pet, tips and onboarding
+00:19 +134: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: one pet, tips and onboarding
+00:20 +135: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
+00:20 +136: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
+00:21 +137: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: one pet, tips and onboarding
+00:21 +138: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: how to play and sharing
+00:21 +139: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-landscape: pages
+00:22 +140: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
+00:22 +141: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
+00:22 +142: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: pages
+00:23 +143: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: how to play and sharing
+00:23 +144: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: one pet, tips and onboarding
+00:23 +145: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
+00:24 +146: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
+00:24 +147: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
+00:24 +148: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
+00:24 +149: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
+00:25 +150: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
+00:25 +151: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: one pet, tips and onboarding
+00:25 +152: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: one pet, tips and onboarding
+00:26 +153: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games
+00:26 +154: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: pages
+00:26 +155: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: how to play and sharing
+00:26 +156: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: one pet, tips and onboarding
+00:27 +157: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
+00:27 +158: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
+00:27 +159: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
+00:28 +160: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
+00:28 +161: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
+00:28 +162: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:29 +163: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:29 +164: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: pages
+00:30 +165: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: pages
+00:30 +166: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +167: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:31 +168: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:31 +169: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: one pet, tips and onboarding
+00:31 +170: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: one pet, tips and onboarding
+00:31 +171: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
+00:32 +172: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs a tap glides the highlight and slides the page, evenly
+00:32 +173: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:32 +174: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:32 +175: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:32 +176: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:32 +177: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:32 +178: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs names in the pill on a tablet: fades, highlight fits
+00:32 +179: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:32 +180: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +181: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +182: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +183: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +184: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +185: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:33 +186: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:34 +187: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (tearDownAll)
+00:34 +187: /home/runner/work/quippets/quippets/test/widget_art_test.dart: (setUpAll)
+00:34 +187: /home/runner/work/quippets/quippets/test/widget_art_test.dart: widget pictures stand the pet on its feet where widgets expect
+00:34 +188: /home/runner/work/quippets/quippets/test/widget_art_test.dart: widget picture sheet
+00:34 +189: /home/runner/work/quippets/quippets/test/widget_art_test.dart: (tearDownAll)
+00:35 +189: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:35 +189: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:35 +190: /home/runner/work/quippets/quippets/test/widget_said_test.dart: iOS keeps lines per pet, and a line said mid-sync still goes out
+00:35 +191: /home/runner/work/quippets/quippets/test/widget_said_test.dart: a quiz goes over as a riddle
+00:35 +192: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (tearDownAll)
+00:35 +192: All tests passed!
