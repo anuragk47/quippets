@@ -20,7 +20,7 @@ jobs:
       - name: Check for near-duplicate lines
         run: python3 tools/check_lines.py
       - name: Check every daily puzzle
-        run: python3 tools/check_games.py
+        run: git fetch -q --depth 1 origin main:refs/remotes/origin/main && python3 tools/check_games.py
       - uses: subosito/flutter-action@v2
         with:
           # Pinned so builds don't change under us; bump on purpose.

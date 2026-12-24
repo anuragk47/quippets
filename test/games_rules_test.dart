@@ -238,7 +238,8 @@ void main() {
       expect(g.say('z'), isTrue);
       expect(g.say('!'), isFalse);
       g = reopen(g, make);
-      expect((g.said, g.burps), (['a', 'z'], 1));
+      expect(g.said, ['a', 'z']);
+      expect(g.burps, 1);
       g.say('e');
       g.say('f');
       expect(g.status, GameStatus.solved);

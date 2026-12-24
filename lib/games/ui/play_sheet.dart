@@ -92,7 +92,7 @@ Future<void> openPlay(BuildContext context, Pet host) async {
         body: (ctx) => PlayBuilder(builder: (ctx, today) => _PlayList(today)),
       );
       if (pick == null || !context.mounted) return;
-      if (pick != 'quiz') {
+      if (pick != 'quiz' && Packs.now == null) {
         try {
           await Packs.load();
         } catch (_) {

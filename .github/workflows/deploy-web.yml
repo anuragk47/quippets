@@ -31,6 +31,8 @@ jobs:
 
       - name: Check for near-duplicate lines
         run: python3 tools/check_lines.py
+      - name: Check every daily puzzle
+        run: python3 tools/check_games.py
 
       - run: flutter pub get
 

@@ -68,3 +68,18 @@ print('seating',len(rows('seating')),'days; different puzzles even ignoring the 
 w=[l.split(' | ') for l in rows('chewed')]
 assert all(re.fullmatch('[a-z]{5,10}',a) and set(e)<=set(a) and 2<=len(e)<=3 and b and a not in b.lower().split() for a,b,e in w); assert len({a for a,_,_ in w})==len(w)
 print('words',len(w),'days, all different')
+
+# A day that may have been played can't change: compare with what's on main.
+import datetime,subprocess
+LAUNCH=datetime.date(2026,12,24)  # GameDay.launch in lib/games/day.dart
+src=open(os.path.join(ROOT,'lib','games','day.dart')).read()
+m=re.search(r'DateTime\.utc\((\d+), (\d+), (\d+)\)',src); assert datetime.date(*map(int,m.groups()))==LAUNCH,'launch date changed'
+played=(datetime.datetime.now(datetime.timezone.utc).date()-LAUNCH).days+2  # tomorrow has started somewhere
+for n in('lineup','walk','seating','chewed'):
+    r=subprocess.run(['git','show',f'origin/main:assets/games/{n}.txt'],capture_output=True,text=True,cwd=ROOT)
+    if r.returncode: print(n,'not on main yet'); continue
+    old=[l for l in r.stdout.split('\n') if l and l[0]!='#']; new=rows(n)
+    assert len(new)>=len(old),f'{n}: days were removed'
+    changed=[i+1 for i in range(max(0,min(played,len(old)))) if old[i]!=new[i]]
+    assert not changed,f'{n}: played days changed: {changed[:5]}'
+    print(n,'played days unchanged')

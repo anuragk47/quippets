@@ -18,7 +18,6 @@ import 'package:quippets/games/rules.dart';
 import 'package:quippets/games/ui/game_kit.dart';
 import 'package:quippets/games/ui/game_share.dart';
 import 'package:quippets/games/ui/lineup_screen.dart';
-import 'package:quippets/games/ui/play_sheet.dart';
 import 'package:quippets/games/ui/quiz_screen.dart';
 import 'package:quippets/games/ui/seating_screen.dart';
 import 'package:quippets/games/ui/walk_screen.dart';

@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/models.dart';
 import '../../core/sfx.dart';
 import '../../core/tokens.dart';
-import '../../ui/kit.dart';
 import '../packs.dart';
 import '../rules.dart';
 import 'game_kit.dart';
@@ -307,6 +306,7 @@ class _WalkScreenState extends DayGameState<WalkScreen, WalkGame> {
                       duration: calm(context) ? Duration.zero : const Duration(milliseconds: 120),
                       alignment: Alignment.centerLeft,
                       widthFactor: game.eaten / game.puzzle.treats,
+                      heightFactor: 1,
                       child: DecoratedBox(decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(7))),
                     ),
                   ]),
