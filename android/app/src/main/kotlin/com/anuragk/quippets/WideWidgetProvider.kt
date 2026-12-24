@@ -174,6 +174,18 @@ class WideWidgetProvider : AppWidgetProvider() {
             return rv
         }
 
+        /** How a new widget for [petId] will look, for the launcher's "Add widget?" box. */
+        fun preview(ctx: Context, petId: String): RemoteViews? {
+            val pet = PetData.byId(ctx, petId) ?: return null
+            val line = WidgetStore.Line("sound", SOUND_DOT, pet.hello.ifBlank { pet.soundLine }, null)
+            val art = WidgetStore.artFile(ctx, pet.id, "neutral", null)?.let { WidgetRenderer.loadArt(it) }
+            val bmp = WidgetRenderer.render(
+                ctx, 320f, 150f, 2f, pet, line, true, WidgetRenderer.Mode.NORMAL,
+                WidgetRenderer.Frame.idle, Scene.daylight(), art, WidgetStore.boopTotal(ctx, pet.id),
+            )
+            return RemoteViews(ctx.packageName, R.layout.widget_wide).apply { setImageViewBitmap(R.id.canvas, WidgetRenderer.forLauncher(bmp)) }
+        }
+
         /** quippets://pet/<id> plus the line on show, so the app keeps saying it. */
         private fun openUri(petId: String, line: WidgetStore.Line?): String {
             if (petId.isEmpty()) return "quippets://home"

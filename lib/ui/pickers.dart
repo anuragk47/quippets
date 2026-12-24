@@ -250,12 +250,15 @@ class SaysSummary extends StatelessWidget {
       );
 }
 
-/// One of your pets as a selectable tile (widget Customise).
+/// One of your pets as a selectable tile (Add a widget, Customise).
 class PetChoice extends StatelessWidget {
   final Pet pet;
   final bool selected;
   final VoidCallback onTap;
-  const PetChoice({super.key, required this.pet, required this.selected, required this.onTap});
+
+  /// A small line under the name.
+  final String? note;
+  const PetChoice({super.key, required this.pet, required this.selected, required this.onTap, this.note});
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -272,6 +275,7 @@ class PetChoice extends StatelessWidget {
             PetSprite(pet, size: 40),
             const SizedBox(height: 4),
             Text(Pp.state.nameOf(pet.id, pet.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13, w: selected ? 700 : 400)),
+            if (note != null) Text(note!, maxLines: 2, textAlign: TextAlign.center, style: px(11, color: C.mute, height: 1.15)),
           ]),
         ),
       );

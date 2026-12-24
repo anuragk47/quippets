@@ -68,6 +68,46 @@ sleep 5
 shot app-from-widget
 adb shell input tap 540 900; sleep 2
 shot app-pet
+
+# Settings > Add a widget: pick a pet, let the launcher place it, then boop in
+# the app and go home: the widget should say what the pet said last.
+tap_text() { # taps the first thing on screen whose text or description contains $1
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml
+  local xy
+  xy=$(python3 - "$1" <<'PY'
+import re, sys
+import xml.etree.ElementTree as E
+want = sys.argv[1].lower()
+try:
+    hits = [n for n in E.parse('/tmp/ui.xml').iter('node') if want in (n.get('text', '') + '|' + n.get('content-desc', '')).lower()]
+    # Flutter may merge labels: the smallest match is the thing itself.
+    b = min(([int(v) for v in re.findall(r'-?[0-9]+', n.get('bounds'))] for n in hits), key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+    print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+except Exception:
+    pass
+PY
+)
+  echo "tap '$1' at ${xy:-nowhere}"
+  [ -n "$xy" ] && adb shell input tap $xy
+}
+adb shell input tap 563 2056; sleep 2   # Skip the tips
+adb shell input tap 888 2258; sleep 2   # Settings
+tap_text 'Add a widget'; sleep 3
+tap_text 'Goldfish'; sleep 2
+shot add-1-whose
+tap_text 'Add Goldfish'; sleep 5
+shot add-2-launcher-asks
+tap_text 'Add to home screen' ; sleep 5
+adb shell input keyevent KEYCODE_HOME; sleep 4
+shot add-3-home
+adb shell am start -a android.intent.action.VIEW -d "'quippets://pet/fish'" $PKG
+sleep 5
+adb shell input tap 540 1300; sleep 2
+adb shell input tap 540 1300; sleep 1
+shot said-1-app
+adb shell input keyevent KEYCODE_HOME; sleep 4
+shot said-2-home
 adb shell am start -a android.intent.action.VIEW -d "'quippets://customise/7'" $PKG
 sleep 4
 shot app-customise

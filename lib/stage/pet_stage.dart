@@ -74,6 +74,11 @@ class PetStage extends StatefulWidget {
   /// Called with every line the pet says (for the share card).
   final ValueChanged<Line>? onLine;
 
+  /// Called with what the pet last said here, for its home-screen widget: a
+  /// line, or the answer once a quiz is answered. Not called for a line that
+  /// came from the widget in the first place.
+  final ValueChanged<Line>? onSaid;
+
   /// Set when the habitat is the whole page's background.
   final StageFrame? frame;
 
@@ -90,6 +95,7 @@ class PetStage extends StatefulWidget {
     required this.onBoop,
     this.radius = 22,
     this.onLine,
+    this.onSaid,
     this.frame,
     this.edgeGuard = 0,
   });
@@ -291,7 +297,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final o = WidgetBridge.openedLine.value;
     if (o == null || !mounted || o.$1 != widget.pet.id) return;
     WidgetBridge.openedLine.value = null;
-    _show(o.$2);
+    _show(o.$2, fromWidget: true);
     _pendingAnswer = o.$2.answer;
   }
 
@@ -662,11 +668,12 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _parts.addAll(spawn(kind, _spriteTop, _spriteCenter, _size, big: big, rng: _rng));
   }
 
-  void _show(Line l) {
+  void _show(Line l, {bool fromWidget = false}) {
     _wake();
     _line = l;
     _quizPick = null;
     widget.onLine?.call(l);
+    if (!fromWidget) widget.onSaid?.call(l);
     _lineT0 = _now;
     if (l.tag == 'sound' || l.tag == 'being petted' || l.tag == 'surprise') {
       _lineDur = 1300;
@@ -738,6 +745,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _qlog('boop quiz=${shown?.isQuiz} pick=$_quizPick');
     if (shown != null && shown.isQuiz && _quizPick == null) {
       setState(() => _quizPick = -1);
+      _saidAnswer(shown);
       _feelAfterBoop(Mood.joy, idleFor, comboHit);
       return;
     }
@@ -756,6 +764,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _feelAfterBoop(mood, idleFor, comboHit);
   }
 
+  /// An answered quiz: the widget says the answer instead of asking again.
+  void _saidAnswer(Line quiz) => widget.onSaid?.call(Line('answer', quiz.dot, quiz.flatAnswer!));
+
   /// Tapped one of the quiz's answers.
   void _answerQuiz(int i) {
     final l = _line;
@@ -763,6 +774,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (l == null || !l.isQuiz || _quizPick != null) return;
     _interact();
     setState(() => _quizPick = i);
+    _saidAnswer(l);
     Sfx.i.tick();
     if (i == l.correct) {
       Sfx.i.play('combo', volume: .5);

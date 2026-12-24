@@ -10,6 +10,7 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -119,7 +120,17 @@ class MainActivity : FlutterActivity() {
                 .putExtra(WideWidgetProvider.EXTRA_PET, pet),
             flags,
         )
-        return m.requestPinAppWidget(WideWidgetProvider.component(this), null, cb)
+        val provider = WideWidgetProvider.component(this)
+        // The launcher's "Add widget?" box shows this pet, not the stock
+        // picture. If that can't be drawn or sent, ask without it.
+        try {
+            WideWidgetProvider.preview(this, pet)?.let {
+                val extras = Bundle().apply { putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, it) }
+                if (m.requestPinAppWidget(provider, extras, cb)) return true
+            }
+        } catch (_: Exception) {
+        }
+        return m.requestPinAppWidget(provider, null, cb)
     }
 
     override fun onNewIntent(intent: Intent) {

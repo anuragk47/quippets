@@ -131,6 +131,7 @@ class _PetScreenState extends State<PetScreen> {
                     Pp.state.boop(pet.id);
                   },
                   onLine: (l) => lastLineOf(pet.id).value = l,
+                  onSaid: (l) => WidgetSync.i.said(pet.id, l),
                 ),
               ),
             ),
