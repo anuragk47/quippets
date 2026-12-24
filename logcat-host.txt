@@ -1,0 +1,15 @@
+--------- beginning of system
+12-24 13:03:34.546   521   558 W ActivityManager: Slow operation: 209ms so far, now at startProcess: returned from zygote!
+12-24 13:03:34.546   521   558 W ActivityManager: Slow operation: 209ms so far, now at startProcess: done updating battery stats
+12-24 13:03:34.547   521   558 W ActivityManager: Slow operation: 210ms so far, now at startProcess: building log message
+12-24 13:03:34.547   521   558 W ActivityManager: Slow operation: 210ms so far, now at startProcess: starting to update pids map
+12-24 13:03:34.547   521   558 W ActivityManager: Slow operation: 210ms so far, now at startProcess: done updating pids map
+12-24 13:03:34.790   521   548 W ActivityManager: setHasOverlayUi called on unknown pid: 5307
+12-24 13:03:35.060   521  2305 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-24 13:03:35.066   521  2305 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@e1c1ca0
+--------- beginning of main
+12-24 13:03:35.102  5695  5695 I QuippetsGallery: bound=true id=2
+12-24 13:03:37.869  5695  5695 I QuippetsGallery: tap 1 clicked=true
+12-24 13:03:39.068  5695  5695 I QuippetsGallery: tap 2 clicked=true
+12-24 13:03:40.270  5695  5695 I QuippetsGallery: tap 3 clicked=true
+12-24 13:03:41.468  5695  5695 I QuippetsGallery: tap 4 clicked=true
