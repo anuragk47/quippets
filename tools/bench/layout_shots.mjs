@@ -67,5 +67,17 @@ for (const [name, w, h] of [['phone', 402, 754], ['desktop', 1440, 900]]) {
   await o.shot('tip2');
   await o.ctx.close();
 }
+// Play, each game's first look and the quiz, in a real browser.
+for (const [name, w, h] of [['phone', 402, 754], ['small', 360, 640], ['tablet', 820, 1180], ['laptop', 1280, 720], ['short', 1100, 520]]) {
+  const { ctx, shot, press } = await open(name, w, h, { gamesKnown: ['lineup', 'walk', 'seating', 'chewed', 'quiz'] }, '&day=2');
+  await press(/^Play/);
+  await shot('play');
+  for (const [label, file] of [[/^Secret line-up/, 'lineup'], [/^One long walk/, 'walk'], [/^Seating plan/, 'seating'], [/^Chewed word/, 'chewed'], [/^Quiz/, 'quiz']]) {
+    await press(label);
+    await shot(`play-${file}`);
+    await press('Back to Play');
+  }
+  await ctx.close();
+}
 await browser.close();
 fs.writeFileSync('shots/web-errors.txt', errors.join('\n') || 'none');

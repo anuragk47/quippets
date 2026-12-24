@@ -401,8 +401,10 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Share'));
     await settle(tester);
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
-    await settle(tester);
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200))); // drawing, then decoding
+      await tester.pump();
+    }
     expect(find.text('Share picture'), findsOneWidget);
     await save(tester, 'games-share-sheet');
     await tester.tap(find.text('Not now'));
@@ -416,7 +418,7 @@ void main() {
       'seating': {'day': 1, 'moves': {'where': {for (var i = 0; i < 6; i++) seats[i]: i}, 'belts': [], 'tries': 2, 'checked': true}},
     };
     for (final (n, page) in [('lineup', LineupScreen(host: cat)), ('walk', WalkScreen(host: cat)), ('seating', SeatingScreen(host: cat))]) {
-      await tester.pumpWidget(RepaintBoundary(key: shotKey, child: MaterialApp(home: page)));
+      await tester.pumpWidget(RepaintBoundary(key: shotKey, child: MaterialApp(key: ValueKey(n), home: page)));
       await settle(tester);
       final s = tester.state(find.byWidget(page)) as dynamic;
       await tester.runAsync(() async {

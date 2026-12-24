@@ -113,7 +113,7 @@ class _LineupScreenState extends DayGameState<LineupScreen, LineupGame> {
     }
     if (_over) return ('So close! They’re very good at this.', Mood.happy);
     if (n == 0) {
-      return puzzleHasHost ? ('Four pets are hiding. Not me, I’m right here.', Mood.neutral) : ('Four pets are hiding. Who, and where?', Mood.neutral);
+      return puzzleHasHost ? ('Four pets are hiding. Not me, though.', Mood.neutral) : ('Four pets are hiding. Who, and where?', Mood.neutral);
     }
     final c = game.cluesFor(game.past.last);
     final r = c.where((x) => x == Clue.right).length, w = c.where((x) => x == Clue.near).length;
@@ -129,7 +129,7 @@ class _LineupScreenState extends DayGameState<LineupScreen, LineupGame> {
                         ? '1 is hiding, but not there.'
                         : '$w are hiding, but not there.';
     final last = LineupGame.tries - n == 1;
-    return (last ? 'Last try! $t' : t, r > 1 ? Mood.excited : (r + w > 0 ? Mood.joy : Mood.surprised));
+    return (last ? 'Last try! ${r > 0 && w > 0 ? '$r right, $w in the wrong spot.' : t}' : t, r > 1 ? Mood.excited : (r + w > 0 ? Mood.joy : Mood.surprised));
   }
 
   /// The pet you're playing with is one of today's eight, but isn't hiding.
@@ -398,7 +398,7 @@ class _LineupScreenState extends DayGameState<LineupScreen, LineupGame> {
                   for (var i = 0; i < LineupGame.spots; i++) ...[
                     if (i > 0) SizedBox(width: gap),
                     if (past && _busy && row == game.past.length - 1 && i >= _shown)
-                      tile(pet: _pet(game.past[row][i]), bg: G.tile, edge: const Color(0xFF7A6FA8), label: kindOf(game.past[row][i]))
+                      tile(pet: _pet(game.past[row][i]), bg: G.tile, edge: const Color(0xFF7A6FA8), label: 'Try ${row + 1}, spot ${i + 1}: ${kindOf(game.past[row][i])}')
                     else if (past)
                       Builder(builder: (context) {
                         final l = _look(clues![i]);
@@ -409,7 +409,7 @@ class _LineupScreenState extends DayGameState<LineupScreen, LineupGame> {
                           bg: l.bg,
                           edge: l.edge,
                           clue: clues[i],
-                          label: '${kindOf(game.past[row][i])}, ${l.say}',
+                          label: 'Try ${row + 1}, spot ${i + 1}: ${kindOf(game.past[row][i])}, ${l.say}',
                         );
                         return Jiggle(kind: JiggleKind.pop, run: row == game.past.length - 1 && _live > 0 ? 'shown$_live' : null, child: t);
                       })

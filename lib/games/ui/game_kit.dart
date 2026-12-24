@@ -151,10 +151,12 @@ class FitText extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
         final scaler = MediaQuery.textScalerOf(context);
         final dir = Directionality.of(context);
+        // Measured in the style it's drawn in: the inherited one adds letter spacing.
+        final base = DefaultTextStyle.of(context).style;
         var fs = size;
         while (fs > 9) {
           final tp = TextPainter(
-            text: TextSpan(text: text, style: px(fs, w: weight, height: height)),
+            text: TextSpan(text: text, style: base.merge(px(fs, w: weight, height: height))),
             textDirection: dir,
             textScaler: scaler,
             maxLines: maxLines,
