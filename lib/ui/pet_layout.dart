@@ -14,6 +14,10 @@ import '../stage/pet_stage.dart';
 /// - beside (open iPhone Duo, phones on their side): the pet on the left,
 ///   the card on the right, the pill on the right edge.
 ///
+/// iPhone Duo keeps a strip down its right side for the camera, the time and
+/// its status mark, and reports it as a right safe area (see [hasStrip]). The
+/// pill goes in that strip, under the status, where iOS puts its own bars.
+///
 /// The pet stands just above its card: lower when the card has no row under
 /// Personality ([low]), higher when it does. Its size and the floor depend
 /// only on the window, so nothing else changes with the card.
@@ -35,7 +39,12 @@ class PetLayout {
   final bool storeButtons;
 
   /// The pill's distance from the bottom, and from the right when [side].
-  final double navBottom, navRight;
+  /// [navTop]: a pill on the right never reaches above this.
+  final double navBottom, navRight, navTop;
+
+  /// Space on the right taken by the pill, for pages that scroll. On top of
+  /// the safe area, which those pages already keep clear of.
+  final double listRight;
 
   /// The card.
   final double cardLeft, cardWidth, cardBottom;
@@ -60,6 +69,8 @@ class PetLayout {
     required this.storeButtons,
     required this.navBottom,
     required this.navRight,
+    required this.navTop,
+    required this.listRight,
     required this.cardLeft,
     required this.cardWidth,
     required this.cardBottom,
@@ -73,12 +84,16 @@ class PetLayout {
 
   static const sideNavSpace = 90.0;
 
+  /// iPhone Duo's strip for its camera and status: 84 wide, or a little more.
+  /// The notch or island of an iPhone on its side takes about 60.
+  static bool hasStrip(EdgeInsets pad) => pad.right >= 72;
+
+  /// Where the camera, time and status mark in the strip end.
+  static const stripTop = 160.0;
+
   /// The card's row under Personality, with the space above it.
   static const extraRow = 60.0;
   static double navHeight(bool labels) => labels ? 74 : 62;
-
-  /// Space on the right taken by the pill, for pages that scroll.
-  double get listRight => side ? sideNavSpace : 0;
 
   /// Space at the end of lists, so the last row can clear the pill.
   double get listBottom => side ? 24 : navBottom + navHeight(labels) + 30;
@@ -100,7 +115,10 @@ class PetLayout {
     // Gesture bars fit under the pill; a tall system bar pushes it up.
     final lift = pad.bottom > 40 ? pad.bottom - 16 : 0.0;
     final navBottom = (beside ? 20.0 : 24.0) + lift;
-    final navRight = 8 + pad.right;
+    final strip = !web && side && hasStrip(pad);
+    final navRight = strip ? (pad.right - navHeight(false)) / 2 : 8 + pad.right;
+    // From the right edge: the pill (or the whole strip) and a gap.
+    final taken = strip ? max(sideNavSpace, pad.right + 6) : sideNavSpace + pad.right;
 
     // The card grows a little with the person's text size.
     final grow = (textScale - 1).clamp(0.0, .3) * 110;
@@ -108,12 +126,12 @@ class PetLayout {
     final double cardWidth, cardLeft, cardBottom, centerX;
     if (beside) {
       cardWidth = min(368.0, w * .42);
-      cardLeft = w - pad.right - sideNavSpace - cardWidth;
+      cardLeft = w - taken - cardWidth;
       cardBottom = 20 + lift;
       centerX = pad.left + (cardLeft - 18 - pad.left) / 2;
     } else if (closed) {
-      cardWidth = min(360.0, w - sideNavSpace - 16);
-      cardLeft = 16;
+      cardLeft = pad.left + 16;
+      cardWidth = min(360.0, w - taken - cardLeft);
       cardBottom = 20 + lift;
       centerX = cardLeft + cardWidth / 2;
     } else {
@@ -159,6 +177,8 @@ class PetLayout {
       storeButtons: web && w >= 900,
       navBottom: navBottom,
       navRight: navRight,
+      navTop: strip ? stripTop : 8,
+      listRight: side ? taken - pad.right : 0,
       cardLeft: cardLeft,
       cardWidth: cardWidth,
       cardBottom: cardBottom,

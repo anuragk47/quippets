@@ -1,0 +1,54 @@
+name: iPhone Duo
+
+# The app on Apple's iPhone Duo simulator, page by page. Pictures and logs go
+# to the ci/duo-shots branch.
+on:
+  push:
+    branches: [duo-layout]
+  workflow_dispatch:
+
+concurrency:
+  group: duo-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  duo:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Newest Xcode here
+        run: |
+          mkdir -p shots
+          ls -d /Applications/Xcode*.app | tee shots/xcode.txt
+          X=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version | tee -a shots/xcode.txt
+          xcodebuild -showsdks | tee -a shots/xcode.txt
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build
+        run: |
+          set -o pipefail
+          flutter build ios --simulator --debug -t tools/duo/main.dart $(tools/version.sh flags) 2>&1 | tee shots/build.log
+      - name: Run on iPhone Duo
+        run: bash tools/duo_ci.sh
+      - name: Push to ci/duo-shots
+        if: always()
+        run: |
+          cd shots
+          git init -q -b ci/duo-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "iPhone Duo simulator, ${GITHUB_SHA::7} (${{ job.status }})" > README.md
+          git add -A && git commit -qm "iPhone Duo pictures for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci/duo-shots

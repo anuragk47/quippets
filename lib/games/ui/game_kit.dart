@@ -12,6 +12,7 @@ import '../../stage/pet_stage.dart' show paintPetPose;
 import '../../stage/raster.dart';
 import '../../stage/scene.dart';
 import '../../ui/kit.dart';
+import '../../ui/pet_layout.dart' show PetLayout;
 
 export '../../stage/face.dart' show Mood;
 
@@ -568,7 +569,8 @@ class GamePage extends StatelessWidget {
     final size = mq.size, pad = mq.viewPadding;
     final shape = shapeOf(size, web: kIsWeb);
     final big = size.width >= 800 && size.height >= 700;
-    // iPhone Duo's camera is at the top right of its small screen.
+    // iPhone Duo's camera is at the top right of its small screen. Usually
+    // the safe area keeps the whole strip under it clear.
     final duo = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && size.width >= 440 && size.width < 600 && size.height < 720;
     final top = duo ? pad.top : pad.top + (pad.top > 50 ? 3 : (big ? 12 : (kIsWeb ? 14 : 8)));
     final side = big ? 32.0 : 16.0;
@@ -583,7 +585,7 @@ class GamePage extends StatelessWidget {
         child: Stack(children: [
           Positioned(
             left: pad.left + side,
-            right: pad.right + side + (duo ? 58 : 0),
+            right: pad.right + side + (duo && !PetLayout.hasStrip(pad) ? 58 : 0),
             top: top,
             height: 44,
             child: Row(children: [
