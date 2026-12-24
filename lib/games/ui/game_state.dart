@@ -7,6 +7,7 @@ import '../day.dart';
 import '../packs.dart';
 import '../rules.dart';
 import '../today.dart';
+import 'confetti.dart';
 import 'game_share.dart';
 
 /// What every daily game's screen does: open the day's puzzle where you left
@@ -51,7 +52,18 @@ abstract class DayGameState<W extends StatefulWidget, T extends DayGame> extends
   }
 
   /// Just finished.
-  void ended() => Sfx.i.play(game.won ? 'combo' : 'thud', volume: .5);
+  void ended() {
+    Sfx.i.play(game.won ? 'combo' : 'thud', volume: .5);
+    if (game.won) _confetti = Confetti.over(context);
+  }
+
+  OverlayEntry? _confetti;
+
+  @override
+  void dispose() {
+    if (_confetti?.mounted ?? false) _confetti!.remove(); // left while it was still falling
+    super.dispose();
+  }
 
   GamePicture get picture;
   String get spoiler;

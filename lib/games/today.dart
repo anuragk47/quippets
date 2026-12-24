@@ -51,9 +51,7 @@ class PlayToday {
           : 'All solved';
   String get tileValue => !waiting
       ? 'Quiz time'
-      : fresh == total
-          ? '$fresh new'
-          : '$left left';
+      : '$left new';
 
   /// Beside the sheet's title.
   String get heading => fresh == total
@@ -63,6 +61,6 @@ class PlayToday {
           : (waiting ? '$solved of $total solved' : 'All solved for today');
 
   String get spoken => waiting
-      ? 'Play. ${fresh == total ? '$fresh new games today' : '$left ${left == 1 ? 'game' : 'games'} left today'}'
+      ? 'Play. ${fresh == total ? '$fresh new games today' : '$left new ${left == 1 ? 'game' : 'games'} to finish today'}'
       : 'Play. $tileLabel for today. The quiz is always open';
 }

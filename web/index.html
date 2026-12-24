@@ -101,16 +101,35 @@
     })();
   </script>
   <script>
-    // Pixel art doesn't need 3x screens: render at most 2x and let the
-    // browser scale up. On phones that's ~55% fewer pixels to draw per frame,
-    // which is most of the cost on mobile web.
+    // Draw at the screen's own sharpness: anything less gets stretched by the
+    // browser, which blurs small text. That's up to 2-3x the pixels of 2x, so
+    // phones that can't keep up go back to 2x from their next visit (for two
+    // weeks, then they get another try). ?dpr=2 forces a value, to compare.
     (function () {
-      var cap = 2;
-      if ((window.devicePixelRatio || 1) > cap) {
+      var KEY = 'quippets.slowScreen', real = window.devicePixelRatio || 1;
+      var asked = parseFloat(new URLSearchParams(location.search).get('dpr')), slow = false;
+      try { slow = Date.now() - Number(localStorage.getItem(KEY) || 0) < 14 * 864e5; } catch (e) {}
+      if (navigator.deviceMemory && navigator.deviceMemory < 4) slow = true;
+      var cap = asked > 0 ? asked : (slow ? 2 : real);
+      if (real > cap) {
         try {
           Object.defineProperty(window, 'devicePixelRatio', { get: function () { return cap; }, configurable: true });
         } catch (e) {}
+        return;
       }
+      if (real <= 2 || asked > 0) return;
+      // Once the pets are up, time a few seconds of frames.
+      function watch() {
+        var last = 0, n = 0, late = 0;
+        requestAnimationFrame(function step(t) {
+          if (document.hidden) return; // stopped frames aren't slow frames
+          if (last) { n++; if (t - last > 28) late++; }
+          last = t;
+          if (n < 300) return requestAnimationFrame(step);
+          if (late > n * .35) try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        });
+      }
+      window.addEventListener('flutter-first-frame', function () { setTimeout(watch, 5000); });
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>

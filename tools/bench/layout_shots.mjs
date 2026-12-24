@@ -10,8 +10,8 @@ const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable
 const base = { adopted: ['cat', 'whale', 'alien'], nicknames: {}, boops: { cat: 128, whale: 62, alien: 39 }, says: {}, lastPet: 'cat', sound: false, haptics: false, pickedPets: true, sawGetApp: true, quizAdded: true };
 const errors = [];
 
-async function open(name, w, h, extra = {}, query = '') {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+async function open(name, w, h, extra = {}, query = '', scale = 1) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
   await ctx.addInitScript((s) => localStorage.setItem('flutter.quippets.v1', s), JSON.stringify(JSON.stringify({ ...base, ...extra })));
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${name}: ${m.text()}`); });
@@ -66,6 +66,14 @@ for (const [name, w, h] of [['phone', 402, 754], ['desktop', 1440, 900]]) {
   await o.press('Next');
   await o.shot('tip2');
   await o.ctx.close();
+}
+// How sharp text is on a 3x phone: as people get it, and at the old 2x.
+for (const [name, query] of [['sharp', ''], ['sharp-2x', '&dpr=2']]) {
+  const { ctx, shot, press } = await open(name, 402, 754, {}, query, 3);
+  await shot('card');
+  await press(/^Play/);
+  await shot('play');
+  await ctx.close();
 }
 // Play, each game's first look and the quiz, in a real browser.
 for (const [name, w, h] of [['phone', 402, 754], ['small', 360, 640], ['tablet', 820, 1180], ['laptop', 1280, 720], ['short', 1100, 520]]) {
