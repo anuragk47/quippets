@@ -7,6 +7,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 String dayKey(DateTime d) =>
     '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
+/// A boop count as shown on the pet's card and widgets: exact up to 9,999, then
+/// short (10k, 12.3k, 123k, 1.2M), rounded down so it never runs ahead. Same
+/// rules in WidgetRenderer.kt and WideWidgetView.swift.
+String shortCount(int n) {
+  if (n < 10000) return '$n';
+  final (unit, mark) = n < 1000000 ? (1000, 'k') : (1000000, 'M');
+  final tenths = n ~/ (unit ~/ 10);
+  return tenths >= 1000 || tenths % 10 == 0 ? '${tenths ~/ 10}$mark' : '${tenths ~/ 10}.${tenths % 10}$mark';
+}
+
 /// A saved "says" with Quiz added if it has the rest of Brainy (facts, new
 /// words, history) but no quiz yet. Quiz is the last kind of line, so it goes
 /// at the end and the string stays in the same order the app saves it in.
