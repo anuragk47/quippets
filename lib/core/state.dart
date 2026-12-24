@@ -42,6 +42,9 @@ class AppState extends ChangeNotifier {
   // First-run tips on the pet page: set when onboarding step 2 finishes,
   // cleared when the tips are done or skipped. Older saves never get them.
   bool tipsPending = false;
+  // "Add to home screen" on pet pages, dismissed with its ×. For every pet,
+  // for good; "Add a widget" stays in Settings.
+  bool hideHomeOffer = false;
   // Quiz joined Brainy (19 Dec 2026). Pets already on all of Brainy get it
   // once, on the first load after the update; after that it's their choice.
   bool quizAdded = true;
@@ -100,6 +103,7 @@ class AppState extends ChangeNotifier {
     pickedPets = (j['pickedPets'] as bool?) ?? adopted.isNotEmpty;
     sawGetApp = (j['sawGetApp'] as bool?) ?? false;
     tipsPending = (j['tipsPending'] as bool?) ?? false;
+    hideHomeOffer = (j['hideHomeOffer'] as bool?) ?? false;
     seen = m<int>('seen');
     seenN = (j['seenN'] as int?) ?? 0;
     bags = ((j['bags'] as Map?) ?? {}).map((a, b) => MapEntry(a as String, (b as List).cast<int>()));
@@ -124,6 +128,7 @@ class AppState extends ChangeNotifier {
         'pickedPets': pickedPets,
         'sawGetApp': sawGetApp,
         'tipsPending': tipsPending,
+        'hideHomeOffer': hideHomeOffer,
         'quizAdded': quizAdded,
         'seen': seen,
         'seenN': seenN,
@@ -250,6 +255,11 @@ class AppState extends ChangeNotifier {
     touch();
   }
 
+  void dismissHomeOffer() {
+    hideHomeOffer = true;
+    touch();
+  }
+
   void adopt(String id) {
     if (full || adopted.contains(id)) return;
     adopted = [...adopted, id];
@@ -317,6 +327,7 @@ class AppState extends ChangeNotifier {
     pickedPets = false;
     sawGetApp = false;
     tipsPending = false;
+    hideHomeOffer = false;
     quizAdded = true;
     seen = {};
     seenN = 0;

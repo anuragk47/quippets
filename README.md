@@ -61,7 +61,8 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
 ## What's in v0 (web)
 
 - **Onboarding:** pick up to 3 pets, then a "Get the app" step (widgets live in the app) with "Continue on web".
-- **Bottom nav** on phones with each adopted pet, All pets and Settings; a **side rail** on desktop (900px and up).
+- **Navigation pill** floating over every page with each adopted pet, All pets and Settings: icons on phones, with names on iPad and desktop, and on the right edge on iPhone Duo and phones held sideways.
+- **Pet pages fill the screen** with the pet's habitat. One card holds its name, boops, personality, share and Add to home screen (`lib/ui/pet_layout.dart` decides where everything goes for each screen size).
 - **Pet pages** with every interaction:
   - tap to boop: move, particles, sound and a line with its category tag
   - tap 5 times fast: the pet bursts into its own pixels and reassembles
@@ -75,7 +76,7 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
 - **All pets:** showcased collections on top (Christmas specials right now), filters, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound, haptics, change my pets, get the app, credits, start over.
-- **Header:** "Get the app" with Android and iOS buttons. Android downloads the latest APK until the Play Store listing is live; iOS says coming soon.
+- **Get the app:** Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android downloads the latest APK until the Play Store listing is live; iOS says coming soon.
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
 
 Everything is saved in the browser (shared_preferences, which uses localStorage on web).

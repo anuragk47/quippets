@@ -11,7 +11,9 @@ import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import 'all_screen.dart';
 import 'first_run_tips.dart';
+import 'floating_footer.dart';
 import 'kit.dart';
+import 'pet_layout.dart';
 import 'pet_screen.dart';
 import 'settings_screen.dart';
 import 'share_card.dart';
@@ -19,8 +21,9 @@ import 'widget_ui.dart';
 
 enum NavTab { pet, all, settings }
 
-/// Main app frame. Phones: header + content + bottom nav.
-/// Desktop (>= 1200px): side rail + header + content.
+/// Main app frame: a pet's page fills the screen; All pets and Settings are
+/// lists under a header. One navigation pill floats over all of them (see
+/// PetLayout for where).
 class Shell extends StatefulWidget {
   const Shell({super.key});
 
@@ -33,9 +36,11 @@ class _ShellState extends State<Shell> {
   String? _petId;
   String? _viewing; // a not-adopted pet opened from All pets
   final GlobalKey<_SlideOverState> _slideKey = GlobalKey();
-  final GlobalKey _stageKey = GlobalKey();
-  // The adopted pet's stage and personality row, for the first-run tips.
+  // The card of a pet opened from All pets: swiping back can start on it.
+  final GlobalKey _viewCardKey = GlobalKey();
+  // The adopted pet's stage, card and personality row, for the first-run tips.
   final GlobalKey _tipStageKey = GlobalKey();
+  final GlobalKey _tipCardKey = GlobalKey();
   final GlobalKey _tipPersonalityKey = GlobalKey();
 
   @override
@@ -129,8 +134,13 @@ class _ShellState extends State<Shell> {
         if (_tab == NavTab.pet && _petId == null) _tab = NavTab.all;
 
         return LayoutBuilder(builder: (context, box) {
-          final wide = box.maxWidth >= 1200;
-          return _withTips(_frame(wide));
+          final layout = PetLayout.of(
+            box.biggest,
+            pad: MediaQuery.of(context).viewPadding,
+            textScale: PetLayout.textScaleOf(context),
+            web: kIsWeb,
+          );
+          return _withTips(_frame(layout));
         });
       },
     );
@@ -149,6 +159,7 @@ class _ShellState extends State<Shell> {
           child: FirstRunTips(
             key: const ValueKey('first-run-tips'),
             stageKey: _tipStageKey,
+            cardKey: _tipCardKey,
             personalityKey: _tipPersonalityKey,
             petName: s.nameOf(pet.id, pet.name),
             onDone: s.finishTips,
@@ -157,262 +168,349 @@ class _ShellState extends State<Shell> {
     ]);
   }
 
-  Widget _frame(bool wide) {
-    final content = _content(wide);
-    if (wide) {
-      return Scaffold(
-        body: Row(children: [
-          _SideRail(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
-          const VerticalDivider(width: 1, thickness: 1, color: C.raised),
-          Expanded(
-            child: SafeArea(
-              child: Column(children: [
-                const _Header(wide: true),
-                Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: content))),
-              ]),
+  /// The page, a pet opened from All pets sliding in over it, and the
+  /// navigation pill floating on top of everything.
+  Widget _frame(PetLayout l) {
+    final onPet = _tab == NavTab.pet && _petId != null;
+    final v = onPet || _tab == NavTab.settings ? null : _viewing;
+    // Pet pages show the Quippets name on the web only.
+    final petHeader = kIsWeb ? _Header(size: l.size, onPet: true, stores: l.storeButtons) : null;
+    return Scaffold(
+      // Sheets with a text field make room for the keyboard themselves.
+      resizeToAvoidBottomInset: false,
+      body: Stack(fit: StackFit.expand, children: [
+        if (onPet)
+          Positioned.fill(
+            key: const ValueKey('page-pet'),
+            child: PetScreen(
+              key: ValueKey('pet-$_petId'),
+              petId: _petId!,
+              layout: l,
+              header: petHeader,
+              stageKey: _tipStageKey,
+              cardKey: _tipCardKey,
+              personalityKey: _tipPersonalityKey,
+            ),
+          )
+        else
+          Positioned.fill(key: const ValueKey('page-list'), child: _list(l)),
+        if (v != null)
+          Positioned.fill(
+            key: const ValueKey('page-view'),
+            child: _SlideOver(
+              key: _slideKey,
+              cardKey: _viewCardKey,
+              onDismissed: () => setState(() => _viewing = null),
+              child: PetScreen(
+                key: ValueKey('view-$v'),
+                petId: v,
+                viewMode: true,
+                layout: l,
+                header: petHeader,
+                cardKey: _viewCardKey,
+                onBack: () => _slideKey.currentState?.dismiss(),
+                onAdopted: _openPet,
+              ),
             ),
           ),
-        ]),
-      );
-    }
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(children: [
-          // Header, page and nav share one 720px column so their edges line up.
-          Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: const _Header(wide: false))),
-          const Divider(height: 1, thickness: 1, color: C.raised),
-          const SizedBox(height: 12),
-          Expanded(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content))),
-          _BottomNav(tab: _tab, petId: _petId, onPet: _openPet, onAll: _goAll, onSettings: () => setState(() => _tab = NavTab.settings)),
-        ]),
-      ),
-    );
-  }
-
-  Widget _content(bool wide) {
-    if (_tab == NavTab.pet && _petId != null) {
-      return PetScreen(key: ValueKey('pet-$_petId'), petId: _petId!, wide: wide, stageKey: _tipStageKey, personalityKey: _tipPersonalityKey);
-    }
-    if (_tab == NavTab.settings) {
-      return SettingsScreen(wide: wide, onChangePets: _goAll);
-    }
-    final v = _viewing;
-    return Stack(children: [
-      Positioned.fill(child: AllScreen(wide: wide, onOpen: _openFromAll)),
-      if (v != null)
-        Positioned.fill(
-          child: _SlideOver(
-            key: _slideKey,
-            stageKey: _stageKey,
-            onDismissed: () => setState(() => _viewing = null),
-            child: PetScreen(
-              key: ValueKey('view-$v'),
-              petId: v,
-              viewMode: true,
-              wide: wide,
-              stageKey: _stageKey,
-              onBack: () => _slideKey.currentState?.dismiss(),
-              onAdopted: _openPet,
+        Positioned(
+          key: const ValueKey('nav'),
+          left: l.side ? null : 0,
+          right: l.side ? l.navRight : 0,
+          bottom: l.navBottom,
+          child: Center(
+            widthFactor: l.side ? 1 : null,
+            heightFactor: 1,
+            child: _NavPill(
+              tab: onPet ? NavTab.pet : _tab,
+              petId: _petId,
+              vertical: l.side,
+              labels: l.labels,
+              maxExtent: l.side ? l.size.height - l.navBottom - 8 : l.size.width - 16,
+              onPet: _openPet,
+              onAll: _goAll,
+              onSettings: () => setState(() => _tab = NavTab.settings),
             ),
           ),
         ),
+      ]),
+    );
+  }
+
+  /// All pets and Settings: the header, then a list that scrolls under the pill.
+  Widget _list(PetLayout l) {
+    final wide = l.size.width >= 1200;
+    final content = _tab == NavTab.settings
+        ? SettingsScreen(wide: wide, bottom: l.listBottom, onChangePets: _goAll)
+        : AllScreen(wide: wide, bottom: l.listBottom, onOpen: _openFromAll);
+    Widget column(double maxWidth, Widget child) => Padding(
+          padding: EdgeInsets.only(right: l.listRight),
+          child: Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child)),
+        );
+    final header = _Header(size: l.size, onPet: false, stores: l.storeButtons);
+    return Stack(children: [
+      Positioned.fill(
+        child: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            if (wide) ...[
+              header,
+              Expanded(child: column(1160, content)),
+            ] else ...[
+              // Header and page share one 720px column so their edges line up.
+              Padding(
+                padding: EdgeInsets.only(right: l.listRight),
+                child: Center(heightFactor: 1, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: header)),
+              ),
+              const Divider(height: 1, thickness: 1, color: C.raised),
+              const SizedBox(height: 12),
+              Expanded(child: column(720, content)),
+            ],
+          ]),
+        ),
+      ),
+      if (!l.side) const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: BottomFade()),
     ]);
   }
 }
 
+/// The Quippets name at the top left and, on the web, the way to the apps.
 class _Header extends StatelessWidget {
-  final bool wide;
-  const _Header({required this.wide});
+  final Size size;
+
+  /// Over a pet's habitat: narrow web windows have "Get the app" in the
+  /// pet's card instead.
+  final bool onPet;
+  final bool stores;
+  const _Header({required this.size, required this.onPet, required this.stores});
 
   @override
   Widget build(BuildContext context) {
+    final wide = size.width >= 1200;
     return Padding(
-      padding: EdgeInsets.fromLTRB(wide ? 32 : 20, wide ? 10 : 12, wide ? 32 : 20, wide ? 6 : 12),
-      child: Row(children: [
-        if (!wide) Text('Quippets', style: titleStyle(22)),
-        const Spacer(),
-        // The app has no "get the app" buttons.
-        if (!kIsWeb)
-          const SizedBox(height: 34)
-        else if (wide) ...[
-          Text('Widgets live in the app', style: px(13, color: C.mute)),
-          const SizedBox(width: 12),
-          const StoreButtons(compact: true),
-        ] else
-          // Quiet outline button: the page's own action keeps the yellow.
-          Pressable(
-            onTap: () => showGetApp(context),
-            height: 34,
-            radius: 10,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            color: Colors.transparent,
-            pressedColor: C.raised,
-            border: Border.all(color: C.line, width: 1.5),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const PxIcon('download', size: 12, color: C.ink),
-              const SizedBox(width: 6),
-              Text('Get the app', style: px(13, w: 600, color: C.ink)),
-            ]),
-          ),
-      ]),
+      padding: EdgeInsets.fromLTRB(wide ? 32 : 20, wide ? 18 : 12, wide ? 32 : 20, 12),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 34),
+        child: Row(children: [
+          IgnorePointer(child: Text('Quippets', style: titleStyle(wide ? 28 : 22))),
+          const Spacer(),
+          // The apps have no "get the app" buttons.
+          if (kIsWeb && stores) ...[
+            IgnorePointer(child: Text('Widgets live in the app', style: px(13, color: onPet ? C.ink : C.mute))),
+            const SizedBox(width: 12),
+            const StoreButtons(compact: true),
+          ] else if (kIsWeb && !onPet)
+            // Quiet outline button: the page's own action keeps the yellow.
+            Pressable(
+              onTap: () => showGetApp(context),
+              height: 34,
+              radius: 10,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              color: Colors.transparent,
+              pressedColor: C.raised,
+              border: Border.all(color: C.line, width: 1.5),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const PxIcon('download', size: 12, color: C.ink),
+                const SizedBox(width: 6),
+                Text('Get the app', style: px(13, w: 600, color: C.ink)),
+              ]),
+            ),
+        ]),
+      ),
     );
   }
 }
 
-class _NavItem extends StatelessWidget {
+/// The navigation: your pets, All pets and Settings in one floating pill.
+/// Icons only on phones, with names on iPad and desktop. The page you're on
+/// has a wide yellow outline.
+class _NavPill extends StatelessWidget {
+  final NavTab tab;
+  final String? petId;
+  final bool vertical;
+  final bool labels;
+  final double maxExtent;
+  final ValueChanged<String> onPet;
+  final VoidCallback onAll;
+  final VoidCallback onSettings;
+  const _NavPill({
+    required this.tab,
+    required this.petId,
+    required this.vertical,
+    required this.labels,
+    required this.maxExtent,
+    required this.onPet,
+    required this.onAll,
+    required this.onSettings,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Pp.state;
+    final pets = s.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
+    Widget item({required Widget icon, required String label, required bool selected, required VoidCallback onTap, bool pet = false}) => _PillItem(
+          icon: icon,
+          label: label,
+          selected: selected,
+          onTap: onTap,
+          vertical: vertical,
+          labelled: labels,
+          labelLeft: pet ? 11 : 16,
+        );
+    final items = <Widget>[
+      for (final p in pets)
+        item(
+          icon: PetSprite(p, size: 32),
+          label: s.nameOf(p.id, p.name),
+          selected: tab == NavTab.pet && petId == p.id,
+          onTap: () => onPet(p.id),
+          pet: true,
+        ),
+      if (pets.length < AppState.maxPets)
+        Padding(
+          padding: vertical ? const EdgeInsets.only(top: 6, bottom: 4) : const EdgeInsets.only(left: 8, right: 4),
+          child: CustomPaint(
+            painter: const _DashedPill(),
+            child: _PillItem(
+              icon: const PxIcon('plus', size: 14, color: C.mute),
+              label: 'Adopt a pet',
+              selected: false,
+              onTap: onAll,
+              vertical: vertical,
+              labelled: false,
+            ),
+          ),
+        ),
+      Container(
+        width: vertical ? 24 : 2,
+        height: vertical ? 2 : 24,
+        margin: vertical ? const EdgeInsets.symmetric(vertical: 4) : const EdgeInsets.symmetric(horizontal: 4),
+        color: C.surfaceEdge,
+      ),
+      item(
+        icon: PxIcon('grid', size: 20, color: tab == NavTab.all ? C.accent : C.mute),
+        label: 'All pets',
+        selected: tab == NavTab.all,
+        onTap: onAll,
+      ),
+      item(
+        icon: PxIcon('gear', size: 22, color: tab == NavTab.settings ? C.accent : C.mute),
+        label: 'Settings',
+        selected: tab == NavTab.settings,
+        onTap: onSettings,
+      ),
+    ];
+    final gap = vertical || labels ? 4.0 : 0.0;
+    final spaced = [
+      for (var i = 0; i < items.length; i++) ...[
+        if (i > 0 && gap > 0) SizedBox(width: vertical ? 0 : gap, height: vertical ? gap : 0),
+        items[i],
+      ],
+    ];
+    return ConstrainedBox(
+      constraints: vertical ? BoxConstraints(maxHeight: max(0, maxExtent)) : BoxConstraints(maxWidth: max(0, maxExtent)),
+      // Very narrow windows and very long names: the whole pill shrinks.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: MediaQuery.withNoTextScaling(
+          child: DecoratedBox(
+            decoration: floating(vertical ? 35 : 999),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Padding(
+                padding: EdgeInsets.all(labels ? 8 : 6),
+                child: Flex(direction: vertical ? Axis.vertical : Axis.horizontal, mainAxisSize: MainAxisSize.min, children: spaced),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PillItem extends StatelessWidget {
   final Widget icon;
   final String label;
   final bool selected;
-  final bool dashed;
   final VoidCallback onTap;
-  final bool horizontal;
-  const _NavItem({required this.icon, required this.label, required this.selected, required this.onTap, this.dashed = false, this.horizontal = false});
+  final bool vertical;
+  final bool labelled;
+  final double labelLeft;
+  const _PillItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.vertical,
+    required this.labelled,
+    this.labelLeft = 16,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    final tile = Container(
-      width: 44,
-      height: 36,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: selected ? C.raised : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
-        border: selected ? Border.all(color: C.accent, width: 2) : (dashed ? Border.all(color: C.line, width: 2) : null),
-      ),
-      child: icon,
-    );
-    final text = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(horizontal ? 15 : 12, w: selected ? 600 : 400, color: selected ? C.ink : C.mute));
-    return Semantics(
-      selected: selected,
-      button: true,
-      label: label,
-      child: ExcludeSemantics(
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: horizontal ? 6 : 4, horizontal: horizontal ? 8 : 2),
-            child: horizontal
-                ? Row(children: [tile, const SizedBox(width: 10), Expanded(child: text)])
-                : Column(mainAxisSize: MainAxisSize.min, children: [tile, const SizedBox(height: 3), text]),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-List<_NavItem> _items(NavTab tab, String? petId, ValueChanged<String> onPet, VoidCallback onAll, bool horizontal) {
-  final s = Pp.state;
-  final pets = s.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
-  return [
-    for (final p in pets)
-      _NavItem(
-        icon: PetSprite(p, size: 32),
-        label: s.nameOf(p.id, p.name),
-        selected: tab == NavTab.pet && petId == p.id,
-        onTap: () => onPet(p.id),
-        horizontal: horizontal,
-      ),
-    if (pets.length < AppState.maxPets)
-      _NavItem(icon: const PxIcon('plus', size: 14, color: C.mute), label: 'Adopt', selected: false, dashed: true, onTap: onAll, horizontal: horizontal),
-    _NavItem(
-      icon: PxIcon('grid', size: 18, color: tab == NavTab.all ? C.accent : C.mute),
-      label: 'All pets',
-      selected: tab == NavTab.all,
-      onTap: onAll,
-      horizontal: horizontal,
-    ),
-  ];
-}
-
-class _BottomNav extends StatelessWidget {
-  final NavTab tab;
-  final String? petId;
-  final ValueChanged<String> onPet;
-  final VoidCallback onAll;
-  final VoidCallback onSettings;
-  const _BottomNav({required this.tab, required this.petId, required this.onPet, required this.onAll, required this.onSettings});
-
-  @override
-  Widget build(BuildContext context) {
-    final items = _items(tab, petId, onPet, onAll, false);
-    return Container(
-      decoration: const BoxDecoration(color: C.bar, border: Border(top: BorderSide(color: C.raised))),
-      child: SafeArea(
-        top: false,
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                for (final i in items) Expanded(child: i),
-                Expanded(
-                  child: _NavItem(
-                    icon: PxIcon('gear', size: 18, color: tab == NavTab.settings ? C.accent : C.mute),
-                    label: 'Settings',
-                    selected: tab == NavTab.settings,
-                    onTap: onSettings,
-                  ),
-                ),
-              ]),
+  Widget build(BuildContext context) => Semantics(
+        selected: selected,
+        button: true,
+        label: label,
+        child: ExcludeSemantics(
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(999),
+            child: Container(
+              width: labelled ? null : (vertical ? 56 : 64),
+              height: labelled ? 56 : (vertical ? 46 : 48),
+              padding: labelled ? EdgeInsets.only(left: labelLeft, right: 18) : null,
+              alignment: labelled ? null : Alignment.center,
+              // The outline is drawn on top, so being selected moves nothing.
+              decoration: BoxDecoration(color: selected ? C.raised : null, borderRadius: BorderRadius.circular(999)),
+              foregroundDecoration: selected ? BoxDecoration(borderRadius: BorderRadius.circular(999), border: Border.all(color: C.accent, width: 2)) : null,
+              child: labelled
+                  ? Row(mainAxisSize: MainAxisSize.min, children: [
+                      icon,
+                      const SizedBox(width: 8),
+                      Text(label, style: px(15, w: 600, color: selected ? C.ink : C.mute)),
+                    ])
+                  : icon,
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
-class _SideRail extends StatelessWidget {
-  final NavTab tab;
-  final String? petId;
-  final ValueChanged<String> onPet;
-  final VoidCallback onAll;
-  final VoidCallback onSettings;
-  const _SideRail({required this.tab, required this.petId, required this.onPet, required this.onAll, required this.onSettings});
+/// The empty spot's dashed outline.
+class _DashedPill extends CustomPainter {
+  const _DashedPill();
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 232,
-      color: C.bar,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Quippets', style: titleStyle(28)),
-            const SizedBox(height: 24),
-            Text('Your pets', style: px(13, color: C.mute)),
-            const SizedBox(height: 6),
-            ..._items(tab, petId, onPet, onAll, true),
-            const Spacer(),
-            const Divider(color: C.raised),
-            _NavItem(
-              icon: PxIcon('gear', size: 18, color: tab == NavTab.settings ? C.accent : C.mute),
-              label: 'Settings',
-              selected: tab == NavTab.settings,
-              onTap: onSettings,
-              horizontal: true,
-            ),
-          ]),
-        ),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final r = (Offset.zero & size).deflate(1);
+    final path = Path()..addRRect(RRect.fromRectAndRadius(r, Radius.circular(r.shortestSide / 2)));
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = const Color(0xFF7A6FA8);
+    for (final m in path.computeMetrics()) {
+      final n = (m.length / 9).round();
+      final step = m.length / n;
+      for (var i = 0; i < n; i++) {
+        canvas.drawPath(m.extractPath(i * step, i * step + step * .55), paint);
+      }
+    }
   }
+
+  @override
+  bool shouldRepaint(_DashedPill old) => false;
 }
 
 /// A page that slides in from the right over All pets, and slides away on a
-/// left-to-right swipe (or the back link). Swipes that start on the pet's
-/// stage are left alone so tossing the pet still works.
+/// left-to-right swipe (or the back button). The pet's habitat fills the page,
+/// so swipes start at the left edge or on the card; anywhere else they're
+/// left alone so tossing the pet still works.
 class _SlideOver extends StatefulWidget {
   final Widget child;
   final VoidCallback onDismissed;
-  final GlobalKey stageKey;
-  const _SlideOver({super.key, required this.child, required this.onDismissed, required this.stageKey});
+  final GlobalKey cardKey;
+  const _SlideOver({super.key, required this.child, required this.onDismissed, required this.cardKey});
 
   @override
   State<_SlideOver> createState() => _SlideOverState();
@@ -461,16 +559,17 @@ class _SlideOverState extends State<_SlideOver> with SingleTickerProviderStateMi
     });
   }
 
-  bool _onStage(Offset global) {
-    final box = widget.stageKey.currentContext?.findRenderObject() as RenderBox?;
+  bool _canSwipe(PointerDownEvent e) {
+    if (e.localPosition.dx < PetScreen.backEdge) return true;
+    final box = widget.cardKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached) return false;
-    return (box.localToGlobal(Offset.zero) & box.size).contains(global);
+    return (box.localToGlobal(Offset.zero) & box.size).contains(e.position);
   }
 
   void _down(PointerDownEvent e) {
     _start = e.position;
     _tracking = false;
-    _ignore = _onStage(e.position) || _closing;
+    _ignore = _closing || !_canSwipe(e);
     _vel = 0;
     _lastDx = 0;
     _lastT = e.timeStamp;

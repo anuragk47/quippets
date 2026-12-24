@@ -23,7 +23,10 @@ String get _platformName => kIsWeb
 class SettingsScreen extends StatelessWidget {
   final VoidCallback onChangePets;
   final bool wide;
-  const SettingsScreen({super.key, required this.onChangePets, this.wide = false});
+
+  /// Space after the last line, to clear the navigation pill.
+  final double bottom;
+  const SettingsScreen({super.key, required this.onChangePets, this.wide = false, this.bottom = 24});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
             );
         const div = Divider(height: 1, thickness: 1, color: C.raised);
         return ListView(
-          padding: EdgeInsets.fromLTRB(wide ? 32 : 20, 8, wide ? 32 : 20, 24),
+          padding: EdgeInsets.fromLTRB(wide ? 32 : 20, 8, wide ? 32 : 20, bottom),
           children: [
             Text('Settings', style: pageTitleStyle()),
             const SizedBox(height: 18),
@@ -350,6 +353,7 @@ class _RateButton extends StatelessWidget {
         width: double.infinity,
         child: SecondaryButton(
           WidgetBridge.isIOS ? 'Rate on App Store' : 'Rate on Play Store',
+          radius: 14,
           icon: const PxIcon('star', size: 14, color: C.accent),
           onTap: () => _rate(context),
         ),
