@@ -1462,7 +1462,7 @@ String shareMoodOf(String petId) {
 /// its feet at [feet]. A still pose (the head settled where the mood puts
 /// it), used for the share card. [upright] keeps the head where it is in the
 /// sprite (the personality sheet, where accessories are drawn on top).
-void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {bool upright = false, String? wear}) {
+void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {bool upright = false, String? wear, bool signs = true}) {
   final w = cell * pet.gridW, h = cell * pet.gridH;
   final face = pet.face;
   final paint = Paint()..isAntiAlias = false;
@@ -1536,6 +1536,7 @@ void paintPetPose(Canvas c, Pet pet, double cell, Offset feet, String mood, {boo
   facePic?.dispose();
 
   // The sign beside the head (! ? heart ...), and stars for a dizzy pet.
+  if (!signs) return;
   final top = Offset(feet.dx + dx, feet.dy + dy - h);
   final px = max(3.0, (cell * .55).roundToDouble());
   void shape(List<String> sh, Offset at, Color col, double size) {

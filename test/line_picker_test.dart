@@ -156,4 +156,42 @@ void main() {
     expect(t.seen, s.seen);
     expect(t.seenN, s.seenN);
   });
+
+  test('the Quiz in Play shares its memory with the pets', () async {
+    final s = await _state();
+    final lib = LineLibrary({}, [], [], [], [for (var i = 0; i < 10; i++) ['Question $i?', 'Right $i', 'Wrong', 'Nope']]);
+    final p = LinePicker(lib, s, rng: Random(8));
+    const quiz = Says({Cat.quiz});
+    final asked = <String>{};
+    for (var i = 0; i < 5; i++) {
+      final l = p.quiz();
+      expect(l.options![l.correct], startsWith('Right'));
+      asked.add(l.text);
+      asked.add(p.next(cat, quiz, 'Cat').text);
+    }
+    expect(asked.length, 10); // none asked twice, whoever asked
+    expect(s.lastCat, isEmpty); // and pets carry on as they were
+  });
+
+  test('a word that Chewed word is about to use is kept back', () async {
+    final s = await _state();
+    final words = [for (var i = 0; i < 6; i++) ['word$i', 'meaning']];
+    final p = LinePicker(LineLibrary({}, [], words, [], []), s, rng: Random(9))..secretWords = (_) => {'word2'};
+    final said = [for (var i = 0; i < 30; i++) p.next(cat, const Says({Cat.word}), 'Cat').text];
+    expect(said.any((t) => t.startsWith('Word2')), isFalse);
+  });
+
+  test('games are saved, backed up and forgotten with everything else', () async {
+    final s = await _state();
+    s.saveGame('walk', {'day': 3, 'status': 'started', 'note': 'x', 'moves': {'path': [1, 2]}});
+    s.learnGame('walk');
+    final file = s.exportJson();
+    final t = await _state();
+    t.importJson(file);
+    expect(t.games['walk']!['day'], 3);
+    expect(t.knowsGame('walk'), isTrue);
+    await t.reset();
+    expect(t.games, isEmpty);
+    expect(t.knowsGame('walk'), isFalse);
+  });
 }

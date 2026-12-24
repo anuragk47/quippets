@@ -17,6 +17,7 @@ import '../stage/scene.dart';
 import 'kit.dart';
 
 /// Share card: 4:5 portrait, 1080 × 1350.
+const shareCardSize = Size(_cardW, _cardH);
 const _cardW = 1080.0;
 const _cardH = 1350.0;
 
@@ -116,11 +117,22 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   if (hint != null) hint.paint(c, Offset((size.width - hint.width) / 2, y + fs * 0.35));
   c.restore();
 
-  // ---- Footer: name on the left, wordmark and link on the right ----
+  paintShareFooter(c, name, name != pet.name ? 'the ${pet.name}' : null);
+
+  final img = await rec.endRecording().toImage(_cardW.toInt(), _cardH.toInt());
+  final data = await img.toByteData(format: ui.ImageByteFormat.png);
+  img.dispose();
+  return data!.buffer.asUint8List();
+}
+
+/// The bottom of every shared picture: a name on the left, the Quippets
+/// wordmark and link on the right.
+void paintShareFooter(Canvas c, String name, String? sub) {
+  TextPainter tp(String t, TextStyle st, double maxW, {TextAlign align = TextAlign.center}) =>
+      TextPainter(text: TextSpan(text: t, style: st), textAlign: align, textDirection: TextDirection.ltr)..layout(maxWidth: maxW);
   const footTop = 1094.0;
   const footMid = footTop + (_cardH - footTop) / 2;
   final nameP = tp(name, px(60, w: 700, color: C.ink, height: 1.05), 560, align: TextAlign.left);
-  final sub = name != pet.name ? 'the ${pet.name}' : null;
   final subP = sub == null ? null : tp(sub, px(32, color: C.mute), 560, align: TextAlign.left);
   final leftH = nameP.height + (subP != null ? 8 + subP.height : 0);
   nameP.paint(c, Offset(70, footMid - leftH / 2));
@@ -133,11 +145,6 @@ Future<Uint8List> renderShareCard(Pet pet, String name, Line line, {String mood 
   final rightH = mark.height + 10 + urlP.height;
   mark.paint(c, Offset(_cardW - 70 - mark.width, footMid - rightH / 2));
   urlP.paint(c, Offset(_cardW - 70 - urlP.width, footMid - rightH / 2 + mark.height + 10));
-
-  final img = await rec.endRecording().toImage(_cardW.toInt(), _cardH.toInt());
-  final data = await img.toByteData(format: ui.ImageByteFormat.png);
-  img.dispose();
-  return data!.buffer.asUint8List();
 }
 
 /// A sound for the card when the pet hasn't said anything yet.

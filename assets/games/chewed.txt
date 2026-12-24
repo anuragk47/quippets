@@ -1,0 +1,2922 @@
+# Chewed word: word | clue | letters eaten.
+# Day 1 is the first line after this header. Never reorder, edit or delete a day that has been played.
+flannel | a soft cloth for washing or pyjamas | aef
+courteous | polite and thoughtful | stu
+lenient | not strict | ilt
+vitality | energy and life | ily
+crevice | a narrow gap in a rock | irv
+allure | the power to attract | aer
+immense | extremely large | ins
+pineapple | a spiky fruit, controversial on pizza | ein
+furrow | a groove a plough makes | oru
+iridescent | showing shimmering rainbow colours | est
+meander | to wander slowly without a set path | adr
+encore | a repeat performance demanded by the audience | nor
+payphone | you put coins in it to call | hop
+intellect | the power to think | cei
+daffodil | a yellow spring trumpet | fil
+splurge | spend a lot at once | epr
+contest | a competition | eno
+thesaurus | a book for finding another word | hru
+bovine | like a cow | eio
+marina | where yachts are parked | inr
+erupt | what an angry volcano does | rtu
+blotch | an uneven patch of colour | hlo
+dungeon | a prison under a castle | dou
+realm | a kingdom | ael
+dentist | open wide, please | ein
+herbivore | an animal that eats only plants | ehi
+quasar | a very bright, distant object powered by a black hole | rsu
+flinch | pull back suddenly in fear | cil
+waistcoat | a sleeveless part of a suit | ist
+cottage | a small house in the country | ace
+warlock | a male witch | ako
+trombone | a brass instrument with a slide | eor
+endorse | publicly support | nor
+visible | able to be seen | ils
+cosmonaut | a Russian space traveller | nou
+quagmire | soft, boggy ground that traps you | gmu
+nimble | quick and light in movement | ilm
+protest | march with a sign | epr
+safari | a trip to see lions | ars
+papaya | an orange fruit with black seeds | ay
+emblem | a picture that stands for something | el
+levitate | float in the air by magic | ael
+chopsticks | a thin pair for eating noodles | ips
+uproar | loud, angry noise | aop
+cymbal | a brass plate you crash | alm
+opera | a play where everything is sung | eor
+gourmet | someone who loves fine food | mor
+frigate | a fast warship | ert
+archaic | so old it's no longer used | hir
+keyhole | you peep through it | klo
+imitate | copy how someone acts | aem
+onset | the start of something bad | est
+cursor | the blinking line on your screen | cou
+ornament | something pretty for the mantelpiece | anr
+evident | easy to see | dit
+delay | the reason you're still at the airport | del
+eloquent | fluent and persuasive in speaking | eoq
+balderdash | senseless talk or writing | ahs
+delicacy | a rare and tasty food | cei
+ensemble | a small group of musicians | bel
+impulse | a sudden urge | ilu
+lavish | very rich and elaborate | ais
+deplete | use up nearly all of | elt
+unanimous | with everyone agreeing | imn
+drawback | a disadvantage | abk
+chariot | a Roman racing cart | aco
+vocal | to do with the voice | aov
+amnesia | loss of memory | eim
+rotate | turn round | aer
+strident | loud and harsh | det
+toffee | a hard, chewy sweet | fo
+chatty | fond of a good talk | ahy
+glimpse | a very brief look | emp
+castaway | someone stranded on a desert island | acs
+bewilder | confuse and puzzle | der
+cosmos | the universe as an ordered whole | co
+inhabit | live in | aht
+commuter | someone who travels to work every day | ceu
+needle | it's hard to find in a haystack | el
+informal | relaxed, no tie needed | afr
+amiable | having a friendly, pleasant manner | eil
+lounge | the room with the sofa | nou
+pharaoh | a ruler buried in a pyramid | opr
+eclipse | when one body in space hides another | ips
+urgent | needing attention right now | egn
+mingle | chat with everyone at a party | eln
+persistent | not giving up | ein
+jubilant | feeling or showing great joy | bil
+siren | the wail of a fire engine | ers
+orchard | a field of apple trees | acd
+amused | finding something funny | deu
+hectic | very busy and rushed | eit
+pliable | easily bent | eip
+castle | a king's strong stone home | aet
+rafter | a sloping beam in a roof | aet
+moonbeam | a ray of moonlight | abo
+browse | look around a shop with no plan to buy | bor
+tortilla | a flat wrap for a burrito | ilr
+whale | the biggest creature in the sea | ehl
+pristine | perfectly clean, as new | eis
+octagon | the shape of a stop sign | act
+faucet | a tap, in America | aeu
+cluster | a small group close together | eru
+ribbon | it ties up a present | inr
+obsolete | out of date, like floppy disks | els
+miniature | a very small version | irt
+impish | playfully naughty | ims
+drowsy | nearly asleep | orw
+perimeter | the distance all the way round | ipr
+grimace | a twisted, pained face | cei
+rhinoceros | a heavy animal with a horn on its nose | inr
+solstice | the longest or shortest day of the year | ist
+canyon | a deep valley with steep rock sides | ano
+trough | a long food box for pigs | gor
+entice | tempt | int
+scribe | someone who copied books by hand | cer
+edible | safe to eat | bil
+alibi | proof you were somewhere else | ab
+expire | run out, like a passport | irx
+mattress | you sleep on it, or hide money under it | aet
+thorough | leaving nothing out | ort
+bulletin | a short news report | lnu
+overcast | with a grey, cloudy sky | ert
+eligible | allowed to apply | beg
+obnoxious | very unpleasant | nou
+tawny | a brown kind of owl | any
+whimsical | playfully quaint or fanciful | his
+alarming | worrying and a bit scary | gim
+shiver | shake with cold | eis
+messenger | someone who brings news | enr
+sparse | thinly scattered | aep
+peanut | it grows underground, and makes butter | ptu
+suitcase | you pack it for a trip | ces
+cinnamon | a sweet brown spice from tree bark | cio
+seesaw | a playground plank that tips up and down | ae
+armadillo | an animal in its own suit of armour | lor
+beagle | a friendly hound with floppy ears | abl
+cathedral | a very large church | acl
+toggle | switch on and off | elo
+pillow | you rest your head on it | ilo
+mandolin | a small instrument with paired strings | iln
+passenger | someone in the car who isn't driving | aeg
+stratus | a low, flat layer of cloud | aru
+minus | take away | ins
+decibel | a unit for how loud something is | dil
+inaudible | too quiet to hear | inu
+gracious | kind and polite | ars
+nifty | particularly good or skilful | ity
+trophy | a cup for the winner | ory
+credible | believable | cil
+glisten | shine like something wet | ens
+arcade | a hall full of coin-operated games | der
+rapier | a thin, light sword | aep
+intuition | knowing by feeling, not thinking | otu
+resolute | firm and determined | est
+droll | funny in an odd, dry way | or
+reminisce | talk happily about the old days | ens
+polygon | a shape with straight sides | glo
+outlandish | strange and extraordinary | anu
+tragedy | a play that ends badly | egy
+interlude | a short break in the middle | enr
+tomato | it's really a fruit | am
+nestle | settle in comfortably | els
+magpie | a black and white bird that likes shiny things | egm
+exempt | free from a rule | ept
+subside | sink down, or become less | biu
+pimple | a small red spot | ilm
+shackle | a metal ring round a prisoner's leg | ahk
+perky | lively and cheerful | ery
+aqueduct | a bridge that carries water | cdu
+creek | a small stream | er
+gleeful | full of delight | fgu
+chutney | a sweet and spicy relish | euy
+stirrup | a rider's foot goes in it | isu
+pendulum | it swings inside a grandfather clock | deu
+retaliate | hit back | elr
+adhesive | glue, tape or anything sticky | aeh
+principal | the head of a school | aci
+anecdote | a short, funny true story | ent
+dinghy | a small rubber boat | hin
+scruple | a feeling that stops you doing wrong | esu
+quack | a duck's word | aku
+foghorn | a loud warning to ships in mist | gho
+ridicule | laugh at unkindly | cdi
+snobbish | thinking you're better than others | hno
+flatter | praise too much to get your way | elr
+vintage | old, but in a good way | aet
+glamorous | film-star stylish | lor
+armada | a large fleet of ships | ad
+customary | usual in a place | cmo
+adjourn | pause a meeting until later | jru
+voracious | eating or reading a huge amount | cos
+antenna | an insect's feeler | ae
+stork | the bird said to bring babies | ors
+falcon | the fastest bird in a dive | aln
+tailor | someone who makes suits | alo
+gravy | the brown sauce on a roast | ary
+kingfisher | a bright blue diving bird | gis
+squander | waste foolishly | enu
+humane | kind to people and animals | amu
+supernova | the explosion of a star | esu
+loophole | a gap in the rules | ehp
+scamper | to run with quick, light steps | aps
+lettuce | the main leaf in a salad | clu
+bandage | a wrap for a cut or sprain | egn
+expedition | a long, planned journey | inp
+lyrics | the words of a song | irs
+stunning | extremely beautiful | giu
+puncture | a hole in a tyre | ctu
+vigilant | always watching for danger | gil
+lampoon | make fun of in public | amn
+cliche | a phrase that's been used too often | hil
+llama | a woolly animal that spits | am
+elderly | old, said politely | ery
+windmill | its sails grind corn | inw
+sapphire | a blue gem | ehp
+likeable | easy to be fond of | abe
+garlic | it keeps vampires away | agi
+dabble | try a hobby without being serious | ael
+icicle | a hanging spike of ice | ei
+rosemary | a spiky herb for roast lamb | aor
+pennant | a long, thin flag | aep
+replica | an exact model | ilr
+dairy | where milk becomes butter and cheese | aiy
+slogan | a short phrase in an advert | nos
+callous | not caring about others' feelings | asu
+meddle | interfere in others' business | el
+orchid | an elegant, fussy houseplant | dir
+portrait | a painting of a person | apr
+rumble | the sound of thunder or an empty stomach | elm
+creature | any living animal | art
+pedigree | a purebred dog's family tree | gir
+subtle | not obvious | lsu
+exquisite | beautiful and delicate | eqs
+quota | the fixed share you're allowed | otu
+tepid | slightly warm | ipt
+equivalent | equal in value | eiv
+tuition | teaching in small groups | iou
+blacksmith | someone who makes horseshoes | aht
+ticklish | likely to giggle when touched | ikl
+authentic | real, not a copy | ctu
+mythical | only found in old legends, like a unicorn | acm
+badminton | a racket game played with a shuttlecock | ino
+mermaid | half woman, half fish | der
+tundra | cold land where no trees grow | anr
+haunted | home to a ghost | deu
+surly | bad-tempered and rude | ruy
+textile | cloth | ilx
+ransack | search a place and leave a mess | acs
+prowl | move quietly while hunting | lor
+helicopter | it can hover and land on a roof | eop
+scarecrow | a straw man in a field | ace
+barometer | it tells you if rain is coming | eot
+slobber | a dog does this when it sees food | elo
+rocket | it needs a countdown | ceo
+sequin | a tiny shiny disc on a dress | ins
+workshop | where Santa's elves are busy | hop
+savvy | knowing how things work | as
+trundle | roll along slowly and heavily | deu
+fluff | what collects in your pockets | lu
+triplet | one of three babies | eip
+airborne | off the ground and flying | enr
+javelin | an athlete throws this spear | ail
+discreet | careful to keep it quiet | des
+shipwreck | the Titanic is a famous one | ips
+robust | strong and healthy | rtu
+magma | melted rock under a volcano | ag
+parasol | an umbrella for the sun | lop
+budge | move just a little | egu
+jellyfish | a see-through sea creature that stings | els
+canvas | an artist paints on it | acs
+yodel | sing like a Swiss mountaineer | deo
+circuit | a loop, for cars or electricity | rtu
+baggage | suitcases and bags | ae
+udder | a cow's milk bag | er
+expanse | a wide open area | anp
+unfurl | open out, like a flag | fnu
+steward | someone who serves you on a plane | des
+triangle | a shape with three sides | egi
+wrestle | fight by gripping and holding | ers
+chauffeur | a paid driver | ahu
+gadget | a clever little device | aet
+selfish | thinking only of yourself | hil
+doormat | you wipe your feet on it | amr
+ruler | a king, or a measuring stick | eu
+abridge | make a book shorter | der
+sculptor | an artist who carves stone | clo
+iguana | a large tree-climbing lizard | inu
+limerick | a funny five-line poem | cim
+shanty | a sailor's song | ans
+weasel | a small, thin, sneaky animal | aes
+spartan | plain and without comfort | ast
+malice | the wish to hurt someone | ail
+stencil | a cut-out shape to paint through | eis
+amity | friendly relations | imy
+compost | rotted kitchen scraps for the garden | cmo
+shambles | a complete mess | ems
+delirious | wildly excited or feverish | eis
+offspring | someone's children | fin
+idyllic | extremely happy, peaceful and picturesque | ciy
+segment | one piece of an orange | emn
+circus | clowns, acrobats and a big tent | isu
+sandwich | a filling between two slices | chi
+knack | a natural skill | ac
+indigo | the colour between blue and violet | dno
+ballerina | a dancer on tiptoe | ain
+caption | the words under a picture | cit
+wizard | a man with a pointy hat and a wand | irz
+poultry | chickens, ducks and turkeys | ruy
+waterfall | a river going over a cliff | elr
+torrent | a fast rush of water | eno
+mellow | soft, smooth and relaxed | lmo
+ricochet | bounce off a wall | cio
+copious | abundant in supply | ciu
+tropical | hot, like a rainforest | air
+explorer | someone who goes where the map ends | epx
+lopsided | leaning, not level | dip
+downpour | sudden heavy rain | orw
+scorn | a strong feeling of disrespect | ors
+motto | a family's or school's short saying | mo
+unruly | hard to control | luy
+cello | a large stringed instrument you sit to play | eo
+eccentric | odd in a charming way | ent
+anomaly | something that doesn't fit the pattern | lmo
+doubtful | not sure at all | dtu
+monster | it lives under the bed | emt
+stamina | the strength to keep going | imn
+flagship | a brand's most important shop | afg
+tranquil | calm and quiet | itu
+fugitive | someone on the run | efi
+cooperate | work together | ort
+purify | make clean | iry
+crocodile | a long-snouted reptile that sheds false tears | deo
+swoon | faint, or go weak at the knees | os
+goblet | a metal cup on a stem | beo
+reign | the years a king rules | eir
+spooky | like a haunted house | osy
+hygiene | keeping clean to stay healthy | ghi
+stubborn | like a mule | bou
+arena | a big space for sports and shows | en
+outlaw | Robin Hood was one | alo
+scarlet | bright red | ael
+cadence | the rise and fall of a voice | adn
+saxophone | a curved brass jazz instrument | eos
+console | comfort, or a games machine | cen
+bleak | cold, empty and gloomy | bel
+grammar | the rules of a language | ag
+bunker | a sandy trap on a golf course | enr
+penthouse | the fancy flat on the top floor | enp
+caribou | a North American reindeer | cir
+sausage | the filling in a hot dog | egu
+trifle | a layered pudding with jelly and custard | eir
+bemused | a little puzzled | dmu
+famine | a terrible shortage of food | ain
+outspoken | saying exactly what you think | kop
+pompous | puffed up with self-importance | msu
+cuddle | to hold close in your arms as a sign of love | elu
+meadow | a field of grass and wild flowers | deo
+antler | a deer grows a new pair each year | ael
+piranha | a small fish with sharp teeth | hir
+gallery | a place to look at paintings | aer
+expertise | great skill or knowledge | ept
+orbit | the Moon's path around Earth | irt
+lament | a sad song for someone lost | ent
+radiant | glowing with happiness | inr
+upbeat | cheerful and hopeful | apt
+satchel | a leather school bag | ael
+gargle | bubble water at the back of your throat | alr
+sumptuous | splendid and expensive-looking | ost
+thrifty | careful with money | fhi
+squeamish | easily upset by blood | ahs
+urchin | a spiky sea creature | hin
+sherbet | a fizzy sweet powder | ehs
+dogged | refusing to give up | eo
+frenzy | a state of wild excitement | enr
+parade | a march through the streets | epr
+folklore | a people's old stories and beliefs | efk
+cavalry | soldiers on horseback | avy
+innate | something you're born with | eit
+gratitude | a feeling of thankfulness | dit
+occupy | live in or fill | opu
+dimple | a small dent in a smiling cheek | elp
+meteor | a streak of light from space debris burning in the air | mot
+strict | insisting the rules are followed | irs
+capsize | turn over in the water | acp
+nachos | crisps covered in melted cheese | hos
+ascent | a climb to the top | ens
+shutter | a wooden window cover | ers
+dread | look forward to something with fear | ar
+submarine | a ship that dives | esu
+coconut | a hairy fruit with milk inside | ntu
+salute | a soldier's greeting | esu
+jagged | with sharp, uneven edges | ade
+famished | extremely hungry | eis
+ephemeral | lasting a very short time | elm
+octave | eight notes from do to do | cet
+fiesta | a festival or celebration | eit
+blazer | a smart school or club jacket | bel
+fable | a short story with a moral | ael
+shriek | a high, sharp scream | irs
+headstrong | determined to do things your own way | art
+gossamer | very light, thin and delicate | aos
+bashful | shy | ahu
+caddie | a golfer's bag carrier | aei
+monument | a statue to remember someone by | ntu
+helium | the gas in party balloons | eiu
+luminous | full of light; glowing | imu
+shaggy | with long, messy hair | ahy
+periscope | a submarine's eye above the water | cei
+slalom | a ski race between poles | mos
+groggy | weak and half awake | or
+cheetah | the fastest animal on land | act
+quirky | unusual in an interesting way | iru
+mirage | water you think you see in a desert | aeg
+interval | time for ice cream at the theatre | ein
+feeble | very weak | el
+uncanny | strange and hard to explain | auy
+extrovert | an outgoing person who loves company | otv
+mustard | a hot yellow sauce | dtu
+bandwagon | people jump on it when something's popular | abo
+chameleon | a lizard that changes colour | ehn
+accordion | a squeezebox you play with both hands | ado
+venom | a snake's poison | eno
+brooch | a pin worn on a coat | cor
+jargon | words only experts understand | agn
+truant | a pupil who skips school | anu
+glorious | splendid and beautiful | ils
+platoon | a small group of soldiers | apt
+glitter | tiny sparkles that get everywhere | egr
+witty | clever and funny | iy
+cannonball | jump into the pool knees tucked | blo
+robot | a machine that beeps and obeys | or
+matador | a bullfighter | dmo
+conundrum | a confusing problem | cno
+flippant | not serious when you should be | ilt
+troubadour | a medieval love singer | atu
+sincere | meaning what you say | ins
+orchestra | a big group led by a conductor | cor
+linguist | someone who studies languages | ins
+mackerel | an oily, stripy fish | emr
+soothe | make calm | est
+laundry | dirty clothes, waiting | lnu
+skylark | a bird that sings high in the air | asy
+legible | clear enough to read | bgi
+skyscraper | the Empire State Building, for one | akr
+condor | a giant vulture of the Andes | nor
+salvage | save from a wreck | esv
+duvet | the fluffy cover on your bed | det
+pilgrim | someone on a holy journey | gil
+dowry | money a bride once brought to a marriage | doy
+umami | a savoury taste, one of the five basic tastes | au
+avenue | a wide street lined with trees | aen
+cherub | a chubby baby angel | hru
+scruffy | untidy and dirty | csu
+gloat | enjoy someone else's bad luck | lot
+pamphlet | a thin booklet of information | ahp
+banter | friendly teasing talk | aer
+redeem | swap a voucher for a prize | de
+blurt | say without thinking | ltu
+unravel | come undone, like a jumper | anr
+remedy | a cure | emy
+pottery | cups and bowls made from clay | eor
+thrill | a sudden rush of excitement | hir
+hologram | a 3D picture made with light | agh
+yield | give way | dei
+plummet | fall very fast | epu
+overtake | pass the car in front | aer
+marmalade | orange jam for toast | emr
+beaker | a cup used in science labs | abr
+nirvana | a state of perfect happiness | irv
+courier | someone who delivers parcels | ceu
+reunion | old classmates meeting again | ior
+antelope | a graceful grazing animal with horns | enp
+qualm | a worry that something might be wrong | alq
+fritter | a battered, fried slice of food | efi
+campfire | sing songs and toast marshmallows here | efm
+frequent | happening often | eqr
+equine | like a horse | inq
+geyser | hot water bursting from the ground | ers
+cavalier | not taking something seriously enough | aer
+muzzle | a dog's nose and mouth | elu
+charisma | charm that draws people in | aim
+atrium | a tall open hall with a glass roof | imu
+habitat | the natural home of an animal | bhi
+pitcher | a large jug | eht
+latitude | how far north or south you are | etu
+panorama | a wide view all around | mno
+cockpit | where the pilot sits | opt
+incline | a slope | cil
+cornucopia | a horn of plenty; an abundant supply | opu
+soulmate | the person made for you | amo
+pitfall | a hidden danger | aip
+feline | like a cat | iln
+pollen | the yellow dust that makes you sneeze | eno
+snowflake | no two are the same | efw
+warble | sing like a bird | alr
+viper | a venomous snake with long fangs | eir
+dawdle | to waste time; to move slowly | ael
+recite | say a poem from memory | eir
+corridor | a long passage with doors | cio
+memoir | a book about your own life | eor
+hinder | get in the way of | enr
+legacy | what someone leaves behind | aly
+ambition | a strong wish to succeed | aim
+igloo | a round house made of snow | il
+decade | ten years | ce
+vibrate | shake very fast | itv
+hangar | a garage for aeroplanes | anr
+powder | a fine, dry dust | eop
+daring | brave enough to take risks | ain
+euphemism | a mild word used instead of a harsh one | msu
+duckling | the ugly one became a swan | cgi
+attire | smart clothes | air
+premiere | a film's first showing | ipr
+sloth | a very slow animal that hangs in trees | ost
+thicket | a tight group of bushes | hik
+cabin | a small wooden house in the woods | ain
+scratch | what you do to an itch | ars
+detective | someone who follows the clues | cdi
+florist | someone who sells bouquets | flo
+horrid | nasty | dio
+persevere | keep trying even when it's hard | epv
+engross | take up all your attention | nor
+finale | the last part of a performance | eln
+radish | a small, peppery red root | hir
+mango | a juicy tropical fruit | ano
+terrarium | a glass case for plants | eir
+peril | great danger | eir
+verdant | green with plants | aev
+naive | too trusting | aei
+reptile | a snake, lizard or turtle | ilp
+kosher | allowed by Jewish food law | ers
+peninsula | land with sea on three sides | ain
+tycoon | a very rich businessperson | not
+obscure | hard to see or little known | bru
+patrol | walk around to keep watch | opr
+kerfuffle | a fuss or commotion | eku
+compassion | concern for the suffering of others | aop
+eradicate | get rid of completely | cer
+prejudice | judging before knowing | ejr
+etiquette | the rules of good manners | iqu
+incubate | sit on eggs until they hatch | eit
+applaud | clap | adl
+cypress | a tall, thin Mediterranean tree | epy
+belated | like a birthday card sent last week | ade
+mumble | speak so nobody can hear | blu
+bistro | a small, cosy restaurant | iot
+morsel | a tiny bite of food | eor
+hornet | a big wasp | eor
+miserly | hating to spend money | emr
+ignorant | not knowing much | not
+darling | a loving name for someone | ain
+solemn | very serious | los
+patio | a paved area behind the house | aip
+chaperone | an adult who keeps an eye on young people | ace
+tortoise | it beat the hare | ors
+beetroot | it turns everything pink | bor
+porpoise | a sea mammal like a small dolphin | ior
+musket | an old long gun | est
+plankton | tiny sea life that whales eat | ant
+tarnish | lose its shine, like silver | ahr
+celestial | relating to the sky or heaven | ail
+spectrum | a band of colours; a range | stu
+foliage | the leaves of a plant | eil
+purple | red mixed with blue | elu
+inspect | look at very closely | ens
+sneaky | doing things in secret | aky
+query | a question | eru
+gladiator | a fighter in the Colosseum | adt
+caterer | someone who feeds your party guests | ace
+quarry | a place where stone is dug out | auy
+orangutan | a red-haired ape | aru
+emphasis | extra stress on a word | ehp
+mangrove | a tree that grows in salty swamps | gno
+invisible | impossible to see | eiv
+salmon | a pink fish that swims upstream | lno
+commotion | a state of noisy confusion | imn
+vandal | someone who wrecks things for fun | aln
+burden | a heavy load | ber
+dolphin | a clever sea animal that clicks | din
+lumber | wood cut into planks | emr
+cumulus | a fluffy, heaped cloud | lsu
+sparrow | a small brown garden bird | aps
+adapt | change to suit something new | at
+merit | the quality of being worthy | eir
+timid | shy and easily frightened | it
+potent | very strong | eno
+elite | the very best few | il
+yearn | want very much | enr
+curfew | the time you must be home | efu
+boutique | a small, stylish shop | etu
+clarinet | a black woodwind with silver keys | ace
+improvise | make it up as you go along | iov
+catnap | a short sleep | ant
+referee | the one with the whistle | ef
+cupboard | where the plates live | abu
+bugle | a small brass horn played by soldiers | beu
+probe | an unmanned craft sent to space | eor
+furnace | a very hot oven for melting metal | acr
+marsh | soft, wet land | ahr
+greedy | always wanting more | ery
+amateur | someone who does it for love, not money | mru
+sultry | hot and humid | rtu
+announce | tell everyone officially | aeo
+quandary | a state of uncertainty about what to do | auy
+suspense | the tension in a thriller | enu
+hypocrite | someone who doesn't do what they preach | ehr
+magnolia | a spring tree with big pink flowers | agl
+nudge | push gently with your elbow | deu
+greyhound | a very fast, thin racing dog | euy
+flicker | burn unsteadily, like a candle | cek
+bargain | something bought for less than it's worth | inr
+citizen | someone who belongs to a country | cet
+diamond | the hardest gem | ino
+remote | far away, or the TV clicker | ort
+discard | throw away | irs
+monotonous | dull and always the same | ntu
+depict | show in a picture | eit
+hydrant | firefighters connect their hose to it | aht
+talon | an eagle's claw | ano
+maroon | a dark brownish red | amn
+baritone | a singing voice between tenor and bass | ior
+crevasse | a deep crack in a glacier | ace
+bountiful | large in quantity; generous | lnu
+converge | come together at one point | eov
+multitude | a very large number | dmu
+perish | die, or go rotten | irs
+convoy | trucks travelling together | coy
+pedestrian | someone on foot | eip
+tandem | a bike for two | adn
+spider | it spins a web | des
+tainted | slightly spoiled or poisoned | ade
+overlap | partly cover each other | ael
+sycamore | a tree with spinning seeds | acm
+decipher | work out messy handwriting | eip
+intact | whole, with nothing broken | acn
+sombrero | a wide Mexican hat | bmo
+earnest | serious and sincere | art
+spire | the pointed top of a church | irs
+detached | not joined to the house next door | cet
+moisture | slight wetness | irs
+saliva | it's in your mouth | ils
+renovate | make an old house new | erv
+dandelion | blow its seeds and make a wish | aen
+lucrative | making lots of money | cei
+immerse | put completely under water | irs
+rodent | a mouse, rat or squirrel | eno
+soloist | a singer without a group | ilt
+racket | a loud noise, or a tennis bat | ace
+gondola | a long, thin boat in Venice | adl
+muscle | it grows at the gym | ems
+centaur | half human, half horse | cet
+apiary | a place where bees are kept | iry
+chisel | a tool for carving wood or stone | ces
+blush | go red in the face | bhu
+plausible | it could be true | bil
+bouquet | a bunch of flowers; or the scent of wine | eot
+jockey | a small person on a fast horse | cko
+anchor | it stops a ship drifting away | aco
+luxury | something lovely you don't need | ruy
+uncouth | rude and rough | cno
+exclaim | cry out suddenly | ail
+dribble | move a ball with small kicks | dil
+clown | a red-nosed circus joker | cno
+brewery | where beer is made | ber
+intricate | full of small, fine details | act
+limber | loosen up before exercise | imr
+coddle | to treat in an overprotective way | elo
+devour | eat hungrily and quickly | dou
+parchment | animal skin once used for writing | aem
+ironic | funny because it's the opposite of expected | nor
+formidable | impressive and a bit frightening | del
+nightmare | a bad dream | agt
+massage | a rub for sore muscles | egm
+vampire | he hates garlic and sunlight | aer
+pamper | to give someone lots of care and attention | emr
+aspire | have high hopes | air
+pliers | a tool for gripping wire | els
+alias | a false name | is
+kangaroo | it carries its baby in a pouch | agn
+boisterous | noisy, lively and full of energy | esu
+recruit | a new member | eiu
+palace | a royal home | elp
+ceremony | a formal event like a wedding | cem
+futile | completely pointless | efi
+longevity | living to a great age | giy
+forfeit | lose something as a penalty | ior
+chalet | a wooden house in the Alps | cel
+homage | public respect for someone | eho
+padlock | it secures a gate or a locker | lop
+giddy | dizzy and silly | iy
+porter | someone who carries bags at a hotel | eot
+skillet | a frying pan, in America | eks
+complain | say you're not happy with it | lno
+emission | gas sent out by a car | imn
+frisbee | a flying disc dogs love | fir
+walrus | a big sea animal with tusks | arw
+sensible | wise and practical | ils
+expedite | make it happen faster | dip
+infamous | well known for something bad | ais
+murky | dark and cloudy, like pond water | ruy
+excess | too much | ce
+concoct | mix up something odd | ot
+thunder | the noise that follows a flash | hru
+canter | faster than a trot, slower than a gallop | aer
+ruthless | showing no mercy | ehs
+compile | gather into one list | iop
+pickle | a tricky situation; or a preserved cucumber | cei
+origin | where something began | nor
+ravenous | starving hungry | erv
+prophecy | a prediction of the future | ehp
+facade | the front of a building | def
+clarify | make clear | cil
+fountain | water shooting up in a park | nou
+collide | crash into each other | cdo
+tempest | a violent storm | eps
+carousel | a merry-go-round | aru
+whimper | a small, frightened cry | hir
+adorn | decorate | ano
+hamper | a picnic basket | aep
+tweak | make a small change | ekt
+flourish | grow well and do well | fru
+impostor | someone pretending to be another person | imp
+exhibit | something on show in a museum | ehx
+bracelet | jewellery for your wrist | aet
+crusty | like good bread | ruy
+flutter | move wings lightly and quickly | elr
+canary | a small yellow songbird | any
+exotic | from a faraway place | cio
+scrawny | thin and bony | acy
+hurricane | a violent storm with a name | aer
+dangle | hang loosely | eln
+comma | a tiny pause in a sentence | ao
+stellar | relating to stars; or exceptionally good | ast
+onlooker | someone watching from the side | elr
+summit | the very top of a mountain | isu
+pretend | play make-believe | enp
+ecology | how living things affect each other | egy
+bombastic | high-sounding but with little meaning | abm
+deceive | trick | div
+clockwise | the way the hands go round | clo
+sporadic | happening now and then | ads
+precipice | a very steep cliff edge | cer
+bothersome | annoying | ehm
+nuance | a small difference in meaning | ace
+ballad | a poem or song telling a story | ab
+marzipan | a sweet almond paste | apz
+velocity | speed in one direction | ciy
+coyote | a wild dog that howls in the desert | cey
+harmless | unable to hurt anyone | ehr
+bungle | make a mess of a job | ben
+interpret | explain the meaning of | enp
+grandiose | impressive and imposing; or more complicated than needed | ins
+penguin | a bird in a dinner jacket | egu
+bedlam | noisy confusion | abd
+spacious | with lots of room | ios
+obstacle | something in your way | alo
+scroll | a rolled-up ancient document | ors
+makeshift | a quick replacement for now | eht
+samurai | a Japanese warrior | iru
+deluge | a heavy downpour; a flood | dlu
+yonder | over there, in old speech | den
+galleon | a large old Spanish sailing ship | aen
+billow | fill with air, like a sail | blo
+queue | people waiting in line | eq
+cranky | in a bad mood | any
+homesick | missing where you live | mos
+gherkin | a small cucumber in vinegar | ghi
+fatigue | great tiredness | itu
+trance | a half-awake state | enr
+minaret | the tower of a mosque | eir
+demure | quiet and modest | der
+twilight | the time just after sunset | hil
+coincide | happen at the same time | cen
+pasture | land where cows graze | ptu
+skydiver | someone who jumps from planes for fun | diy
+chestnut | roasted at Christmas, or a brown horse | htu
+jumble | a messy mix | elu
+depot | where buses sleep | deo
+harmony | notes that sound good together | amn
+lunar | relating to the moon | nru
+stagger | walk as if about to fall | ers
+excavate | dig up carefully | etx
+bravado | pretend confidence | dor
+potpourri | a mixture of dried petals; or a mixed collection | rtu
+elevate | lift up | alt
+hogwash | complete nonsense | aos
+nonsense | silly talk | no
+pallid | unhealthily pale | adi
+wreckage | what's left of a crashed plane | aer
+clique | a small group that keeps others out | eiq
+transient | lasting only a short time | ein
+starboard | the right side of a ship | ast
+jaunt | a short, happy trip | ant
+alligator | a wide-snouted reptile with many teeth | air
+brouhaha | a noisy and overexcited reaction | abr
+mistletoe | people kiss under it | els
+trilogy | a set of three books | loy
+cavity | a hole in a tooth | ait
+marquee | a large tent for weddings | aqr
+vortex | a whirling mass that sucks things in | orx
+turbine | the wind turns it to make power | int
+fragment | a small broken-off piece | egr
+gather | come together in a group | ert
+contagious | easily caught, like a yawn | otu
+parsnip | a pale, sweet root like a carrot | ais
+bumble | move or speak in a clumsy way | elm
+stampede | a sudden rush of cattle | aem
+latch | a simple fastening for a gate | aht
+pantry | a small room for food | aty
+croissant | a flaky, crescent-shaped pastry | ans
+alpine | found high in the mountains | ain
+rejoice | feel great joy | ior
+earshot | close enough to hear | aeh
+rhubarb | a pink, sour stalk for crumble | ahu
+conscious | awake and aware | nsu
+bedraggled | wet, dirty and messy | agr
+squawk | a parrot's loud cry | asu
+hatchet | a small axe | ace
+jeopardy | danger | aej
+pheasant | a colourful bird with a long tail | ans
+rescue | save from danger | rsu
+craving | a strong longing for a certain food | gir
+whisper | speak very softly | hiw
+placid | calm and peaceful | adp
+cricket | a chirping insect, or a bat-and-ball sport | ekr
+snooker | a table game with 22 balls | ers
+emotion | joy, anger or fear | int
+slither | move like a snake | elt
+haven | a safe and peaceful place | aen
+snippet | a small piece of news | ens
+ransom | money demanded by kidnappers | nor
+sardine | a small fish packed in tins | din
+infantry | soldiers who fight on foot | afi
+bundle | things tied together | eln
+slender | slim and graceful | enr
+heirloom | a treasure passed down the family | mor
+puzzle | a game or problem to solve | elu
+slander | telling lies to ruin a name | del
+thirsty | in need of a drink | his
+splinter | a tiny bit of wood in your finger | epr
+illusion | a trick of the eye | nou
+cutlass | a pirate's curved sword | clu
+peckish | slightly hungry | ehk
+garment | a piece of clothing | art
+fabulous | wonderful | lsu
+convince | make someone believe it | nov
+ovation | a long, enthusiastic round of applause | ain
+coral | it builds reefs in warm seas | aor
+tavern | an old-fashioned pub | anr
+dashing | handsome and stylish | agn
+rebel | someone who fights the rules | be
+shrewd | clever at judging people | ers
+cutlery | knives, forks and spoons | cer
+rational | based on reason | lno
+thatched | with a straw roof | aet
+gesture | a wave or a nod, for example | stu
+cahoots | secretly working together: in ___ | aht
+pasta | spaghetti is one kind | at
+chilly | a bit cold | hiy
+superb | excellent | epu
+rudder | it steers a boat | eu
+silly | not sensible | iy
+ladle | a big spoon for soup | de
+descend | go down | ens
+bullseye | the centre of a dartboard | beu
+immortal | living for ever | art
+locust | an insect that eats whole fields | ltu
+detour | a longer way round | eru
+salary | your monthly pay | asy
+dollop | a big spoonful of cream | lo
+throttle | a motorbike's speed control | elo
+soldier | someone in the army | eil
+unicycle | a circus ride with one wheel | cei
+glimmer | shine faintly | eil
+effortless | done with no trouble at all | eot
+cupcake | a small iced treat in a paper case | aek
+unearth | dig up | ahu
+scorpion | it has a sting in its tail | opr
+dazzle | blind with bright light, or amaze | del
+sentinel | a guard keeping watch | elt
+ignite | set on fire | egt
+hoarse | having a rough voice from shouting | ors
+naughty | badly behaved | nuy
+aggravate | make worse | egv
+husky | a sled dog, or a deep rough voice | huy
+regatta | a series of boat races | egr
+barrage | a heavy burst that keeps coming | abe
+conga | a dance in a long line | ano
+eyewitness | someone who saw it happen | ent
+innovate | bring in new ideas | ant
+stalwart | loyal and reliable | asw
+inherit | receive from someone who has died | ent
+falter | lose confidence and hesitate | ert
+conceited | far too proud of yourself | cdo
+intercept | catch something on its way | ein
+elaborate | full of detail | bet
+raspberry | a soft red fruit, or a rude noise | ars
+compact | small and neat | amo
+temporary | only for a short time | mor
+wicked | like a fairy-tale stepmother | eik
+perpetual | never stopping | elr
+remnant | a small piece left over | emt
+clumsy | always dropping things | luy
+organic | grown without chemicals | ior
+sprawl | spread out untidily | ars
+impatient | unable to wait | aip
+sprint | run as fast as you can | irs
+equinox | when day and night are about equal in length | ioq
+captivate | hold someone's full attention | etv
+pillar | a column holding up a roof | air
+comparison | looking at how two things differ | nos
+nutmeg | a warm spice for rice pudding | mtu
+awkward | clumsy or embarrassing | adk
+terrace | a paved place to sit outside | act
+decree | an order from a king | de
+mischief | harmless trouble | his
+bribe | money offered to break the rules | ir
+footnote | small print at the bottom of a page | eft
+queasy | feeling a bit sick | aqs
+bruise | a purple mark after a bump | ers
+regime | a strict system of rules | eir
+corrode | be eaten away by rust | cer
+diagram | a drawing that explains something | dir
+fungus | a mushroom or a mould | nsu
+choir | a group of singers | chi
+obelisk | Cleopatra's Needle is one | blo
+corsage | flowers worn on the wrist | aeg
+measly | disappointingly small | ely
+cougar | a mountain lion | ago
+linen | cool cloth for summer | il
+pyramid | a pointed tomb in Egypt | dim
+kudos | praise and honour for an achievement | osu
+scarf | you wind it round your neck | ars
+wistful | sad and dreamy | ilu
+shimmer | shine with a soft, wavering light | ers
+longitude | how far east or west you are | egi
+stylish | well dressed | ilt
+almanac | a yearly book of dates and facts | amn
+illegible | impossible to read | bgi
+serrated | with a jagged edge, like a bread knife | des
+fluent | able to speak a language easily | elt
+aviator | an old word for a pilot | iot
+sauna | a very hot wooden room | su
+monsoon | a seasonal wind bringing heavy rain | os
+deserted | empty, with nobody there | est
+prank | a trick played on April the first | anr
+bleary | tired and blurry-eyed | aey
+clementine | a small, easy-peel orange | cet
+banister | the handrail on the stairs | est
+astronaut | someone who works in space | ano
+marinade | a tasty soak before cooking | aim
+abyss | a hole so deep it seems endless | ay
+excursion | a short trip for fun | cen
+sieve | you shake flour through it | es
+tumult | a loud confused noise | mu
+palindrome | a word that reads the same backwards, like 'level' | dir
+toddler | a child just learning to walk | elt
+cameo | a famous person's tiny part in a film | acm
+thimble | it protects a finger when sewing | elm
+skittish | easily frightened, like a horse | hik
+rummage | search messily in a drawer | gru
+hardy | tough enough for the cold | ary
+irate | very angry | aer
+emporium | a big shop selling all sorts | mor
+abandon | leave behind for good | bdo
+beanbag | a squashy seat with no legs | egn
+outrage | shock and fury | agt
+balcony | a platform outside an upstairs window | ano
+umbrella | you always forget it when it rains | abl
+breaded | coated in crumbs before frying | ber
+sullen | bad-tempered and silent | enu
+proverb | a stitch in time saves nine, for example | beo
+sneeze | bless you | es
+albatross | a huge seabird with very long wings | ost
+wanderlust | a strong desire to travel | ert
+capybara | the world's largest and calmest rodent | abr
+regret | wish you hadn't | eg
+bungalow | a house with no upstairs | alw
+resonate | fill with deep, ringing sound | eor
+mannequin | a shop window dummy | aqu
+frighten | make afraid | egh
+drought | a long time with no rain | htu
+abundant | more than enough | abd
+preach | give a sermon | aer
+werewolf | he changes at the full moon | eor
+colossal | absolutely huge | aco
+awning | a cloth roof over a shop front | giw
+chasm | a deep crack in the ground | ach
+tentacle | an octopus's long arm | ael
+clench | close your fist or teeth tightly | ehn
+mallet | a wooden hammer | aem
+worship | pray to | ipw
+marvel | something amazing | emr
+didgeridoo | a long wooden Aboriginal instrument | gio
+evolve | change slowly over a long time | eo
+frisky | playful and full of energy | fiy
+diagonal | slanting from corner to corner | ain
+hoard | a dragon's secret pile of gold | ado
+jiggle | to move up and down or side to side quickly | eil
+deficit | the amount by which you fall short | cef
+jamboree | a large celebration or party | ejr
+derelict | empty and falling apart | elr
+threadbare | worn thin | ehr
+undermine | weaken secretly | nru
+sphinx | half lion, half human, and full of riddles | inp
+voucher | a ticket worth money in a shop | ehu
+scramble | climb quickly, or mix up eggs | bel
+outcast | someone nobody accepts | asu
+touchy | easily offended | htu
+harvest | bringing in the crops | ehr
+mutual | felt by both people | alt
+camouflage | colours that help you hide | ace
+scribble | to write or draw carelessly | els
+amplify | make louder | fil
+sparkle | shine with little flashes | aks
+barbecue | cooking outdoors over hot coals | bru
+treacle | thick, dark, sticky syrup | alr
+bristle | a stiff hair on a brush | bit
+havoc | great damage and confusion | aov
+shadow | it follows you on a sunny day | dho
+champagne | fizz for celebrations | aeh
+whisk | beat eggs with it | his
+reveal | show what was hidden | arv
+entourage | the group that follows a star about | aeg
+parasite | a creature that lives off another | aps
+lobster | a sea creature with big claws | ort
+brunch | a late-morning meal | cru
+interrupt | break in while someone is talking | int
+meringue | crisp whipped egg white and sugar | enr
+entrust | give to someone to look after | enu
+delicate | easily broken | elt
+lizard | a reptile that can lose its tail | air
+pixel | a tiny square on a screen | eip
+rogue | a dishonest but likeable man | ego
+splendid | magnificent | des
+moody | cheerful one minute, sulky the next | oy
+glacier | a slow river of ice | ail
+linger | stay longer than needed | enr
+melon | a big, watery summer fruit | emn
+denim | the cloth jeans are made of | ein
+taunt | tease cruelly | an
+ghost | it says boo | ost
+hamster | a pet that runs in a wheel | ehs
+nibble | take tiny bites | eil
+tambourine | you shake it, or tap it | imu
+buckwheat | a grain used in pancakes and soba noodles | bce
+ketchup | the red sauce for chips | ctu
+saddle | a rider sits on it | ael
+bicycle | two wheels and pedals | ily
+nonchalant | casually calm and relaxed | cno
+voyage | a long trip by sea | aov
+otter | it floats on its back holding hands | er
+intruder | someone who enters without permission | enr
+surname | your family's shared one | eru
+headline | the big words in a newspaper | ain
+satire | comedy that mocks the powerful | est
+instant | happening at once | ais
+defuse | make a bomb or an argument safe | deu
+conspire | plot together in secret | cin
+aurora | natural lights in the polar sky | ou
+sleuth | Sherlock Holmes, for one | ehs
+conquer | take over by force | cnu
+fortnight | a period of two weeks | ort
+custard | the yellow stuff on pudding | aru
+barrel | a big wooden container with curved sides | abe
+plateau | high, flat land | ptu
+opulent | rich and luxurious | ltu
+bustle | busy movement and noise | esu
+scapegoat | someone blamed for others' mistakes | ago
+dodge | move quickly out of the way | go
+spiffy | smart in appearance | isy
+omnivore | an animal that eats plants and meat | imo
+gimmick | a trick to get attention | cik
+smidgen | a tiny amount | dei
+elastic | stretchy | cit
+turquoise | a greenish-blue stone | esu
+zealous | very keen | els
+debacle | a sudden, embarrassing failure | adl
+scoundrel | a dishonest villain | dor
+accent | the way you speak that shows where you're from | aet
+ponytail | hair tied at the back | not
+syllable | dog has one, tiger has two | esy
+lecture | a long talk to students | rtu
+infiltrate | get into a group secretly | fit
+pedal | you push it with your foot | ael
+hexagon | the shape of a honeycomb cell | gho
+downtown | the busy centre of an American city | dot
+twirl | spin round lightly | irt
+audible | loud enough to hear | biu
+brink | the very edge | inr
+aerosol | a can that sprays | aer
+cowardly | not at all brave | dor
+amulet | a charm worn for luck | alu
+diplomat | someone who keeps peace between countries | dop
+cataract | a large waterfall | ar
+oodles | a very great number or amount | els
+mercury | the silver liquid in old thermometers | cuy
+elated | over the moon | adt
+quiche | an open tart of egg and cheese | ceq
+cubicle | a small walled-off desk space | eil
+botany | the study of plants | abt
+energetic | full of go | egn
+mentor | an experienced person who guides you | not
+immune | protected from a disease | inu
+renegade | someone who switches sides | anr
+colony | a group of ants or penguins | clo
+rivalry | competing again and again | alv
+inferno | a huge, raging fire | ior
+paradise | a perfect place | ais
+nettle | a plant that stings | el
+slurp | drink soup noisily | lsu
+baboon | a large monkey with a dog-like face | an
+tapestry | a woven picture; something rich and varied | ept
+prelude | a piece of music that comes first | elp
+sterile | completely free of germs | irs
+chirp | a small bird's sound | chi
+sunflower | a tall yellow bloom that turns to the light | low
+nincompoop | a foolish person, said playfully | inp
+platter | a large serving dish | elr
+melody | the tune | lmo
+procedure | the set way of doing something | opr
+fudge | a soft, buttery, very sweet treat | egu
+cajole | persuade with flattery | ceo
+fragile | handle with care | aef
+grizzly | a big North American bear | ily
+silhouette | a dark outline against a lighter background | htu
+tedious | long and boring | ios
+retort | a quick, sharp reply | eo
+virtuoso | a brilliant musician | ort
+empathy | the ability to understand another's feelings | emy
+mislead | give the wrong idea | ads
+dessert | the best part of dinner | det
+masquerade | a ball where faces are hidden | aqu
+crouch | bend your knees and get low | hor
+sluggish | slow and lacking energy | gil
+compass | its needle points north | cmo
+mahogany | a dark red wood | aoy
+fleece | a sheep's woolly coat | el
+pollute | make dirty with waste | eop
+footprint | a clue left in the sand | irt
+stoic | not complaining about pain | ist
+bramble | a prickly bush with blackberries | aer
+salami | a spicy sausage in slices | ils
+panther | a big black cat | eht
+schooner | a ship with two or more masts | hos
+notorious | famous for being bad | ios
+evaporate | turn from liquid into gas | eot
+napkin | it goes on your lap at dinner | aip
+enamel | the hard coating on your teeth | aln
+refund | your money back | enr
+shoddy | badly made | osy
+estuary | where a river meets the sea | rsu
+trivia | facts for a pub quiz | arv
+ramble | a long country walk | elm
+knight | a warrior in shining armour | int
+bounce | what a ball does | nou
+exodus | when lots of people leave at once | sux
+attic | the room under the roof | ac
+reckless | not caring about danger | cel
+aloof | distant and not very friendly | ao
+moccasin | a soft leather shoe | acm
+cranberry | a sour red fruit served with turkey | bey
+puffin | a seabird with a colourful beak | inu
+tangent | a sudden change of subject | aen
+vendor | someone who sells | der
+pedantic | too fussy about small rules | aip
+revive | bring back to life | er
+medal | gold, silver or bronze | aem
+solar | relating to the sun | aos
+gloomy | dark and sad | loy
+crouton | a toasted cube in your soup | cnu
+thrive | grow strong and healthy | eit
+sponge | a light cake, or a bath helper | nos
+ordeal | a long, awful experience | ade
+comrade | a loyal friend in the same struggle | aco
+helmet | cyclists wear one | ehl
+cleanse | wash thoroughly | acs
+inkling | a slight idea | gil
+fireplace | where the logs burn at home | aef
+wombat | a stocky Australian burrower | aot
+parakeet | a small green parrot | art
+chipmunk | a small stripy squirrel with full cheeks | hku
+oyster | a pearl grows inside it | est
+choosy | picky | coy
+uplifting | making you feel happier | ipu
+inferior | not as good | nor
+pleat | a pressed fold in a skirt | elt
+shuttle | a bus that goes back and forth | lsu
+triumph | a great victory | hir
+fickle | always changing your mind | cil
+griddle | a flat pan for pancakes | gir
+baffle | confuse completely | bel
+froth | the bubbles on a cappuccino | ort
+beige | a pale sandy brown | bi
+haiku | a three-line poem of 5, 7 and 5 syllables | aik
+shrug | raise your shoulders to say who knows | hsu
+lethargic | having no energy | gil
+biplane | an old aircraft with two pairs of wings | aen
+trousers | two legs and a waistband | eor
+nickname | what friends call you | cei
+stilts | long poles for walking tall | is
+outback | the wild middle of Australia | atu
+stopwatch | it times a race | hot
+juggle | keep three balls in the air | elu
+alphabet | all the letters in order | alp
+lemonade | a sour fruit drink with sugar | elo
+embark | get on a ship, or begin | abk
+archer | someone with a bow and arrows | aeh
+hibernate | to spend the winter in a dormant state | ben
+airtight | sealed so nothing gets in or out | gir
+kinship | a feeling of closeness with others | ips
+viable | likely to work | bil
+snout | a pig's nose | ost
+reticent | not saying much | cen
+succinct | brief and clear | stu
+dinosaur | a T. rex, for example | aru
+timber | a lumberjack's shout | emr
+feisty | small but full of fight | fiy
+margin | the empty edge of a page | amr
+comedy | a play or film that makes you laugh | coy
+unscathed | without a scratch | dtu
+shabby | old and worn | asy
+grouchy | bad-tempered | cho
+screech | an owl's harsh cry | ers
+whopper | a very big lie | eho
+hiccup | hold your breath to stop it | hiu
+juvenile | young, or childish | elv
+substitute | a player on the bench | isu
+knapsack | a walker's bag | anp
+mockery | making fun of someone | ceo
+ambush | a surprise attack from hiding | abh
+mongrel | a dog of mixed breeds | eln
+buzzard | a large, soaring bird of prey | adu
+knobbly | covered in small lumps | kno
+elbow | the joint in the middle of your arm | beo
+monastery | where monks live | ort
+contempt | the feeling that someone deserves no respect | cet
+profound | very deep | dor
+odyssey | a long, adventurous journey | deo
+couch | a sofa | ho
+umpteen | a lot of, but an unspecified number | mtu
+crescent | a thin, curved moon shape | ers
+bookworm | someone who's always reading | kor
+smother | cover completely | emt
+expel | throw out of school | el
+privilege | a special right only some have | ilv
+intense | very strong | ist
+gregarious | fond of company; sociable | ior
+enchanted | under a magic spell | ade
+murmur | a low, soft sound | ru
+ulterior | hidden, like a motive | eor
+quicksand | you sink if you step in it | cis
+seagull | it steals your chips | egu
+koala | a sleepy eucalyptus eater | ko
+partial | not complete | ilr
+acrobat | a circus performer who flips and tumbles | cot
+cravat | a wide scarf-like tie | acr
+thermal | to do with heat | emt
+warren | rabbits live in this maze | aen
+muffle | make a sound quieter | elu
+banish | send away for good | ais
+suburb | where people live outside the city centre | ru
+equip | give the tools for the job | eiu
+anagram | a word made by rearranging another word's letters | amr
+dispute | a serious argument | dtu
+recluse | someone who avoids people | cer
+insect | a creature with six legs | ent
+chuckle | laugh quietly | eku
+dusty | in need of a good wipe | tuy
+blubber | the thick fat that keeps whales warm | elu
+piccolo | a tiny, high flute | ilp
+shindig | a lively party | dis
+pardon | forgive officially | aor
+strenuous | needing great effort | eru
+dromedary | a one-humped camel | dmo
+laser | a thin beam of strong light | aer
+inhale | breathe in | eil
+drizzle | light, fine rain | dil
+candle | you blow it out on your birthday | aen
+resist | say no to the last biscuit | eit
+caution | taking care to avoid danger | iot
+ashore | onto the beach from the sea | aor
+mayhem | total chaos | aeh
+hideout | a secret place to stay unseen | hio
+skyline | a city's outline | iks
+escalator | moving stairs | aor
+minstrel | a singer in the Middle Ages | emr
+gallant | brave; or polite and attentive | agn
+jaunty | lively and cheerful | anu
+precious | worth a lot | ipu
+rally | a big meeting, or a long tennis point | ay
+debut | a first public appearance | bet
+revolve | turn in a circle | elo
+paradox | it seems to contradict itself, yet may be true | dop
+clammy | damp and sticky | acy
+parrot | a bird that repeats what you say | aot
+autograph | a famous person's signature | ahu
+jostle | push roughly in a crowd | est
+composer | someone who writes music | cop
+hazard | a danger | ahr
+legend | an old story that might be true | eln
+chord | several notes played together | cor
+ammonite | a spiral-shelled sea fossil | imt
+quiver | tremble, or an archer's arrow case | euv
+plunder | steal, as pirates do | eru
+mariner | a sailor | ain
+hammock | a bed slung between two trees | ako
+eerie | strange and spooky | ir
+caramel | sugar cooked until golden | elr
+elephant | it's said to never forget | aln
+pincer | a crab's claw | enp
+sheriff | he wears a star in Westerns | ehr
+porous | full of tiny holes, like a sponge | rsu
+glove | it keeps a hand warm | elo
+sinister | seeming evil | ert
+antic | a silly, playful act | ait
+violin | you play it under your chin | iln
+agile | quick and light on your feet | ael
+pirate | a robber at sea | eir
+abrupt | sudden and unexpected | aru
+mineral | quartz or salt, say | emr
+astonish | surprise greatly | nos
+immaculate | perfectly clean and tidy | cem
+canal | a man-made river for boats | an
+revolt | rise up against a ruler | erv
+honeymoon | a holiday after a wedding | ehn
+gully | a small valley cut by rain | uy
+tinsel | shiny strips on a Christmas tree | iln
+evacuate | leave a dangerous place quickly | etv
+grumble | complain quietly | bru
+comedian | someone who's paid to be funny | adi
+hurdle | a runner jumps over it | elr
+forlorn | sad, lonely and abandoned | flo
+loyal | always faithful to friends | ao
+standstill | a complete stop | adt
+benevolent | well-meaning and kindly | lno
+diffuse | spread out | diu
+extract | pull out, like a tooth | ace
+scabbard | a cover for a sword | ars
+hearty | warm, friendly and filling | ery
+elapse | pass, as time does | als
+porcupine | an animal with long quills | cop
+scenic | with beautiful views | ein
+prevail | win in the end | alp
+spindly | long and thin | dis
+wallet | it holds your cards | aet
+dotty | a little bit mad | oy
+pianist | someone with 88 keys to choose from | ait
+navigate | find the way | agt
+amaze | fill with wonder | em
+mozzarella | the stretchy cheese on pizza | eoz
+royalty | kings, queens and princes | aot
+goggles | you wear them to swim | els
+milestone | an important point in life | ens
+uniform | what pupils all wear | fru
+solitude | being happily alone | eot
+jackpot | the biggest prize | jko
+bulky | big and hard to carry | buy
+lattice | a pattern of crossed strips | ail
+irritate | annoy | aei
+scallop | a shellfish with a fan-shaped shell | cos
+macabre | creepy and to do with death | cer
+serene | calm, peaceful and untroubled | er
+capsule | a small container, or part of a spacecraft | alu
+brochure | a thin booklet with holiday photos | cor
+protrude | stick out | rtu
+dragonfly | a glittering insect that hovers over ponds | aoy
+crystal | a clear, sparkling mineral | ars
+taxidermy | the art of stuffing animals | dem
+celery | a crunchy green stick | cey
+blurry | out of focus | luy
+demolish | knock down completely | del
+culinary | to do with cooking | anu
+notion | an idea | it
+tarry | to stay longer than intended | ay
+oxymoron | a phrase with contradictory words, like 'jumbo shrimp' | ory
+brittle | hard but easily snapped | bil
+primitive | very simple and early | ipt
+billboard | a giant roadside advert | abo
+seismic | to do with earthquakes | cem
+cringe | curl up with embarrassment | ein
+brawny | strong and muscly | abr
+eyebrow | raise one to show surprise | boy
+blurb | the teaser on the back of a book | lu
+trellis | a frame for climbing plants | est
+earmark | set aside for a purpose | akr
+verdict | guilty or not guilty | dit
+pantomime | a Christmas show with lots of shouting | emn
+alliance | a group that agrees to work together | acn
+confident | sure of yourself | cin
+turtle | it carries its shell in the sea | eru
+zenith | the highest point; the point directly overhead in the sky | hit
+prestige | the respect that comes with success | ers
+bonnet | a hat tied under the chin | beo
+parsley | a green herb for decoration | els
+cabaret | a night of songs and sketches with your dinner | bce
+lasso | a cowboy's looped rope | ao
+cushy | easy and comfortable | suy
+superior | better or higher | eor
+porcelain | fine china | aor
+traitor | someone who betrays their country | aio
+horizon | where the sky meets the sea | inz
+recital | a small concert by one musician | cei
+sorbet | a fruity ice without milk | eor
+verify | check that it's true | ery
+petite | small and slim | ip
+detention | staying after school as punishment | iot
+surpass | do better than | pru
+avocado | green fruit, big stone, famous on toast | dov
+cascade | a small waterfall | ade
+rehearse | practise before the show | ars
+garish | too bright and tasteless | ahr
+tiptoe | walk without a sound | eio
+grateful | full of thanks | fgu
+inert | not moving at all | ent
+cactus | a desert plant that pricks | asu
+slumber | a peaceful sleep | elm
+gallop | a horse's top speed | alo
+stern | strict and serious | ers
+buttercup | a small yellow wild flower | ert
+nautical | to do with ships and sailors | ait
+marathon | a race of about 42 kilometres | amo
+valiant | very brave | int
+warranty | a promise of free repairs | ant
+glitch | a small computer problem | hil
+runway | planes take off from it | anu
+tattle | tell on someone | el
+sturdy | strong and solid | suy
+bucket | it carries water, and helps build sandcastles | bek
+soprano | the highest singing voice | ans
+guarantee | a promise that something will work | ant
+dormant | asleep, like a quiet volcano | amr
+seaweed | it's wrapped around sushi | adw
+tornado | a twisting funnel of wind | adt
+backstage | where actors wait out of sight | abs
+radar | it tracks planes by radio waves | ad
+poison | the witch put it in the apple | ins
+temper | you lose it when angry | emr
+apricot | a small orange fruit with a stone | cip
+frivolous | silly and not serious | orv
+spectator | someone in the crowd at a match | cet
+fumble | handle clumsily | lmu
+squash | a racket sport, or an orange vegetable | hqu
+exaggerate | say it was bigger than it was | erx
+sphere | a ball shape | ehs
+lacklustre | dull and lacking energy | klu
+swagger | walk with too much pride | aes
+ember | a glowing bit of a dying fire | be
+cobbler | someone who mends shoes | cel
+inspire | fill someone with ideas | enp
+trench | a long, deep ditch | cer
+creak | the sound of an old door | cer
+swerve | turn suddenly to miss something | ers
+forecast | a guess about tomorrow's weather | est
+shovel | you dig snow with it | ehv
+endure | put up with something hard | nru
+renowned | famous and respected | erw
+blooper | a funny mistake caught on film | bel
+cursive | joined-up handwriting | iuv
+bizarre | very strange | biz
+affection | a gentle feeling of love | aft
+bamboo | a panda's favourite food | ab
+kiosk | a small stall selling newspapers | os
+blossom | spring flowers on a tree | blo
+perplexed | very puzzled | der
+judicious | showing good sense | cio
+shelter | a place out of the rain | est
+abbey | a building where monks or nuns live | ay
+fiddle | a violin, in folk music | eil
+tutor | a private teacher | ru
+muddle | a confused mess | elm
+secluded | private and hidden away | ceu
+cacophony | a harsh mix of sounds | aoy
+rubble | the broken bits of a building | elr
+toxic | poisonous | iot
+ravioli | little pasta parcels | aov
+invade | enter a country with an army | den
+fracture | a break in a bone | afr
+antique | old and valuable | iqu
+hinge | it lets a door swing | ein
+bluebell | a woodland flower that rings no sound | lu
+kitten | a baby cat | ein
+revenge | a dish best served cold | enr
+eclectic | taken from many different styles | elt
+genial | friendly and cheerful | eln
+marble | a glass ball, or the stone of statues | aer
+acoustic | played without electric sound | cos
+bagel | a chewy bread ring | abe
+hourglass | sand runs through it | asu
+parody | a funny copy of a style | aop
+guardian | someone who protects | adi
+preen | a bird tidies itself this way | er
+tantrum | a toddler's noisy fit of rage | amr
+rattle | a baby's noisy toy | ael
+grotto | the small cave where Santa waits | or
+corduroy | ridged cotton cloth for trousers | cdo
+manual | a book of instructions | alm
+stifle | hold back a yawn | eit
+jingle | a catchy tune in an advert | eln
+bassoon | a deep-voiced woodwind instrument | abn
+excerpt | a short piece from a book | etx
+orator | a skilled public speaker | ar
+exuberant | bursting with energy and joy | aen
+prune | cut back a rose, or a dried plum | enr
+tumble | fall and roll over | lmu
+grumpy | one of the seven dwarfs | mru
+brandish | wave a sword about | ahs
+scandal | shocking news about someone famous | als
+turret | a small castle tower | er
+gibberish | words that make no sense | ghi
+harness | straps that hold a climber or horse | ehn
+kebab | meat on a stick | ak
+mushroom | it grows in damp woods, and has a cap | oru
+jetlag | tiredness after a long flight | ejl
+muesli | oats, nuts and dried fruit for breakfast | ems
+illiterate | unable to read or write | art
+compound | a mixture of two or more things | dop
+aquarium | a glass home for fish | iqu
+pelican | a bird with a pouch in its beak | cen
+adventure | an exciting trip into the unknown | euv
+tirade | a long, angry speech | air
+antidote | a cure for poison | aet
+spectacle | an impressive sight | eps
+tentative | unsure and careful | aev
+merry | cheerful, especially at Christmas | ey
+gizmo | a gadget, especially one whose name you don't know | gio
+mirror | you see yourself in it | io
+crafty | clever at getting your way | act
+hopeless | with no chance at all | eho
+apron | it keeps your clothes clean in the kitchen | nor
+burglar | someone who breaks in to steal | abg
+osprey | a hawk that catches fish | epy
+ample | plenty | elm
+penalty | a free shot at goal from twelve yards | anp
+merchant | a trader | acn
+conifer | a tree with needles and cones | ino
+ginger | a hot root, or red hair | enr
+papyrus | ancient Egyptian paper | auy
+apparatus | the equipment for a job | psu
+prickly | like a cactus | iky
+devoted | very loving and loyal | eot
+brush | it tidies your hair | hru
+conjure | make appear by magic | cor
+outcome | the result | ceu
+phantom | a ghost | opt
+confess | admit that you did it | ceo
+scholar | someone who studies a lot | acs
+cucumber | a cool green salad vegetable | beu
+frolic | to play and move about cheerfully | fir
+lullaby | a song to send a baby to sleep | auy
+ferocious | fierce and savage | cos
+angler | someone who fishes for fun | aen
+fabric | cloth | fir
+evade | escape by being clever | ae
+quartz | a crystal used in watches | aqr
+exhale | breathe out | alx
+mechanic | someone who repairs cars | him
+leaflet | a sheet of paper handed out in the street | aft
+trawler | a fishing boat with a big net | ael
+porridge | Goldilocks liked it just right | gor
+teapot | it's short and stout | aeo
+juniper | the berry that flavours gin | ejp
+behold | look at, in old stories | deh
+algae | tiny green plants that grow in water | el
+morale | the team's level of confidence | elo
+delectable | delicious and delightful | acl
+figment | something only in your imagination | egn
+globe | a map in the shape of a ball | egl
+seldom | not often | los
+catapult | a machine that flings stones | apu
+eavesdrop | listen in secretly | der
+smudge | a dirty, blurred mark | deu
+hieroglyph | a picture used in Egyptian writing | hiy
+scrutiny | very careful examination | cru
+carpenter | someone who builds with wood | aet
+pebble | a small smooth stone on a beach | el
+askew | not straight | aes
+parachute | it slows your fall from a plane | ahu
+buccaneer | a pirate of the Caribbean | enu
+delta | where a river splits before the sea | ael
+hybrid | a mix of two different kinds | bdi
+extinct | gone for ever, like the dodo | eix
+canine | like a dog, or a pointed tooth | aci
+jolly | merry, like Santa | oy
+tankard | a big metal beer mug | art
+fortress | a strongly guarded castle | ost
+asparagus | green spears you eat in spring | rsu
+rowdy | noisy and disorderly | doy
+genie | he lives in a lamp and grants wishes | in
+paramedic | someone who arrives by ambulance | aci
+insulate | keep the heat in | ael
+ancestor | a relative from long ago | ers
+tulip | a flower from Dutch fields | ilt
+patience | the ability to wait calmly | aep
+evict | throw out of a home | eit
+sanctuary | a safe home for rescued animals | act
+molten | melted by great heat | elm
+silence | no sound at all | iln
+harsh | unkind or rough | as
+grapevine | you hear gossip through it | env
+jaguar | a big spotted cat of South America | aru
+almond | the nut inside marzipan | amo
+fascinate | interest someone deeply | aet
+nocturnal | active at night | lno
+quartet | a group of four musicians | equ
+gazette | an old name for a newspaper | aeg
+escapade | an exciting bit of mischief | des
+vermin | rats and mice | inr
+maverick | someone who won't follow the crowd | aim
+frantic | wild with hurry or worry | afr
+elegance | simple, graceful style | aln
+perceive | become aware of | ipv
+ferment | how grapes turn into wine | emn
+gargoyle | a stone monster on an old church | gor
+cynic | someone who thinks the worst of people | in
+evergreen | a tree that keeps its leaves all winter | env
+topaz | a yellow gem | opt
+sarcasm | saying oh, great when it isn't | acr
+quill | a feather used as a pen | iu
+giggle | a silly, high laugh | el
+foresight | planning wisely for what's ahead | fir
+pronto | quickly; right away | nor
+basin | a bowl for washing | abn
+terse | using very few words | er
+mutiny | when a crew turns on its captain | itu
+disco | dancing under a mirror ball | cio
+culprit | the person who did it | ilr
+rampage | run about wildly, causing damage | epr
+crinkle | make small creases | eln
+distinct | clearly different | dis
+siesta | an afternoon nap in Spain | ait
+quibble | argue over a tiny point | eil
+dapper | neat and trim in dress | aer
+piglet | a baby with a curly tail | egi
+tarantula | a big, hairy spider | rtu
+wisdom | good sense that comes with age | dio
+ringleader | the head of a gang | anr
+monologue | a long speech by one actor | gno
+gymnast | someone who does backflips on a beam | amt
+emerge | come out into view | er
+mimic | copy someone's voice | ci
+blimp | a small airship | ilm
+mishmash | a confused mixture | ais
+frumpy | dressed in a dull, dated way | ruy
+accolade | an award or expression of praise | clo
+zephyr | a soft, gentle breeze | ehp
+buoyant | able to float; cheerful and optimistic | ouy
+zeitgeist | the spirit or mood of a particular time | egs
+retrieve | a dog does this with a stick | irv
+infinity | something without any limit | fiy
+rancid | gone off, like old butter | adn
+mystery | something nobody can explain | emr
+abode | the place where someone lives | aeo
+volcano | a mountain that can explode | acv
+curious | wanting to know more | ors
+foyer | a theatre's entrance hall | eor
+wobble | to move unsteadily from side to side | elo
+knead | press and fold dough | aen
+alcove | a small space set back in a wall | aco
+bazaar | a busy street market | ar
+dingo | a wild dog of Australia | ino
+auction | a sale where the highest bid wins | int
+broccoli | a vegetable like a tiny tree | bor
+patriot | someone who loves their country | iop
+swanky | stylishly luxurious | aky
+decoy | something used to lead you away | cde
+sensation | a feeling | aes
+throne | a king's seat | ert
+soapbox | a street speaker stands on it | aps
+dreary | dull and depressing | ady
+convex | curving outwards | cen
+wheeze | breathe with a whistling sound | eh
+skunk | a striped animal that stinks | nu
+blanket | a warm cover for a bed | ekn
+veteran | someone with long experience | anr
+paddle | a short oar | ael
+wager | a bet | aer
+pigeon | a grey city bird | ein
+rigid | stiff and unbending | ir
+churn | a machine for making butter | cru
+symmetry | when both halves match | esy
+cirrus | a thin, wispy cloud high in the sky | cis
+treadmill | you run on it and go nowhere | eil
+quail | a small bird that lays speckled eggs | aiu
+bellow | shout in a deep voice | blo
+crescendo | a gradual increase in loudness | deo
+blithe | happy and carefree | ehi
+gaudy | bright in a cheap, showy way | adg
+resume | start again after a pause | eru
+dismay | worry and disappointment | dis
+freight | goods sent by train or ship | irt
+affable | friendly and easy to talk to | abe
+inflate | fill with air | aln
+precaution | something done to avoid danger | ept
+dwelling | a home | eil
+sulky | silent and in a bad mood | suy
+notable | worth pointing out | lot
+anonymous | with no name given | mos
+phobia | an extreme fear | hip
+relish | enjoy greatly | ils
+manuscript | a book before it's printed | imr
+geology | the study of rocks | ely
+metaphor | saying life is a rollercoaster, for example | aeh
+reflect | bounce light back | elt
+imaginary | existing only in your mind | agm
+foster | look after a child for a while | ert
+contour | the outline of a shape | cnu
+midnight | when the clock strikes twelve | hit
+clover | four leaves bring luck | elr
+villain | the baddie | anv
+noble | like a lord or lady | elo
+veranda | a roofed porch along a house | enr
+furtive | sneaky, hoping not to be seen | eit
+embellish | add extra details, not all of them true | ems
+posture | how you hold your body | stu
+spawn | a jelly-like mass of frog eggs | ans
+leapfrog | jumping over your friend's back | efl
+beacon | a light that guides or warns | aen
+carnation | a frilly flower worn in buttonholes | act
+vanity | too much pride in your looks | ait
+joust | knights fight with lances on horseback | ost
+obedient | doing as you're told | den
+scrapbook | you stick photos and tickets in it | cop
+fervent | showing strong, sincere feeling | ert
+chowder | a thick, creamy seafood soup | ceh
+throng | a large crowd | nor
+celebrity | a famous person | ety
+pessimist | someone who expects the worst | eit
+myriad | countless or extremely great in number | air
+comet | an icy body that grows a glowing tail near the sun | ceo
+typhoon | a huge storm in Asia | hoy
+cosmic | to do with the whole universe | ios
+tattoo | a picture in ink on the skin | ao
+ragged | old and torn | ade
+livid | furious | il
+repulsive | disgusting | elu
+alley | a narrow lane between buildings | ay
+cement | the grey powder that holds bricks together | cen
+blink | shut both eyes for a moment | iln
+lagoon | calm water behind a reef | aln
+studious | always at your books | dis
+rebuke | tell off sharply | eru
+smirk | a smug smile | irs
+relay | a race where a baton is passed | aey
+artisan | a skilled maker of things by hand | inr
+propeller | it spins to move a boat | elo
+handstand | being upside down on your palms | ast
+baton | a relay runner passes it on | ant
+lifeguard | someone who watches over swimmers | fru
+treaty | an agreement between countries | ery
+skirmish | a short, small battle | him
+lollipop | a sweet on a stick | ip
+trowel | a small garden digging tool | erw
+appetite | a desire to eat | ait
+prodigy | a child with amazing talent | dop
+tangle | a knotty mess | eln
+praise | say well done | air
+nurture | care for as it grows | ert
+dumpling | a small ball of dough, often filled | dim
+backbone | your spine, or your courage | akn
+recuperate | get better after an illness | ept
+trample | crush under your feet | elp
+mascara | make-up for lashes | ams
+guitar | six strings and a neck | gtu
+buggy | a baby's folding pushchair | uy
+whirlwind | a spinning column of air | dil
+collapse | fall down suddenly | elp
+tinker | make small changes to a machine | eir
+jester | a king's joker | ers
+rucksack | a hiker's bag | acu
+gnome | a little bearded man in the garden | emo
+threshold | the floor at a doorway | hot
+virtue | a good quality, like patience | irt
+column | a tall stone pillar | lou
+rookie | someone in their first season | eik
+cloister | a covered walk around a monastery garden | ors
+underdog | the one expected to lose | deu
+crumpet | a holey bun soaked in butter | cem
+popcorn | the smell of the cinema | nor
+cobweb | a spider's dusty old trap | cow
+invincible | impossible to beat | cil
+carriage | a train's passenger coach | agi
+pendant | jewellery that hangs on a chain | adp
+karaoke | singing to a backing track | eor
+amber | golden fossil resin, sometimes with insects inside | abr
+filament | the thin glowing wire in an old bulb | emt
+optimist | someone who sees the glass half full | imo
+decanter | a glass jug for wine | ade
+phonetic | spelt the way it sounds | chi
+jumbo | extra large | mou
+beehive | a busy home full of honey | bhi
+matrix | numbers set out in rows and columns | imr
+quantity | how many or how much | aiq
+tangible | able to be touched | ent
+bollard | a short post that stops cars | adr
+envious | wishing you had what they have | eou
+precise | exact | ips
+aficionado | an enthusiastic fan of something | dio
+firmament | the sky or heavens | emt
+absurd | so silly it makes no sense | abu
+playful | fond of fun, like a kitten | fuy
+canopy | the leafy roof of a rainforest | acp
+salsa | a spicy dip, or a Latin dance | al
+cohort | a group of people sharing something | ort
+arctic | the icy area around the North Pole | ait
+gnarled | twisted, like an old tree | den
+radiator | it heats the room | ait
+graffiti | spray-painted writing on walls | git
+irrigate | bring water to crops | egi
+glossy | smooth and shiny | glo
+droop | hang down tiredly | or
+usher | someone who shows you to your seat | ers
+poncho | a blanket with a hole for your head | cno
+crumble | break into bits, or an apple pudding | lmu
+leotard | a gymnast's outfit | lor
+macaroni | pasta tubes, best with cheese | aci
+placebo | a pretend pill | abe
+dandruff | white flakes on your shoulders | adu
+vivid | bright and clear | di
+marigold | a bright orange garden flower | alo
+forage | search for wild food | aef
+disgust | the feeling you get from mouldy food | itu
+bronze | the medal for third place | bno
+kestrel | a small hawk that hovers | elr
+agenda | a list of things to talk about | deg
+heritage | what is passed down from the past | aer
+samba | a carnival dance from Brazil | am
+warrior | a brave fighter | aio
+glucose | the sugar in your blood | ego
+whirlpool | water spinning in a circle | opw
+viking | a raider from Scandinavia | gin
+chatter | talk quickly about nothing much | aeh
+majestic | grand, like a king | aet
+foremost | leading, in first place | ost
+streamline | make smoother and faster | eil
+barter | swap goods without using money | aet
+zombie | it wants your brain | bei
+thermos | a flask that keeps tea hot | ers
+magnify | make look bigger | imy
+tightrope | a circus act walks along it | ipt
+valid | legally acceptable | adl
+wasteland | empty, useless ground | aew
+boulder | a very big rock | beu
+sizzle | the sound of bacon frying | eil
+butler | the head servant in a grand house | elu
+ornate | covered in fancy decoration | aeo
+yacht | a rich person's boat | aht
+ferry | a boat that carries cars and people across | ey
+cauldron | a witch's cooking pot | dou
+dejected | sad and disappointed | cet
+icing | the sweet top of a cake | in
+furious | extremely angry | ior
+bunting | decorative flags strung in a line | giu
+labyrinth | a complicated maze | bil
+ballot | a secret paper vote | abo
+tenacity | the quality of not giving up | aty
+eggshell | it cracks around a chick | ehs
+topical | in the news right now | alp
+nebula | a cloud of gas and dust in space | alu
+dynamic | full of energy and new ideas | amn
+concerto | music for a soloist and orchestra | cet
+raccoon | a masked animal that raids bins | anr
+visionary | someone with big ideas for the future | ins
+cavern | a huge hollow under a hill | aer
+vague | not clear or exact | aeu
+terrier | a small, lively digging dog | ei
+peddler | someone who sold goods door to door | elp
+wallaby | like a small kangaroo | awy
+jabber | talk fast without making sense | aer
+loathe | hate | aet
+trampoline | you bounce on it | elr
+verve | energy, enthusiasm and spirit | er
+hullabaloo | a commotion or fuss | abu
+retreat | move back from a battle | ar
+platypus | a furry animal with a duck's bill | apt
+waltz | a dance in three-time | alt
+feast | a huge, special meal | aet
+raffle | a prize draw with tickets | ael
+friction | rubbing that slows things down | fot
+reverie | a state of being lost in pleasant thoughts | ev
+ditch | a long narrow trench by the road | chi
+bygone | from a time long past | ben
+serpent | a snake, in old stories | ens
+embrace | hug | abm
+scathing | harshly critical | ins
+titanic | gigantic, or a doomed ship | ain
+brainwave | a sudden clever idea | aei
+wondrous | marvellous | dno
+tiresome | boring and annoying | eio
+larder | a cool cupboard for food | ade
+zigzag | a line with sharp turns | gi
+remorse | deep regret for doing wrong | mos
+disguise | a fake moustache and glasses | egu
+ecstatic | wildly happy | ces
+neglect | fail to look after | egt
+embroider | sew patterns with coloured thread | bor
+droplet | a tiny bit of liquid | dep
+haggard | looking worn out | ahr
+solace | comfort in sad times | eos
+wacky | funny in a silly way | aky
+romantic | candles, roses and poems | imn
+waffle | a square-patterned batter cake | ael
+dubious | not to be trusted | dio
+wield | hold and use, like a sword | dil
+starfish | a sea animal that can regrow an arm | irs
+frugal | careful not to waste money | agu
+tsunami | a giant wave after an earthquake | ims
+farewell | goodbye, more formally | arw
+spinach | the leaf that makes cartoon sailors strong | cin
+ferret | a long, thin pet that steals socks | ef
+matinee | an afternoon show | amn
+tricycle | a child rides it before a bike | cet
+guffaw | a loud, rough laugh | agu
+steeple | a church's tall pointed tower | est
+concrete | cement, sand and stones | eot
+scuffle | a short, messy fight | lsu
+entangle | get caught up like string | ant
+socket | a plug goes in it | ceo
+idiom | a phrase whose meaning isn't obvious from its words | do
+aerial | happening in the air | ilr
+humdrum | dull, with no variety | hru
+equator | the line around the Earth's middle | aoq
+chemistry | the science of what things are made of | imy
+tribute | something said or done to honour someone | iru
+cyclone | a violent spinning storm | lno
+snooze | a light nap | ens
+heckle | shout at a comedian | ekl
+gorgeous | very beautiful | osu
+haste | it makes waste, they say | aet
+giraffe | the tallest animal | egi
+dialect | a local way of speaking | cel
+sonnet | a fourteen-line poem | eos
+mitten | a glove without fingers | ein
+hedgehog | a spiky garden visitor | dho
+colander | a bowl full of holes for draining pasta | lor
+stingray | a flat fish with a dangerous tail | giy
+afloat | not sinking | fot
+pursue | chase | epr
+dismal | gloomy and miserable | ads
+egotist | someone who talks only about themselves | gis
+telepathy | reading minds | ael
+leisure | free time | rsu
+snack | a bite between meals | acs
+fondue | melted cheese for dipping bread | fno
+pistachio | a green nut in a split shell | cis
+quixotic | hopefully idealistic, even if not very practical | iux
+harpoon | a spear on a rope | ahr
+backdrop | the painted cloth behind a stage | bko
+dahlia | a showy garden flower | dil
+panda | a black and white bamboo eater | an
+dormouse | a tiny animal that sleeps all winter | dor
+edifice | a large, grand building | cdi
+cherish | love and take care of | eir
+haggle | argue over a price | ael
+beeline | the straightest, quickest way | bil
+gumption | shrewd initiative and resourcefulness | gim
+vessel | a ship or a bowl | el
+stapler | it fixes papers together | ael
+marmoset | a tiny monkey | emt
+elusive | hard to catch or find | ils
+negotiate | talk until both sides agree | ait
+liquid | water, milk or oil | dlu
+therapist | you talk to one about your problems | ert
+envelope | a letter's paper jacket | lno
+towering | very tall | egn
+shawl | a wrap for the shoulders | ahl
+binoculars | birdwatchers look through them | ils
+telescope | it brings the stars closer | ept
+hazelnut | a small brown nut in chocolate spread | eln
+trudge | walk slowly and tiredly | eru
+inscribe | write or carve words on | cei
+assorted | of many different kinds | dos
+lapse | a small slip in memory | als
+extinguish | put out a fire | gis
+bagpipes | a very loud Scottish instrument | aps
+carefree | without a worry | acr
+kipper | a smoked herring | eir
+venture | a risky business project | ntu
+theorem | a maths rule that's been proved | hor
+crimson | a deep red | mor
+torpedo | a submarine fires it | ert
+mammoth | a woolly ice-age elephant | hot
+scooter | you push it along with one foot | ers
+comical | funny | alo
+scowl | an angry frown | los
+rascal | a cheeky troublemaker | ars
+brisk | quick and energetic | bir
+imperial | to do with an empire | ilp
+fanfare | a burst of trumpets | enr
+amend | change to put right | aen
+mottled | marked with patches of colour | del
+shrub | a bush | hsu
+prowess | great skill | eor
+mantra | a phrase repeated in meditation | amn
+restless | unable to keep still | elt
+drapery | hanging cloth in soft folds | dey
+quarantine | being kept apart in case you're ill | nqu
+surplus | more than is needed | lru
+telegram | an urgent message before phones | elr
+stowaway | someone hidden on a ship | asy
+conceal | hide | elo
+earthworm | it wriggles through soil | eor
+slick | smooth and clever | iks
+optical | to do with sight | ilo
+eternal | lasting for ever | alt
+modest | not boastful | emt
+banjo | a twangy instrument with a round body | abn
+leopard | it can't change its spots | alo
+humiliate | make someone feel ashamed | aei
+citrus | lemons, limes and oranges | irs
+shuffle | mix a pack of cards | esu
+domino | a tile with spots that topples the next | imn
+trendy | very fashionable | ery
+eureka | a cry of joy at a discovery | aru
+memento | a small thing kept to remember a trip | not
+vivacious | lively and full of spirit | asv
+souvenir | a fridge magnet from your holiday | eir
+cocoa | a hot chocolate drink | ao
+delegate | give the job to someone else | alt
+bonanza | a sudden lot of good luck | boz
+aviary | a large cage for birds | iry
+jungle | a thick, hot forest | elu
+manicure | a treat for your nails | aru
+beverage | a drink | arv
+vulnerable | easily hurt | lnu
+hippo | a river animal with a huge mouth, for short | hi
+bystander | someone who sees it but isn't involved | adn
+ankle | the joint above your foot | aln
+diploma | a certificate for finishing a course | ilo
+meticulous | very careful about every detail | lsu
+crockery | cups, plates and bowls | cek
+humid | warm and damp, like a jungle | dmu
+caricature | a drawing that makes your nose enormous | air
+decorate | make pretty | aer
+wreath | a ring of leaves on a front door | eht
+riddle | a puzzling question | eil
+poignant | making you feel sad and moved | int
+vicious | cruel and violent | suv
+broth | a thin, warming soup | bot
+pylon | a tall tower for power cables | lno
+nutritious | full of goodness | inu
+tiara | a princess's small crown | ir
+flipper | a seal swims with it | elr
+portable | easy to carry | eop
+turbulent | bumpy, like some flights | elt
+cardigan | a jumper that buttons up the front | aci
+vertigo | the dizzy feeling at a great height | otv
+drawbridge | it's lifted to keep enemies out of a castle | der
+incognito | in disguise, hoping not to be known | git
+swallow | a bird, or what you do with food | aos
+gurgle | the sound of water down a drain | elr
+shudder | shake with horror | rsu
+whisker | a cat has long ones | his
+barnacle | a shell that sticks to ships and rocks | aer
+litter | rubbish on the ground, or a set of puppies | eir
+chaos | complete disorder | acs
+percussion | drums, cymbals and triangles | rsu
+graduate | finish university | adg
+palette | an artist mixes colours on it | alt
+canteen | a school or office dining room | act
+pulley | a wheel and rope for lifting | euy
+vacuum | a space with no air, or a floor cleaner | amv
+twitch | a small, sudden jerk | chi
+caravan | a holiday home on wheels | acr
+shampoo | it washes your hair | aps
+cabinet | a cupboard with doors | int
+zilch | nothing at all | hil
+oblong | a shape longer than it is wide | lno
+trespass | go on private land | aep
+malady | an illness | amy
+tango | it takes two | agn
+ointment | cream for a cut | imn
+predator | a hunter in the animal world | art
+dugout | where football subs sit | dot
+plight | a difficult, sad situation | gil
+hover | stay in one place in the air | eor
+wallow | roll in mud like a hippo | lo
+haughty | proud and looking down on others | aty
+tadpole | a baby frog | lop
+quake | shake with fear | aeu
+armchair | a comfy seat for one | cir
+gradual | happening little by little | dru
+puzzled | unable to understand | elu
+errand | a short trip to do a job | aen
+lively | full of life | eiy
+goalie | the footballer who wears gloves | gio
+courage | being brave | cgo
+gyrate | move round and round | ary
+polecat | a smelly relative of the ferret | lop
+balmy | pleasantly warm, about weather | abl
+onion | chopping it makes you cry | io
+unison | all together at the same time | osu
+bonfire | it burns outdoors on a cold night | eno
+lobby | a hotel's entrance hall | oy
+shrill | high and piercing | irs
+ivory | what elephant tusks are made of | ory
+boundary | a line marking the edge | dnu
+peculiar | odd | cru
+curtain | it goes up when the play begins | act
+smuggle | sneak goods across a border | elu
+crater | a hole made by a meteorite | aet
+generous | happy to give and share | ers
+impudent | cheeky and rude | eit
+sorcerer | a man with magic powers | ces
+muster | gather up your courage | ers
+seahorse | the fathers of this fish carry the babies | aos
+aubergine | a purple vegetable | enr
+hospitable | welcoming to guests | ios
+microscope | it makes tiny things look big | ops
+corgi | a short-legged royal dog | cor
+pioneer | one of the first to go or do | inp
+gerbil | a small desert rodent kept as a pet | bei
+borough | a district of a city | bru
+prism | a glass shape that splits light into colours | ipr
+lofty | very high | lot
+nuzzle | to rub or push gently with the nose | elu
+rectangle | the shape of a door | eln
+humble | not proud or boastful | emu
+butterfly | once a caterpillar | ert
+lodge | a small house for hunters or beavers | ego
+deciduous | losing its leaves in autumn | osu
+survive | stay alive | iru
+debonair | confident, stylish and charming | dno
+adrift | floating with nowhere to go | dit
+trapeze | a circus swing high in the air | apz
+versatile | good at many things | elv
+outwit | beat by being cleverer | iou
+croak | a frog's sound | aor
+scatter | throw around in all directions | aes
+locket | a necklace with a photo inside | ceo
+scorch | burn slightly with an iron | hos
+grubby | a bit dirty | ruy
+postcard | wish you were here | ads
+costume | clothes for a play or party | esu
+fraction | a half or a quarter, say | irt
+restore | bring back to how it was | ost
+turmeric | the yellow spice in curry | cru
+unveil | show for the first time | elu
+swoop | dive down like an eagle | os
+bluff | pretend to have better cards | lu
+flock | a group of sheep or birds | clo
+grapple | wrestle at close range | elr
+pivot | turn on one spot | iop
+microbe | a living thing too small to see | bmo
+fidget | can't sit still | egt
+whiff | a slight smell | hi
+gazelle | a small, fast antelope | aeg
+chubby | pleasantly round | cuy
+spiral | a curve winding around a centre | ais
+bicker | argue about small things | ekr
+moped | a small, slow motorbike | deo
+braid | weave three strands of hair together | bir
+lonely | sad to be by yourself | eoy
+wrinkle | a line on an old face | iln
+escort | go with someone to protect them | cer
+paprika | a red powder made from peppers | ikr
+ruffian | a violent, lawless person | inu
+veneer | a thin layer of nice wood | er
+quilt | a bed cover sewn from patches | itu
+niche | a small, special market | cei
+outskirts | the edges of a town | ort
+huddle | crowd together to keep warm | elu
+deadline | the time by which it must be done | iln
+auburn | a reddish-brown hair colour | anr
+raucous | loud and rowdy | acs
+fellowship | friendly company | ilw
+snuggle | to settle into a warm, comfortable position | els
+robin | a small bird on Christmas cards | ino
+symbol | a heart means love, for instance | bmo
+mansion | a very large, grand house | imo
+snare | a trap with a loop | aes
+befriend | become pals with | ein
+curator | someone in charge of a museum collection | aco
+hollow | empty inside | lo
+turnip | a round purple and white root | inu
+apprentice | someone learning a trade on the job | aip
+brilliant | very bright, or very clever | int
+crayon | a wax colouring stick | acn
+utensil | a kitchen tool | ltu
+plumage | a bird's feathers | egl
+tempo | the speed of music | emt
+scarce | hard to find | ars
+lucid | clear and easy to understand | ilu
+scold | tell off | los
+buffalo | a big horned animal of the plains | alu
+refuge | a safe place to shelter | eru
+straggler | the one at the back of the group | ert
+gamble | bet on something risky | abl
+saffron | the world's most expensive spice | aos
+hockey | a sport with sticks and a puck | eky
+adorable | very cute | adl
+stupendous | amazingly great | nou
+menace | a threat, or an annoying child | acn
+boomerang | throw it and it comes back | nor
+altitude | height above the sea | aet
+beguile | charm someone, maybe to trick them | bgi
+assemble | put together, or gather in one place | als
+impair | weaken or damage | amp
+bliss | perfect happiness | il
+rendezvous | a planned meeting | eor
+banquet | a grand feast | beu
+manor | the big house of a country estate | anr
+serenade | sing under someone's window | ans
+canister | a metal container with a lid | ert
+swivel | what an office chair does | eil
+kettle | it whistles when the water boils | el
+sequel | the second film | lsu
+momentum | the force that keeps things moving | nou
+reverse | go backwards | ev
+volunteer | someone who works for free | eno
+jovial | cheerful and friendly | aov
+verbose | using more words than needed | osv
+dashboard | the panel behind the steering wheel | ahs
+aroma | a distinctive, usually pleasant smell | or
+startle | surprise suddenly | aes
+paddock | a small field for horses | aco
+compel | force | ceo
+literate | able to read and write | aei
+concourse | the big open hall in a station | ors
+poodle | a dog with a fancy haircut | del
+inventor | someone who creates something new | eir
+rabble | a noisy, disorderly crowd | elr
+infuriate | make extremely angry | fir
+dialogue | the words characters say to each other | dlo
+strudel | an Austrian apple pastry | del
+reservoir | a lake that stores drinking water | eos
+synopsis | a short outline of a plot | nop
+domain | the land a ruler controls | ino
+truffle | a posh fungus, or a rich chocolate | lru
+quaver | shake, like a nervous voice | eru
+boulevard | a wide city street with trees | dov
+emerald | a bright green gem | alr
+novice | a beginner | ein
+enhance | make even better | ach
+pentagon | a shape with five sides | nop
+symptom | a sign of an illness | opt
+weary | very tired | aey
+snorkel | a tube for breathing underwater | elo
+funnel | a cone for pouring into bottles | efu
+crochet | making blankets with one hook | ert
+imminent | about to happen | ent
+defiant | openly refusing to obey | aei
+syringe | a nurse uses it for an injection | gis
+charade | a pretence nobody believes | ehr
+emperor | the ruler of many lands, or a tall penguin | mop
+pledge | a serious promise | del
+scuttle | run like a crab | esu
+crusade | a long fight for a cause | ers
+squeak | a mouse's voice | esu
+emigrate | leave your country to live in another | imt
+sloppy | careless and messy | osy
+crucial | extremely important | aiu
+holly | a Christmas plant with prickly leaves | oy
+cassette | music on tape before CDs | act
+travesty | a shocking, bad copy of the real thing | ert
+crooked | bent, or dishonest | dek
+snazzy | bright and stylish | asy
+petrified | scared stiff | efr
+caviar | very expensive fish eggs | cir
+monarch | a king or queen | amn
+nausea | the feeling before being sick | ens
+sabotage | break something on purpose to stop it | ags
+unkempt | messy and uncared for | mpu
+milkshake | ice cream blended into a drink | aik
+ukulele | a tiny guitar from Hawaii | ek
+helpful | always ready to lend a hand | ehp
+countdown | ten, nine, eight... | ouw
+genius | an exceptionally clever person | ein
+nasal | to do with your nose | al
+specimen | a sample for a scientist | enp
+tourist | someone with a camera and a map | oru
+burrow | a rabbit's underground home | bor
+utopia | an imagined perfect place | iot
+introvert | someone who recharges alone | inr
+jackal | a wild dog that scavenges | acj
+flimsy | thin and easily broken | ily
+gravity | what made Newton's apple fall | aty
+fanatic | someone far too keen on something | cit
+kayak | a covered canoe, spelt the same backwards | ay
+rickety | likely to collapse | cer
+impartial | not taking sides | ipr
+stumble | trip and nearly fall | btu
+pancake | you toss it in a pan | cek
+mandate | official permission to act | emn
+camel | it stores fat in its hump | ace
+petition | a request signed by many people | ein
+sweltering | uncomfortably hot | ent
+wharf | ships unload here | ahr
+statue | the one of Liberty holds a torch | asu
+peacock | a bird that shows off its tail | eop
+asterisk | the little star on a keyboard | ars
+tongue | you taste with it | ego
+cordial | warm and friendly | aor
+hodgepodge | a confused mixture | dep
+cashew | a curved nut | ace
+thyme | a herb that sounds like a clock | eht
+commence | begin | eno
+mosquito | an insect that whines and bites | mtu
+nomad | someone who never settles in one place | ado
+mustang | a wild American horse | gsu
+durable | made to last | ber
+jurassic | the age of giant dinosaurs | ais
+debris | scattered bits left after a crash | bes
+slouch | sit with drooping shoulders | hlu
+fertile | good for growing crops | fil
+poised | calm and ready | dep
+flurry | a small swirl of snow; or a burst of activity | luy
+upheaval | a big, disturbing change | aev
+mature | fully grown up | aer
+devious | sneaky and dishonest | dou
+filthy | very dirty | ity
+bandit | a robber who hides out in the wild | adi
+caress | stroke gently | aer
+passive | letting things happen to you | eis
+croquet | hitting balls through hoops on a lawn | ceu
+blunder | a clumsy mistake | enr
+cereal | breakfast in a bowl with milk | acr
+implore | beg | mop
+chorus | the bit of the song everyone knows | cos
+neutral | not on either side | alr
+plush | richly luxurious and expensive | hpu
+festive | merry, as at a holiday | fis
+coastal | beside the sea | lot
+fluster | make nervous and confused | ers
+opaque | not see-through | apq
+cradle | a rocking bed for a baby | elr
+velvet | a soft, rich cloth | el
+innocent | not guilty | eot
+stallion | a male horse | ilo
+pseudonym | a writer's false name | mno
+dwarf | one of Snow White's seven friends | adr
+millennium | a period of a thousand years | emn
+opponent | the person you play against | eot
+scrunch | squeeze into a ball | rsu
+allotment | a rented patch for growing vegetables | elm
+sovereign | a king or queen | env
+tarmac | the black surface of a road | art
+burlap | rough cloth used for sacks | alr
+picnic | a meal on a rug outdoors | in
+deposit | money you put down first | iop
+rainbow | an arc of colours in the sky | ino
+dignity | calm self-respect | giy
+stench | a horrible smell | ces
+hesitate | pause before doing | aht
+skeleton | all your bones | eno
+rustle | the sound of dry leaves | esu
+widget | a small gadget or mechanical device | egi
+primrose | a pale yellow spring flower | epr
+chivalrous | courteous and kind | air
+tapir | an animal like a pig with a short trunk | art
+perfume | a scent in a bottle | fpu
+companion | someone who stays by your side | iop
+nuisance | someone or something annoying | ain
+cellar | the room under the house | cer
+scaffold | the poles around a building site | flo
+itinerary | the plan for a journey | aiy
+talisman | a lucky charm | ail
+honeycomb | a wax store inside a hive | beo
+origami | the art of folding paper into shapes | mor
+dexterity | skill with your hands | itx
+vicar | he runs the village church | aiv
+texture | how something feels to touch | rux
+squirm | wriggle with embarrassment | isu
+ripple | a tiny wave | eil
+swindle | cheat out of money | ils
+forgery | a fake painting or signature | eoy
+semaphore | sending messages with flags | aeo
+calamity | a terrible disaster | alt
+thorn | every rose has one | ort
+stereotype | an unfair, fixed idea of a group | esy
+engrave | carve words into metal | agv
+stagnant | still and smelly, like pond water | ags
+tartan | the pattern on a kilt | an
+lukewarm | neither hot nor cold | alu
+oracle | a wise one who could see the future | elr
+cheeky | rude in a playful way | ehy
+ascend | go up | aen
+covert | done in secret | eov
+overjoyed | extremely happy | ejy
+parcel | it arrives in the post, wrapped | ael
+centipede | a crawler with lots and lots of legs | cet
+pretzel | a knotted, salty snack | epr
+toucan | a bird with a huge, bright beak | aot
+wrangle | argue, or herd cattle | egn
+gusto | enjoyment and enthusiasm | otu
+kennel | a dog's little house | el
+starlight | what falls on you on a clear night | hit
+evoke | bring a feeling or memory to mind | ov
+logic | clear, sensible thinking | ilo
+rusty | like old, wet iron | suy
+glossary | a list of words at the back of a book | asy
+quarrel | an angry argument | equ
+goblin | an ugly, mischievous fairy-tale creature | lno
+sundae | ice cream in a tall glass | nsu
+drool | let saliva run from your mouth | or
+beret | a soft round French hat | be
+topple | fall over, like a tower | eot
+snowman | he has a carrot for a nose | mos
+annex | a building added to a bigger one | ae
+satellite | it circles Earth and sends TV signals | ait
+insomnia | trouble sleeping | ano
+umpire | the judge in a cricket match | eim
+voltage | the strength of electricity | eot
+offbeat | unusual in a fun way | bot
+exhausted | completely worn out | deu
+maggot | a baby fly | amt
+daybreak | the time in the morning when light appears | adk
+commend | praise officially | cno
+platinum | a precious metal worth more than silver | inp
+firefly | an insect that glows at night | eir
+podium | winners stand on it | iou
+cabbage | it's shredded for coleslaw | ace
+pinnacle | the highest point of achievement | eln
+trolley | you push it round the supermarket | ert
+plaintive | sounding sad | eil
+gruesome | horrible and shocking | eru
+vineyard | where grapes are grown | aev
+handcuff | a police officer locks it on a wrist | afn
+pastoral | relating to the countryside and rural life | ort
+enormous | very, very big | mno
+slapstick | comedy with custard pies | cis
+upstage | draw attention away from the star | aeg
+obstinate | refusing to change your mind | eit
+violet | a small purple flower | iot
+plaque | a sign on a famous person's house | elu
+unicorn | a horse with a magical horn | cir
+stingy | unwilling to share | ins
+karate | a Japanese martial art | ert
+satin | smooth, shiny cloth | ain
+miracle | something wonderful that can't be explained | imr
+currency | the money a country uses | cen
+pleasant | nice and enjoyable | ans
+handsome | good-looking | dno
+zodiac | Leo and Aries are part of it | aoz
+shallow | not deep | ahs
+trinket | a small, cheap ornament | ikr
+snowdrift | a deep white bank blown by the wind | fno
+curdle | go lumpy, like old milk | elr
+polyglot | someone who speaks many languages | oty
+macaron | a small, sweet French meringue biscuit | cmo
+flexible | able to bend easily | fil
+sniffle | a runny nose sound | ils
+refrain | stop yourself doing it | aen
+animate | bring to life | imn
+empire | many countries under one ruler | ipr
+recede | move back, like a hairline | er
+wriggle | move like a worm | eir
+megaphone | it makes your shout louder | enp
+stroll | a slow, pleasant walk | ors
+moxie | courage and determination | imo
+passion | a very strong love | inp
+flamboyant | loud, colourful and showy | afn
+outdated | no longer modern | deu
+roster | a list of who works when | eot
+noodle | a long strip in a stir-fry | del
+wholesome | good for you | els
+vigorous | strong and active | giu
+rigorous | very thorough and strict | ios
+entrance | the way in | aer
+flamingo | a pink bird that stands on one leg | alm
+amphibian | an animal at home on land and in water | bip
+spaniel | a dog with long silky ears | aip
+genuine | real and sincere | egi
+lottery | six numbers could make you rich | ery
+fracas | a noisy disturbance or quarrel | ars
+lantern | a light you can carry | aer
+sketch | a quick drawing | cet
+pavement | you walk on it beside the road | emp
+succulent | juicy, or a plant that stores water | etu
+acorn | the nut an oak tree grows from | aor
+solitary | alone | ait
+nephew | your brother's son | ehn
+dazed | stunned and confused | ae
+squid | a sea animal that squirts ink | dsu
+granite | a hard speckled rock | aet
+cultivate | grow crops, or develop a skill | ctu
+magnet | it sticks to the fridge | emn
+toboggan | a small sledge | bno
+pickpocket | a thief who takes wallets | cot
+glance | take a quick look | aln
+prosper | do well and grow rich | eos
+sapling | a tree in its first years | aln
+audition | a tryout for a part | inu
+syrup | it's poured over pancakes | rsu
+monopoly | total control by one company | loy
+simmer | cook just below boiling | eir
+relic | an object from the distant past | eil
+colleague | someone you work with | aeo
+imperfect | having small faults | emr
+hilarious | extremely funny | hir
+jigsaw | a picture cut into pieces | ijw
+squeal | a piglet's loud cry | aqu
+haphazard | with no plan or order | adp
+shamrock | Ireland's lucky leaf | ako
+epoch | a particular period of time in history | ceo
+axolotl | a smiling salamander that never grows up | atx
+magenta | a purplish pink in printer ink | ent
+gravel | small stones on a driveway | erv
+embargo | a ban on trade | beo
+suede | soft, brushed leather | su
+quaint | charmingly old-fashioned | ant
+mosaic | a picture made of small pieces | ims
+bobsleigh | a team ice race in a sledge | bil
+redundant | no longer needed | ade
+temple | a place of worship | elm
+rapport | a friendly understanding between people | aot
+quest | a long search for something | etu
+donkey | it has long ears and says hee-haw | eoy
+surgeon | a doctor who operates | esu
+amble | to walk at a leisurely pace | ael
+shortcut | a quicker way | cot
+hunch | a feeling that you might be right | cu
+scythe | the Grim Reaper carries one | ety
+rustic | simple, in a country way | ist
+nectar | the sweet liquid bees collect | ert
+ruckus | a noisy disturbance | csu
+luggage | it goes round the airport carousel | aeu
+trumpet | a brass instrument, or an elephant's call | emu
+mayonnaise | a creamy sauce made with egg | aem
+aquatic | living in water | qtu
+mascot | a team's lucky character | aos
+daunting | so big it's scary to start | giu
+turban | a long cloth wound round the head | aru
+duplicate | an exact copy | aep
+bubbly | full of fizz, or cheerful | lu
+dachshund | a sausage-shaped dog | ahs
+persuade | talk someone into it | aes
+horoscope | what your star sign says today | eor
+polite | having good manners | eip
+hobble | walk with difficulty | elo
+castanets | clicking shells for a flamenco dancer | ace
+indulge | treat yourself | dil
+pulse | the beat you feel in your wrist | epu
+clamber | climb using hands and feet | cer
+medley | several songs joined together | emy
+resilient | quick to recover | irs
+scoff | laugh at with scorn, or eat fast | os
+dwindle | get smaller and smaller | eln
+isolated | far away from others | deo
+charming | very pleasant and likeable | agi
+vanilla | the plainest ice cream flavour | iln
+elope | run away to get married | lo
+doodle | a scribble drawn absent-mindedly | el
+sedate | calm and slow | ast
+recur | happen again | ce
+buckle | the metal clasp on a belt | bek
+liberty | freedom | irt
+dilemma | a difficult choice | ade
+passport | you need it to travel abroad | opr
+risotto | a creamy Italian rice dish | irs
+practical | useful and sensible | air
+rhyme | what cat and hat do | ehr
+quench | satisfy a thirst | cnu
+narrate | tell the story | ert
+vagabond | a wanderer with no home | abg
+tempting | hard to resist | int
+swirl | move in twists and circles | irs
+translate | turn from one language to another | ael
+chimney | smoke goes up it, Santa comes down it | cen
+groove | a long thin cut, or a good beat | egr
+knuckle | a finger joint you can crack | cnu
+treasure | X marks the spot | ars
+missile | a rocket used as a weapon | eim
+erase | rub out | as
+ponder | to think about something carefully | enr
+oblivious | not noticing what's going on | iuv
+sandcastle | the tide will knock it down | ads
+ceramic | made of baked clay | aer
+gossip | chat about other people's business | gio
+halcyon | calm, peaceful and happy, often about the past | acy
+tripod | a stand with three legs | dip
+advocate | speak up in support of | atv
+thriller | an exciting book you can't put down | ehl
+essence | the most important part | en
+blueprint | a detailed plan for a building | ptu
+squint | look with half-closed eyes | itu
+mystify | puzzle completely | ims
+plethora | a large amount of something | eop
+epiphany | a sudden realisation | apy
+pageant | a colourful show in costume | egt
+avalanche | snow crashing down a mountain | acv
+frontier | the border of unexplored land | fir
+collage | a picture made of stuck-on pieces | ace
+octopus | it has eight arms and three hearts | ctu
+minnow | a tiny freshwater fish | imo
+intrepid | fearless, like an explorer | ipt
+possess | own | ep
+cinema | you watch films and eat popcorn there | emn
+viaduct | a long, high bridge for trains | adi
+enlist | join the army | ins
+bulldozer | a machine that pushes earth about | lru
+cunning | sly and clever | cgi
+diligent | careful and hard-working | ein
+euphoria | a feeling of intense happiness | ior
+lilac | a pale purple flower | ai
+pungent | with a strong, sharp smell | etu
+cliff | a steep rock face by the sea | ci
+sweater | a warm knitted top | ast
+trident | Neptune's three-pointed spear | inr
+annoy | get on someone's nerves | ay
+damsel | a young woman in a fairy tale | aes
+cockatoo | a parrot with a crest | ack
+anthem | a song a country stands up for | aht
+rupture | burst suddenly | ert
+badger | a stripy-faced animal that digs | aeg
+speckled | covered in little spots | del
+regal | fit for a queen | aer
+sandal | an open shoe for summer | ans
+coarse | rough to touch | cer
+incense | a stick burned for its sweet smell | eis
+canoe | a narrow boat you paddle | acn
+torment | cruel suffering | enr
+spoiled | given everything they ask for | els
+woodpecker | a bird that drums on trees | cew
+viscous | thick and sticky, like honey | ouv
+cormorant | a black diving bird | aco
+wiggle | to move with short quick movements side to side | eil
+chocolate | made from cocoa beans | aot
+dosage | how much medicine to take | ago
+millipede | a crawler said to have a thousand legs | imp
+radius | from the centre of a circle to its edge | adi
+vanish | disappear | ais
+caper | a playful skipping movement; or a fun scheme | aer
+toasty | comfortably warm | asy
+shrimp | a small pink shellfish | his
+brevity | keeping it short | evy
+galaxy | a huge system of stars | aly
+biscuit | you dunk it in tea | ctu
+doorbell | ding dong | del
+observant | good at noticing things | esv
+breeze | a gentle wind | er
+dynasty | a family that rules for generations | ads
+lozenge | you suck it for a sore throat | lno
+monocle | an eyeglass for one eye | elm
+vacant | empty, like a hotel room | acn
+temperate | neither very hot nor very cold | art
+drench | soak completely | ehn
+shrine | a holy place to visit | irs
+muffin | a small cake with a big top | inu
+sprinkle | scatter sugar lightly | ikr
+backfire | go wrong and hurt the person who planned it | afk
+chandelier | a grand ceiling light with many arms | eln
+sprightly | lively, for an old person | ilp
+waddle | to walk with short steps, swaying side to side | ael
+ellipse | an oval | ips
+simulate | make a copy of real conditions | imu
+tunnel | a passage under a hill | etu
+buffet | a meal where you help yourself | beu
+inept | having no skill | ent
+virtual | existing only on a computer | rtu
+magician | he pulls rabbits out of hats | imn
+gazillion | a very large, unspecified number | ioz
+luscious | juicy and delicious | ils
+ostrich | the biggest bird, and it can't fly | hit
+shoulder | a parrot sits here on a pirate | eho
+lightning | it comes just before thunder | ilt
+swarm | a big cloud of bees | ars
+resolve | settle a problem | los
+ominous | suggesting something bad is coming | imu
+sheepish | embarrassed and a bit silly | ips
+ingredient | flour is one in a cake | irt
+spaghetti | long, thin pasta | ast
+willow | a tree that weeps | lo
+kindle | get a fire started | iln
+gorilla | the largest ape | air
+whistle | a referee blows it | eis
+sleet | rain mixed with snow or ice | et
+citadel | a fortress above a city | det
+gangly | tall, thin and awkward | aln
+jealous | green with envy | lsu
+squirrel | a nut-hiding, bushy-tailed climber | rsu
+articulate | able to express ideas clearly | acr
+shatter | break into tiny pieces | aes
+acclaim | loud public praise | ilm
+swamp | wet ground where alligators live | ams
+futuristic | looking like the year 3000 | cru
+incentive | a reward that makes you try | etv
+lavender | a purple flower that helps you sleep | aer
+nozzle | the end of a hose | elo
+spruce | a kind of Christmas tree | ers
+clutter | too much stuff lying about | elr
+tuxedo | a man's black evening suit | det
+obsession | something you can't stop thinking about | bio
+tassel | a bunch of threads on a cushion | ael
+gazebo | a small open garden building | abz
+putrid | rotten and stinking | ipt
+exert | use effort | et
+mammal | an animal that feeds its young milk | al
+pithy | short and full of meaning | ity
+twinkle | what little stars do | eit
+stealthy | quiet and secret | aet
+pipeline | it carries oil across a country | eln
+mural | a painting on a wall | amr
+pavilion | where cricketers have tea | ain
+ritual | something always done the same way | atu
+volatile | likely to change suddenly | lot
+combine | mix together | cim
+asteroid | a space rock circling the Sun | dor
+mutter | complain under your breath | eru
+scurry | to move hurriedly with short quick steps | suy
+migrate | fly south for the winter | art
+eager | very keen | ar
+mundane | ordinary and boring | dmu
+pagoda | an Asian temple with many roofs | aop
+sentry | a soldier who guards a gate | eny
+tricky | difficult to do | cir
+zebra | a horse in striped pyjamas | aer
+punctual | always on time | cnu
+nostril | you have two for breathing | irt
+vogue | the fashion of the moment | eou
+strawberry | a red fruit with seeds on the outside | ber
+envoy | a messenger from a government | eoy
+anchovy | a small salty fish, loved or hated on pizza | aho
+seasoning | salt, pepper and herbs | eno
+miserable | very unhappy | ems
+deter | put someone off doing it | er
+ethical | morally right | cei
+scavenge | search through rubbish for food | egn
+oasis | water and palm trees in the desert | ai
+duration | how long it lasts | ntu
+panache | flamboyant confidence of style | ceh
+trailer | a short advert for a film | aet
+concise | short and clear | ino
+misfit | someone who doesn't belong | imt
+nullify | make worthless | fin
+windfall | unexpected money | adl
+nostalgia | a warm longing for the past | ant
+candid | honest and open | acn
+identical | exactly the same | dil
+galore | in huge amounts | alo
+frigid | freezing cold | dir
+atlas | a book of maps | as
+hearth | the floor of a fireplace | aet
+embassy | a country's office in another country | aey
+precarious | likely to fall at any moment | rsu
+epilogue | the bit after the end of the story | elu
+divert | send another way | dev
+spatula | a flat tool for flipping | lpu
+hermit | someone who lives alone, away from people | ert
+turmoil | a state of great confusion | irt
+frost | a thin layer of ice crystals | ort
+cocoon | a caterpillar's sleeping bag | no
+burly | big and strong | ruy
+stumped | with no idea of the answer | des
+hubbub | a confused noise of a crowd | hu
+rapid | very fast | adr
+nougat | a chewy sweet made with sugar or honey and nuts | gou
+reluctant | not very willing | ctu
+confetti | small pieces of coloured paper thrown at celebrations | ent
+provoke | make angry on purpose | epv
+bolster | support and make stronger | ors
+pinata | you hit it at a party until sweets fall out | int
+backpack | a bag with two shoulder straps | abk
+fierce | wild and aggressive | cir
+prototype | the first working model | ert
+symphony | a long piece Beethoven wrote nine of | mno
+anvil | a blacksmith hammers on it | ail
+intrigue | make very curious | eir
+vulgar | rude and tasteless | agl
+poach | cook an egg without its shell in water | aco
+digest | break down food in your stomach | eit
+panacea | a cure for all problems | cen
+squiggle | a short, wavy line | eiq
+physique | the shape of your body | isy
+stray | a cat without a home | asy
+ludicrous | ridiculous | lsu
+fleeting | over in a moment | int
+athletic | fit, strong and good at sport | ilt
+joyful | very happy | jlu
+vertical | straight up and down | ert
+prudent | careful and wise | epu
+lighthouse | a tower that warns ships | ghu
+stationary | not moving | irt
+feather | a bird has thousands | aht
+daydream | a series of pleasant thoughts that distract you | amy
+heroic | very brave | hio
+kimono | a traditional Japanese robe | ikn
+restrain | hold back | irt
+dynamite | an explosive invented by Alfred Nobel | dim
+hostile | very unfriendly | ehi
+thistle | Scotland's prickly flower | els
+drastic | extreme and sudden | acr
+archive | a store of old records | civ
+puppet | a doll on strings | eu
+heather | a purple plant on Scottish hills | aet
+undulate | move like gentle waves | adt
+pluck | spirited courage | clu
+clatter | the noise of falling pans | aer
+growl | a dog's warning | lor
+plumber | someone who fixes leaks | bru
+varnish | clear, shiny paint for wood | air
+primate | a monkey, an ape, or you | air
+saucer | a teacup's little plate | aes
+pacify | calm someone down | aip
+slush | half-melted snow | hu
+contrary | always saying the opposite | aco
+surrender | wave the white flag | esu
+cheerful | happy and bright | ceu
+quadrant | one quarter of a circle | anu
+crumple | squash paper into a ball | eru
+whinge | complain again and again | ein
+barricade | a quickly built wall to stop people | cir
+cargo | goods carried by ship | aor
+tremor | a small earthquake | emt
+casual | relaxed and informal | acl
+larva | a young insect, before it changes | ar
+nectarine | a peach without the fuzz | eit
+salon | where you get your hair done | aln
+margarine | a spread used instead of butter | amn
+phoenix | a bird reborn from its ashes | iop
+molecule | a tiny group of atoms | lmu
+petty | caring about things that don't matter | ey
+aloft | up in the air | lot
+hobby | something you do for fun | oy
+shield | a knight holds it for protection | deh
+duffel | a coat with wooden toggles | deu
+cider | a drink made from apples | der
+sneer | a scornful smile | es
+reindeer | Rudolph, for one | inr
+brigade | a group of firefighters | dir
+melancholy | a quiet, lasting sadness | ehl
+parallel | like two train tracks | aep
+erratic | not regular or predictable | act
+pumpkin | it's carved for Halloween | kmu
+stranded | stuck with no way home | aes
+flounder | struggle in water, or a flat fish | deo
+conclude | bring to an end | cno
+freckle | a small brown spot on the skin | ekr
+shepherd | someone who looks after a flock | eps
+resemble | look like | els
+scour | clean by rubbing hard | osu
+apology | saying sorry | agy
+belfry | the part of a tower where bells hang | bey
+plunge | dive in | lnu
+tattered | torn and ragged | ade
+elixir | a magical or medicinal potion | elx
+shrivel | dry up and wrinkle | eiv
+vibrant | bright and full of life | abt
+carnival | a public festival with music and fun | arv
+recipe | follow it to bake a cake | cir
+machete | a big knife for cutting through jungle | ach
+rapture | extreme joy | ptu
+enterprise | a bold new business | eis
+garland | a ring of flowers worn round the neck | alr
+saunter | to walk in a slow, relaxed way | ent
+emulate | try to be as good as | amu
+squabble | a noisy quarrel over nothing | abl
+termite | an insect that eats wood | imr
+layer | one level of a cake | aer
+excel | be very good at | el
+wander | walk with no plan | aer
+gentle | soft and kind | ent
+brusque | short and a bit rude | eqr
+rugged | rough and rocky | deu
+fossil | an ancient creature turned to stone | ilo
+wardrobe | where your clothes hang | adr
+ravine | a deep, narrow valley | ain
+sprout | start to grow | ors
+lather | soapy foam | ehr
+palate | the roof of your mouth, or your taste | elp
+gecko | a lizard that walks up walls | eko
+chunky | thick and solid | cuy
+prominent | standing out | ino
+snicker | laugh quietly and unkindly | eir
+defrost | let frozen food thaw | eos
+reconcile | become friends again | eor
+walnut | it looks like a tiny brain | alt
+harmonica | a small instrument you blow and suck | ain
+recoil | jump back in horror | cir
+daisy | make a chain out of these | aiy
+invalid | not acceptable, like an old ticket | adn
+stable | a horse's home | als
+chalice | a fancy cup for wine | ail
+sundial | it tells the time by shadow | adn
+pacifist | someone who is against all wars | ips
+critic | someone who reviews films or food | it
+diary | a private daily record | aiy
+pigment | what gives paint its colour | imt
+tractor | a farmer drives it | aor
+vulture | a bald bird that circles the dying | ert
+tweezers | you pluck eyebrows with them | ert
+python | a snake that squeezes | opt
+cartwheel | a sideways handspring | cet
+enigma | something mysterious | egi
+instinct | what you know without being taught | cis
+scissors | they beat paper, but not rock | ior
+admire | look at with respect | dir
+spotless | perfectly clean | elp
+blemish | a small mark that spoils | ims
+dagger | a short pointed knife | aer
+unwieldy | awkward to carry | eil
+ramshackle | falling to pieces, like an old shed | alr
+microphone | you sing into it | cno
+eminent | famous and respected | imt
+pierce | make a hole through | cir
+blizzard | a severe snowstorm with strong winds | alz
+runaway | someone who has escaped from home | nuw
+iceberg | most of it is hidden under the sea | bir
+compete | try to win | mot
+dainty | small and delicate | aiy
+fresco | a painting done on wet plaster | for
+diameter | the distance straight across a circle | ade
+pizzazz | an attractive mix of energy and style | ip
+stammer | speak with stops and repeats | ars
+petal | one coloured part of a flower | elp
+fiery | hot, or quick to get angry | fir
+predict | say what will happen | dit
+garnish | a sprig on top to make food pretty | irs
+puddle | you jump in it after rain | elu
+cloak | a wizard's loose coat with no sleeves | alo
+surreal | like a strange dream | esu
+literal | meaning exactly what it says | aer
+fiasco | a complete failure, often a funny one | fio
+aftermath | what's left when a disaster is over | ert
+ultimate | the final and greatest | emt
+prologue | the part before chapter one | lop
+tremble | shake slightly | elm
+fragrant | having a pleasant smell | agt
+salad | a bowl of cold vegetables | as

@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../games/packs.dart';
 import '../stage/reactions.dart';
 import 'app.dart';
 import 'lines.dart';
@@ -106,6 +107,7 @@ class WidgetSync with WidgetsBindingObserver {
     _running = true;
     try {
       final s = Pp.state;
+      await Packs.loadWords(); // so queues don't give a coming Chewed word away
 
       // 1. Boops made on the home screen count like any other boop.
       final boops = await WidgetBridge.takeBoops();

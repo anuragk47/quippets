@@ -49,6 +49,17 @@ class AppState extends ChangeNotifier {
   // once, on the first load after the update; after that it's their choice.
   bool quizAdded = true;
 
+  // Play: each daily game's go, saved with the day it belongs to (see
+  // DayGame.toJson). Only the current one is kept: no history, no streaks.
+  Map<String, Map<String, dynamic>> games = {};
+
+  /// Games whose how-to has been shown. After that it's behind the ? button.
+  Set<String> gamesKnown = {};
+
+  /// Bumped when a game moves on. The Play tile and sheet listen to it, so a
+  /// move doesn't rebuild the rest of the app.
+  final ValueNotifier<int> gamesTick = ValueNotifier(0);
+
   // Line memory, shared by everything that picks lines (see LinePicker).
   // seen: a line's fingerprint -> when it was last shown, counted in lines
   // shown ([seenN] goes up by one each time). Lines are found by what they
@@ -111,6 +122,11 @@ class AppState extends ChangeNotifier {
     bagN = m<int>('bagN');
     lastCat = m<String>('lastCat');
     shownOn = m<String>('shownOn');
+    games = {
+      for (final e in ((j['games'] as Map?) ?? {}).entries)
+        if (e.value is Map) e.key as String: Map<String, dynamic>.from(e.value as Map),
+    };
+    gamesKnown = ((j['gamesKnown'] as List?) ?? []).cast<String>().toSet();
   }
 
   Map<String, dynamic> _toJson() => {
@@ -135,6 +151,8 @@ class AppState extends ChangeNotifier {
         if (bags.isNotEmpty) ...{'bags': bags, 'lastIdx': lastIdx, 'bagN': bagN},
         'lastCat': lastCat,
         'shownOn': shownOn,
+        if (games.isNotEmpty) 'games': games,
+        if (gamesKnown.isNotEmpty) 'gamesKnown': gamesKnown.toList(),
       };
 
   /// Saves soon, batching rapid changes (boops come fast).
@@ -193,6 +211,7 @@ class AppState extends ChangeNotifier {
     _fromJson(next._toJson());
     _saveTimer?.cancel();
     _prefs.setString(_key, jsonEncode(_toJson()));
+    gamesTick.value++;
     notifyListeners();
   }
 
@@ -232,6 +251,18 @@ class AppState extends ChangeNotifier {
     boopsToday[id] = (boopsToday[id] ?? 0) + 1;
     touch(notify: false);
     boopTick.value++;
+  }
+
+  /// Keeps a daily game's progress. Saved soon after every move.
+  void saveGame(String id, Map<String, dynamic> game) {
+    games[id] = game;
+    touch(notify: false);
+    gamesTick.value++;
+  }
+
+  bool knowsGame(String id) => gamesKnown.contains(id);
+  void learnGame(String id) {
+    if (gamesKnown.add(id)) touch(notify: false);
   }
 
   void finishPick(List<String> ids) {
@@ -336,6 +367,9 @@ class AppState extends ChangeNotifier {
     bagN = {};
     lastCat = {};
     shownOn = {};
+    games = {};
+    gamesKnown = {};
+    gamesTick.value++;
     notifyListeners();
   }
 }

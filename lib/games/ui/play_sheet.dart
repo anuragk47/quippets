@@ -1,0 +1,243 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/app.dart';
+import '../../core/models.dart';
+import '../../core/tokens.dart';
+import '../../ui/kit.dart';
+import '../day.dart';
+import '../packs.dart';
+import '../rules.dart';
+import '../today.dart';
+import 'chewed_screen.dart';
+import 'game_kit.dart';
+import 'lineup_screen.dart';
+import 'quiz_screen.dart';
+import 'seating_screen.dart';
+import 'walk_screen.dart';
+
+/// Where today's games stand, rebuilt when one moves on or the day changes.
+class PlayBuilder extends StatelessWidget {
+  final Widget Function(BuildContext context, PlayToday today) builder;
+  const PlayBuilder({super.key, required this.builder});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([Pp.state.gamesTick, Today.i]),
+        builder: (context, _) => builder(context, PlayToday.of(Pp.state.games, Today.i.value)),
+      );
+}
+
+/// The Play tile in a pet's card. Gold while a daily game is waiting; quiet
+/// once they're all done, when it points at the quiz.
+class PlayTile extends StatelessWidget {
+  final Pet pet;
+  const PlayTile({super.key, required this.pet});
+
+  @override
+  Widget build(BuildContext context) => PlayBuilder(builder: (context, today) {
+        final hot = today.waiting;
+        return Pressable(
+          onTap: () => openPlay(context, pet),
+          height: 52,
+          radius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          color: hot ? C.accent : C.raised,
+          pressedColor: hot ? const Color(0xFFF0BD34) : C.raisedPressed,
+          semanticLabel: today.spoken,
+          child: ExcludeSemantics(
+            child: Row(children: [
+              Expanded(
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(today.tileLabel, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(12, color: hot ? const Color(0xFF5A4000) : G.right, height: 1.1)),
+                  const SizedBox(height: 3),
+                  Text(today.tileValue, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(15, w: 700, color: hot ? C.onAccent : C.ink, height: 1.15)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              PxIcon('pad', size: 20, color: hot ? C.onAccent : C.ink),
+            ]),
+          ),
+        );
+      });
+}
+
+/// Whose Play is open, if any.
+NavigatorState? _open;
+bool _leave = false;
+
+/// Closes Play and whatever game is open, e.g. when a widget's link opens a pet.
+void leavePlay() {
+  final nav = _open;
+  if (nav == null || !nav.mounted) return;
+  _leave = true;
+  nav.popUntil((r) => r.isFirst);
+}
+
+/// Opens the Play sheet with [host], the pet you play with. Leaving a game
+/// comes back to the sheet, so you can see how you've done and pick another.
+Future<void> openPlay(BuildContext context, Pet host) async {
+  if (_open?.mounted ?? false) return;
+  _open = Navigator.of(context);
+  _leave = false;
+  try {
+    unawaited(Packs.load().then((_) {}, onError: (_) {})); // ready by the time you pick
+    while (context.mounted && !_leave) {
+      final pick = await showPxSheet<String>(
+        context,
+        title: 'Play',
+        side: 20,
+        maxText: 1.3, // as on the pet's card
+        trailing: PlayBuilder(builder: (context, today) => Text(today.heading, style: px(14, color: G.mute))),
+        body: (ctx) => PlayBuilder(builder: (ctx, today) => _PlayList(today)),
+      );
+      if (pick == null || !context.mounted) return;
+      if (pick != 'quiz' && Packs.now == null) {
+        try {
+          await Packs.load();
+        } catch (_) {
+          if (context.mounted) toast(context, 'Couldn’t load today’s games. Try again?');
+          return;
+        }
+        if (!context.mounted) return;
+      }
+      await Navigator.of(context).push<void>(_route(context, switch (pick) {
+        'lineup' => LineupScreen(host: host),
+        'walk' => WalkScreen(host: host),
+        'seating' => SeatingScreen(host: host),
+        'chewed' => ChewedScreen(host: host),
+        _ => QuizScreen(host: host),
+      }));
+    }
+  } finally {
+    _open = null;
+  }
+}
+
+/// Games slide up a little as they fade in.
+Route<void> _route(BuildContext context, Widget page) {
+  final still = calm(context);
+  return PageRouteBuilder<void>(
+    transitionDuration: Duration(milliseconds: still ? 0 : 220),
+    reverseTransitionDuration: Duration(milliseconds: still ? 0 : 160),
+    pageBuilder: (_, __, ___) => page,
+    transitionsBuilder: (_, a, __, child) => FadeTransition(
+      opacity: a,
+      child: SlideTransition(position: Tween(begin: const Offset(0, .03), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)), child: child),
+    ),
+  );
+}
+
+const _art = <String, (Color, List<String>)>{
+  'lineup': (Color(0xFF5A3FA0), ['pppppppp', 'p.p..p.p', 'p.p..p.p', 'p.pyyp.p', 'p.p.yp.p', 'p......p', '...y....', '........']),
+  'walk': (Color(0xFF6A4A1C), ['........', '.yyyyy..', '.y.....y', '.yyy...y', '...y...y', '...y.yyy', '...y....', 'yyyy....']),
+  'seating': (Color(0xFF24487A), ['........', 'yyyyyyyy', 'ybybbyby', 'ybybbyby', 'yyyyyyyy', 'yyyyyyyy', '.ww..ww.', '........']),
+  'chewed': (Color(0xFF2F5A3F), ['.gggg...', 'gggggg..', 'gg..gg..', 'ggggggg.', 'ggg.g.g.', 'gg......', 'gg....g.', 'gg..g...']),
+  'quiz': (Color(0xFF1B5A54), ['..tttt..', '.tt..tt.', '.....tt.', '....tt..', '...tt...', '........', '...tt...', '...tt...']),
+};
+const _artInk = {'p': Color(0xFFFF8FA3), 'y': C.accent, 'b': Color(0xFF24487A), 'w': C.ink, 'g': G.right, 't': Color(0xFF8FF0E4)};
+
+class _PlayList extends StatelessWidget {
+  final PlayToday today;
+  const _PlayList(this.today);
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final id in GameId.values) ...[
+          Builder(builder: (context) {
+            final s = today.statusOf(id);
+            final over = s == GameStatus.solved || s == GameStatus.lost;
+            return _GameRow(
+              id: id.name,
+              name: gameNames[id]!.$1,
+              note: today.noteOf(id),
+              quiet: over,
+              chip: switch (s) { GameStatus.fresh => 'New today', GameStatus.started => 'Continue', GameStatus.solved => 'Solved', GameStatus.lost => 'Done' },
+              tick: s == GameStatus.solved,
+              fill: s == GameStatus.fresh ? C.accent : null,
+              edge: over ? null : C.accent,
+              ink: switch (s) { GameStatus.fresh => C.onAccent, GameStatus.started => C.accent, GameStatus.solved => G.right, GameStatus.lost => G.mute },
+            );
+          }),
+          const SizedBox(height: 8),
+        ],
+        const SizedBox(
+          height: 36,
+          child: Row(children: [_Rule(), SizedBox(width: 12), _Midnight(), SizedBox(width: 12), _Rule()]),
+        ),
+        const SizedBox(height: 8),
+        _GameRow(
+          id: 'quiz',
+          name: 'Quiz',
+          note: 'Play as many as you like',
+          chip: 'Play',
+          fill: today.waiting ? null : G.teal,
+          edge: G.teal,
+          ink: today.waiting ? G.teal : const Color(0xFF0C2B28),
+        ),
+      ]);
+}
+
+class _Rule extends StatelessWidget {
+  const _Rule();
+  @override
+  Widget build(BuildContext context) => const Expanded(child: SizedBox(height: 2, child: ColoredBox(color: C.surfaceEdge)));
+}
+
+class _Midnight extends StatelessWidget {
+  const _Midnight();
+  @override
+  Widget build(BuildContext context) => Text('New games at midnight', style: px(13, color: G.mute));
+}
+
+class _GameRow extends StatelessWidget {
+  final String id, name, note, chip;
+  final bool quiet, tick;
+  final Color? fill, edge;
+  final Color ink;
+  const _GameRow({required this.id, required this.name, required this.note, required this.chip, this.quiet = false, this.tick = false, this.fill, this.edge, required this.ink});
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: () => Navigator.of(context).pop(id),
+        radius: 18,
+        flat: true,
+        color: quiet ? C.bar : G.card,
+        padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+        semanticLabel: '$name. $note. $chip',
+        child: ExcludeSemantics(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Row(children: [
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: _art[id]!.$1, borderRadius: BorderRadius.circular(14)),
+                child: PixArt(_art[id]!.$2, _artInk, size: 32),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  FittedBox(fit: BoxFit.scaleDown, child: Text(name, style: px(17, w: 700, height: 1.2))),
+                  const SizedBox(height: 2),
+                  Text(note, style: px(13, color: G.mute, height: 1.3)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                height: 28,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(14), border: Border.all(color: edge ?? Colors.transparent, width: 2)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (tick) ...[PxIcon('check', size: 10, color: ink), const SizedBox(width: 6)],
+                  Text(chip, textScaler: TextScaler.noScaling, style: px(13, w: 700, color: ink, height: 1)),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+      );
+}
