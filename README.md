@@ -194,7 +194,7 @@ A collection in `assets/pets/index.json` can have:
 - `"showcase": true`: shown as a banner at the top of All pets while active
 - `"from": "12-01", "to": "01-06"`: its active window (MM-DD; it can wrap over New Year)
 - `"hideOutsideWindow": true`: hidden outside the window, unless already adopted
-- `"badge": "Christmas"`: the badge on its cards while showcased
+- `"badge": "Limited"` (optional): the badge on its cards while showcased
 - `"badgeColor": "#E0533D"` and `"badgeIcon": "flake"`: the badge colour (also used for the showcase border and title) and an optional pixel icon (any `PxIcon` name)
 
 To launch a new batch of pets, add a collection with `showcase: true` and a window, and list it first.
