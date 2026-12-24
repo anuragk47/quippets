@@ -10,7 +10,7 @@ void main() {
     for (final (size, pad) in [(const Size(402, 874), iPhone), (const Size(412, 915), const EdgeInsets.only(top: 36, bottom: 24))]) {
       final l = PetLayout.of(size, pad: pad);
       expect((l.side, l.beside, l.labels), (false, false, false));
-      expect((l.cardWidth, l.cardBottom, l.feet, l.pet), (344.0, 98.0, 322.0, 208.0));
+      expect((l.cardWidth, l.cardBottom, l.feet, l.pet), (344.0, 98.0, 312.0, 176.0));
       expect(l.centerX, size.width / 2);
     }
   });
@@ -18,7 +18,7 @@ void main() {
   test('iPhone Duo: closed, open and held upright', () {
     final closed = PetLayout.of(const Size(466, 678));
     expect((closed.side, closed.beside), (true, false));
-    expect((closed.cardWidth, closed.feet, closed.pet), (360.0, 238.0, 176.0));
+    expect((closed.cardWidth, closed.feet, closed.pet), (360.0, 230.0, 160.0));
     final open = PetLayout.of(const Size(951, 669));
     expect((open.side, open.beside), (true, true));
     expect(open.cardWidth, 368);
@@ -34,7 +34,7 @@ void main() {
       final l = PetLayout.of(size, pad: web ? EdgeInsets.zero : const EdgeInsets.only(top: 24, bottom: 20), web: web);
       expect(l.labels, isTrue);
       expect((l.cardWidth, l.cardBottom), (400.0, 112.0));
-      expect(l.pet, greaterThanOrEqualTo(256));
+      expect(l.pet, greaterThanOrEqualTo(240));
       expect(l.storeButtons, web);
     }
   });
@@ -66,6 +66,7 @@ void main() {
             expect(l.centerX + l.pet / 2, lessThanOrEqualTo(l.cardLeft), reason: why);
           } else {
             expect(l.feet, greaterThanOrEqualTo(l.cardBottom + 205), reason: why); // the tallest card
+            expect(l.feet - l.low, greaterThanOrEqualTo(l.cardBottom + 145), reason: why); // without its last row
           }
           if (h >= 600) expect(l.feet + l.pet, lessThan(h - l.top), reason: why);
         }

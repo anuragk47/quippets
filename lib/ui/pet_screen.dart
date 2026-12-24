@@ -1,10 +1,12 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, setEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/tokens.dart';
+import '../core/widget_bridge.dart';
+import '../core/widget_sync.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
 import 'pet_layout.dart';
@@ -16,7 +18,7 @@ import 'widget_ui.dart';
 /// card holds its name, boops, personality, share and one action.
 /// [viewMode] = not adopted yet (opened from All pets): you can boop it and
 /// change what it says, then adopt or swap.
-class PetScreen extends StatelessWidget {
+class PetScreen extends StatefulWidget {
   final String petId;
   final bool viewMode;
   final PetLayout layout;
@@ -51,7 +53,48 @@ class PetScreen extends StatelessWidget {
   static const backEdge = 40.0;
 
   @override
+  State<PetScreen> createState() => _PetScreenState();
+}
+
+class _PetScreenState extends State<PetScreen> {
+  final _boops = BoopSignal();
+  final _stage = GlobalKey(); // the pet carries on when the glide restarts
+
+  /// Pets that live on a home-screen widget; null until first asked. Kept
+  /// between pages, so the pet starts in the right place on the next one.
+  static Set<String>? _onWidgets;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!WidgetBridge.supported) return;
+    WidgetBridge.changes.addListener(_checkWidgets);
+    _checkWidgets();
+  }
+
+  @override
+  void dispose() {
+    WidgetBridge.changes.removeListener(_checkWidgets);
+    _boops.dispose();
+    super.dispose();
+  }
+
+  Future<void> _checkWidgets() async {
+    final now = await WidgetSync.i.petsOnWidgets();
+    final was = _onWidgets;
+    _onWidgets = now;
+    if (mounted && (was == null || !setEquals(was, now))) setState(() {});
+  }
+
+  bool get _homeOffer {
+    final on = _onWidgets;
+    return WidgetBridge.supported && !widget.viewMode && !Pp.state.hideHomeOffer && on != null && !on.contains(widget.petId);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final petId = widget.petId, viewMode = widget.viewMode, layout = widget.layout, header = widget.header;
+    final onBack = widget.onBack, onAdopted = widget.onAdopted;
     final pet = Pp.reg.byId(petId);
     if (pet == null) return const SizedBox.shrink();
     return AnimatedBuilder(
@@ -62,26 +105,40 @@ class PetScreen extends StatelessWidget {
         final mode = Says.parse(s.says[pet.id]);
         final pad = MediaQuery.of(context).padding;
         final l = layout;
+        final getApp = kIsWeb && !viewMode && !l.storeButtons;
+        final homeOffer = _homeOffer;
+        // The pet stands right above the card, so it glides down when the
+        // last row goes away. The first-run tip is as tall as the full card.
+        final high = viewMode || getApp || homeOffer || s.tipsPending;
+        final placed = !WidgetBridge.supported || _onWidgets != null;
         return Stack(fit: StackFit.expand, children: [
           Positioned.fill(
             child: KeyedSubtree(
-              key: stageKey,
-              child: PetStage(
-                key: ValueKey('stage-${pet.id}'),
-                pet: pet,
-                displayName: name,
-                frame: l.frame,
-                edgeGuard: viewMode ? backEdge : 0,
-                nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
-                cheesyLine: () => Pp.picker.cheesy(pet),
-                onBoop: () {
-                  Pp.state.boop(pet.id);
-                },
-                onLine: (l) => lastLineOf(pet.id).value = l,
+              key: widget.stageKey,
+              child: TweenAnimationBuilder<double>(
+                // Until we know what's on the home screen, nothing to glide from.
+                key: ValueKey(placed),
+                tween: Tween(end: high ? 0 : 1),
+                duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 360),
+                curve: Curves.easeInOutCubic,
+                builder: (context, down, _) => PetStage(
+                  key: _stage,
+                  pet: pet,
+                  displayName: name,
+                  frame: l.frameAt(down),
+                  boops: _boops,
+                  edgeGuard: viewMode ? backEdge : 0,
+                  nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
+                  cheesyLine: () => Pp.picker.cheesy(pet),
+                  onBoop: () {
+                    Pp.state.boop(pet.id);
+                  },
+                  onLine: (l) => lastLineOf(pet.id).value = l,
+                ),
               ),
             ),
           ),
-          if (header != null) Positioned(top: pad.top, left: 0, right: 0, child: header!),
+          if (header != null) Positioned(top: pad.top, left: 0, right: 0, child: header),
           if (viewMode)
             Positioned(
               top: header != null ? pad.top + 60 : pad.top + (pad.top > 50 ? 0 : 12),
@@ -93,29 +150,39 @@ class PetScreen extends StatelessWidget {
             width: l.cardWidth,
             bottom: l.cardBottom,
             child: KeyedSubtree(
-              key: cardKey,
+              key: widget.cardKey,
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.3,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-                  decoration: floating(cardRadius),
-                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    _Header(pet: pet, name: name, viewMode: viewMode),
-                    const SizedBox(height: 12),
-                    Row(children: [
-                      Expanded(
-                        child: KeyedSubtree(key: personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
-                      ),
-                      const SizedBox(width: 8),
-                      ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
-                    ]),
-                    if (viewMode)
-                      Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
-                    else if (kIsWeb) ...[
-                      if (!l.storeButtons) const Padding(padding: EdgeInsets.only(top: 12), child: _GetAppRow()),
-                    ] else
-                      HomeOffer(pet: pet),
-                  ]),
+                // Anywhere on the card that isn't a button boops the pet too.
+                // (Screen readers have the pet itself for that.)
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
+                    onTap: _boops.boop,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                      decoration: floating(cardRadius),
+                      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        _Header(pet: pet, name: name, viewMode: viewMode),
+                        const SizedBox(height: 12),
+                        Row(children: [
+                          Expanded(
+                            child: KeyedSubtree(key: widget.personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
+                          ),
+                          const SizedBox(width: 8),
+                          ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
+                        ]),
+                        if (viewMode)
+                          Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
+                        else if (getApp)
+                          const Padding(padding: EdgeInsets.only(top: 12), child: _GetAppRow())
+                        else if (homeOffer)
+                          HomeOffer(pet: pet),
+                      ]),
+                    ),
+                  ),
                 ),
               ),
             ),

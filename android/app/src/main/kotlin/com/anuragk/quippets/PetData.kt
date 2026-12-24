@@ -23,35 +23,33 @@ data class WPet(
 
 /** Loads pets from flutter_assets (the same files the Flutter app uses). */
 object PetData {
-    private var cache: Map<String, WPet>? = null
+    private val cache = mutableMapOf<String, WPet>()
 
     private fun read(ctx: Context, path: String): String =
         ctx.assets.open("flutter_assets/$path").bufferedReader().use { it.readText() }
 
+    /**
+     * One pet. Only its own file is read (it's named after the pet), so a tap
+     * that has to start the widget from cold doesn't wait for every pet.
+     */
     @Synchronized
-    fun all(ctx: Context): Map<String, WPet> {
-        cache?.let { return it }
-        val out = mutableMapOf<String, WPet>()
+    fun byId(ctx: Context, id: String?): WPet? {
+        if (id == null) return null
+        cache[id]?.let { return it }
         try {
-            val index = JSONObject(read(ctx, "assets/pets/index.json"))
-            val cols = index.getJSONArray("collections")
+            val cols = JSONObject(read(ctx, "assets/pets/index.json")).getJSONArray("collections")
             for (c in 0 until cols.length()) {
                 val files = cols.getJSONObject(c).getJSONArray("pets")
                 for (f in 0 until files.length()) {
-                    try {
-                        val p = parse(JSONObject(read(ctx, "assets/pets/" + files.getString(f))))
-                        out[p.id] = p
-                    } catch (_: Exception) {
-                    }
+                    val file = files.getString(f)
+                    if (file.substringAfterLast('/') != "$id.json") continue
+                    return parse(JSONObject(read(ctx, "assets/pets/$file"))).also { cache[id] = it }
                 }
             }
         } catch (_: Exception) {
         }
-        cache = out
-        return out
+        return null
     }
-
-    fun byId(ctx: Context, id: String?): WPet? = if (id == null) null else all(ctx)[id]
 
     private fun parse(j: JSONObject): WPet {
         val pal = j.getJSONObject("palette")

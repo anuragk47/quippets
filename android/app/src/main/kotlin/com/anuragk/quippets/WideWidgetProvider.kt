@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.widget.RemoteViews
 import kotlin.random.Random
@@ -31,7 +32,7 @@ class WideWidgetProvider : AppWidgetProvider() {
         private const val BURST_WINDOW_MS = 1700L
 
         private val main = Handler(Looper.getMainLooper())
-        private val playing = mutableMapOf<Int, Pair<Any, android.content.BroadcastReceiver.PendingResult>>()
+        private val playing = mutableMapOf<Int, Any>() // widget id -> its frames still to show
 
         private val SOUND_DOT = 0xFF7CD4FF.toInt()
         private val SURPRISE_DOT = 0xFFFFCF4A.toInt()
@@ -131,6 +132,15 @@ class WideWidgetProvider : AppWidgetProvider() {
          * for a tap that lands while that happens.
          */
         fun draw(ctx: Context, m: AppWidgetManager, id: Int, frame: WidgetRenderer.Frame, partial: Boolean = false) {
+            show(m, id, prepare(ctx, m, id, frame, partial), partial)
+        }
+
+        private fun show(m: AppWidgetManager, id: Int, rv: RemoteViews, partial: Boolean) {
+            if (partial) m.partiallyUpdateAppWidget(id, rv) else m.updateAppWidget(id, rv)
+        }
+
+        /** The slow part of [draw]: everything but handing it to the launcher. */
+        private fun prepare(ctx: Context, m: AppWidgetManager, id: Int, frame: WidgetRenderer.Frame, partial: Boolean): RemoteViews {
             val v = resolve(ctx, id)
             val (wDp, hDp) = sizeDp(m, id)
             val scale = WidgetRenderer.scaleFor(ctx.resources.displayMetrics.density, wDp, hDp)
@@ -140,16 +150,17 @@ class WideWidgetProvider : AppWidgetProvider() {
             val rv = RemoteViews(ctx.packageName, R.layout.widget_wide)
             rv.setImageViewBitmap(R.id.canvas, WidgetRenderer.forLauncher(bmp))
             rv.setContentDescription(R.id.canvas, v.label)
-            if (partial) {
-                m.partiallyUpdateAppWidget(id, rv)
-                return
-            }
+            if (partial) return rv
 
             val petId = v.pet?.id ?: ""
             val tap = when (v.mode) {
+                // Foreground: Android runs it at full speed, ahead of background
+                // work. (A flag only sticks to a new PendingIntent, so it has its
+                // own request code; older versions used the plain widget id.)
                 WidgetRenderer.Mode.NORMAL -> PendingIntent.getBroadcast(
-                    ctx, id,
-                    Intent(ctx, WideWidgetProvider::class.java).setAction(ACTION_BOOP).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+                    ctx, id * 10 + 5,
+                    Intent(ctx, WideWidgetProvider::class.java).setAction(ACTION_BOOP).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                        .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
                 WidgetRenderer.Mode.SWAPPED -> link(ctx, "quippets://customise/$id", id * 10 + 3)
@@ -160,7 +171,7 @@ class WideWidgetProvider : AppWidgetProvider() {
             rv.setOnClickPendingIntent(R.id.root, tap)
             rv.setOnClickPendingIntent(R.id.canvas, tap)
             rv.setOnClickPendingIntent(R.id.hit_open, link(ctx, openUri(petId, if (v.mode == WidgetRenderer.Mode.NORMAL) v.line else null), id * 10 + 2))
-            m.updateAppWidget(id, rv)
+            return rv
         }
 
         /** quippets://pet/<id> plus the line on show, so the app keeps saying it. */
@@ -182,11 +193,14 @@ class WideWidgetProvider : AppWidgetProvider() {
             return PendingIntent.getActivity(ctx, code, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
-        /** Handles one tap; returns the frames to show, in order, with their delays. */
-        fun boop(ctx: Context, id: Int): List<Pair<Long, WidgetRenderer.Frame>> {
+        /** What one tap does: frames to show, in order, with their delays, and a sound. */
+        private class Boop(val sound: String?, val volume: Float, val frames: List<Pair<Long, WidgetRenderer.Frame>>)
+
+        /** Handles one tap: buzzes, counts it and picks the next line. */
+        private fun boop(ctx: Context, id: Int): Boop? {
             val st = WidgetStore.state(ctx)
-            val petId = WidgetStore.petFor(ctx, id, st) ?: return emptyList()
-            val pet = PetData.byId(ctx, petId) ?: return emptyList()
+            val petId = WidgetStore.petFor(ctx, id, st) ?: return null
+            val pet = PetData.byId(ctx, petId) ?: return null
             val prefs = WidgetStore.prefs(ctx)
             val now = System.currentTimeMillis()
             val wasAsleep = pose(ctx, id, pet.id).first == "asleep"
@@ -201,13 +215,14 @@ class WideWidgetProvider : AppWidgetProvider() {
             // Settings > Sound & feel, Widgets column. WidgetSound also keeps
             // quiet when the phone is on silent, vibrate or Do Not Disturb.
             if (st.widgetHaptics) WidgetSound.tick(ctx, strong = burst)
-            if (st.widgetSound) WidgetSound.play(ctx, if (burst) "boom" else pet.sound, if (burst) .6f else .8f)
+            val sound = if (!st.widgetSound) null else if (burst) "boom" else pet.sound
+            val volume = if (burst) .6f else .8f
 
             val seed = Random.nextInt()
             if (burst) {
                 WidgetStore.setLine(ctx, id, WidgetStore.Line("surprise", SURPRISE_DOT, "ta-da!", null))
                 WidgetStore.setReaction(ctx, id, WidgetStore.Reaction("dizzy", null, now + 2000))
-                return listOf(
+                return Boop(sound, volume, listOf(
                     0L to WidgetRenderer.Frame(scatter = .35f, seed = seed, particles = 0f),
                     130L to WidgetRenderer.Frame(scatter = .75f, seed = seed, particles = .3f),
                     280L to WidgetRenderer.Frame(scatter = 1f, seed = seed, particles = .6f),
@@ -215,7 +230,7 @@ class WideWidgetProvider : AppWidgetProvider() {
                     700L to WidgetRenderer.Frame(scatter = .12f, seed = seed),
                     860L to WidgetRenderer.Frame.idle,
                     2060L to WidgetRenderer.Frame.idle, // dizzy wears off
-                )
+                ))
             }
 
             // Next line: a riddle's answer, else the app's queue, else a pet sound.
@@ -247,14 +262,14 @@ class WideWidgetProvider : AppWidgetProvider() {
                 if (wasAsleep) WidgetStore.Reaction("sleepy", "nightcap", now + REACT_MS)
                 else WidgetStore.Reaction(line.face ?: happyFaces.random(), line.wear, now + REACT_MS),
             )
-            return listOf(
+            return Boop(sound, volume, listOf(
                 0L to WidgetRenderer.Frame(sx = 1.14f, sy = .84f, particles = 0f, seed = seed), // A: squash
                 110L to WidgetRenderer.Frame(sx = .92f, sy = 1.1f, lift = 16f, particles = .35f, seed = seed), // B: jump
                 250L to WidgetRenderer.Frame(sx = 1f, sy = 1f, lift = 6f, particles = .7f, seed = seed),
                 360L to WidgetRenderer.Frame(sx = 1.08f, sy = .93f, particles = .95f, seed = seed), // C: land
                 480L to WidgetRenderer.Frame.idle,
                 REACT_MS + 60L to WidgetRenderer.Frame.idle, // back to its resting face
-            )
+            ))
         }
     }
 
@@ -277,40 +292,37 @@ class WideWidgetProvider : AppWidgetProvider() {
                 if (id == AppWidgetManager.INVALID_APPWIDGET_ID) return
                 val m = AppWidgetManager.getInstance(ctx)
                 trace("boop received")
-                val frames = boop(ctx, id)
-                if (frames.isEmpty()) {
+                // A new tap cuts the last one's frames short, so two never mix.
+                synchronized(playing) { playing.remove(id)?.let { main.removeCallbacksAndMessages(it) } }
+                val tap = boop(ctx, id)
+                if (tap == null) {
                     draw(ctx, m, id, WidgetRenderer.Frame.idle)
                     return
                 }
-                // Keep the receiver alive while the frames play (well under 10s).
-                // A new tap cuts the last one's frames short, so two never mix.
-                val pending = goAsync()
+                // Android holds the next tap back until this one has returned, so
+                // never wait here for the animation (goAsync did, for as long as
+                // the pet's reaction: taps piled up). Show the first frame, draw
+                // the rest while we have full speed, and return; the main thread
+                // then only hands over pictures that are ready.
+                val frames = tap.frames
+                val start = SystemClock.uptimeMillis()
+                draw(ctx, m, id, frames.first().second)
+                trace("frame 0 shown")
+                tap.sound?.let { WidgetSound.play(ctx, it, tap.volume) }
                 val token = Any()
-                synchronized(playing) {
-                    playing.remove(id)?.let { (oldToken, oldPending) ->
-                        main.removeCallbacksAndMessages(oldToken)
-                        oldPending.finish()
-                    }
-                    playing[id] = token to pending
-                }
-                frames.forEachIndexed { i, (delay, frame) ->
+                synchronized(playing) { playing[id] = token }
+                for (i in 1..frames.lastIndex) {
+                    val (delay, frame) = frames[i]
                     val last = i == frames.lastIndex
+                    // The resting face depends on when it's shown, so it waits.
+                    val ready = if (last) null else prepare(ctx, m, id, frame, partial = true)
                     main.postAtTime({
-                        try {
-                            // First and last frames are full updates (tap targets,
-                            // description); the ones between only swap the picture.
-                            draw(ctx, m, id, frame, partial = i != 0 && !last)
-                            trace("frame $i shown")
-                        } finally {
-                            if (last) {
-                                synchronized(playing) {
-                                    if (playing[id]?.first === token) playing.remove(id)
-                                }
-                                pending.finish()
-                            }
-                        }
-                    }, token, android.os.SystemClock.uptimeMillis() + delay)
+                        if (ready != null) show(m, id, ready, partial = true) else draw(ctx, m, id, frame, partial = true)
+                        trace("frame $i shown")
+                        if (last) synchronized(playing) { if (playing[id] === token) playing.remove(id) }
+                    }, token, start + delay)
                 }
+                trace("boop done")
             }
             ACTION_PINNED -> {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)

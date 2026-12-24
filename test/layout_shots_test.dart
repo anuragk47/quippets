@@ -16,6 +16,7 @@ import 'package:quippets/stage/pet_stage.dart';
 import 'package:quippets/ui/all_screen.dart';
 import 'package:quippets/ui/kit.dart';
 import 'package:quippets/ui/onboarding.dart';
+import 'package:quippets/ui/pet_layout.dart';
 import 'package:quippets/ui/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -120,18 +121,30 @@ void main() {
       await show(tester, const Shell());
       await shot(tester, 'pet');
 
-      // Boop: the pet doesn't move, and neither does it when the row under
-      // Personality goes away.
-      final stage = tester.widget<PetStage>(find.byType(PetStage)).frame!;
+      // Boop the pet, then its card (the count, and the space beside a
+      // button). The pet moves down when the row under Personality goes away.
+      StageFrame frame() => tester.widget<PetStage>(find.byType(PetStage)).frame!;
+      final stage = frame();
       await tester.tapAt(Offset(stage.centerX, size.height - stage.feet - stage.pet / 2));
       await settle(tester);
       expect(Pp.state.boops['cat'], 129);
       await shot(tester, 'boop');
+      expect(frame(), stage);
+      await tester.tap(find.text('129'));
+      await settle(tester);
+      expect(Pp.state.boops['cat'], 130);
+      await tester.tapAt(tester.getTopLeft(find.text('Personality')) - const Offset(24, 0));
+      await settle(tester);
+      expect(Pp.state.boops['cat'], 131);
+      expect(find.text('Or build a personality'), findsNothing);
       expect(icon('close'), findsOneWidget);
       await tester.tap(icon('close'));
       await settle(tester);
       expect(icon('close'), findsNothing);
-      expect(tester.widget<PetStage>(find.byType(PetStage)).frame, stage);
+      final low = PetLayout.of(size, pad: pad).low;
+      expect(frame().feet, closeTo(stage.feet - low, .01));
+      expect((frame().pet, frame().horizon), (stage.pet, stage.horizon));
+      expect(Pp.state.boops['cat'], 131);
       await shot(tester, 'dismissed');
 
       await tester.tap(find.text('Personality'));

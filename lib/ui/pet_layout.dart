@@ -14,8 +14,9 @@ import '../stage/pet_stage.dart';
 /// - beside (open iPhone Duo, phones on their side): the pet on the left,
 ///   the card on the right, the pill on the right edge.
 ///
-/// The pet's place depends only on the window, never on what the card shows,
-/// so it doesn't move when the card gets shorter or taller.
+/// The pet stands just above its card: lower when the card has no row under
+/// Personality ([low]), higher when it does. Its size and the floor depend
+/// only on the window, so nothing else changes with the card.
 @immutable
 class PetLayout {
   final Size size;
@@ -42,6 +43,9 @@ class PetLayout {
   /// The pet: feet above the bottom, sprite size, and its middle.
   final double feet, pet, centerX;
 
+  /// How much lower the pet stands when the card has no extra row.
+  final double low;
+
   /// Where the pet's speech may start, from the top.
   final double top;
 
@@ -62,11 +66,15 @@ class PetLayout {
     required this.feet,
     required this.pet,
     required this.centerX,
+    required this.low,
     required this.top,
     required this.horizon,
   });
 
   static const sideNavSpace = 90.0;
+
+  /// The card's row under Personality, with the space above it.
+  static const extraRow = 60.0;
   static double navHeight(bool labels) => labels ? 74 : 62;
 
   /// Space on the right taken by the pill, for pages that scroll.
@@ -75,7 +83,9 @@ class PetLayout {
   /// Space at the end of lists, so the last row can clear the pill.
   double get listBottom => side ? 24 : navBottom + navHeight(labels) + 30;
 
-  StageFrame get frame => StageFrame(feet: feet, pet: pet, centerX: centerX, top: top, horizon: horizon);
+  /// Where the pet stands: [down] is 0 above a card with an extra row (add to
+  /// home screen, get the app, adopt), 1 above one without, or in between.
+  StageFrame frameAt(double down) => StageFrame(feet: feet - low * down, pet: pet, centerX: centerX, top: top, horizon: horizon);
 
   static double _snap(double v) => (v / 16).floorToDouble() * 16;
 
@@ -114,21 +124,24 @@ class PetLayout {
     }
 
     final top = web ? 56.0 : pad.top + 8;
-    var cap = 208.0;
+    var cap = 176.0;
+    var low = 0.0; // beside the card, or above a fold, it stays put
     double feet;
     if (beside) {
       feet = h >= 600 ? 130 : 48;
       if (h < 600) cap = min(cap, max(96, _snap(h * .42)));
     } else if (closed) {
-      feet = 238 + grow;
-      cap = 176;
+      feet = 230 + grow;
+      cap = 160;
+      low = extraRow;
     } else {
-      feet = (labels ? 334.0 : 322.0) + grow;
-      if (labels) cap = w >= 1200 && h >= 850 ? 304 : 288;
+      feet = (labels ? 326.0 : 312.0) + grow;
+      if (labels) cap = w >= 1200 && h >= 850 ? 256 : 240;
       if (labels && h > w && h > 1000) feet += ((h - 900) * .34).clamp(0.0, 110.0);
       // iPhone Duo held upright: the pet stands on the top half, above the fold.
       final upright = !web && w >= 600 && w < 740 && h / w > 1.35 && h / w < 1.5;
       if (upright) feet = max(feet, h / 2 + 12);
+      if (!upright) low = extraRow;
     }
     if (!beside) feet += lift;
 
@@ -152,6 +165,7 @@ class PetLayout {
       feet: feet,
       pet: pet,
       centerX: centerX,
+      low: low,
       top: top,
       horizon: 1 - ground / h,
     );
