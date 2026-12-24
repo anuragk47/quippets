@@ -17,202 +17,204 @@ Downloading packages...
 Got dependencies!
 14 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-00:00 +0: loading /home/runner/work/quippets/quippets/test/says_test.dart
-00:00 +0: /home/runner/work/quippets/quippets/test/says_test.dart: every kind of line but Sounds is in exactly one personality
-00:00 +1: /home/runner/work/quippets/quippets/test/says_test.dart: old saves still load, and picks save the same way every time
-00:00 +2: /home/runner/work/quippets/quippets/test/says_test.dart: labels name whole personalities, or say custom
-00:00 +3: /home/runner/work/quippets/quippets/test/says_test.dart: pets on all of Brainy get the quiz once
-00:00 +4: /home/runner/work/quippets/quippets/test/line_picker_test.dart: fingerprints ignore case, punctuation and spacing, not wording
-00:00 +5: /home/runner/work/quippets/quippets/test/line_picker_test.dart: every line once before any comes back
-00:00 +6: /home/runner/work/quippets/quippets/test/line_picker_test.dart: after a full round, nothing from the last half round comes back
-00:00 +7: /home/runner/work/quippets/quippets/test/line_picker_test.dart: new lines from an update come first; moved lines keep their history
-00:00 +8: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a pet's own puns mix in with the shared ones
-00:00 +9: /home/runner/work/quippets/quippets/test/line_picker_test.dart: widget lines are set aside, and count as seen only when shown
-00:00 +10: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a small pool all in the queue still goes round in turn
-00:00 +11: /home/runner/work/quippets/quippets/test/line_picker_test.dart: old shuffle bags turn into seen lines
-00:00 +12: /home/runner/work/quippets/quippets/test/line_picker_test.dart: seen lines survive a backup
-00:00 +13: /home/runner/work/quippets/quippets/test/line_picker_test.dart: the Quiz in Play shares its memory with the pets
-00:00 +14: /home/runner/work/quippets/quippets/test/line_picker_test.dart: a word that Chewed word is about to use is kept back
-00:00 +15: /home/runner/work/quippets/quippets/test/line_picker_test.dart: games are saved, backed up and forgotten with everything else
-00:01 +16: /home/runner/work/quippets/quippets/test/backup_test.dart: backup round trip restores pets and boops
-00:01 +17: /home/runner/work/quippets/quippets/test/backup_test.dart: rejects files that are not backups and changes nothing
-00:01 +18: /home/runner/work/quippets/quippets/test/collection_test.dart: Christmas window wraps the new year
-00:06 +19: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +20: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +21: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +22: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +23: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +24: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +25: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +26: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +27: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat neutral
-00:06 +28: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat joy
-00:06 +29: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat love
-00:06 +30: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: cat dizzy
-00:06 +31: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: giraffe joy
-00:06 +32: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: giraffe sad
-00:06 +33: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: turtle scared
-00:06 +34: /home/runner/work/quippets/quippets/test/share_card_test.dart: share card: turtle curious
-00:07 +35: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days count calendar dates, whatever the clock does
-00:07 +36: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days the list starts again after the last puzzle
-00:07 +37: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days the address can only pick a day on a developer's own computer
-00:07 +38: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days midnight and labels
-00:07 +39: /home/runner/work/quippets/quippets/test/games_rules_test.dart: the same date gives the same puzzles everywhere
-00:07 +40: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Secret line-up clues, a win and picking up where you left off
-00:07 +41: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Secret line-up five wrong guesses and they get away
-00:07 +42: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk the route wins, and home waits for every treat
-00:07 +43: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk sliding back, tapping a print, starting again and sniffing
-00:07 +44: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk no random fumbling breaks it
-00:07 +45: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Seating plan the answer keeps everyone happy, on every day
-00:07 +46: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Seating plan swapping, complaints, help and picking up again
-00:07 +47: /home/runner/work/quippets/quippets/test/games_rules_test.dart: Chewed word right letters win, four burps lose
-00:07 +48: /home/runner/work/quippets/quippets/test/games_rules_test.dart: a save from another day, or a damaged one, starts afresh
-00:07 +49: /home/runner/work/quippets/quippets/test/games_rules_test.dart: the Play tile and sheet say how today is going
-00:09 +50: /home/runner/work/quippets/quippets/test/quiz_test.dart: widgets and share cards get the choices written out
-00:09 +51: /home/runner/work/quippets/quippets/test/quiz_test.dart: pets saved on all of Brainy get the quiz once, then it is their choice
-00:09 +52: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
-00:09 +53: /home/runner/work/quippets/quippets/test/quiz_test.dart: a wrong answer says so
-00:09 +54: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
-00:09 +55: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Thomas Jefferson
-00:10 +56: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x300 stage: Vatican City
-00:10 +57: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Thomas Jefferson
-00:10 +58: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 360x380 stage: Vatican City
-00:10 +59: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 390x420 stage: Thomas Jefferson
-00:10 +60: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 390x420 stage: Vatican City
-00:10 +61: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 412x340 stage: Thomas Jefferson
-00:10 +62: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 412x340 stage: Vatican City
-00:10 +63: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 900x320 stage: Thomas Jefferson
-00:10 +64: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 900x320 stage: Vatican City
-00:10 +65: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:10 +66: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:10 +67: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:10 +68: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
-00:11 +69: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
-00:11 +70: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 372x385 stage: Vatican City
-00:11 +71: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight Next, then tapping the personality row ends the tips
-00:11 +72: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
-00:11 +73: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
-00:11 +74: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
-00:12 +75: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Thomas Jefferson
-00:12 +76: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Vatican City
-00:13 +77: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (setUpAll)
-00:13 +77: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +78: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +79: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +80: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +81: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +82: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:14 +83: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:15 +84: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +85: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +86: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +87: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +88: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +89: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +90: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +91: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +92: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +93: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +94: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +95: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +96: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +97: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +98: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +99: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +100: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +101: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +102: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +103: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +104: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +105: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +106: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +107: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +108: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +109: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +110: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +111: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +112: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +113: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +114: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +115: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +116: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +117: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +118: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +119: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:16 +120: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +121: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +122: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +123: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +124: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +125: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +126: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
-00:17 +127: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: how to play and sharing
-00:18 +128: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: a whole day of games
-00:20 +129: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
-00:21 +130: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
-00:21 +131: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
-00:22 +132: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
-00:22 +133: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: pages
-00:23 +134: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: pages
-00:23 +135: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
-00:24 +136: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
-00:24 +137: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-landscape: pages
-00:25 +138: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: how to play and sharing
-00:25 +139: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-landscape: one pet, tips and onboarding
-00:25 +140: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
-00:26 +141: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
-00:27 +142: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: one pet, tips and onboarding
-00:27 +143: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: how to play and sharing
-00:27 +144: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: pages
-00:28 +145: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
-00:29 +146: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
-00:29 +147: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: pages
-00:29 +148: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: pages
-00:29 +149: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
-00:30 +150: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
-00:31 +151: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: pages
-00:31 +152: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: how to play and sharing
-00:31 +153: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: one pet, tips and onboarding
-00:32 +154: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
-00:33 +155: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
-00:33 +156: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-small-buttons: one pet, tips and onboarding
-00:33 +157: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: how to play and sharing
-00:33 +158: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
-00:34 +159: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games
-00:34 +160: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: one pet, tips and onboarding
-00:35 +161: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: one pet, tips and onboarding
-00:35 +162: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
-00:36 +163: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
-00:37 +164: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: one pet, tips and onboarding
-00:37 +165: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: how to play and sharing
-00:37 +166: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: pages
-00:38 +167: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
-00:39 +168: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
-00:39 +169: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs a tap glides the highlight and slides the page, evenly
-00:39 +170: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
-00:39 +171: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
-00:39 +172: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
-00:39 +173: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
-00:39 +174: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: moving between tabs reduce motion switches at once
-00:39 +175: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:39 +176: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:39 +177: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +178: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +179: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +180: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +181: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +182: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +183: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
-00:41 +184: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: how to play and sharing
-00:42 +185: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: how to play and sharing
-00:42 +186: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: how to play and sharing
-00:42 +187: /home/runner/work/quippets/quippets/test/games_screens_test.dart: large text on a small phone: se
-00:43 +188: /home/runner/work/quippets/quippets/test/games_screens_test.dart: large text on a small phone: 360
-00:43 +189: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
-00:43 +190: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
-00:43 +191: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
-00:43 +192: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
-00:43 +193: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
-00:44 +194: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
-00:46 +195: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (tearDownAll)
-00:46 +195: All tests passed!
+00:00 +0: loading /home/runner/work/quippets/quippets/test/widget_said_test.dart
+00:00 +0: /home/runner/work/quippets/quippets/test/games_rules_test.dart: days count calendar dates, whatever the clock does
+00:00 +1: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +2: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +3: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +4: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +5: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +6: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +7: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +8: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +9: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (setUpAll)
+00:00 +9: /home/runner/work/quippets/quippets/test/games_rules_test.dart: One long walk no random fumbling breaks it
+00:00 +10: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +11: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +12: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +13: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +14: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +15: /home/runner/work/quippets/quippets/test/widget_said_test.dart: Android: goes to every widget with that pet, once, in one redraw
+00:00 +16: /home/runner/work/quippets/quippets/test/widget_said_test.dart: iOS keeps lines per pet, and a line said mid-sync still goes out
+00:00 +17: /home/runner/work/quippets/quippets/test/widget_said_test.dart: a quiz goes over as a riddle
+00:00 +18: /home/runner/work/quippets/quippets/test/widget_said_test.dart: (tearDownAll)
+00:00 +18: /home/runner/work/quippets/quippets/test/personality_face_test.dart: every personality has a real mood
+00:00 +19: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessories stay inside the 24×24-cell box for every pet
+00:00 +20: /home/runner/work/quippets/quippets/test/personality_face_test.dart: every accessory stays near the pet and fits (almost) every pet
+00:00 +21: /home/runner/work/quippets/quippets/test/personality_face_test.dart: the new reaction faces are real moods
+00:00 +22: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +23: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +24: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +25: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +26: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +27: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +28: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +29: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +30: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +31: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +32: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +33: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +34: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +35: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +36: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +37: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +38: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +39: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +40: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +41: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +42: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +43: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +44: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +45: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +46: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +47: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +48: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +49: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +50: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +51: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +52: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +53: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +54: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +55: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +56: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +57: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +58: /home/runner/work/quippets/quippets/test/personality_face_test.dart: accessory sheet
+00:01 +59: /home/runner/work/quippets/quippets/test/personality_face_test.dart: new faces sheet
+00:01 +60: /home/runner/work/quippets/quippets/test/personality_face_test.dart: contact sheet
+00:01 +61: /home/runner/work/quippets/quippets/test/collection_test.dart: Christmas window wraps the new year
+00:02 +62: /home/runner/work/quippets/quippets/test/quiz_test.dart: widgets and share cards get the choices written out
+00:02 +63: /home/runner/work/quippets/quippets/test/quiz_test.dart: pets saved on all of Brainy get the quiz once, then it is their choice
+00:02 +64: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +65: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +66: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +67: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +68: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +69: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +70: /home/runner/work/quippets/quippets/test/quiz_test.dart: a boop asks; tapping the right answer cheers
+00:02 +71: /home/runner/work/quippets/quippets/test/quiz_test.dart: a wrong answer says so
+00:02 +72: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
+00:02 +73: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
+00:02 +74: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
+00:02 +75: /home/runner/work/quippets/quippets/test/quiz_test.dart: booping instead of answering shows the answer
+00:02 +76: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:02 +77: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +78: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +79: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +80: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +81: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +82: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +83: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight the pet stays playable; the rest is blocked
+00:03 +84: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 412x340 stage: Vatican City
+00:03 +85: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight Next, then tapping the personality row ends the tips
+00:03 +86: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight Next, then tapping the personality row ends the tips
+00:03 +87: /home/runner/work/quippets/quippets/test/quiz_test.dart: fits and answers on a 900x320 stage: Vatican City
+00:03 +88: /home/runner/work/quippets/quippets/test/first_run_tips_test.dart: spotlight Got it and Skip end the tips
+00:03 +89: /home/runner/work/quippets/quippets/test/quiz_test.dart: picking the first answer shows the result
+00:03 +90: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 372x385 stage: Vatican City
+00:04 +91: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 372x385 stage: Vatican City
+00:04 +92: /home/runner/work/quippets/quippets/test/widget_art_test.dart: widget picture sheet
+00:04 +93: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Thomas Jefferson
+00:04 +94: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
+00:04 +95: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
+00:04 +96: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 390x420 stage: Vatican City
+00:05 +97: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Thomas Jefferson
+00:05 +98: /home/runner/work/quippets/quippets/test/quiz_test.dart: stays above the pet on a 412x460 stage: Vatican City
+00:08 +99: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (setUpAll)
+00:08 +99: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:08 +100: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:08 +101: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +102: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +103: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +104: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +105: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +106: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +107: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +108: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +109: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +110: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +111: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +112: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +113: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +114: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +115: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +116: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +117: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +118: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:09 +119: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +120: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +121: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +122: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +123: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +124: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +125: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +126: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:10 +127: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone: a whole day of games
+00:12 +128: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
+00:12 +129: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: pages
+00:13 +130: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: a whole day of games
+00:14 +131: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone: one pet, tips and onboarding
+00:14 +132: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-se: how to play and sharing
+00:14 +133: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-se: pages
+00:15 +134: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
+00:16 +135: /home/runner/work/quippets/quippets/test/games_screens_test.dart: iphone-landscape: a whole day of games
+00:16 +136: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-landscape: pages
+00:16 +137: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: iphone-landscape: pages
+00:16 +138: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
+00:17 +139: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: a whole day of games
+00:17 +140: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: pages
+00:17 +141: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-closed: how to play and sharing
+00:18 +142: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-closed: one pet, tips and onboarding
+00:18 +143: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
+00:19 +144: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-open: a whole day of games
+00:19 +145: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
+00:19 +146: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-open: one pet, tips and onboarding
+00:19 +147: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
+00:20 +148: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: a whole day of games
+00:21 +149: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: duo-upright: one pet, tips and onboarding
+00:21 +150: /home/runner/work/quippets/quippets/test/games_screens_test.dart: duo-upright: how to play and sharing
+00:21 +151: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android: pages
+00:22 +152: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
+00:22 +153: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: a whole day of games
+00:22 +154: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-small-buttons: pages
+00:23 +155: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android: how to play and sharing
+00:23 +156: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-small-buttons: one pet, tips and onboarding
+00:23 +157: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: a whole day of games
+00:24 +158: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: pages
+00:24 +159: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-360: how to play and sharing
+00:24 +160: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad: one pet, tips and onboarding
+00:25 +161: /home/runner/work/quippets/quippets/test/games_screens_test.dart: android-small-buttons: a whole day of games
+00:25 +162: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: pages
+00:26 +163: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: ipad-portrait: pages
+00:26 +164: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
+00:26 +165: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: a whole day of games
+00:27 +166: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: pages
+00:27 +167: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad: how to play and sharing
+00:27 +168: /home/runner/work/quippets/quippets/test/layout_shots_test.dart: android-tablet: one pet, tips and onboarding
+00:28 +169: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:28 +170: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:28 +171: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:28 +172: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:28 +173: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:28 +174: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:29 +175: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:29 +176: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: a whole day of games
+00:29 +177: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
+00:29 +178: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
+00:29 +179: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
+00:29 +180: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
+00:29 +181: /home/runner/work/quippets/quippets/test/games_screens_test.dart: ipad-portrait: how to play and sharing
+00:29 +182: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +183: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +184: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +185: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +186: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +187: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:30 +188: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: a whole day of games
+00:31 +189: /home/runner/work/quippets/quippets/test/games_screens_test.dart: desktop: how to play and sharing
+00:31 +190: /home/runner/work/quippets/quippets/test/games_screens_test.dart: large text on a small phone: se
+00:32 +191: /home/runner/work/quippets/quippets/test/games_screens_test.dart: large text on a small phone: 360
+00:32 +192: /home/runner/work/quippets/quippets/test/games_screens_test.dart: keyboards: letters, arrows and quiz answers
+00:32 +193: /home/runner/work/quippets/quippets/test/games_screens_test.dart: a line-up lost, all five habitats, the longest question
+00:33 +194: /home/runner/work/quippets/quippets/test/games_screens_test.dart: shared pictures
+00:34 +195: /home/runner/work/quippets/quippets/test/games_screens_test.dart: (tearDownAll)
+00:34 +195: All tests passed!
