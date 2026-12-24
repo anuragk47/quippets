@@ -131,17 +131,17 @@ class PetLayout {
       feet = h >= 600 ? 130 : 48;
       if (h < 600) cap = min(cap, max(96, _snap(h * .42)));
     } else if (closed) {
-      feet = 238 + grow;
+      feet = 250 + grow;
       cap = 160;
-      low = extraRow + 8;
+      low = extraRow;
     } else {
-      feet = (labels ? 334.0 : 322.0) + grow;
+      feet = (labels ? 348.0 : 336.0) + grow;
       if (labels) cap = w >= 1200 && h >= 850 ? 256 : 240;
       if (labels && h > w && h > 1000) feet += ((h - 900) * .34).clamp(0.0, 110.0);
       // iPhone Duo held upright: the pet stands on the top half, above the fold.
       final upright = !web && w >= 600 && w < 740 && h / w > 1.35 && h / w < 1.5;
       if (upright) feet = max(feet, h / 2 + 12);
-      if (!upright) low = extraRow + 8;
+      if (!upright) low = extraRow;
     }
     if (!beside) feet += lift;
 

@@ -131,7 +131,12 @@ void main() {
       await shot(tester, 'boop');
       expect(frame(), stage);
       await tester.tap(find.text('129'));
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('+1'), findsOneWidget);
+      await shot(tester, 'count');
       await settle(tester);
+      expect(find.text('+1'), findsNothing);
       expect(Pp.state.boops['cat'], 130);
       await tester.tapAt(tester.getTopLeft(find.text('Personality')) - const Offset(24, 0));
       await settle(tester);

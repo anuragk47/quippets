@@ -10,7 +10,7 @@ void main() {
     for (final (size, pad) in [(const Size(402, 874), iPhone), (const Size(412, 915), const EdgeInsets.only(top: 36, bottom: 24))]) {
       final l = PetLayout.of(size, pad: pad);
       expect((l.side, l.beside, l.labels), (false, false, false));
-      expect((l.cardWidth, l.cardBottom, l.feet, l.pet), (344.0, 98.0, 322.0, 176.0));
+      expect((l.cardWidth, l.cardBottom, l.feet, l.pet), (344.0, 98.0, 336.0, 176.0));
       expect(l.centerX, size.width / 2);
     }
   });
@@ -18,7 +18,7 @@ void main() {
   test('iPhone Duo: closed, open and held upright', () {
     final closed = PetLayout.of(const Size(466, 678));
     expect((closed.side, closed.beside), (true, false));
-    expect((closed.cardWidth, closed.feet, closed.pet), (360.0, 238.0, 160.0));
+    expect((closed.cardWidth, closed.feet, closed.pet), (360.0, 250.0, 160.0));
     final open = PetLayout.of(const Size(951, 669));
     expect((open.side, open.beside), (true, true));
     expect(open.cardWidth, 368);
