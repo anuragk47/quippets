@@ -46,6 +46,7 @@ void main() {
 
   group('spotlight', () {
     late GlobalKey stage;
+    late GlobalKey card;
     late GlobalKey personality;
     late int stageTaps;
     late int rowTaps;
@@ -60,23 +61,25 @@ void main() {
                 left: 20,
                 right: 20,
                 top: 60,
-                height: 300,
+                height: 720,
                 child: GestureDetector(key: stage, behavior: HitTestBehavior.opaque, onTap: () => stageTaps++, child: const ColoredBox(color: Colors.green)),
               ),
+              Positioned(left: 28, width: 344, top: 500, height: 184, child: ColoredBox(key: card, color: Colors.black)),
               Positioned(
-                left: 20,
-                right: 20,
-                top: 380,
-                height: 56,
+                left: 46,
+                width: 248,
+                top: 564,
+                height: 52,
                 child: GestureDetector(key: personality, behavior: HitTestBehavior.opaque, onTap: () => rowTaps++, child: const ColoredBox(color: Colors.blue)),
               ),
-              Positioned.fill(child: FirstRunTips(stageKey: stage, personalityKey: personality, petName: 'Mochi', onDone: () => done++)),
+              Positioned.fill(child: FirstRunTips(stageKey: stage, cardKey: card, personalityKey: personality, petName: 'Mochi', onDone: () => done++)),
             ]),
           ),
         );
 
     setUp(() {
       stage = GlobalKey();
+      card = GlobalKey();
       personality = GlobalKey();
       stageTaps = rowTaps = pageTaps = done = 0;
     });
@@ -96,7 +99,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(stageTaps, 1);
       expect(find.text('Nice boop!'), findsOneWidget);
-      await tester.tapAt(const Offset(5, 5)); // outside the spotlight
+      await tester.tapAt(const Offset(200, 780)); // below the card, outside the stage
       await tester.pumpAndSettle();
       expect(pageTaps, 0);
       expect(done, 0);
@@ -107,7 +110,7 @@ void main() {
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
       expect(find.text('Give Mochi a personality'), findsOneWidget);
-      await tester.tapAt(const Offset(200, 408)); // on the row
+      await tester.tapAt(const Offset(170, 590)); // on the row
       await tester.pumpAndSettle();
       expect(rowTaps, 1);
       expect(done, 1);

@@ -22,6 +22,34 @@ import 'wear.dart';
 
 typedef LineSource = Line Function();
 
+/// Where the pet stands when its habitat fills the whole page (see
+/// PetLayout). Without one, the stage is a panel and works it out itself.
+@immutable
+class StageFrame {
+  /// The feet, above the bottom edge.
+  final double feet;
+
+  /// Sprite size: 16 cells across.
+  final double pet;
+
+  /// The pet's middle, from the left.
+  final double centerX;
+
+  /// Nothing the pet says goes above this.
+  final double top;
+
+  /// The floor's edge, as a fraction of the height.
+  final double horizon;
+  const StageFrame({required this.feet, required this.pet, required this.centerX, required this.top, required this.horizon});
+
+  @override
+  bool operator ==(Object other) =>
+      other is StageFrame && other.feet == feet && other.pet == pet && other.centerX == centerX && other.top == top && other.horizon == horizon;
+
+  @override
+  int get hashCode => Object.hash(feet, pet, centerX, top, horizon);
+}
+
 /// The interactive home of one pet.
 ///
 /// Interactions: tap = boop (move, particles, sound, line) · 5 fast taps =
@@ -46,6 +74,13 @@ class PetStage extends StatefulWidget {
   /// Called with every line the pet says (for the share card).
   final ValueChanged<Line>? onLine;
 
+  /// Set when the habitat is the whole page's background.
+  final StageFrame? frame;
+
+  /// Drags that start this close to the left edge don't pick up the pet
+  /// (swipe back on a pet opened from All pets).
+  final double edgeGuard;
+
   const PetStage({
     super.key,
     required this.pet,
@@ -55,6 +90,8 @@ class PetStage extends StatefulWidget {
     required this.onBoop,
     this.radius = 22,
     this.onLine,
+    this.frame,
+    this.edgeGuard = 0,
   });
 
   @override
@@ -304,6 +341,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
 
   // ---------- geometry ----------
   double get _cell {
+    final frame = widget.frame;
+    if (frame != null) return max(3, (frame.pet / 16).floor()).toDouble();
     final s = min(_size.height * 0.42, _size.width * 0.46);
     return max(3, (s / 16).floor()).toDouble();
   }
@@ -311,7 +350,20 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   double get _spriteW => _cell * widget.pet.gridW;
   double get _spriteH => _cell * widget.pet.gridH;
   double get _f => _spriteW / 160; // design px -> real px
-  Offset get _pivot => Offset(_size.width / 2, _size.height - max(18.0, _size.height * 0.09));
+  Offset get _pivot {
+    final frame = widget.frame;
+    if (frame != null) return Offset(frame.centerX, _size.height - frame.feet);
+    return Offset(_size.width / 2, _size.height - max(18.0, _size.height * 0.09));
+  }
+
+  /// Space kept clear at the top, and the width around the pet that its
+  /// speech can use.
+  double get _top => widget.frame?.top ?? 12;
+  double get _roomW {
+    final frame = widget.frame;
+    return frame == null ? _size.width : 2 * min(frame.centerX, _size.width - frame.centerX);
+  }
+
   Offset get _spriteTop => _pivot + _off + Offset(0, -_spriteH - 6);
   Offset get _spriteCenter => _pivot + _off + Offset(0, -_spriteH / 2);
 
@@ -329,7 +381,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       _daylight = sceneDaylight();
       _lastDaylight = _now;
     }
-    _scene.step(dt, _now, _size, widget.pet.habitat, .74, _reduce, _daylight);
+    _scene.step(dt, _now, _size, widget.pet.habitat, widget.frame?.horizon ?? .74, _reduce, _daylight);
 
     if (_move != null && _now - _moveT0 > _move!.ms) _move = null;
 
@@ -449,9 +501,9 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     }
   }
 
-  double get _minX => -(_size.width / 2 - _spriteW / 2 - 8);
-  double get _maxX => -_minX;
-  double get _minY => -(_pivot.dy - _spriteH - 8);
+  double get _minX => -(_pivot.dx - _spriteW / 2 - 8);
+  double get _maxX => _size.width - _pivot.dx - _spriteW / 2 - 8;
+  double get _minY => -(_pivot.dy - _spriteH - (widget.frame == null ? 8 : _top));
 
   void _stepFling(double k) {
     _vel = Offset(_vel.dx, _vel.dy + 1.0 * k);
@@ -786,6 +838,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   }
 
   void _panStart(DragStartDetails d) {
+    if (d.localPosition.dx < widget.edgeGuard) return;
     _interact();
     if (_reduce) return;
     _sleeping = false;
@@ -847,7 +900,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
             onHover: (e) {
               _wake();
               _hovering = true;
-              if (_size.width > 0) _leanTarget = ((e.localPosition.dx - _size.width / 2) / (_size.width / 2)).clamp(-1.0, 1.0) * 7;
+              if (_size.width > 0) _leanTarget = ((e.localPosition.dx - _pivot.dx) / (_size.width / 2)).clamp(-1.0, 1.0) * 7;
             },
             onExit: (_) {
               _leanTarget = 0;
@@ -864,10 +917,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
               onPanEnd: _panEnd,
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(widget.radius),
+                  borderRadius: widget.frame == null ? BorderRadius.circular(widget.radius) : null,
                   color: hab,
                   border: _focused ? Border.all(color: C.accent, width: 3) : null,
-                  boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 5))],
+                  boxShadow: widget.frame == null ? const [BoxShadow(color: C.edge, offset: Offset(0, 5))] : null,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
@@ -884,8 +937,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                       ),
                     if (_badge != null)
                       Positioned(
-                        top: 12,
-                        right: 12,
+                        top: _top,
+                        right: _size.width - _pivot.dx - _roomW / 2 + 12,
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(color: C.accent, borderRadius: BorderRadius.circular(8)),
@@ -894,9 +947,10 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                       ),
                     if (_sleeping)
                       Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 10,
+                        left: _pivot.dx - _roomW / 2,
+                        width: _roomW,
+                        // On its own page: over the sleeping pet's head.
+                        bottom: widget.frame == null ? 10 : widget.frame!.feet + _spriteH + 44,
                         child: Center(
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -922,7 +976,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   BubbleFit _fitFor(String text, String tag, double base, double roomW, double roomH, TextScaler scaler, List<String>? options) {
     final key = Object.hash(text, tag, base, roomW, roomH, scaler, options == null ? null : Object.hashAll(options));
     if (_fits.length > 8) _fits.clear();
-    return _fits[key] ??= fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _size.width, scaler: scaler, options: options);
+    return _fits[key] ??= fitBubble(text: text, tag: tag, base: base, roomW: roomW, roomH: roomH, stageW: _roomW, scaler: scaler, options: options);
   }
 
   String _quizTag(Line l) {
@@ -1016,6 +1070,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     final t = _now - _lineT0;
     // The last line stays up until the next tap replaces it.
     if (t < 0) return const SizedBox.shrink();
+    // Asleep on its own page, the note about waking it goes here instead.
+    if (_sleeping && widget.frame != null) return const SizedBox.shrink();
     double s = 1, o = 1;
     if (t < 200) {
       final step = (t / 200 * 3).floor() / 3;
@@ -1034,33 +1090,33 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     // pet, keep space for a few lines and let it overlap.
     // A quiz sits closer to the head (less room kept for a hop) so its
     // question and buttons fit above the pet.
-    final gap = (l.isQuiz ? 14 : 32) * _f + 8;
+    final gap = (l.isQuiz || widget.frame != null ? 14 : 32) * _f + 8;
     final headY = _pivot.dy - _spriteH;
     final minRoom = base * 6;
-    var bottom = min(_size.height - headY + gap, _size.height - 12 - minRoom).clamp(0.0, _size.height).toDouble();
+    var bottom = min(_size.height - headY + gap, _size.height - _top - minRoom).clamp(0.0, _size.height).toDouble();
     final tag = l.isQuiz
         ? '${l.tag} · ${_quizTag(l)}'
         : (l.answer != null && _pendingAnswer != null ? '${l.tag} · tap to answer' : l.tag);
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
-    var fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, scaler, l.options);
+    var fit = _fitFor(l.text, tag, base, _roomW - 24, _size.height - _top - bottom, scaler, l.options);
     if (l.isQuiz && fit.maxLines != null) {
       // Even small text doesn't fit above the head (short screens): rather
       // than cut the question or push buttons out of the bubble, come down
       // over the pet, only as far as needed.
-      final needKey = Object.hash(l.text, tag, base, _size, scaler);
+      final needKey = Object.hash(l.text, tag, base, _size, _roomW, scaler);
       if (needKey != _needKey) {
         _needKey = needKey;
-        _need = fitBubble(text: l.text, tag: tag, base: base, roomW: _size.width - 24, roomH: double.infinity, stageW: _size.width, scaler: scaler, options: l.options, maxSize: min(14.0, base)).height;
+        _need = fitBubble(text: l.text, tag: tag, base: base, roomW: _roomW - 24, roomH: double.infinity, stageW: _roomW, scaler: scaler, options: l.options, maxSize: min(14.0, base)).height;
       }
-      bottom = (_size.height - 12 - _need - 2).clamp(0.0, bottom).toDouble();
-      fit = _fitFor(l.text, tag, base, _size.width - 24, _size.height - 12 - bottom, scaler, l.options);
+      bottom = (_size.height - _top - _need - 2).clamp(0.0, bottom).toDouble();
+      fit = _fitFor(l.text, tag, base, _roomW - 24, _size.height - _top - bottom, scaler, l.options);
     }
     final fs = fit.fs, tagFs = fit.tagFs, u = fit.pad;
 
     return Positioned(
-      top: 12,
-      left: 12,
-      right: 12,
+      top: _top,
+      left: _pivot.dx - _roomW / 2 + 12,
+      width: _roomW - 24,
       bottom: bottom,
       child: Align(
         alignment: Alignment.bottomCenter,

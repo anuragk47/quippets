@@ -16,7 +16,10 @@ import 'kit.dart';
 class AllScreen extends StatefulWidget {
   final ValueChanged<String> onOpen;
   final bool wide;
-  const AllScreen({super.key, required this.onOpen, this.wide = false});
+
+  /// Space after the last row, to clear the navigation pill.
+  final double bottom;
+  const AllScreen({super.key, required this.onOpen, this.wide = false, this.bottom = 24});
 
   @override
   State<AllScreen> createState() => _AllScreenState();
@@ -259,7 +262,7 @@ class _AllScreenState extends State<AllScreen> with SingleTickerProviderStateMix
           return CustomScrollView(key: PageStorageKey('all-$f'), clipBehavior: Clip.none, slivers: [
             const SliverToBoxAdapter(child: SizedBox(height: 14)),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(pad, 0, pad, 24),
+              padding: EdgeInsets.fromLTRB(pad, 0, pad, widget.bottom),
               sliver: SliverGrid(
                 gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 132,

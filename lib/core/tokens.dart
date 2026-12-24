@@ -24,7 +24,24 @@ class C {
   static const onBubbleMute = Color(0xA61A1430);
   static const edge = Color(0x40000000);
   static const shadow = Color(0x55000000);
+
+  /// Floating surfaces (a pet's card, the navigation pill, onboarding's
+  /// footer) and sheets: their edge and the hard shadow under them.
+  static const surfaceEdge = Color(0xFF3A3066);
+  static const surfaceShadow = Color(0x59000000);
+  static const quietEdge = Color(0xFF5D5288);
 }
+
+/// The corners shared by a pet's card, sheets, pop-ups and first-run tips.
+const cardRadius = 32.0;
+
+/// A surface that floats over the page.
+BoxDecoration floating(double radius) => BoxDecoration(
+      color: C.bar,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: C.surfaceEdge),
+      boxShadow: const [BoxShadow(color: C.surfaceShadow, offset: Offset(0, 5))],
+    );
 
 const habitats = <String, String>{
   'land': 'Land',

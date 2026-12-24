@@ -30,7 +30,7 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
         env:
-          SHARE_SHOTS: tools/bench/shots  # share-card renders, pushed with the other shots
+          SHARE_SHOTS: tools/bench/shots  # share cards and app layouts, pushed with the other shots
       - run: flutter build web --release --base-href /
       - uses: actions/upload-artifact@v4
         with:
@@ -47,6 +47,7 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
           (cd ../../build/web && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
+          node layout_shots.mjs http://localhost:8080/
           node face_shots.mjs http://localhost:8080/
           node quiz_taps.mjs http://localhost:8080/ || true
       - uses: actions/upload-artifact@v4

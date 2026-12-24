@@ -46,7 +46,7 @@ for (const [file, w, h] of [['tips-390', 390, 700], ['tips-360', 360, 640], ['ti
   await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
   await page.waitForTimeout(1800);
   await page.screenshot({ path: `shots/${file}-1.png` });
-  await page.mouse.click(w < 1200 ? w / 2 : 400, h * 0.35);
+  await page.mouse.click(w / 2, h * 0.35);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `shots/${file}-1-booped.png` });
   // Turn on Flutter's semantics tree so the Next button can be found by text.
@@ -74,7 +74,7 @@ for (const pet of pets) {
 {
   const { ctx, page, log } = await open('cat', '');
   for (let i = 0; i < 4; i++) {
-    await page.mouse.click(195, 420);
+    await page.mouse.click(195, 250);
     await page.waitForTimeout(500);
     await page.screenshot({ path: `shots/boop-${i}.png` });
   }
@@ -92,7 +92,7 @@ for (const [w, h] of [[390, 700], [360, 640]]) {
     await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
     await page.waitForTimeout(1500);
     for (let i = 0; i < 3; i++) {
-      await page.mouse.click(w / 2, h * 0.6);
+      await page.mouse.click(w / 2, h * 0.35);
       await page.waitForTimeout(700);
       await page.screenshot({ path: `shots/bubble-${w}-${cat}-${i}.png` });
     }
@@ -116,8 +116,8 @@ for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['
     await page.waitForTimeout(650);
     await page.screenshot({ path: `shots/personality-${name}-boop-${i}.png` });
   }
-  // The Personality button sits just above the bottom nav (about 135px up).
-  await page.touchscreen.tap(165, H - 135);
+  // The Personality row in the pet's card.
+  await page.touchscreen.tap(165, H - 202);
   await page.waitForTimeout(900);
   await page.screenshot({ path: `shots/personality-${name}-sheet-0.png` });
   await page.mouse.move(W / 2, 420);
@@ -138,7 +138,7 @@ for (const [name, says] of [['random', 'random'], ['mix', 'roast+take+fact'], ['
 {
   const { ctx, page } = await open('cat', '');
   await page.screenshot({ path: 'shots/nav.png' });
-  await page.mouse.click(390 - 40, 700 - 30);
+  await page.mouse.click(328, 700 - 55); // last in the navigation pill
   await page.waitForTimeout(800);
   await page.screenshot({ path: 'shots/settings-0.png' });
   for (let i = 1; i <= 3; i++) {
@@ -166,8 +166,8 @@ for (const [name, ua] of [
   await page.goto(url + '?time=day', { waitUntil: 'load' });
   await page.waitForFunction(() => { const l = document.getElementById('pp-loader'); return !l || l.classList.contains('gone'); }, null, { timeout: 90000 });
   await page.waitForTimeout(1500);
-  // The "They say" button, just above the bottom nav at 390x664.
-  await page.touchscreen.tap(165, 529);
+  // The Personality row in the pet's card at 390x664.
+  await page.touchscreen.tap(165, H - 202);
   await page.waitForTimeout(900);
   await page.screenshot({ path: `shots/says-${name}-0-open.png` });
   const cdp = await ctx.newCDPSession(page);

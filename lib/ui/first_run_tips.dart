@@ -8,22 +8,26 @@ import '../core/tokens.dart';
 import 'kit.dart';
 
 /// First-run tips, shown once right after onboarding (step 1 Pick, step 2
-/// Move them in). Two spotlights on the pet page:
-///   1. the stage: how to play (the pet stays live inside the spotlight,
-///      so people can boop it right away);
-///   2. the Personality row: choose what the pet says (tapping the row
-///      itself opens the sheet and ends the tips).
+/// Move them in). Two tips on the pet page:
+///   1. how to play, in place of the pet's card. Nothing is dimmed and the
+///      pet stays live, so people can boop it right away;
+///   2. a spotlight on the Personality row, with the tip above it: choose
+///      what the pet says (tapping the row itself opens the sheet and ends
+///      the tips).
 ///
 /// It draws nothing until both targets have laid out, and finds them again
 /// whenever the page rebuilds or the window changes size. No ticker runs
 /// while it waits, so booping stays as smooth as without it.
 class FirstRunTips extends StatefulWidget {
   final GlobalKey stageKey;
+
+  /// The pet's card: tip 1 covers it.
+  final GlobalKey cardKey;
   final GlobalKey personalityKey;
   final String petName;
   final VoidCallback onDone;
 
-  const FirstRunTips({super.key, required this.stageKey, required this.personalityKey, required this.petName, required this.onDone});
+  const FirstRunTips({super.key, required this.stageKey, required this.cardKey, required this.personalityKey, required this.petName, required this.onDone});
 
   @override
   State<FirstRunTips> createState() => _FirstRunTipsState();
@@ -31,32 +35,49 @@ class FirstRunTips extends StatefulWidget {
 
 class _FirstRunTipsState extends State<FirstRunTips> {
   int _step = 0;
-  Rect? _hole;
+  Rect? _hole; // where taps reach the page
+  Rect? _cardAt; // the pet's card
   int _boops = 0;
   bool _done = false;
   Offset? _downAt;
 
-  GlobalKey get _target => _step == 0 ? widget.stageKey : widget.personalityKey;
-
-  /// The target's box in this overlay's coordinates, a little larger so the
-  /// spotlight's border doesn't sit on the target's own edge.
-  Rect? _measure() {
+  Rect? _rectOf(GlobalKey key) {
     final me = context.findRenderObject() as RenderBox?;
-    final box = _target.currentContext?.findRenderObject() as RenderBox?;
+    final box = key.currentContext?.findRenderObject() as RenderBox?;
     if (me == null || box == null || !me.hasSize || !box.hasSize || !box.attached) return null;
-    final topLeft = me.globalToLocal(box.localToGlobal(Offset.zero));
-    return (topLeft & box.size).inflate(_step == 0 ? 4 : 5);
+    return me.globalToLocal(box.localToGlobal(Offset.zero)) & box.size;
+  }
+
+  /// Step 1: the stage without the card (beside it on an open iPhone Duo,
+  /// above it everywhere else). Step 2: the row, a little larger so the
+  /// spotlight's border doesn't sit on its edge.
+  Rect? _measure(Rect card) {
+    if (_step == 1) return _rectOf(widget.personalityKey)?.inflate(5);
+    final stage = _rectOf(widget.stageKey);
+    if (stage == null) return null;
+    final beside = card.left > stage.left + stage.width * .4;
+    return beside ? Rect.fromLTRB(stage.left, stage.top, card.left, stage.bottom) : Rect.fromLTRB(stage.left, stage.top, stage.right, math.min(stage.bottom, card.top));
   }
 
   void _remeasure(Duration _) {
     if (!mounted || _done) return;
-    final r = _measure();
-    if (r != _hole) setState(() => _hole = r);
+    final card = _rectOf(widget.cardKey);
+    final r = card == null ? null : _measure(card);
+    if (r != _hole || card != _cardAt) {
+      setState(() {
+        _hole = r;
+        _cardAt = card;
+      });
+    }
   }
 
   void _next() {
     if (_step == 0) {
-      setState(() => _step = 1);
+      setState(() {
+        _step = 1;
+        final card = _cardAt;
+        if (card != null) _hole = _measure(card) ?? _hole;
+      });
     } else {
       _finish();
     }
@@ -89,8 +110,8 @@ class _FirstRunTipsState extends State<FirstRunTips> {
     // Every build (page rebuilt, window resized, step changed) checks where
     // the target is now, after layout.
     WidgetsBinding.instance.addPostFrameCallback(_remeasure);
-    final hole = _hole;
-    if (hole == null) return const SizedBox.expand();
+    final hole = _hole, at = _cardAt;
+    if (hole == null || at == null) return const SizedBox.expand();
     final reduce = MediaQuery.of(context).disableAnimations;
     final pad = MediaQuery.of(context).padding;
 
@@ -119,32 +140,33 @@ class _FirstRunTipsState extends State<FirstRunTips> {
         behavior: HitTestBehavior.translucent,
         onPointerDown: _pointerDown,
         onPointerUp: _pointerUp,
-        child: TweenAnimationBuilder<Rect?>(
-          tween: RectTween(end: hole),
-          duration: reduce ? Duration.zero : const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-          builder: (context, r, _) {
-            final h = r ?? hole;
-            return Stack(children: [
-              // Blocks taps everywhere but the spotlight.
-              Positioned.fill(child: _HoleBarrier(hole: h)),
-              Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _SpotlightPainter(h, _step == 0 ? 26 : 18)))),
-              Positioned.fill(
-                child: CustomSingleChildLayout(
-                  delegate: _CardPlacer(hole: hole, safe: pad),
-                  child: AnimatedSwitcher(
-                    duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
-                    transitionBuilder: (child, a) => FadeTransition(
-                      opacity: a,
-                      child: SlideTransition(position: Tween(begin: const Offset(0, .06), end: Offset.zero).animate(a), child: child),
-                    ),
-                    child: card,
-                  ),
-                ),
+        child: Stack(children: [
+          // Blocks taps everywhere but the pet (or the row).
+          Positioned.fill(child: _HoleBarrier(hole: hole)),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: _step == 0 ? 0 : 1,
+                duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
+                child: _step == 0 ? const SizedBox.expand() : CustomPaint(painter: _SpotlightPainter(hole, 20)),
               ),
-            ]);
-          },
-        ),
+            ),
+          ),
+          Positioned.fill(
+            child: CustomSingleChildLayout(
+              delegate: _CardPlacer(card: at, above: _step == 0 ? null : hole.top, safe: pad),
+              child: AnimatedSwitcher(
+                duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
+                layoutBuilder: (current, previous) => Stack(alignment: Alignment.bottomCenter, children: [...previous, if (current != null) current]),
+                transitionBuilder: (child, a) => FadeTransition(
+                  opacity: a,
+                  child: SlideTransition(position: Tween(begin: const Offset(0, .06), end: Offset.zero).animate(a), child: child),
+                ),
+                child: card,
+              ),
+            ),
+          ),
+        ]),
       ),
     );
   }
@@ -167,11 +189,10 @@ class _TipCard extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 380),
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
           decoration: BoxDecoration(
             color: C.surface,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(cardRadius),
             border: Border.all(color: C.accent, width: 2),
             boxShadow: const [BoxShadow(color: C.shadow, offset: Offset(0, 6))],
           ),
@@ -308,49 +329,25 @@ class _RenderHoleBarrier extends RenderBox {
   }
 }
 
-/// Puts the card next to the spotlight where it covers the least of it.
+/// Puts the tip where the pet's card is, as wide as it: on top of it, or
+/// just above [above] when that's set.
 class _CardPlacer extends SingleChildLayoutDelegate {
-  final Rect hole;
+  final Rect card;
+  final double? above;
   final EdgeInsets safe;
-  _CardPlacer({required this.hole, required this.safe});
-
-  static const _gap = 14.0;
-  static const _margin = 16.0;
+  _CardPlacer({required this.card, required this.above, required this.safe});
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      BoxConstraints(maxWidth: math.max(0, constraints.maxWidth - 2 * _margin), maxHeight: math.max(0, constraints.maxHeight - safe.vertical - 2 * _margin));
+      BoxConstraints(minWidth: card.width, maxWidth: card.width, maxHeight: math.max(0, constraints.maxHeight - safe.vertical - 16));
 
   @override
-  Offset getPositionForChild(Size size, Size card) {
-    final top = safe.top + _margin;
-    final bottom = size.height - safe.bottom - _margin;
-    double centredX(double cx) => (cx - card.width / 2).clamp(_margin, math.max(_margin, size.width - _margin - card.width));
-    double clampY(double y) => y.clamp(top, math.max(top, bottom - card.height));
-
-    final maxX = math.max(_margin, size.width - _margin - card.width);
-    // Below, above, right, left: each pushed back on screen if it doesn't
-    // fit, then the one that covers the least of the spotlight wins (ties go
-    // to the earlier one). On a phone with a tall stage that's the bottom of
-    // the screen, over the floor; on a wide screen, beside the stage.
-    final options = [
-      Offset(centredX(hole.center.dx), clampY(hole.bottom + _gap)),
-      Offset(centredX(hole.center.dx), clampY(hole.top - _gap - card.height)),
-      Offset((hole.right + _gap).clamp(_margin, maxX), clampY(hole.center.dy - card.height / 2)),
-      Offset((hole.left - _gap - card.width).clamp(_margin, maxX), clampY(hole.center.dy - card.height / 2)),
-    ];
-    double covered(Offset o) {
-      final r = (o & card).intersect(hole);
-      return r.width <= 0 || r.height <= 0 ? 0 : r.width * r.height;
-    }
-
-    var best = options.first;
-    for (final o in options.skip(1)) {
-      if (covered(o) < covered(best) - 1) best = o;
-    }
-    return best;
+  Offset getPositionForChild(Size size, Size tip) {
+    final top = safe.top + 8;
+    final bottom = above == null ? card.bottom + 6 : above! - 10;
+    return Offset(card.left, math.max(top, bottom - tip.height));
   }
 
   @override
-  bool shouldRelayout(_CardPlacer old) => old.hole != hole || old.safe != safe;
+  bool shouldRelayout(_CardPlacer old) => old.card != card || old.above != above || old.safe != safe;
 }

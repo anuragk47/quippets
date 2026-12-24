@@ -1,6 +1,7 @@
-import 'dart:async' show scheduleMicrotask;
+import 'dart:async' show Timer, scheduleMicrotask;
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -99,7 +100,8 @@ class PrimaryButton extends StatelessWidget {
   final Widget? icon;
   final double height;
   final bool leading; // icon + label from the left edge instead of centred
-  const PrimaryButton(this.label, {super.key, this.onTap, this.icon, this.height = 56, this.leading = false});
+  final double radius;
+  const PrimaryButton(this.label, {super.key, this.onTap, this.icon, this.height = 56, this.leading = false, this.radius = 18});
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +109,7 @@ class PrimaryButton extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       height: height,
+      radius: radius,
       color: on ? C.accent : C.disabled,
       pressedColor: const Color(0xFFF0BD34),
       padding: EdgeInsets.symmetric(horizontal: leading ? 18 : 16),
@@ -123,12 +126,14 @@ class SecondaryButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double height;
   final Widget? icon;
-  const SecondaryButton(this.label, {super.key, this.onTap, this.height = 48, this.icon});
+  final double radius;
+  const SecondaryButton(this.label, {super.key, this.onTap, this.height = 48, this.icon, this.radius = 18});
 
   @override
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
         height: height,
+        radius: radius,
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[icon!, const SizedBox(width: 8)],
           Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: px(15, w: 600))),
@@ -355,18 +360,61 @@ class _MaskPainter extends CustomPainter {
 
 // ---------- feedback ----------
 
+OverlayEntry? _toastEntry;
+Timer? _toastTimer;
+
+/// A short message at the top of the screen, clear of the navigation pill.
 void toast(BuildContext context, String msg) {
-  final m = ScaffoldMessenger.maybeOf(context);
-  if (m == null) return;
-  m.hideCurrentSnackBar();
-  m.showSnackBar(SnackBar(
-    content: Text(msg, style: px(14, color: C.onBubble)),
-    backgroundColor: C.bubble,
-    behavior: SnackBarBehavior.floating,
-    duration: const Duration(seconds: 3),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    margin: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-  ));
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return;
+  _toastTimer?.cancel();
+  _toastEntry?.remove();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (context) {
+      final mq = MediaQuery.of(context);
+      return Positioned(
+        top: kIsWeb ? 64 : mq.padding.top + 8,
+        left: 20,
+        right: 20,
+        child: IgnorePointer(
+          child: Center(
+            child: Semantics(
+              liveRegion: true,
+              container: true,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: mq.disableAnimations ? 1 : 0, end: 1),
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                builder: (context, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, -8 * (1 - v)), child: child)),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: C.bubble,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: const [BoxShadow(color: C.edge, offset: Offset(0, 4))],
+                    ),
+                    child: Text(msg, textAlign: TextAlign.center, style: px(14, color: C.onBubble, height: 1.35)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+  _toastEntry = entry;
+  overlay.insert(entry);
+  _toastTimer = Timer(const Duration(seconds: 3), () {
+    if (_toastEntry == entry) {
+      entry.remove();
+      _toastEntry = null;
+    }
+  });
 }
 
 /// Bottom sheet on phones, centred dialog on wide screens.
@@ -374,55 +422,59 @@ void toast(BuildContext context, String msg) {
 /// On phones the body scrolls inside the sheet when it's taller than the
 /// screen. Pulling down while the body is scrolled to the top drags the whole
 /// sheet and lets go past a threshold to close it, like the handle does.
-/// The bottom padding sits inside the scroll, so content runs to the sheet's
-/// bottom edge instead of stopping above an empty strip.
+/// The sheet floats: there's a gap between it and every edge of the screen,
+/// and above the keyboard.
 ///
 /// [footer], if given, stays pinned under the scroll (e.g. a Done button).
 Future<T?> showPxSheet<T>(BuildContext context, {required String title, required Widget Function(BuildContext) body, Widget Function(BuildContext)? footer}) {
   final wide = MediaQuery.of(context).size.width >= 900;
   Widget content(BuildContext ctx, {ScrollPhysics? physics}) {
-    final mq = MediaQuery.of(ctx);
-    final double bottom = 28.0 + math.max(mq.viewPadding.bottom, mq.viewInsets.bottom);
-    return SafeArea(
-      top: false,
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+    const bottom = 26.0;
+    // Phones on their side: nothing is pinned, or the list would have no room.
+    final pinned = footer != null && MediaQuery.of(ctx).size.height >= 500;
+    return Padding(
+        padding: const EdgeInsets.fromLTRB(26, 12, 26, 0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (!wide)
-              Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
+              Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 18), decoration: BoxDecoration(color: C.quietEdge, borderRadius: BorderRadius.circular(3)))),
             Text(title, style: px(24, w: 700, color: C.accent, height: 1.1)),
-            const SizedBox(height: 14),
+            const SizedBox(height: 18),
             Flexible(
               child: SingleChildScrollView(
                 physics: physics,
-                padding: EdgeInsets.only(bottom: footer == null ? bottom : 16),
-                child: body(ctx),
+                padding: EdgeInsets.only(bottom: pinned ? 18 : bottom),
+                child: footer == null || pinned
+                    ? body(ctx)
+                    : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [body(ctx), const SizedBox(height: 18), footer(ctx)]),
               ),
             ),
-            if (footer != null)
+            if (pinned)
               Container(
                 decoration: const BoxDecoration(border: Border(top: BorderSide(color: C.raised))),
-                padding: EdgeInsets.only(top: 12, bottom: bottom - 10),
+                padding: const EdgeInsets.only(top: 14, bottom: bottom),
                 child: footer(ctx),
               ),
           ],
         ),
-      ),
     );
   }
 
   if (wide) {
+    // Open iPhone Duo: on the right page with the card, clear of the fold.
+    final mq = MediaQuery.of(context);
+    final duo = !kIsWeb && mq.size.height >= 600 && mq.size.height < 740 && mq.size.width > mq.size.height * 1.3;
     return showDialog<T>(
       context: context,
       barrierColor: C.scrim,
       builder: (ctx) => Dialog(
         backgroundColor: C.bg,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22), side: const BorderSide(color: C.raised)),
-        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: Padding(padding: const EdgeInsets.only(top: 18), child: content(ctx))),
+        alignment: duo ? Alignment.centerRight : Alignment.center,
+        insetPadding: duo ? EdgeInsets.fromLTRB(40, 24, 90 + mq.padding.right, 24) : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius), side: const BorderSide(color: C.surfaceEdge)),
+        child: ConstrainedBox(constraints: BoxConstraints(maxWidth: duo ? 368 : 480), child: Padding(padding: const EdgeInsets.only(top: 16), child: content(ctx))),
       ),
     );
   }
@@ -431,7 +483,7 @@ Future<T?> showPxSheet<T>(BuildContext context, {required String title, required
     isScrollControlled: true,
     // Tall sheets stop below the status bar and scroll inside.
     useSafeArea: true,
-    constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * .9),
+    constraints: BoxConstraints(maxWidth: 520, maxHeight: MediaQuery.of(context).size.height * .92),
     // The sheet paints its own background (in _PullToClose) so the whole
     // thing moves when it's pulled down from inside the scroll.
     backgroundColor: Colors.transparent,
@@ -501,13 +553,23 @@ class _PullToCloseState extends State<_PullToClose> with SingleTickerProviderSta
   }
 
   @override
-  Widget build(BuildContext context) => Transform.translate(
-        offset: Offset(0, _dy),
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    // 10 from the edges on phones, 24 from the bottom on bigger screens. A
+    // gesture bar fits in that gap; a tall system bar doesn't.
+    final gap = mq.size.width < 600 ? 10.0 : 24.0;
+    final below = math.max(mq.viewInsets.bottom, mq.viewPadding.bottom > 40 ? mq.viewPadding.bottom : 0.0);
+    return Transform.translate(
+      offset: Offset(0, _dy),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(10, 10, 10, gap + below),
         child: DecoratedBox(
-          decoration: const BoxDecoration(color: C.bg, borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
-          child: widget.builder(_physics),
+          decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(cardRadius), border: Border.all(color: C.surfaceEdge)),
+          child: ClipRRect(borderRadius: BorderRadius.circular(cardRadius), child: widget.builder(_physics)),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// Clamping scroll that hands downward pulls at the top to [_PullToClose].
@@ -545,8 +607,9 @@ class StoreButtons extends StatelessWidget {
   final bool compact;
   final bool stacked;
   final bool fill; // side by side, sharing the full width
+  final double radius;
   final VoidCallback? onAndroid; // also called when the Android button is tapped
-  const StoreButtons({super.key, this.compact = false, this.stacked = false, this.fill = false, this.onAndroid});
+  const StoreButtons({super.key, this.compact = false, this.stacked = false, this.fill = false, this.radius = 12, this.onAndroid});
 
   @override
   Widget build(BuildContext context) {
@@ -560,7 +623,7 @@ class StoreButtons extends StatelessWidget {
             }
           },
           height: compact ? 40 : 52,
-          radius: 12,
+          radius: radius,
           color: C.ink,
           pressedColor: const Color(0xFFDCD6EA),
           padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18),

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry, kIsWeb;
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show SystemChrome, SystemUiMode, SystemUiOverlayStyle, rootBundle;
 
 import 'core/app.dart';
 import 'core/lines.dart';
@@ -21,8 +21,21 @@ import 'ui/shell.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   _registerLicences();
+  // A pet's habitat runs behind the status bar and the gesture bar.
+  if (!kIsWeb) unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   runApp(const PixelPetsApp());
 }
+
+/// Clear system bars with light icons, on every page.
+const _systemBars = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarDividerColor: Colors.transparent,
+  systemNavigationBarIconBrightness: Brightness.light,
+  systemNavigationBarContrastEnforced: false,
+);
 
 /// Adds the bundled art and font licences to Flutter's licence page
 /// (Settings > Open-source licences), so the notices ship with every copy of the app.
@@ -59,9 +72,10 @@ class PixelPetsApp extends StatelessWidget {
         snackBarTheme: const SnackBarThemeData(backgroundColor: C.bubble),
       ),
       home: const Boot(),
-      builder: FrameHud.enabled
-          ? (context, child) => Stack(children: [if (child != null) child, const FrameHud()])
-          : null,
+      builder: (context, child) {
+        final page = FrameHud.enabled ? Stack(children: [if (child != null) child, const FrameHud()]) : child ?? const SizedBox.shrink();
+        return kIsWeb ? page : AnnotatedRegion<SystemUiOverlayStyle>(value: _systemBars, child: page);
+      },
     );
   }
 }

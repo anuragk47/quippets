@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app.dart';
@@ -6,25 +7,48 @@ import '../core/models.dart';
 import '../core/tokens.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
+import 'pet_layout.dart';
 import 'pickers.dart';
 import 'share_card.dart';
 import 'widget_ui.dart';
 
-/// A pet's page. [viewMode] = not adopted yet (opened from All pets):
-/// you can boop it and change what it says, then adopt or swap.
+/// A pet's page: its habitat fills the screen, the pet stands on it, and one
+/// card holds its name, boops, personality, share and one action.
+/// [viewMode] = not adopted yet (opened from All pets): you can boop it and
+/// change what it says, then adopt or swap.
 class PetScreen extends StatelessWidget {
   final String petId;
   final bool viewMode;
-  final bool wide;
+  final PetLayout layout;
   final VoidCallback? onBack;
   final ValueChanged<String>? onAdopted;
 
-  /// Wraps the stage so a parent can tell gestures on it (toss) from swipes.
+  /// The web's top row (Quippets name, app buttons). The apps have none here.
+  final Widget? header;
+
+  /// Wraps the stage, for the first-run tips.
   final GlobalKey? stageKey;
+
+  /// Wraps the card, for the first-run tips and swiping back.
+  final GlobalKey? cardKey;
 
   /// Wraps the personality row, for the first-run tips' spotlight.
   final GlobalKey? personalityKey;
-  const PetScreen({super.key, required this.petId, this.viewMode = false, this.wide = false, this.onBack, this.onAdopted, this.stageKey, this.personalityKey});
+  const PetScreen({
+    super.key,
+    required this.petId,
+    required this.layout,
+    this.viewMode = false,
+    this.onBack,
+    this.onAdopted,
+    this.header,
+    this.stageKey,
+    this.cardKey,
+    this.personalityKey,
+  });
+
+  /// Swiping back starts within this distance of the left edge.
+  static const backEdge = 40.0;
 
   @override
   Widget build(BuildContext context) {
@@ -36,67 +60,67 @@ class PetScreen extends StatelessWidget {
         final s = Pp.state;
         final name = s.nameOf(pet.id, pet.name);
         final mode = Says.parse(s.says[pet.id]);
-        final stageWidget = PetStage(
-          key: ValueKey('stage-${pet.id}'),
-          pet: pet,
-          displayName: name,
-          nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
-          cheesyLine: () => Pp.picker.cheesy(pet),
-          onBoop: () {
-            Pp.state.boop(pet.id);
-          },
-          onLine: (l) => lastLineOf(pet.id).value = l,
-        );
-        final stage = KeyedSubtree(key: stageKey, child: stageWidget);
-        final header = _Header(pet: pet, name: name, viewMode: viewMode);
-        final saysRow = _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name));
-        final share = ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, labelled: wide);
-        // Phones: "They say" with a square share button beside it.
-        // Wide: a full "Share" button under "They say".
-        final saysTarget = KeyedSubtree(key: personalityKey, child: saysRow);
-        final says = wide
-            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [saysTarget, const SizedBox(height: 10), share])
-            : Row(children: [Expanded(child: saysTarget), const SizedBox(width: 8), share]);
-        final cta = _Cta(pet: pet, viewMode: viewMode, onAdopted: onAdopted);
-        const hints = _Hints();
-
-        if (wide) {
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(32, 12, 32, 32),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: stage),
-              const SizedBox(width: 28),
-              SizedBox(
-                width: 340,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (viewMode) _BackLink(onBack: onBack),
-                  header,
-                  const SizedBox(height: 20),
-                  says,
-                  const SizedBox(height: 16),
-                  hints,
-                  const Spacer(),
-                  cta,
-                ]),
+        final pad = MediaQuery.of(context).padding;
+        final l = layout;
+        return Stack(fit: StackFit.expand, children: [
+          Positioned.fill(
+            child: KeyedSubtree(
+              key: stageKey,
+              child: PetStage(
+                key: ValueKey('stage-${pet.id}'),
+                pet: pet,
+                displayName: name,
+                frame: l.frame,
+                edgeGuard: viewMode ? backEdge : 0,
+                nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
+                cheesyLine: () => Pp.picker.cheesy(pet),
+                onBoop: () {
+                  Pp.state.boop(pet.id);
+                },
+                onLine: (l) => lastLineOf(pet.id).value = l,
               ),
-            ]),
-          );
-        }
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (viewMode) _BackLink(onBack: onBack),
-            header,
-            const SizedBox(height: 12),
-            Expanded(child: stage),
-            const SizedBox(height: 8),
-            hints,
-            const SizedBox(height: 10),
-            says,
-            const SizedBox(height: 12),
-            cta,
-          ]),
-        );
+            ),
+          ),
+          if (header != null) Positioned(top: pad.top, left: 0, right: 0, child: header!),
+          if (viewMode)
+            Positioned(
+              top: header != null ? pad.top + 60 : pad.top + (pad.top > 50 ? 0 : 12),
+              left: pad.left + (l.size.width < 600 ? 16 : 32),
+              child: _BackPill(onBack: onBack),
+            ),
+          Positioned(
+            left: l.cardLeft,
+            width: l.cardWidth,
+            bottom: l.cardBottom,
+            child: KeyedSubtree(
+              key: cardKey,
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                  decoration: floating(cardRadius),
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    _Header(pet: pet, name: name, viewMode: viewMode),
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      Expanded(
+                        child: KeyedSubtree(key: personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
+                      ),
+                      const SizedBox(width: 8),
+                      ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
+                    ]),
+                    if (viewMode)
+                      Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
+                    else if (kIsWeb) ...[
+                      if (!l.storeButtons) const Padding(padding: EdgeInsets.only(top: 12), child: _GetAppRow()),
+                    ] else
+                      HomeOffer(pet: pet),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ]);
       },
     );
   }
@@ -114,23 +138,53 @@ class PetScreen extends StatelessWidget {
   }
 }
 
-class _BackLink extends StatelessWidget {
+class _BackPill extends StatelessWidget {
   final VoidCallback? onBack;
-  const _BackLink({this.onBack});
+  const _BackPill({this.onBack});
 
   @override
-  Widget build(BuildContext context) => Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton.icon(
-          onPressed: onBack,
-          icon: const PxIcon('back', size: 14, color: C.mute),
-          label: Text('All pets', style: px(15, color: C.mute)),
-          style: TextButton.styleFrom(
-            minimumSize: const Size(44, 44),
-            padding: const EdgeInsets.only(right: 10),
-            alignment: Alignment.centerLeft,
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        child: DecoratedBox(
+          decoration: floating(999),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onBack,
+              borderRadius: BorderRadius.circular(999),
+              child: SizedBox(
+                height: 46,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 14, right: 18),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const PxIcon('back', size: 14),
+                    const SizedBox(width: 8),
+                    Text('All pets', style: px(15, w: 600)),
+                  ]),
+                ),
+              ),
+            ),
           ),
         ),
+      );
+}
+
+/// The web on narrow windows: opens the sheet with both app buttons.
+class _GetAppRow extends StatelessWidget {
+  const _GetAppRow();
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+        onTap: () => showGetApp(context),
+        height: 48,
+        radius: 18,
+        color: C.bar,
+        border: Border.all(color: C.quietEdge, width: 2),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const PxIcon('download', size: 14, color: C.accent),
+          const SizedBox(width: 10),
+          Text('Get the app', style: px(15, w: 600)),
+        ]),
       );
 }
 
@@ -143,36 +197,51 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Pp.state;
-    return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-      Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Flexible(child: Text(name, overflow: TextOverflow.ellipsis, style: pageTitleStyle())),
-            if (!viewMode)
-              IconButton(
-                tooltip: 'Give a nickname',
-                onPressed: () => _nickname(context, pet),
-                icon: const PxIcon('pencil', size: 16, color: C.mute),
-              ),
-          ]),
-          Text(
-            viewMode ? 'Not adopted yet. Boop away.' : (name != pet.name ? 'Your ${pet.name}' : Pp.reg.collectionOf(pet).name == 'Everyone' ? 'Your pet' : Pp.reg.collectionOf(pet).name),
-            style: px(14, color: C.mute),
-          ),
-        ]),
-      ),
-      // Only this counter rebuilds on a boop.
-      ValueListenableBuilder<int>(
-        valueListenable: s.boopTick,
-        builder: (context, _, __) {
-          final boops = s.boops[pet.id] ?? 0;
-          return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('$boops', style: px(26, w: 700, color: C.accent, height: 1)),
-            Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
-          ]);
-        },
-      ),
-    ]);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Row(children: [
+        Expanded(
+          child: viewMode
+              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24)),
+                  const SizedBox(height: 3),
+                  Text('Not adopted yet', style: px(13, color: C.mute, height: 1.2)),
+                ])
+              : Row(children: [
+                  Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))),
+                  Semantics(
+                    button: true,
+                    label: 'Give a nickname',
+                    child: Tooltip(
+                      message: 'Give a nickname',
+                      excludeFromSemantics: true,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: InkWell(
+                          onTap: () => _nickname(context, pet),
+                          borderRadius: BorderRadius.circular(12),
+                          child: const SizedBox(width: 44, height: 36, child: Center(child: PxIcon('pencil', size: 16, color: C.mute))),
+                        ),
+                      ),
+                    ),
+                  ),
+                ]),
+        ),
+        const SizedBox(width: 8),
+        // Only this counter rebuilds on a boop.
+        ValueListenableBuilder<int>(
+          valueListenable: s.boopTick,
+          builder: (context, _, __) {
+            final boops = s.boops[pet.id] ?? 0;
+            return Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+              Text('$boops', style: px(24, w: 700, color: C.accent, height: 1)),
+              const SizedBox(width: 6),
+              Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
+            ]);
+          },
+        ),
+      ]),
+    );
   }
 
   void _nickname(BuildContext context, Pet pet) {
@@ -231,10 +300,10 @@ class _SaysRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Pressable(
         onTap: onTap,
-        height: 56,
-        color: C.surface,
+        height: 52,
+        radius: 18,
         semanticLabel: 'Personality: $label. Change',
-        // "They say" on top, the choice below, so long names like
+        // "Personality" on top, the choice below, so long names like
         // "This week in history" fit (and end in "…" if they ever don't).
         child: Row(children: [
           Expanded(
@@ -252,44 +321,23 @@ class _SaysRow extends StatelessWidget {
       );
 }
 
-class _Hints extends StatelessWidget {
-  const _Hints();
-
-  @override
-  Widget build(BuildContext context) => Text(
-        'Tap to boop · Hold to pet · Drag to toss · Tap 5× fast',
-        textAlign: TextAlign.center,
-        style: px(12, color: C.mute),
-      );
-}
-
-class _Cta extends StatelessWidget {
+/// Adopts straight away with a free spot; with three pets, asks who goes back.
+class _Adopt extends StatelessWidget {
   final Pet pet;
-  final bool viewMode;
   final ValueChanged<String>? onAdopted;
-  const _Cta({required this.pet, required this.viewMode, this.onAdopted});
+  const _Adopt({required this.pet, this.onAdopted});
 
   @override
-  Widget build(BuildContext context) {
-    final s = Pp.state;
-    if (!viewMode) {
-      // Web: nothing here ("Get the app" is in the header). Android app:
-      // "Add to home screen", hidden once a widget shows this pet.
-      return AddToHomeButton(pet: pet);
-    }
-    if (!s.full) {
-      return PrimaryButton('Adopt ${pet.name}', onTap: () {
+  Widget build(BuildContext context) => PrimaryButton('Adopt ${pet.name}', height: 48, onTap: () {
+        final s = Pp.state;
+        if (s.full) {
+          _swap(context);
+          return;
+        }
         s.adopt(pet.id);
         toast(context, '${pet.name} joined your pets');
         onAdopted?.call(pet.id);
       });
-    }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      PrimaryButton('Adopt ${pet.name}', onTap: () => _swap(context)),
-      const SizedBox(height: 6),
-      Text('You have 3 pets. One goes back to All pets.', textAlign: TextAlign.center, style: px(13, color: C.mute)),
-    ]);
-  }
 
   void _swap(BuildContext context) {
     String? out;

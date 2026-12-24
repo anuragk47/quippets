@@ -14,6 +14,7 @@ import '../core/widget_bridge.dart';
 import '../stage/bubble_fit.dart';
 import '../stage/scene.dart';
 import 'all_screen.dart';
+import 'floating_footer.dart';
 import 'kit.dart';
 import 'share_card.dart';
 import 'widget_ui.dart';
@@ -204,12 +205,12 @@ class _PickScreenState extends State<PickScreen> {
 
     return Scaffold(
       body: Stack(children: [
-        SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 980),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(
+        Positioned.fill(
+          child: SafeArea(
+            bottom: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 980),
                 child: CustomScrollView(slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
@@ -234,7 +235,7 @@ class _PickScreenState extends State<PickScreen> {
                     ),
                   ),
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                    padding: EdgeInsets.fromLTRB(20, 0, 20, FloatingFooter.space(context, 64)),
                     sliver: SliverGrid(
                       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 124, mainAxisExtent: 116, crossAxisSpacing: 10, mainAxisSpacing: 10),
                       delegate: SliverChildBuilderDelegate((context, i) {
@@ -270,39 +271,44 @@ class _PickScreenState extends State<PickScreen> {
                   ),
                 ]),
               ),
-              Container(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-                decoration: const BoxDecoration(color: C.bar, border: Border(top: BorderSide(color: C.raised))),
-                child: Row(children: [
-                  for (var i = 0; i < AppState.maxPets; i++) ...[
-                    Container(
-                      width: 44,
-                      height: 44,
-                      margin: const EdgeInsets.only(right: 6),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: C.raised,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: i < n ? C.accent : C.line, width: 2),
-                      ),
-                      child: i < n ? PetSprite(Pp.reg.byId(_picked[i])!, size: 32) : null,
-                    ),
-                  ],
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: PrimaryButton(
-                      n == 0 ? 'Pick a pet' : 'Adopt $n pet${n > 1 ? 's' : ''}',
-                      height: 52,
-                      onTap: n == 0 ? null : () => Pp.state.finishPick(List.of(_picked)),
-                    ),
+            ),
+          ),
+        ),
+        // One pill: the three spots and the button.
+        FloatingFooter(
+          height: 64,
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: floating(999),
+            child: Row(children: [
+              for (var i = 0; i < AppState.maxPets; i++)
+                Container(
+                  width: 48,
+                  height: 48,
+                  margin: const EdgeInsets.only(right: 6),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: C.raised,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: i < n ? C.accent : C.line, width: 2),
                   ),
-                ]),
+                  child: i < n ? PetSprite(Pp.reg.byId(_picked[i])!, size: 32) : null,
+                ),
+              const SizedBox(width: 2),
+              Expanded(
+                child: PrimaryButton(
+                  n == 0 ? 'Pick a pet' : 'Adopt $n pet${n > 1 ? 's' : ''}',
+                  height: 50,
+                  radius: 999,
+                  onTap: n == 0 ? null : () => Pp.state.finishPick(List.of(_picked)),
+                ),
               ),
             ]),
           ),
         ),
-      ),
-        if (_sayPet != null) _bubble(),
+        // Positioned, so the page keeps its size: a Stack fits itself to any
+        // child that isn't.
+        if (_sayPet != null) Positioned(left: 0, top: 0, child: _bubble()),
       ]),
     );
   }
@@ -347,14 +353,30 @@ class _GetAppScreenState extends State<GetAppScreen> {
     final body = app
         ? '$who a spot on your home screen. You can add $what and boop them whenever.'
         : '$who a spot on your home screen. Get the app to add $what and boop them whenever.';
+    // Phones on their side: the buttons share one row.
+    final short = MediaQuery.sizeOf(context).height < 500;
+    final footerH = short ? 52.0 : 110.0;
+    final add = PrimaryButton('Add $name to home screen', height: 52, radius: 999, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: pet == null ? null : () async {
+      await addToHomeScreen(context, pet);
+      Pp.state.finishGetApp();
+    });
+    final later = SecondaryButton('Maybe later', height: short ? 52 : 48, radius: 999, onTap: Pp.state.finishGetApp);
+    const stores = StoreButtons(fill: true, radius: 999);
+    final go = PrimaryButton('Continue on web', height: 52, radius: 999, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp);
+    final footer = short
+        ? Row(children: app
+            ? [Expanded(child: later), const SizedBox(width: 10), Expanded(flex: 2, child: add)]
+            : [const Expanded(flex: 3, child: stores), const SizedBox(width: 10), Expanded(flex: 2, child: go)])
+        : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: app ? [add, const SizedBox(height: 10), later] : [stores, const SizedBox(height: 10), go]);
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(
-                child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 20), children: [
+      body: Stack(children: [
+        Positioned.fill(
+          child: SafeArea(
+            bottom: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: ListView(padding: EdgeInsets.fromLTRB(20, 32, 20, FloatingFooter.space(context, footerH)), children: [
                   Text('Step 2 of 2', style: px(13, color: C.mute)),
                   const SizedBox(height: 6),
                   Text('Move them in', style: titleStyle(36)),
@@ -376,30 +398,11 @@ class _GetAppScreenState extends State<GetAppScreen> {
                   ],
                 ]),
               ),
-              // Sticky footer, same as step 1.
-              Container(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-                decoration: const BoxDecoration(color: C.bar, border: Border(top: BorderSide(color: C.raised))),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (app) ...[
-                    if (pet != null)
-                      PrimaryButton('Add $name to home screen', height: 52, icon: const PxIcon('plus', size: 14, color: C.onAccent), onTap: () async {
-                        await addToHomeScreen(context, pet);
-                        Pp.state.finishGetApp();
-                      }),
-                    const SizedBox(height: 8),
-                    SecondaryButton('Maybe later', height: 44, onTap: Pp.state.finishGetApp),
-                  ] else ...[
-                    const StoreButtons(fill: true),
-                    const SizedBox(height: 10),
-                    PrimaryButton('Continue on web', height: 52, icon: const PxIcon('globe', size: 16, color: C.onAccent), onTap: Pp.state.finishGetApp),
-                  ],
-                ]),
-              ),
-            ]),
+            ),
           ),
         ),
-      ),
+        FloatingFooter(height: footerH, width: short ? 560 : null, child: footer),
+      ]),
     );
   }
 }

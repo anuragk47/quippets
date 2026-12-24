@@ -1,0 +1,162 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../stage/pet_stage.dart';
+
+/// Where everything goes for a window size: the navigation pill, and on a
+/// pet's page the pet, its card and its habitat's floor.
+///
+/// Three arrangements:
+/// - stacked (phones, tablets, desktop): pill at the bottom, the card above
+///   it, the pet above the card, all centred;
+/// - closed iPhone Duo: the same, with the pill on the right;
+/// - beside (open iPhone Duo, phones on their side): the pet on the left,
+///   the card on the right, the pill on the right edge.
+///
+/// The pet's place depends only on the window, never on what the card shows,
+/// so it doesn't move when the card gets shorter or taller.
+@immutable
+class PetLayout {
+  final Size size;
+
+  /// The navigation pill is on the right edge instead of the bottom.
+  final bool side;
+
+  /// The pet stands left of the card instead of above it.
+  final bool beside;
+
+  /// The pill shows names next to its icons (iPad, desktop).
+  final bool labels;
+
+  /// The web shows Android and iOS buttons at the top right (900 and up).
+  /// Narrower web windows get "Get the app" instead.
+  final bool storeButtons;
+
+  /// The pill's distance from the bottom, and from the right when [side].
+  final double navBottom, navRight;
+
+  /// The card.
+  final double cardLeft, cardWidth, cardBottom;
+
+  /// The pet: feet above the bottom, sprite size, and its middle.
+  final double feet, pet, centerX;
+
+  /// Where the pet's speech may start, from the top.
+  final double top;
+
+  /// The floor's edge, as a fraction of the height.
+  final double horizon;
+
+  const PetLayout._({
+    required this.size,
+    required this.side,
+    required this.beside,
+    required this.labels,
+    required this.storeButtons,
+    required this.navBottom,
+    required this.navRight,
+    required this.cardLeft,
+    required this.cardWidth,
+    required this.cardBottom,
+    required this.feet,
+    required this.pet,
+    required this.centerX,
+    required this.top,
+    required this.horizon,
+  });
+
+  static const sideNavSpace = 90.0;
+  static double navHeight(bool labels) => labels ? 74 : 62;
+
+  /// Space on the right taken by the pill, for pages that scroll.
+  double get listRight => side ? sideNavSpace : 0;
+
+  /// Space at the end of lists, so the last row can clear the pill.
+  double get listBottom => side ? 24 : navBottom + navHeight(labels) + 30;
+
+  StageFrame get frame => StageFrame(feet: feet, pet: pet, centerX: centerX, top: top, horizon: horizon);
+
+  static double _snap(double v) => (v / 16).floorToDouble() * 16;
+
+  /// [pad] is the system's safe area, [textScale] the person's text size.
+  factory PetLayout.of(Size size, {EdgeInsets pad = EdgeInsets.zero, double textScale = 1, bool web = false}) {
+    final w = size.width, h = size.height;
+    final beside = w > h * 1.3 && h < (web ? 600 : 740);
+    final closed = !web && !beside && w >= 440 && w < 600 && h < 720;
+    final side = beside || closed;
+    final labels = !side && w >= (web ? 900 : 740);
+
+    // Gesture bars fit under the pill; a tall system bar pushes it up.
+    final lift = pad.bottom > 40 ? pad.bottom - 16 : 0.0;
+    final navBottom = (beside ? 20.0 : 24.0) + lift;
+    final navRight = 8 + pad.right;
+
+    // The card grows a little with the person's text size.
+    final grow = (textScale - 1).clamp(0.0, .3) * 110;
+
+    final double cardWidth, cardLeft, cardBottom, centerX;
+    if (beside) {
+      cardWidth = min(368.0, w * .42);
+      cardLeft = w - pad.right - sideNavSpace - cardWidth;
+      cardBottom = 20 + lift;
+      centerX = pad.left + (cardLeft - 18 - pad.left) / 2;
+    } else if (closed) {
+      cardWidth = min(360.0, w - sideNavSpace - 16);
+      cardLeft = 16;
+      cardBottom = 20 + lift;
+      centerX = cardLeft + cardWidth / 2;
+    } else {
+      cardWidth = w < 600 ? min(344.0, w - 32) : 400;
+      cardLeft = (w - cardWidth) / 2;
+      cardBottom = navBottom + navHeight(labels) + (labels ? 14 : 12);
+      centerX = w / 2;
+    }
+
+    final top = web ? 56.0 : pad.top + 8;
+    var cap = 208.0;
+    double feet;
+    if (beside) {
+      feet = h >= 600 ? 130 : 48;
+      if (h < 600) cap = min(cap, max(96, _snap(h * .42)));
+    } else if (closed) {
+      feet = 238 + grow;
+      cap = 176;
+    } else {
+      feet = (labels ? 334.0 : 322.0) + grow;
+      if (labels) cap = w >= 1200 && h >= 850 ? 304 : 288;
+      if (labels && h > w && h > 1000) feet += ((h - 900) * .34).clamp(0.0, 110.0);
+      // iPhone Duo held upright: the pet stands on the top half, above the fold.
+      final upright = !web && w >= 600 && w < 740 && h / w > 1.35 && h / w < 1.5;
+      if (upright) feet = max(feet, h / 2 + 12);
+    }
+    if (!beside) feet += lift;
+
+    // Leave room above the pet for a quiz; on short screens settle for less
+    // (a long quiz then comes down over the pet a little).
+    final room = h - top - feet;
+    final pet = min(cap, max(96.0, max(_snap(room - 190), min(160.0, _snap(room - 135)))));
+    final ground = max(feet + 20, h * (beside ? .25 : .38));
+
+    return PetLayout._(
+      size: size,
+      side: side,
+      beside: beside,
+      labels: labels,
+      storeButtons: web && w >= 900,
+      navBottom: navBottom,
+      navRight: navRight,
+      cardLeft: cardLeft,
+      cardWidth: cardWidth,
+      cardBottom: cardBottom,
+      feet: feet,
+      pet: pet,
+      centerX: centerX,
+      top: top,
+      horizon: 1 - ground / h,
+    );
+  }
+
+  /// The person's text size, as a factor, capped where layouts still hold.
+  static double textScaleOf(BuildContext context) => (MediaQuery.textScalerOf(context).scale(24) / 24).clamp(1.0, 1.3);
+}

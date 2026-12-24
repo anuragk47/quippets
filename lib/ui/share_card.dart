@@ -157,7 +157,9 @@ class ShareButton extends StatefulWidget {
   /// Full-width "Share" button with a label (wide layouts) instead of a
   /// square icon button.
   final bool labelled;
-  const ShareButton({super.key, required this.pet, required this.name, this.height = 56, this.labelled = false});
+  final Color color;
+  final double radius;
+  const ShareButton({super.key, required this.pet, required this.name, this.height = 56, this.labelled = false, this.color = C.surface, this.radius = 14});
 
   @override
   State<ShareButton> createState() => _ShareButtonState();
@@ -269,7 +271,8 @@ class _ShareButtonState extends State<ShareButton> {
       return Pressable(
         onTap: _share,
         height: widget.height,
-        color: C.surface,
+        radius: widget.radius,
+        color: widget.color,
         semanticLabel: 'Share ${widget.name}',
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           _busy ? _working : const PxIcon('share', size: 16, color: C.ink),
@@ -283,7 +286,8 @@ class _ShareButtonState extends State<ShareButton> {
       child: Pressable(
         onTap: _share,
         height: widget.height,
-        color: C.surface,
+        radius: widget.radius,
+        color: widget.color,
         padding: EdgeInsets.symmetric(horizontal: widget.height * 0.32),
         semanticLabel: 'Share ${widget.name}',
         child: _busy ? _working : const PxIcon('share', size: 18, color: C.ink),
