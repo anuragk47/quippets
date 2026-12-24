@@ -25,15 +25,28 @@
 
 **Android:** Quippets is in early access on Google Play. Join the tester group, become a tester and install it from Play; the [Android guide](https://anuragk47.github.io/quippets/guide/#android) walks through it in 7 taps. (CI also publishes a sideloadable APK on the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest) for development; it can't update a Play install.)
 
-One Flutter codebase for the web app (live now), Android and iOS. The Android app has a home-screen widget; iOS and its widget come next. See [docs/implementation-plan.md](docs/implementation-plan.md).
+## What your pets do
+
+- **Talk.** Boop one for a line. Pick from seven personalities (Goofball, Sassy, Sweetheart, Mystic, Corporate buddy, Rapper, Brainy), mix your own, or leave it on Random.
+- **Dress the part.** Shades, crowns, wizard hats and a face to match the line.
+- **Play.** Four little games with a new puzzle every midnight, the same for everyone, plus a Quiz that never runs out:
+  - **Secret line-up:** work out which four pets are hiding, and where each one stands.
+  - **One long walk:** find the one route home that eats every treat.
+  - **Seating plan:** seat six fussy pets so they're all happy.
+  - **Chewed word:** your pet ate some of the letters. Use the clue to fill them in.
+- **Live on your home screen.** On Android, boop your pet from a widget. Leave it alone and it nods off in a nightcap.
+
+There are 30 pets to adopt, up to three at a time, plus five Christmas specials until 6 January.
+
+One Flutter codebase makes the web app (live), the Android app (early access) and the iOS app (built, not released yet), with a native home-screen widget on Android and iOS. Early design decisions are in [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Repo layout
 
 | Path | What |
 |---|---|
-| `lib/`, `assets/`, `web/` | The Flutter app (web today; Android and iOS share it) |
-| `android/`, `ios/` | Platform projects. The Android home-screen widget is native Kotlin in `android/app/src/main/kotlin/` |
-| `tools/` | Scripts that rebuild pet files, faces, sounds and the README buttons; `tools/bench/` has the web benchmark and preview screenshots; `tools/android_ci.sh` drives the Android emulator in CI |
+| `lib/`, `assets/`, `web/` | The Flutter app, shared by web, Android and iOS |
+| `android/`, `ios/` | Platform projects. The home-screen widget is native: Kotlin in `android/app/src/main/kotlin/`, Swift in `ios/QuippetsWidget/` and `ios/WidgetShared/` |
+| `tools/` | Scripts that rebuild pet files, faces, sounds, widget art and the README buttons, and check lines and puzzles; `tools/games/` makes the daily puzzles; `tools/bench/` has the web benchmark and preview screenshots; `tools/android_ci.sh` and `tools/ios_ci.sh` drive the Android emulator and iOS simulator in CI |
 | `docs/readme/` | Buttons and screenshots for this README (`tools/build_readme_buttons.py`, `tools/readme_shots.py`) |
 | `docs/` | Implementation plan |
 | `.github/workflows/` | `deploy-web.yml` publishes the site, `android.yml` builds the APK and `ios.yml` builds the iOS app on every push to `main`; `preview.yml` screenshots other branches; `perf.yml` runs the web benchmark on demand |
@@ -56,13 +69,17 @@ flutter run -d chrome
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `flutter build web --base-href /quippets/`, then publish to GitHub Pages. Nothing to do by hand.
+Every push to `main` runs `.github/workflows/deploy-web.yml`: check lines and puzzles, analyze, test, `flutter build web --base-href /quippets/`, then publish to GitHub Pages. Nothing to do by hand.
 
-## What's in v0 (web)
+## Version
 
-- **Onboarding:** pick up to 3 pets, then a "Get the app" step (widgets live in the app) with "Continue on web".
+Android, iOS and web share one version. `tools/version.sh set 1.2.3` changes it everywhere, and CI checks that it matches. The build number is the number of commits, so never force-push `main`.
+
+## What's in the app
+
+- **Onboarding:** pick up to 3 pets, then add one to your home screen (in the app) or get the app (on the web). Quick tips show new pet parents around.
 - **Navigation pill** floating over every page with each adopted pet, All pets and Settings: icons on phones, with names on iPad and desktop, and on the right edge on iPhone Duo and phones held sideways.
-- **Pet pages fill the screen** with the pet's habitat. One card holds its name, boops, personality, share and Add to home screen (`lib/ui/pet_layout.dart` decides where everything goes for each screen size).
+- **Pet pages fill the screen** with the pet's habitat. One card holds its name, boops, share, Personality, Play and, in the app, Add to home screen (`lib/ui/pet_layout.dart` decides where everything goes for each screen size).
 - **Pet pages** with every interaction:
   - tap to boop: move, particles, sound and a line with its category tag
   - tap 5 times fast: the pet bursts into its own pixels and reassembles
@@ -70,16 +87,23 @@ Every push to `main` runs `.github/workflows/deploy-web.yml`: analyze, test, `fl
   - hold to pet: hearts, purring, then a cheesy line about you
   - drag to pick it up, let go to toss it: it bounces off the walls and floor, then waddles back
   - hover (desktop): it leans towards your pointer
-  - leave it alone: it fidgets now and then, and falls asleep after 30 seconds (tap to wake it)
+  - leave it alone: it fidgets, gets bored, then sad, and falls asleep after 30 seconds (tap to wake it)
   - keyboard: Tab to the stage, Enter or Space to boop
-- **Personality:** Random (default), or any mix of 14 kinds of lines grouped into seven personalities: Goofball (Puns, Riddles: two taps, question then answer), Sassy (Gentle roasts, Hot takes), Sweetheart (Cheesy lines, Pep talks), Mystic (Fortune cookie, Quotes), Corporate buddy (Office memes), Rapper (Rap verses, shown on two lines) and Brainy (Fun facts, Quiz: general-knowledge questions with three answer buttons on the pet page, shown as a riddle with A/B/C choices on widgets; New words, This week in history). Pets make their own sounds when you pet, toss or wake them. The pet page shows the personality's name, or Custom for any other mix. In the sheet, your pet shows each personality's face and outfit: a party hat, sparkles, a shirt and tie, shades and a gold chain, glasses.
+- **Personality:** Random (default), or any mix of 14 kinds of lines grouped into seven personalities: Goofball (Puns, Riddles: two taps, question then answer), Sassy (Gentle roasts, Hot takes), Sweetheart (Cheesy lines, Pep talks), Mystic (Fortune cookie, Quotes), Corporate buddy (Office memes), Rapper (Rap verses, shown on two lines) and Brainy (Fun facts, Quiz: general-knowledge questions with three answer buttons on the pet page, shown as a riddle with A/B/C choices on widgets; New words, This week in history). Pets make their own sounds when you pet, toss or wake them. The pet page shows the personality's name, or Custom for any other mix. In the sheet, your pet shows each personality's face and outfit: a party hat, sparkles, an ID card on a lanyard, shades and a gold chain, glasses.
+- **Faces and outfits:** pets change their face to suit the line, and sometimes put something on: shades, a crown, a graduation cap, a wizard hat, headphones and more (`lib/stage/reactions.dart` decides, `lib/stage/wear.dart` draws).
+- **Play:** the four daily games and the Quiz. See [Daily games](#daily-games).
+- **Home-screen widget** (Android and iOS apps, 4×2):
+  - tap to boop: the pet reacts and says its next line; five fast taps make it dizzy
+  - the arrow opens the pet's page, still saying the same line
+  - same faces and outfits as the app, a boop counter, and a scene that follows the clock
+  - left alone, it gets bored after 3 hours and falls asleep after 8 (sooner at night)
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
-- **All pets:** showcased collections on top (Christmas specials right now), filters, a page for each pet you haven't adopted yet, adopt and swap.
-- **Settings:** sound, haptics, change my pets, get the app, credits, start over.
-- **Get the app:** Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android downloads the latest APK until the Play Store listing is live; iOS says coming soon.
+- **All pets:** showcased collections on top (Christmas specials right now), filters, Wake everyone, a page for each pet you haven't adopted yet, adopt and swap.
+- **Settings:** sound and haptics (set separately for widgets on Android), change my pets, add a widget (in the app) or get the app (on the web), save or load a backup file (web only for now), rate on Google Play (Android), credits, start over.
+- **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android opens the [beta guide](https://anuragk47.github.io/quippets/guide/#android) until the Play Store listing is public (`StoreLinks.androidBeta` in `lib/core/config.dart`); iOS says coming soon.
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
 
-Everything is saved in the browser (shared_preferences, which uses localStorage on web).
+Everything is saved on your device with shared_preferences (localStorage on the web).
 
 ## Project layout
 
@@ -94,17 +118,26 @@ lib/
     state.dart           AppState: adopted pets, nicknames, boops, settings, line memory
     sfx.dart             sound effects and haptics
     config.dart          store links and interaction tuning
+    widget_*.dart        what the app shares with home-screen widgets
   stage/
     pet_stage.dart       the interactive pet (all gestures, physics, bubble)
     moves.dart           move library (keyframes)
     particles.dart       particle shapes and physics
+    face.dart            facial expressions
+    wear.dart            outfits: hats, shades, chains...
+    reactions.dart       which face and outfit suit a line
+    scene.dart           habitats, by day, dusk and night
   games/                 the daily games: day, puzzles, rules, and ui/ for their screens
   ui/
-    shell.dart           header, bottom nav, side rail, tab routing
-    pet_screen.dart      pet page + says, nickname and swap sheets
+    shell.dart           page frame, tabs and routing
+    nav_pill.dart        the floating navigation pill
+    pet_layout.dart      where everything goes for each screen size
+    pet_screen.dart      pet page and its card, nickname and swap sheets
+    pickers.dart         the personality picker
     all_screen.dart      All pets, showcases, pet cards
     onboarding.dart      Pick your pets, Get the app
     settings_screen.dart
+    widget_ui.dart       adding a widget from the app
     share_card.dart      the share picture and the share button
     kit.dart             buttons, chips, sheets, toasts, sprites, pixel icons, store buttons
 assets/
@@ -114,10 +147,10 @@ assets/
   lines/*.txt            all the copy, one line each
   games/*.txt            2,920 days of puzzles per game
   sounds/*.wav           synthesised sound effects
-  fonts/                 Pixelify Sans (OFL)
+  fonts/                 Pixelify Sans, and Silkscreen's digits and capitals (OFL)
 web/index.html           the pixel loading screen and link-preview tags
 web/og.png               link-preview picture (tools/build_og_image.py)
-tools/                   scripts that rebuild pets and sounds
+tools/                   scripts that rebuild pets, sounds, puzzles and widget art
 ```
 
 ## Add a pet
@@ -147,7 +180,7 @@ tools/                   scripts that rebuild pets and sounds
 - `sound`: any file name in `assets/sounds` (without `.wav`).
 - `habitat`: land, sea, sky, space or snow (sets the floor colour and the filter).
 - `"new": true` shows a "New" badge on its card.
-- `sounds` (optional): extra noises for the Sounds category, on top of `soundLine`.
+- `sounds` (optional): extra noises, on top of `soundLine`, for the Pick screen and for sharing a pet that hasn't said anything yet.
 - `hello` plus optional `hellos`: what it says when picked on the Pick screen. `byes`: what it says when un-picked (mixed with a few shared goodbyes). Neither repeats back to back.
 - `puns`: about 30 per pet. In Puns mode a pet says one of its own about 40% of the time and a line from the shared `assets/lines/pun.txt` the rest.
 - The sprite grid uses the Pixbits format; `tools/build_pets.py` builds pet files straight from Pixbits' `icons.json`.
@@ -171,7 +204,7 @@ To launch a new batch of pets, add a collection with `showcase: true` and a wind
 **Play** on a pet's card opens four daily games (Secret line-up, One long walk, Seating plan, Chewed word) and a Quiz that never runs out.
 
 - Every puzzle is a row in `assets/games/*.txt`: row 1 is `GameDay.launch` (`lib/games/day.dart`), row 2 the day after, and so on for 2,920 days. Everyone gets the same row, and it changes at local midnight.
-- **Never reorder, delete or edit a row that's been played**, or change the launch date once the games are out. Add new rows at the end. `python3 tools/check_games.py` checks that every puzzle has one answer, none repeats, and played rows match `main`; CI runs it.
+- **Never reorder, delete or edit a row that's been played**, or change the launch date (24 Dec 2026). Add new rows at the end. `python3 tools/check_games.py` checks that every puzzle has one answer, none repeats, and played rows match `main`; CI runs it.
 - `tools/games/` has the generators. Rules are plain Dart in `lib/games/rules.dart`; screens are in `lib/games/ui/`.
 - Only the current puzzle is saved: no streaks or history.
 - The Quiz uses `assets/lines/quiz.txt` and shares what's been seen with the pets and widgets.
