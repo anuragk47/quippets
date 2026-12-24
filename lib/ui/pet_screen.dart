@@ -5,6 +5,7 @@ import '../core/app.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
 import '../core/tokens.dart';
+import '../core/widget_sync.dart';
 import '../stage/pet_stage.dart';
 import 'kit.dart';
 import 'pet_layout.dart';
@@ -78,6 +79,7 @@ class PetScreen extends StatelessWidget {
                   Pp.state.boop(pet.id);
                 },
                 onLine: (l) => lastLineOf(pet.id).value = l,
+                onSaid: (l) => WidgetSync.i.said(pet.id, l),
               ),
             ),
           ),

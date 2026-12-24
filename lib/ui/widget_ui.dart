@@ -73,15 +73,37 @@ class HomeOffer extends StatelessWidget {
   }
 }
 
-/// Adds a widget for the pet you last looked at (Settings).
+/// "Add a widget" in Settings: asks whose, then adds it (Android) or shows how
+/// (iOS). With one pet there's nothing to ask.
 Future<void> addAWidget(BuildContext context) async {
-  final id = Pp.state.lastPet ?? (Pp.state.adopted.isEmpty ? null : Pp.state.adopted.first);
-  final pet = id == null ? null : Pp.reg.byId(id);
-  if (pet == null) {
+  final mine = Pp.state.adopted.map((id) => Pp.reg.byId(id)).whereType<Pet>().toList();
+  if (mine.isEmpty) {
     toast(context, 'Adopt a pet first.');
     return;
   }
-  await addToHomeScreen(context, pet);
+  if (mine.length == 1) return addToHomeScreen(context, mine.first);
+  final placed = await WidgetSync.i.petsOnWidgets();
+  if (!context.mounted) return;
+  // Start on the pet you last looked at, unless it has a widget and another doesn't.
+  final last = mine.where((p) => p.id == Pp.state.lastPet).firstOrNull ?? mine.first;
+  final first = placed.contains(last.id) ? mine.where((p) => !placed.contains(p.id)).firstOrNull ?? last : last;
+  if (WidgetBridge.isIOS) return showAddWidgetHowTo(context, first, choices: mine, placed: placed);
+
+  var pet = first;
+  await showPxSheet<void>(
+    context,
+    title: 'Add a widget',
+    body: (ctx) => StatefulBuilder(
+      builder: (ctx, set) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _PetChoices(label: 'Who goes on your home screen?', pets: mine, picked: pet, placed: placed, onPick: (p) => set(() => pet = p)),
+        const SizedBox(height: 18),
+        PrimaryButton('Add ${Pp.state.nameOf(pet.id, pet.name)} to home screen', onTap: () {
+          Navigator.of(ctx).pop();
+          addToHomeScreen(context, pet);
+        }),
+      ]),
+    ),
+  );
 }
 
 /// Adds a Wide widget for [pet]: Android asks the launcher to place one;
@@ -92,9 +114,9 @@ Future<void> addToHomeScreen(BuildContext context, Pet pet) async {
   if (!ok && context.mounted) toast(context, 'Long-press your home screen, tap Widgets, and find Quippets.');
 }
 
-/// iOS: how to add the Wide widget and put [pet] on it.
-Future<void> showAddWidgetHowTo(BuildContext context, Pet pet) {
-  final name = Pp.state.nameOf(pet.id, pet.name);
+/// iOS: how to add the Wide widget and put [pet] on it. With [choices], you
+/// first pick who it's for, and the steps follow.
+Future<void> showAddWidgetHowTo(BuildContext context, Pet pet, {List<Pet> choices = const [], Set<String> placed = const {}}) {
   const steps = [
     'Touch and hold an empty spot on your home screen until the apps jiggle.',
     'Tap Edit at the top, then Add Widget (or the + button).',
@@ -103,24 +125,71 @@ Future<void> showAddWidgetHowTo(BuildContext context, Pet pet) {
   return showPxSheet<void>(
     context,
     title: 'Add a widget',
-    body: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      for (var i = 0; i < steps.length; i++) ...[
-        _HowToStep(n: i + 1, text: steps[i]),
-        const SizedBox(height: 10),
-      ],
-      _HowToStep(n: steps.length + 1, text: 'Touch and hold the new widget, tap Edit Widget, and pick $name.'),
-      const SizedBox(height: 14),
-      Text('Then tap the widget to boop $name, right from your home screen.', style: px(14, color: C.mute, height: 1.4)),
-      const SizedBox(height: 18),
-      PrimaryButton('Got it', onTap: () => Navigator.of(ctx).pop()),
-    ]),
+    body: (ctx) => StatefulBuilder(builder: (ctx, set) {
+      final name = Pp.state.nameOf(pet.id, pet.name);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (choices.length > 1)
+          _PetChoices(label: 'Who goes on your home screen?', pets: choices, picked: pet, placed: placed, onPick: (p) => set(() => pet = p))
+        else
+          Row(children: [
+            PetSprite(pet, size: 40),
+            const SizedBox(width: 12),
+            Expanded(child: Text('Here\'s how to put $name on your home screen.', style: px(15, height: 1.35))),
+          ]),
+        const SizedBox(height: 18),
+        for (var i = 0; i < steps.length; i++) ...[
+          _HowToStep(n: i + 1, text: steps[i]),
+          const SizedBox(height: 10),
+        ],
+        _HowToStep(n: steps.length + 1, text: 'If it isn\'t $name, touch and hold the widget, tap Edit Widget, and pick $name.', pet: pet),
+        const SizedBox(height: 14),
+        Text('Then tap the widget to boop $name, right from your home screen.', style: px(14, color: C.mute, height: 1.4)),
+        const SizedBox(height: 18),
+        PrimaryButton('Got it', onTap: () => Navigator.of(ctx).pop()),
+      ]);
+    }),
   );
+}
+
+/// Your pets side by side, one picked. [placed]: pets already on a widget.
+class _PetChoices extends StatelessWidget {
+  final String label;
+  final List<Pet> pets;
+  final Pet picked;
+  final Set<String> placed;
+  final ValueChanged<Pet> onPick;
+  const _PetChoices({required this.label, required this.pets, required this.picked, this.placed = const {}, required this.onPick});
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(label, style: px(14, color: C.mute)),
+        const SizedBox(height: 8),
+        // Same height for every tile, with or without the note.
+        IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = 0; i < pets.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: PetChoice(
+                  pet: pets[i],
+                  selected: picked.id == pets[i].id,
+                  note: placed.contains(pets[i].id) ? 'Has a widget' : null,
+                  onTap: () => onPick(pets[i]),
+                ),
+              ),
+            ],
+          ]),
+        ),
+      ]);
 }
 
 class _HowToStep extends StatelessWidget {
   final int n;
   final String text;
-  const _HowToStep({required this.n, required this.text});
+
+  /// Shown at the end of the step, to say which pet to look for.
+  final Pet? pet;
+  const _HowToStep({required this.n, required this.text, this.pet});
 
   @override
   Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -133,6 +202,7 @@ class _HowToStep extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(child: Padding(padding: const EdgeInsets.only(top: 3), child: Text(text, style: px(15, height: 1.35)))),
+        if (pet != null) ...[const SizedBox(width: 10), PetSprite(pet!, size: 32)],
       ]);
 }
 
@@ -154,20 +224,7 @@ Future<void> showWidgetCustomise(BuildContext context, int widgetId) async {
         return Text('Adopt a pet first, then pick who lives on this widget.', style: px(15, color: C.mute, height: 1.4));
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Who lives here?', style: px(14, color: C.mute)),
-        const SizedBox(height: 8),
-        Row(children: [
-          for (var i = 0; i < mine.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: PetChoice(
-                pet: mine[i],
-                selected: pet == mine[i].id,
-                onTap: () => set(() => pet = mine[i].id),
-              ),
-            ),
-          ],
-        ]),
+        _PetChoices(label: 'Who lives here?', pets: mine, picked: mine.firstWhere((p) => p.id == pet, orElse: () => mine.first), onPick: (p) => set(() => pet = p.id)),
         const SizedBox(height: 18),
         PrimaryButton('Save', onTap: () async {
           Navigator.of(ctx).pop();

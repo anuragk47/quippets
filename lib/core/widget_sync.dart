@@ -30,6 +30,7 @@ class WidgetSync with WidgetsBindingObserver {
   static const _queueFormat = 'v3';
   Timer? _debounce;
   bool _running = false;
+  bool _again = false; // asked to sync while one was running
   final Map<String, String> _pushed = {}; // last values sent, to skip no-op writes and redraws
 
   Future<void> start() async {
@@ -48,6 +49,31 @@ class WidgetSync with WidgetsBindingObserver {
   void _soon() {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 1500), sync);
+  }
+
+  /// What each pet last said in the app since the last sync.
+  final Map<String, Line> _said = {};
+
+  /// A pet said [l] on its page. Its widgets say it too from the next sync
+  /// (after a pause in booping, or on leaving the app), in the same write and
+  /// redraw as the new boop count; nothing is sent while booping.
+  void said(String petId, Line l) {
+    if (WidgetBridge.supported) _said[petId] = l;
+  }
+
+  /// What to store so widgets say [l]: their own line and riddle answer keys
+  /// (Android keeps them per widget, iOS per pet). An empty value removes a key.
+  static Map<String, String> saidEntries(String owner, Line l) {
+    final answer = l.flatAnswer;
+    return {
+      'line.$owner': jsonEncode({
+        'tag': answer == null ? l.tag : '${l.tag} · tap to answer',
+        'dot': _hex(l.dot),
+        'text': l.flatText,
+        if (answer != null) 'answer': answer,
+      }),
+      'answer.$owner': answer ?? '',
+    };
   }
 
   static String _hex(Color c) => '#${c.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}';
@@ -73,7 +99,10 @@ class WidgetSync with WidgetsBindingObserver {
 
   /// Pull widget boops in, then push state and top up every queue.
   Future<void> sync() async {
-    if (_running) return;
+    if (_running) {
+      _again = true; // e.g. leaving the app mid-sync: the last line still goes out
+      return;
+    }
     _running = true;
     try {
       final s = Pp.state;
@@ -199,13 +228,25 @@ class WidgetSync with WidgetsBindingObserver {
         'widgetHaptics': s.widgetHaptics,
         'names': {for (final p in Pp.reg.all) p.id: p.name},
       });
+      // The last thing each pet said in the app, for the widgets it's on. Sent
+      // once: after that the widget moves on by itself, and a later sync must
+      // not put an old line back.
+      final said = Map.of(_said);
+      final lines = <String, String>{};
+      for (final w in widgets) {
+        final l = said[w.pet];
+        if (l != null) lines.addAll(saidEntries(WidgetBridge.isIOS ? w.pet! : '${w.id}', l));
+      }
+      said.forEach((id, l) {
+        if (identical(_said[id], l)) _said.remove(id);
+      });
       // Only send what changed, and only redraw widgets when something they
       // show changed (booping in the app used to redraw every widget).
       final changed = {for (final e in out.entries) if (_pushed[e.key] != e.value) e.key: e.value};
-      if (changed.isNotEmpty) {
-        await WidgetBridge.put(changed);
+      if (changed.isNotEmpty || lines.isNotEmpty) {
+        await WidgetBridge.put({...changed, ...lines});
         _pushed.addAll(changed);
-        if (changed.containsKey('state') || changed.containsKey('boopTotals')) await WidgetBridge.refresh();
+        if (lines.isNotEmpty || changed.containsKey('state') || changed.containsKey('boopTotals')) await WidgetBridge.refresh();
       }
       WidgetBridge.changes.value++;
       // Draw any new pet pictures after the queues are out (in the
@@ -217,6 +258,10 @@ class WidgetSync with WidgetsBindingObserver {
       }
     } finally {
       _running = false;
+    }
+    if (_again) {
+      _again = false;
+      await sync();
     }
   }
 

@@ -16,6 +16,7 @@ import 'package:quippets/stage/pet_stage.dart';
 import 'package:quippets/ui/all_screen.dart';
 import 'package:quippets/ui/kit.dart';
 import 'package:quippets/ui/onboarding.dart';
+import 'package:quippets/ui/pickers.dart';
 import 'package:quippets/ui/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -166,6 +167,20 @@ void main() {
       await settle(tester);
       expect(find.text('Change my pets'), findsOneWidget);
       await shot(tester, 'settings');
+
+      // Add a widget asks whose it is; on iOS the steps follow your pick.
+      await tester.ensureVisible(find.text('Add a widget'));
+      await settle(tester);
+      await tester.tap(find.text('Add a widget'));
+      await settle(tester);
+      expect(find.text('Who goes on your home screen?'), findsOneWidget);
+      final choice = find.byWidgetPredicate((w) => w is PetChoice && w.pet.id == 'whale');
+      await tester.ensureVisible(choice);
+      await settle(tester);
+      await tester.tap(choice);
+      await settle(tester);
+      expect(find.textContaining(platform == ios ? 'and pick Whale.' : 'Add Whale to home screen'), findsOneWidget);
+      await shot(tester, 'add-widget');
       await leave(tester);
     });
 
