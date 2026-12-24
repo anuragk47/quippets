@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
+import '../core/state.dart' show shortCount;
 import '../core/tokens.dart';
 import '../core/widget_bridge.dart';
 import '../core/widget_sync.dart';
@@ -293,7 +294,7 @@ class _Header extends StatelessWidget {
                 builder: (context, _, __) {
                   final boops = s.boops[pet.id] ?? 0;
                   return Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                    Text('$boops', style: px(14, w: 700, color: C.accent, height: 1.2)),
+                    Text(shortCount(boops), style: px(14, w: 700, color: C.accent, height: 1.2)),
                     const SizedBox(width: 5),
                     Text(boops == 1 ? 'boop' : 'boops', style: px(14, color: C.mute, height: 1.2)),
                   ]);

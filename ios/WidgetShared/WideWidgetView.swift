@@ -238,9 +238,18 @@ private struct BoopChip: View {
     let count: Int
     let scale: CGFloat
 
+    /// Exact up to 9,999, then 10k, 12.3k, 123k, 1.2M (shortCount in state.dart).
+    static func short(_ n: Int) -> String {
+        if n < 10_000 { return n.formatted() }
+        let unit = n < 1_000_000 ? 1_000 : 1_000_000
+        let mark = n < 1_000_000 ? "k" : "M"
+        let tenths = n / (unit / 10)
+        return tenths >= 1_000 || tenths % 10 == 0 ? "\(tenths / 10)\(mark)" : "\(tenths / 10).\(tenths % 10)\(mark)"
+    }
+
     var body: some View {
         HStack(spacing: 0) {
-            Text(count.formatted())
+            Text(BoopChip.short(count))
                 .font(WidgetFonts.font(size: 12.5 * scale, weight: 700))
                 .foregroundStyle(Color(hex: "#FFCF4A"))
             Text(count == 1 ? " boop" : " boops")
