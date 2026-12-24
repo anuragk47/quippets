@@ -166,11 +166,14 @@ void main() {
         Pp.state.boops[pet] = want - 1;
         await tester.tapAt(at);
         await live(tester, 160);
-        if (moods.contains(shareMoodOf(pet)) && shareWearOf(pet) == wear) break;
+        bool good() => moods.contains(shareMoodOf(pet)) && shareWearOf(pet) == wear;
+        if (good()) {
+          await live(tester, 200);
+          if (good()) break;
+        }
         await live(tester, 1000);
       }
       expect(shareWearOf(pet), wear);
-      await live(tester, 240);
       await save(tester, '$as-a');
       await live(tester, 280);
       await save(tester, '$as-b');
@@ -191,7 +194,7 @@ void main() {
       await show(tester, ['cat', 'whale', 'alien']);
       await boop(tester, 'cat', _l(Cat.pun, 'That boop was purr-fect.'), moods: {'joy', 'laugh'}, as: 'cat');
       await show(tester, ['frog', 'cat', 'bee'], modes: {'frog': 'rap'}, boops: 340);
-      await boop(tester, 'frog', _l(Cat.rap, "Pixel-sized, but my ego's in 4K\nboop me once and I'm hyped all day"), moods: {'cool', 'joy', 'smug', 'mischief'}, wear: 'shades_chain', as: 'frog');
+      await boop(tester, 'frog', _l(Cat.rap, "Big dreams fit in a tiny head\nI rap them all before bed"), moods: {'cool', 'joy', 'smug', 'mischief'}, wear: 'shades_chain', as: 'frog');
       await show(tester, ['whale', 'cat', 'alien'], boops: 262);
       await boop(tester, 'whale', _l(Cat.pun, 'Whale hello there!'), moods: {'joy', 'laugh'}, as: 'whale');
       await show(tester, ['fox', 'cat', 'whale'], modes: {'fox': 'fortune+quote'}, boops: 204);
@@ -254,12 +257,17 @@ void main() {
       await pick('Secret line-up');
       final line = packs.lineupOn(1);
       final h = line.hidden, others = line.pets.where((p) => !h.contains(p)).toList();
-      for (final p in [h[0], h[2], others[0], h[1]]) {
-        await tapOn(RegExp('^${kindOf(p)}(, (hiding|right|not).*)?\$'));
+      for (final guess in [
+        [h[0], h[2], others[0], h[1]],
+        [h[0], h[1], others[1], h[2]],
+      ]) {
+        for (final p in guess) {
+          await tapOn(RegExp('^${kindOf(p)}(, .*)?\$'));
+        }
+        await tester.tap(find.text('Guess'));
+        await settle(tester, 26);
       }
-      await tester.tap(find.text('Guess'));
-      await settle(tester, 26);
-      await tapOn(RegExp('^${kindOf(others[1])}\$'));
+      await tapOn(RegExp('^${kindOf(h[0])}(, .*)?\$'));
       await settle(tester);
       await save(tester, 'lineup');
       await back();
