@@ -597,7 +597,7 @@ class _TailPainter extends CustomPainter {
 }
 
 /// A small pill: yellow by default ("Mine"), or a collection's own colour
-/// with cream text and an optional pixel icon ("Limited").
+/// with cream text and an optional pixel icon ("Christmas").
 Widget collectionTag(String t, {Color? bg, String? icon, double size = 11}) {
   final fg = bg == null ? C.onAccent : (bg == C.sky ? const Color(0xFF10213A) : const Color(0xFFFFF3DC));
   return Container(
@@ -614,7 +614,7 @@ Widget collectionTag(String t, {Color? bg, String? icon, double size = 11}) {
 }
 
 /// Habitat filter tabs. A habitat whose pets all belong to an active showcase
-/// collection (Snow during Christmas) is shown under that collection's name
+/// collection (Snow, whose pets are all Christmas ones) is shown under that collection's name
 /// and moved to the front.
 List<(String, String)> habitatTabs(Iterable<Pet> pets, DateTime now) {
   final seasonal = <(String, String)>[];

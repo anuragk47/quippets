@@ -1,10 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quippets/core/models.dart';
+import 'package:quippets/core/registry.dart';
 
 void main() {
-  test('Christmas window wraps the new year', () {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('Christmas pets are here all year, with no tag', () async {
+    final reg = await PetRegistry.load();
+    for (final now in [DateTime(2026, 12, 24), DateTime(2027, 1, 7), DateTime(2027, 7, 1)]) {
+      final pets = reg.visible(now, const <String>{});
+      expect(pets.length, reg.all.length);
+      final xmas = pets.where((p) => p.collectionId == 'christmas').toList();
+      expect(xmas.length, 5);
+      for (final p in xmas) {
+        expect(reg.badgeFor(p, now), isNull);
+      }
+    }
+  });
+
+  test('a date window can wrap the new year', () {
     final c = PetCollection(
-      id: 'christmas', name: 'Christmas specials', blurb: '', showcase: true,
+      id: 'winter', name: 'Winter specials', blurb: '', showcase: true,
       from: '12-01', to: '01-06', hideOutsideWindow: true, badge: 'Limited', petIds: const [],
     );
     expect(c.isActive(DateTime(2026, 12, 12)), isTrue);

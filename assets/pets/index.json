@@ -3,21 +3,15 @@
   {
    "id": "christmas",
    "name": "Christmas specials",
-   "blurb": "Here for the holidays. Adopt one before they head home.",
+   "blurb": "The holiday gang, here all year.",
    "showcase": true,
-   "from": "12-01",
-   "to": "01-06",
-   "hideOutsideWindow": true,
-   "badge": "Limited",
    "pets": [
     "christmas/elf.json",
     "christmas/reindeer.json",
     "christmas/gingerbread-man.json",
     "christmas/polar-bear.json",
     "christmas/snowman.json"
-   ],
-   "badgeColor": "#E0533D",
-   "badgeIcon": "flake"
+   ]
   },
   {
    "id": "core",
