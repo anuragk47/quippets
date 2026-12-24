@@ -36,7 +36,7 @@
   - **Chewed word:** your pet ate some of the letters. Use the clue to fill them in.
 - **Live on your home screen.** On Android, boop your pet from a widget. Leave it alone and it nods off in a nightcap.
 
-There are 30 pets to adopt, up to three at a time, plus five Christmas specials until 6 January.
+There are 35 pets to adopt, up to three at a time, including five Christmas ones that stay all year. More are coming.
 
 One Flutter codebase makes the web app (live), the Android app (early access) and the iOS app (built, not released yet), with a native home-screen widget on Android and iOS. Early design decisions are in [docs/implementation-plan.md](docs/implementation-plan.md).
 
@@ -98,7 +98,7 @@ Android, iOS and web share one version. `tools/version.sh set 1.2.3` changes it 
   - same faces and outfits as the app, a boop counter, and a scene that follows the clock
   - left alone, it gets bored after 3 hours and falls asleep after 8 (sooner at night)
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
-- **All pets:** showcased collections on top (Christmas specials right now), filters, Wake everyone, a page for each pet you haven't adopted yet, adopt and swap.
+- **All pets:** showcased collections on top (the Christmas pets), filters, Wake everyone, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound and haptics (set separately for widgets on Android), change my pets, add a widget (in the app) or get the app (on the web), save or load a backup file (web only for now), rate on Google Play (Android), credits, start over.
 - **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android opens the [beta guide](https://anuragk47.github.io/quippets/guide/#android) until the Play Store listing is public (`StoreLinks.androidBeta` in `lib/core/config.dart`); iOS says coming soon.
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
@@ -143,7 +143,7 @@ lib/
 assets/
   pets/index.json        collections and their pet files
   pets/core/*.json       the 30 core pets
-  pets/christmas/*.json  5 Christmas specials (1 Dec to 6 Jan)
+  pets/christmas/*.json  5 Christmas pets
   lines/*.txt            all the copy, one line each
   games/*.txt            2,920 days of puzzles per game
   sounds/*.wav           synthesised sound effects
@@ -194,7 +194,7 @@ A collection in `assets/pets/index.json` can have:
 - `"showcase": true`: shown as a banner at the top of All pets while active
 - `"from": "12-01", "to": "01-06"`: its active window (MM-DD; it can wrap over New Year)
 - `"hideOutsideWindow": true`: hidden outside the window, unless already adopted
-- `"badge": "Limited"`: the badge on its cards while showcased
+- `"badge": "Christmas"`: the badge on its cards while showcased
 - `"badgeColor": "#E0533D"` and `"badgeIcon": "flake"`: the badge colour (also used for the showcase border and title) and an optional pixel icon (any `PxIcon` name)
 
 To launch a new batch of pets, add a collection with `showcase: true` and a window, and list it first.
