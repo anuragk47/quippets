@@ -127,7 +127,7 @@ class _PetScreenState extends State<PetScreen> {
                   displayName: name,
                   frame: l.frameAt(down),
                   boops: _boops,
-                  edgeGuard: viewMode ? backEdge : 0,
+                  edgeGuard: viewMode ? PetScreen.backEdge : 0,
                   nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
                   cheesyLine: () => Pp.picker.cheesy(pet),
                   onBoop: () {
