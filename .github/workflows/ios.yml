@@ -1,6 +1,6 @@
 name: iOS app
 
-# Builds the iOS app and its Wide widget on a Mac runner (no signing):
+# Builds the iOS app and its widget on a Mac runner (no signing):
 # - a simulator build, installed on a simulator where the widget gallery
 #   (every widget state) and the app are screenshotted,
 # - a release build for devices, to catch release-only compile errors.

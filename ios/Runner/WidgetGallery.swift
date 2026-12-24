@@ -1,9 +1,9 @@
 import SwiftUI
 import UIKit
 
-/// A screen that draws the Wide widget in every state, for screenshots in CI
+/// A screen that draws the widget in every state and size, for screenshots in CI
 /// (like Android's WidgetGalleryActivity). Launch the app with
-/// `-quippetsWidgetGallery <page>` (pages 1...WidgetGallery.pages).
+/// `-quippetsWidgetGallery <page>` (pages 1 to 6, the same as in tools/ios_ci.sh).
 enum WidgetGallery {
     private static var shown = false
 
@@ -15,8 +15,6 @@ enum WidgetGallery {
         host.modalPresentationStyle = .fullScreen
         vc.present(host, animated: false)
     }
-
-    static let pages = 6
 
     /// Sizes on real devices: the last pages use the smallest iPad's, where
     /// long lines have the least room, and the two bigger widgets.

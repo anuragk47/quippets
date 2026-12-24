@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Everything one Wide widget frame shows.
+/// Everything one widget frame shows, at any size.
 struct WideModel: Hashable {
     enum Mode: Hashable { case normal, empty, swapped }
 
@@ -384,7 +384,7 @@ struct SpeechBubble: View {
             tagRow
             Text(line.text)
                 .font(WidgetFonts.font(size: size, weight: 600))
-                .foregroundStyle(Color(hex: "#1A1430"))
+                .foregroundStyle(Color.onBubble)
                 .lineSpacing(size * 0.12)
                 .lineLimit(lines)
                 .truncationMode(.tail)
@@ -400,7 +400,7 @@ struct SpeechBubble: View {
             Rectangle().fill(Color(hex: line.dot)).frame(width: 5 * scale, height: 5 * scale)
             Text(line.tag)
                 .font(WidgetFonts.font(size: 10.5 * scale, weight: 700))
-                .foregroundStyle(Color(hex: "#1A1430").opacity(0.65))
+                .foregroundStyle(Color.onBubble.opacity(0.65))
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
@@ -413,10 +413,10 @@ struct SpeechBubble: View {
                 .fill(Color.black.opacity(0.25))
                 .offset(y: 3)
             RoundedRectangle(cornerRadius: 9 * scale, style: .continuous)
-                .fill(Color(hex: "#F4EFFC"))
+                .fill(Color.bubble)
             if tail != .none {
                 BubbleTail(down: tail == .down)
-                    .fill(Color(hex: "#F4EFFC"))
+                    .fill(Color.bubble)
                     .frame(width: tail == .down ? 14 : 8 * scale, height: 10 * scale)
                     .offset(x: tail == .down ? 0 : -7 * scale, y: tail == .down ? 9 * scale : -6 * scale)
             }

@@ -2,10 +2,10 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// The home-screen widget: Wide, Large and (on iPad) Extra Large. Tap the pet to boop it: it reacts with a
-/// happy face and particles and says the next line the app queued. Five fast
-/// taps make it dizzy. The arrow opens the pet's page, still saying the line
-/// on show. Pick who lives here with "Edit Widget".
+/// The home-screen widget: Wide, Large and (on iPad) Extra Large. Tap the pet
+/// to boop it: it reacts with a happy face and particles and says the next line
+/// the app queued. Five fast taps make it dizzy. The arrow opens the pet's page,
+/// still saying the line on show. Pick who lives here with "Edit Widget".
 @main
 struct QuippetsWidgetBundle: WidgetBundle {
     var body: some Widget {

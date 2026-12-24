@@ -1,4 +1,3 @@
-import CoreText
 import Foundation
 import SwiftUI
 import UIKit
@@ -22,8 +21,6 @@ struct WPet: Hashable {
 
 enum WidgetPets {
     private static let data: (pets: [String: WPet], particleColors: [String: Int]) = load()
-
-    static var all: [String: WPet] { data.pets }
 
     static func byId(_ id: String?) -> WPet? { id.flatMap { data.pets[$0] } }
 
@@ -71,6 +68,10 @@ enum WidgetFonts {
 }
 
 extension Color {
+    /// The speech bubble and its text.
+    static let bubble = Color(hex: "#F4EFFC")
+    static let onBubble = Color(hex: "#1A1430")
+
     /// "#RRGGBB" (or "RRGGBB"); grey if it doesn't parse.
     init(hex: String) {
         let s = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex

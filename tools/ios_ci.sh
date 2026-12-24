@@ -27,7 +27,7 @@ xcrun simctl install "$UDID" "$APP"
 
 shot() { xcrun simctl io "$UDID" screenshot "shots/$1.png" >/dev/null 2>&1; echo "shot $1"; }
 
-# Widget gallery: every state the Wide widget can be in.
+# Widget gallery: every state and size of the widget.
 for page in 1 2 3 4 5 6; do
   xcrun simctl launch "$UDID" $BUNDLE -quippetsWidgetGallery $page
   sleep 10
