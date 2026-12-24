@@ -35,8 +35,9 @@ void main() {
     'iphone': (Size(402, 874), EdgeInsets.only(top: 59, bottom: 34), ios),
     'iphone-se': (Size(375, 667), EdgeInsets.only(top: 20), ios),
     'iphone-landscape': (Size(874, 402), EdgeInsets.only(left: 59, right: 59, bottom: 21), ios),
-    'duo-closed': (Size(466, 678), EdgeInsets.only(top: 20, bottom: 20), ios),
-    'duo-open': (Size(951, 669), EdgeInsets.only(top: 20, bottom: 20), ios),
+    // The strip with the camera, time and status is a right safe area.
+    'duo-closed': (Size(466, 678), EdgeInsets.only(top: 20, right: 84, bottom: 20), ios),
+    'duo-open': (Size(951, 669), EdgeInsets.only(top: 20, right: 84, bottom: 20), ios),
     'duo-upright': (Size(669, 951), EdgeInsets.only(top: 32, bottom: 20), ios),
     'android': (Size(412, 915), EdgeInsets.only(top: 36, bottom: 24), android),
     'android-small-buttons': (Size(360, 640), EdgeInsets.only(top: 24, bottom: 48), android),

@@ -29,6 +29,36 @@ void main() {
     expect(upright.feet, greaterThan(951 / 2)); // above the fold
   });
 
+  test('iPhone Duo: the pill sits in the strip with the status, clear of the card', () {
+    for (final right in [84.0, 96.0]) {
+      for (final size in [const Size(466, 678), const Size(951, 669)]) {
+        final l = PetLayout.of(size, pad: EdgeInsets.only(top: 20, right: right, bottom: 20));
+        final why = '$size, strip $right';
+        final pill = size.width - l.navRight - PetLayout.navHeight(false);
+        expect(l.side, isTrue, reason: why);
+        expect(pill, greaterThanOrEqualTo(size.width - right), reason: why); // in the strip
+        expect(l.navRight, closeTo(pill - (size.width - right), .01), reason: why); // in its middle
+        expect(l.cardLeft + l.cardWidth, lessThanOrEqualTo(size.width - right), reason: why);
+        expect(l.cardWidth, greaterThanOrEqualTo(345), reason: why);
+        expect(l.centerX + l.pet / 2, lessThan(size.width - right), reason: why);
+        expect(l.listRight, lessThan(10), reason: why); // the safe area does the rest
+        expect(l.navTop, PetLayout.stripTop, reason: why);
+        // Five icons fit under the status.
+        expect(size.height - l.navBottom - l.navTop, greaterThan(300), reason: why);
+      }
+    }
+    // The strip on the left (the left app of two): still clear of the card.
+    final l = PetLayout.of(const Size(475, 669), pad: const EdgeInsets.only(left: 84, top: 20, bottom: 20));
+    expect(l.cardLeft, 100);
+    expect(l.cardLeft + l.cardWidth, lessThanOrEqualTo(475 - 90));
+  });
+
+  test('an iPhone on its side keeps the pill beside the island', () {
+    final l = PetLayout.of(const Size(874, 402), pad: const EdgeInsets.only(left: 59, right: 59, bottom: 21));
+    expect((l.navRight, l.listRight, l.navTop), (67.0, 90.0, 8.0));
+    expect(l.cardLeft + l.cardWidth, 874 - 59 - 90);
+  });
+
   test('iPad and desktop: names in the pill, a 400 wide card', () {
     for (final (size, web) in [(const Size(1210, 834), false), (const Size(834, 1210), false), (const Size(1440, 900), true)]) {
       final l = PetLayout.of(size, pad: web ? EdgeInsets.zero : const EdgeInsets.only(top: 24, bottom: 20), web: web);
