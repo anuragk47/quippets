@@ -121,8 +121,7 @@ void main() {
       await show(tester, const Shell());
       await shot(tester, 'pet');
 
-      // Boop the pet, then its card (the count, and the space beside a
-      // button). The pet moves down when the row under Personality goes away.
+      // Boop the pet. It stays put, then moves down when the row under Personality goes away.
       StageFrame frame() => tester.widget<PetStage>(find.byType(PetStage)).frame!;
       final stage = frame();
       await tester.tapAt(Offset(stage.centerX, size.height - stage.feet - stage.pet / 2));
@@ -130,18 +129,10 @@ void main() {
       expect(Pp.state.boops['cat'], 129);
       await shot(tester, 'boop');
       expect(frame(), stage);
+      // Only the pet boops: the count on its card is just a count.
       await tester.tap(find.text('129'));
-      await tester.pump(const Duration(milliseconds: 60));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('+1'), findsOneWidget);
-      await shot(tester, 'count');
       await settle(tester);
-      expect(find.text('+1'), findsNothing);
-      expect(Pp.state.boops['cat'], 130);
-      await tester.tapAt(tester.getTopLeft(find.text('Personality')) - const Offset(24, 0));
-      await settle(tester);
-      expect(Pp.state.boops['cat'], 131);
-      expect(find.text('Or build a personality'), findsNothing);
+      expect(Pp.state.boops['cat'], 129);
       expect(icon('close'), findsOneWidget);
       await tester.tap(icon('close'));
       await settle(tester);
@@ -149,7 +140,6 @@ void main() {
       final low = PetLayout.of(size, pad: pad).low;
       expect(frame().feet, closeTo(stage.feet - low, .01));
       expect((frame().pet, frame().horizon), (stage.pet, stage.horizon));
-      expect(Pp.state.boops['cat'], 131);
       await shot(tester, 'dismissed');
 
       await tester.tap(find.text('Personality'));

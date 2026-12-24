@@ -50,11 +50,6 @@ class StageFrame {
   int get hashCode => Object.hash(feet, pet, centerX, top, horizon);
 }
 
-/// Lets something outside a [PetStage] boop its pet, like a tap on it would.
-class BoopSignal extends ChangeNotifier {
-  void boop() => notifyListeners();
-}
-
 /// The interactive home of one pet.
 ///
 /// Interactions: tap = boop (move, particles, sound, line) · 5 fast taps =
@@ -86,9 +81,6 @@ class PetStage extends StatefulWidget {
   /// (swipe back on a pet opened from All pets).
   final double edgeGuard;
 
-  /// Boops the pet from outside the stage (tapping its card).
-  final BoopSignal? boops;
-
   const PetStage({
     super.key,
     required this.pet,
@@ -100,7 +92,6 @@ class PetStage extends StatefulWidget {
     this.onLine,
     this.frame,
     this.edgeGuard = 0,
-    this.boops,
   });
 
   @override
@@ -291,7 +282,6 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _lineFace.remove(widget.pet.id);
     _ticker = createTicker(_tick)..start();
     WidgetBridge.openedLine.addListener(_takeOpenedLine);
-    widget.boops?.addListener(_boop);
     // After the first frame, so the share button (built later) sees the line.
     WidgetsBinding.instance.addPostFrameCallback((_) => _takeOpenedLine());
   }
@@ -309,10 +299,6 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   void didUpdateWidget(PetStage old) {
     super.didUpdateWidget(old);
     _wake();
-    if (old.boops != widget.boops) {
-      old.boops?.removeListener(_boop);
-      widget.boops?.addListener(_boop);
-    }
     if (old.pet.id != widget.pet.id) {
       _move = null;
       _parts.clear();
@@ -342,7 +328,6 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
   void dispose() {
     _ambient?.cancel();
     WidgetBridge.openedLine.removeListener(_takeOpenedLine);
-    widget.boops?.removeListener(_boop);
     _ticker.dispose();
     _frame.dispose();
     for (final p in _spritePics.values) {

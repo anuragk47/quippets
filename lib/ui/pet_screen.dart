@@ -57,7 +57,6 @@ class PetScreen extends StatefulWidget {
 }
 
 class _PetScreenState extends State<PetScreen> {
-  final _boops = BoopSignal();
   final _stage = GlobalKey(); // the pet carries on when the glide restarts
 
   /// Pets that live on a home-screen widget; null until first asked. Kept
@@ -75,7 +74,6 @@ class _PetScreenState extends State<PetScreen> {
   @override
   void dispose() {
     WidgetBridge.changes.removeListener(_checkWidgets);
-    _boops.dispose();
     super.dispose();
   }
 
@@ -126,7 +124,6 @@ class _PetScreenState extends State<PetScreen> {
                   pet: pet,
                   displayName: name,
                   frame: l.frameAt(down),
-                  boops: _boops,
                   edgeGuard: viewMode ? PetScreen.backEdge : 0,
                   nextLine: () => Pp.picker.next(pet, Says.parse(Pp.state.says[pet.id]), Pp.state.nameOf(pet.id, pet.name)),
                   cheesyLine: () => Pp.picker.cheesy(pet),
@@ -153,36 +150,26 @@ class _PetScreenState extends State<PetScreen> {
               key: widget.cardKey,
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.3,
-                // Anywhere on the card that isn't a button boops the pet too.
-                // (Screen readers have the pet itself for that.)
-                child: MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    excludeFromSemantics: true,
-                    onTap: _boops.boop,
-                    child: Container(
-                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-                      decoration: floating(cardRadius),
-                      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                        _Header(pet: pet, name: name, viewMode: viewMode, onBoop: _boops.boop),
-                        const SizedBox(height: 12),
-                        Row(children: [
-                          Expanded(
-                            child: KeyedSubtree(key: widget.personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
-                          ),
-                          const SizedBox(width: 8),
-                          ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
-                        ]),
-                        if (viewMode)
-                          Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
-                        else if (getApp)
-                          const Padding(padding: EdgeInsets.only(top: 12), child: _GetAppRow())
-                        else if (homeOffer)
-                          HomeOffer(pet: pet),
-                      ]),
-                    ),
-                  ),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                  decoration: floating(cardRadius),
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    _Header(pet: pet, name: name, viewMode: viewMode),
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      Expanded(
+                        child: KeyedSubtree(key: widget.personalityKey, child: _SaysRow(label: mode.label, onTap: () => _openSays(context, pet, name))),
+                      ),
+                      const SizedBox(width: 8),
+                      ShareButton(key: ValueKey('share-${pet.id}'), pet: pet, name: name, height: 52, radius: 18, color: C.raised),
+                    ]),
+                    if (viewMode)
+                      Padding(padding: const EdgeInsets.only(top: 12), child: _Adopt(pet: pet, onAdopted: onAdopted))
+                    else if (getApp)
+                      const Padding(padding: EdgeInsets.only(top: 12), child: _GetAppRow())
+                    else if (homeOffer)
+                      HomeOffer(pet: pet),
+                  ]),
                 ),
               ),
             ),
@@ -259,25 +246,23 @@ class _Header extends StatelessWidget {
   final Pet pet;
   final String name;
   final bool viewMode;
-  final VoidCallback onBoop;
-  const _Header({required this.pet, required this.name, required this.viewMode, required this.onBoop});
+  const _Header({required this.pet, required this.name, required this.viewMode});
 
   @override
   Widget build(BuildContext context) {
-    // Long names shrink a little rather than being cut off.
-    final title = FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(name, maxLines: 1, style: pageTitleStyle(24)));
+    final s = Pp.state;
     return Padding(
-      padding: const EdgeInsets.only(left: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Row(children: [
         Expanded(
           child: viewMode
               ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  title,
+                  Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24)),
                   const SizedBox(height: 3),
                   Text('Not adopted yet', style: px(13, color: C.mute, height: 1.2)),
                 ])
               : Row(children: [
-                  Flexible(child: title),
+                  Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))),
                   Semantics(
                     button: true,
                     label: 'Give a nickname',
@@ -289,15 +274,26 @@ class _Header extends StatelessWidget {
                         child: InkWell(
                           onTap: () => _nickname(context, pet),
                           borderRadius: BorderRadius.circular(12),
-                          child: const SizedBox(width: 40, height: 36, child: Center(child: PxIcon('pencil', size: 16, color: C.mute))),
+                          child: const SizedBox(width: 44, height: 36, child: Center(child: PxIcon('pencil', size: 16, color: C.mute))),
                         ),
                       ),
                     ),
                   ),
                 ]),
         ),
-        const SizedBox(width: 6),
-        _BoopButton(petId: pet.id, name: name, onBoop: onBoop),
+        const SizedBox(width: 8),
+        // Only this counter rebuilds on a boop.
+        ValueListenableBuilder<int>(
+          valueListenable: s.boopTick,
+          builder: (context, _, __) {
+            final boops = s.boops[pet.id] ?? 0;
+            return Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+              Text('$boops', style: px(24, w: 700, color: C.accent, height: 1)),
+              const SizedBox(width: 6),
+              Text(boops == 1 ? 'boop' : 'boops', style: px(13, color: C.mute)),
+            ]);
+          },
+        ),
       ]),
     );
   }
@@ -347,96 +343,6 @@ class _Header extends StatelessWidget {
         ]);
       }),
     );
-  }
-}
-
-/// The boop count, which is also a button that boops. However the pet gets
-/// booped, the number pops and a "+1" floats up from it.
-class _BoopButton extends StatefulWidget {
-  final String petId;
-  final String name;
-  final VoidCallback onBoop;
-  const _BoopButton({required this.petId, required this.name, required this.onBoop});
-
-  @override
-  State<_BoopButton> createState() => _BoopButtonState();
-}
-
-class _BoopButtonState extends State<_BoopButton> with SingleTickerProviderStateMixin {
-  late final _pop = AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
-  late int _count = _now;
-  int _added = 1;
-
-  int get _now => Pp.state.boops[widget.petId] ?? 0;
-
-  @override
-  void initState() {
-    super.initState();
-    Pp.state.boopTick.addListener(_changed);
-  }
-
-  @override
-  void dispose() {
-    Pp.state.boopTick.removeListener(_changed);
-    _pop.dispose();
-    super.dispose();
-  }
-
-  void _changed() {
-    final n = _now;
-    if (n == _count) return;
-    final added = n - _count;
-    setState(() {
-      _count = n;
-      _added = added;
-    });
-    if (added > 0 && !MediaQuery.of(context).disableAnimations) _pop.forward(from: 0);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final number = Text('$_count', style: px(20, w: 700, color: C.accent, height: 1));
-    final plus = ExcludeSemantics(child: Text('+$_added', style: px(18, w: 700, color: C.accent, height: 1)));
-    return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-      Pressable(
-        onTap: widget.onBoop,
-        height: 38,
-        radius: 14,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        semanticLabel: 'Boop ${widget.name}',
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          AnimatedBuilder(
-            animation: _pop,
-            // Up quickly, then settles.
-            builder: (context, child) {
-              final t = _pop.isAnimating ? (_pop.value / .45).clamp(0.0, 1.0) : 1.0;
-              final up = t < .3 ? t / .3 : 1 - Curves.easeOut.transform((t - .3) / .7);
-              return Transform.scale(scale: 1 + .18 * up, child: child);
-            },
-            child: number,
-          ),
-          const SizedBox(width: 5),
-          Text(_count == 1 ? 'boop' : 'boops', style: px(12, color: C.mute, height: 1)),
-        ]),
-      ),
-      Positioned(
-        top: -14,
-        child: IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _pop,
-            builder: (context, child) {
-              if (!_pop.isAnimating) return const SizedBox.shrink();
-              final t = _pop.value;
-              return Transform.translate(
-                offset: Offset(0, -22 * Curves.easeOut.transform(t)),
-                child: Opacity(opacity: t < .55 ? 1 : (1 - t) / .45, child: child),
-              );
-            },
-            child: plus,
-          ),
-        ),
-      ),
-    ]);
   }
 }
 
