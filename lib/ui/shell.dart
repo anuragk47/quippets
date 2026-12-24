@@ -193,7 +193,7 @@ class _ShellState extends State<Shell> {
             ),
           )
         else
-          Positioned.fill(key: const ValueKey('page-list'), child: _list(l)),
+          Positioned.fill(key: const ValueKey('page-list'), child: RepaintBoundary(child: _list(l))),
         if (v != null)
           Positioned.fill(
             key: const ValueKey('page-view'),
@@ -221,7 +221,9 @@ class _ShellState extends State<Shell> {
           child: Center(
             widthFactor: l.side ? 1 : null,
             heightFactor: 1,
-            child: _NavPill(
+            // Its own layer: nothing here changes while a page scrolls or a pet plays.
+            child: RepaintBoundary(
+              child: _NavPill(
               tab: onPet ? NavTab.pet : _tab,
               petId: _petId,
               vertical: l.side,
@@ -230,7 +232,7 @@ class _ShellState extends State<Shell> {
               onPet: _openPet,
               onAll: _goAll,
               onSettings: () => setState(() => _tab = NavTab.settings),
-            ),
+            )),
           ),
         ),
       ]),
@@ -269,7 +271,7 @@ class _ShellState extends State<Shell> {
           ]),
         ),
       ),
-      if (!l.side) const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: BottomFade()),
+      if (!l.side) const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: RepaintBoundary(child: BottomFade())),
     ]);
   }
 }
