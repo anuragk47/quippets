@@ -57,7 +57,16 @@ enum WidgetPets {
 /// code only show up in the simulator.
 enum WidgetFonts {
     static func font(size: CGFloat, weight: CGFloat) -> Font {
-        .custom(weight >= 700 ? "QuippetsWidget-Bold" : "QuippetsWidget-SemiBold", fixedSize: size)
+        .custom(name(weight), fixedSize: size)
+    }
+
+    /// The same font, for measuring.
+    static func uiFont(size: CGFloat, weight: CGFloat) -> UIFont {
+        UIFont(name: name(weight), size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+    }
+
+    private static func name(_ weight: CGFloat) -> String {
+        weight >= 700 ? "QuippetsWidget-Bold" : "QuippetsWidget-SemiBold"
     }
 }
 

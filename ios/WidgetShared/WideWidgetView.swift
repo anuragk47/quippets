@@ -210,7 +210,7 @@ struct WideWidgetView: View {
 
                 if let line = model.line, lay.bubble.width >= 60 {
                     SpeechBubble(line: line, tail: model.pet == nil ? .none : (lay.square ? .down : .left),
-                                 scale: lay.scale, height: lay.bubble.height)
+                                 scale: lay.scale, room: lay.bubble.size)
                         .frame(width: lay.bubble.width, height: lay.bubble.height,
                                alignment: lay.square ? .bottom : .bottomLeading)
                         .offset(x: lay.bubble.minX, y: lay.bubble.minY)
@@ -321,7 +321,7 @@ struct SpeechBubble: View {
     let tail: Tail
     let scale: CGFloat
     /// The most it can take up.
-    let height: CGFloat
+    let room: CGSize
 
     private var smallest: CGFloat { scale > 1.5 ? 15 : 10 }
 
@@ -331,20 +331,43 @@ struct SpeechBubble: View {
         return (base * scale).rounded()
     }
 
-    private var below: [CGFloat] { Array(stride(from: start, through: min(start, smallest + 2), by: -1)) }
-    private var beside: [CGFloat] { Array(stride(from: min(start, smallest + 4), through: smallest, by: -1)) }
+    private struct Fit {
+        let size: CGFloat
+        let beside: Bool
+        var lines: Int?
+    }
+
+    /// The biggest size that shows the whole line. Measured here rather than
+    /// with ViewThatFits: the widget then carries one bubble, not one per size.
+    private var fit: Fit {
+        for size in stride(from: start, through: min(start, smallest + 2), by: -1)
+        where fits(size, CGSize(width: room.width, height: room.height - WidgetLayout.arrow)) {
+            return Fit(size: size, beside: false)
+        }
+        let narrow = CGSize(width: room.width - WidgetLayout.arrow, height: room.height)
+        for size in stride(from: min(start, smallest + 4), through: smallest, by: -1) where fits(size, narrow) {
+            return Fit(size: size, beside: true)
+        }
+        return Fit(size: smallest, beside: true, lines: max(1, Int((room.height - 30 * scale) / (smallest * 1.32))))
+    }
+
+    private func fits(_ size: CGFloat, _ room: CGSize) -> Bool {
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = size * 0.12
+        let width = max(1, room.width - 20 * scale - 1)
+        let box = (line.text as NSString).boundingRect(
+            with: CGSize(width: width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: WidgetFonts.uiFont(size: size, weight: 600), .paragraphStyle: style],
+            context: nil)
+        return ceil(box.height) + 28 * scale + 2 <= room.height
+    }
 
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            ForEach(below, id: \.self) { size in
-                bubble(size: size, lines: nil).padding(.top, WidgetLayout.arrow)
-            }
-            ForEach(beside, id: \.self) { size in
-                bubble(size: size, lines: nil).padding(.trailing, WidgetLayout.arrow)
-            }
-            bubble(size: smallest, lines: max(1, Int((height - 30 * scale) / (smallest * 1.32))))
-                .padding(.trailing, WidgetLayout.arrow)
-        }
+        let f = fit
+        bubble(size: f.size, lines: f.lines)
+            .padding(.top, f.beside ? 0 : WidgetLayout.arrow)
+            .padding(.trailing, f.beside ? WidgetLayout.arrow : 0)
     }
 
     private func bubble(size: CGFloat, lines: Int?) -> some View {
