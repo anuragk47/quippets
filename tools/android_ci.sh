@@ -98,6 +98,16 @@ adb shell input tap 540 1300; sleep 1
 shot said-1-app
 adb shell input keyevent KEYCODE_HOME; sleep 4
 shot said-2-home
+
+# Film the tabs: tap Settings, tap Elf, then drag along the pill to All pets.
+adb shell am start -W -n $PKG/.MainActivity; sleep 4
+adb shell screenrecord --time-limit 14 --bit-rate 12000000 /sdcard/tabs.mp4 &
+sleep 3
+adb shell input tap 888 2258; sleep 2
+adb shell input tap 192 2258; sleep 2
+adb shell input swipe 192 2258 716 2258 900; sleep 3
+wait
+adb pull /sdcard/tabs.mp4 shots/tabs.mp4
 adb shell am start -a android.intent.action.VIEW -d "'quippets://customise/7'" $PKG
 sleep 4
 shot app-customise

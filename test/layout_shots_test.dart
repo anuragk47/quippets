@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -15,7 +16,9 @@ import 'package:quippets/core/tokens.dart';
 import 'package:quippets/stage/pet_stage.dart';
 import 'package:quippets/ui/all_screen.dart';
 import 'package:quippets/ui/kit.dart';
+import 'package:quippets/ui/nav_pill.dart';
 import 'package:quippets/ui/onboarding.dart';
+import 'package:quippets/ui/page_slide.dart';
 import 'package:quippets/ui/pickers.dart';
 import 'package:quippets/ui/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -240,6 +243,144 @@ void main() {
       expect(find.text('Maybe later'), findsOneWidget);
       await shot(tester, 'getapp');
       await leave(tester);
+    });
+  });
+
+  group('moving between tabs', () {
+    Rect highlight(WidgetTester t) => t.state<NavPillState>(find.byType(NavPill)).highlight!;
+    PageSlideState pages(WidgetTester t) => t.state<PageSlideState>(find.byType(PageSlide));
+
+    Future<void> open(WidgetTester tester, [Size size = const Size(412, 915)]) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Pp.state
+        ..adopted = ['cat', 'whale', 'alien']
+        ..tipsPending = false
+        ..hideHomeOffer = true
+        ..lastPet = 'cat';
+      await tester.pumpWidget(RepaintBoundary(
+        key: shotKey,
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: ThemeData(brightness: Brightness.dark).copyWith(scaffoldBackgroundColor: C.bg), home: const Shell()),
+      ));
+      await settle(tester);
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
+    }
+
+    Future<void> film(WidgetTester tester, String name) async {
+      if (out == null) return;
+      await tester.runAsync(() async {
+        final img = await (shotKey.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+        final data = await img.toByteData(format: ui.ImageByteFormat.png);
+        img.dispose();
+        File('$out/$name.png').writeAsBytesSync(data!.buffer.asUint8List());
+      });
+    }
+
+    testWidgets('a tap glides the highlight and slides the page, evenly', (tester) async {
+      await open(tester);
+      final from = highlight(tester);
+      await tester.tap(icon('gear'));
+      await tester.pump();
+      expect(pages(tester).moving, isTrue);
+      var last = from.center.dx;
+      var widest = 0.0;
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        final h = highlight(tester);
+        expect(h.center.dx, greaterThanOrEqualTo(last - .01)); // never backwards
+        expect(h.center.dx - last, lessThan(75)); // never jumps
+        last = h.center.dx;
+        widest = max(widest, h.width);
+        if (i == 5 || i == 9) await film(tester, 'tabs-slide-$i');
+      }
+      expect(widest, greaterThan(from.width + 15)); // stretches on the way
+      expect(highlight(tester).size, from.size);
+      expect(last, closeTo(from.center.dx + 4 * 64, 1));
+      expect(pages(tester).moving, isFalse);
+      expect(find.text('Change my pets'), findsOneWidget);
+
+      // Changing your mind half way: carries on from where things are.
+      await tester.tap(icon('grid'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      final mid = highlight(tester).center.dx;
+      await tester.tap(icon('gear'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      expect((highlight(tester).center.dx - mid).abs(), lessThan(20));
+      await settle(tester);
+      expect(pages(tester).moving, isFalse);
+      expect(find.text('Change my pets'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('dragging along the pill opens the page you let go on', (tester) async {
+      await open(tester);
+      final start = tester.getCenter(find.byType(NavPill)) - const Offset(128, 0);
+      final g = await tester.startGesture(start);
+      for (var i = 0; i < 24; i++) {
+        await g.moveBy(const Offset(8, 0));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await film(tester, 'tabs-drag');
+      // The page waits for you to let go.
+      expect(find.byType(PetStage), findsOneWidget);
+      await g.up();
+      await settle(tester);
+      expect(find.byType(AllScreen), findsOneWidget);
+
+      // Let go where you started: nothing opens.
+      final h = await tester.startGesture(start + const Offset(192, 0));
+      await h.moveBy(const Offset(-70, 0));
+      await tester.pump(const Duration(milliseconds: 60));
+      await h.moveBy(const Offset(70, 0));
+      await h.up();
+      await settle(tester);
+      expect(find.byType(AllScreen), findsOneWidget);
+      expect(pages(tester).moving, isFalse);
+      await close(tester);
+    });
+
+    testWidgets('swiping across a pet page still only tosses the pet', (tester) async {
+      await open(tester);
+      final stage = tester.widget<PetStage>(find.byType(PetStage)).frame!;
+      await tester.dragFrom(Offset(stage.centerX, 915 - stage.feet - stage.pet / 2), const Offset(-200, 0));
+      await tester.pump();
+      expect(pages(tester).moving, isFalse);
+      expect(tester.widget<PetStage>(find.byType(PetStage)).pet.id, 'cat');
+      await close(tester);
+    });
+
+    testWidgets('reduce motion switches at once', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await open(tester);
+      final x = highlight(tester).center.dx;
+      await tester.tap(icon('gear'));
+      await tester.pump();
+      expect(pages(tester).moving, isFalse);
+      expect(highlight(tester).center.dx, closeTo(x + 4 * 64, 1));
+      await close(tester);
+    });
+
+    testWidgets('names in the pill on a tablet: fades, highlight fits', (tester) async {
+      await open(tester, const Size(1210, 834));
+      final from = highlight(tester);
+      await tester.tap(icon('grid'));
+      for (var i = 0; i < 7; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await film(tester, 'tabs-tablet');
+      await settle(tester);
+      expect(highlight(tester).left, greaterThan(from.right));
+      await close(tester);
     });
   });
 
