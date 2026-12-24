@@ -223,7 +223,7 @@ class _ShellState extends State<Shell> {
             heightFactor: 1,
             // Its own layer: nothing here changes while a page scrolls or a pet plays.
             child: RepaintBoundary(
-              child: _NavPill(
+              child: Uri.base.queryParameters.containsKey('nopill') && _tab == NavTab.all ? const SizedBox() : _NavPill(
               tab: onPet ? NavTab.pet : _tab,
               petId: _petId,
               vertical: l.side,
@@ -271,7 +271,7 @@ class _ShellState extends State<Shell> {
           ]),
         ),
       ),
-      if (!l.side) const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: RepaintBoundary(child: BottomFade())),
+      if (!l.side && !Uri.base.queryParameters.containsKey('nofade')) const Positioned(left: 0, right: 0, bottom: 0, height: 120, child: RepaintBoundary(child: BottomFade())),
     ]);
   }
 }

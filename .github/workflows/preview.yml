@@ -47,9 +47,12 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
           (cd ../../build/web && python3 -m http.server 8080 >/dev/null 2>&1 &)
           sleep 2
-          for r in 1 2; do
+          for r in 1; do
             node web_bench.mjs https://anuragk47.github.io/quippets/ live$r 3 || true
             node web_bench.mjs http://localhost:8080/ new$r 3 || true
+            node web_bench.mjs "http://localhost:8080/?nofade=1" nofade$r 3 || true
+            node web_bench.mjs "http://localhost:8080/?nopill=1" nopill$r 3 || true
+            node web_bench.mjs "http://localhost:8080/?nopill=1&nofade=1" neither$r 3 || true
           done
           mkdir -p shots && cp -r results/* shots/ || true
       - uses: actions/upload-artifact@v4
