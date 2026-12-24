@@ -40,7 +40,7 @@ One Flutter codebase for the web app (live now), Android and iOS. The Android ap
 
 ## Testing switches
 
-Add these to the site's address: `?time=day`, `dusk` or `night` (habitat lighting), `?mood=<name>` (hold a facial expression, e.g. `happy`), `?day=12` (the daily games' puzzles for day 12), `?hud=1` (frame meter: fps, worst gap, late frames; tap to reset).
+Add these to the site's address: `?time=day`, `dusk` or `night` (habitat lighting), `?mood=<name>` (hold a facial expression, e.g. `happy`), `?day=12` (the daily games' puzzles for day 12; only on `localhost`), `?dpr=2` (web: draw at 2x instead of the screen's own sharpness), `?hud=1` (frame meter: fps, worst gap, late frames; tap to reset).
 
 ## Run it
 

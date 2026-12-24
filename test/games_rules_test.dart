@@ -43,6 +43,13 @@ void main() {
       expect(GameDay.row(0, 2920), 2919); // a phone set to an old date
     });
 
+    test('the address can only pick a day on a developer\'s own computer', () {
+      expect(GameDay.asked(Uri.parse('http://localhost:8080/?day=5')), 5);
+      expect(GameDay.asked(Uri.parse('http://127.0.0.1:8080/?time=day&day=12')), 12);
+      expect(GameDay.asked(Uri.parse('https://anuragk47.github.io/quippets/?day=5')), null);
+      expect(GameDay.asked(Uri.parse('http://localhost:8080/')), null);
+    });
+
     test('midnight and labels', () {
       expect(GameDay.untilMidnight(DateTime(2026, 12, 31, 23, 59)), const Duration(minutes: 1));
       expect(GameDay.label(1), '24 Dec');
@@ -274,9 +281,9 @@ void main() {
     test('how today is going', () {
       expect(says({}), ('Play', '4 new', '4 new today'));
       expect(says({a: GameStatus.solved, b: GameStatus.solved}, day: 4), ('Play', '4 new', '4 new today')); // yesterday's
-      expect(says({a: GameStatus.started}), ('Play', '4 left', '0 of 4 solved'));
-      expect(says({a: GameStatus.solved, b: GameStatus.started}), ('Play', '3 left', '1 of 4 solved'));
-      expect(says({a: GameStatus.lost, b: GameStatus.solved}), ('Play', '2 left', '2 of 4 done'));
+      expect(says({a: GameStatus.started}), ('Play', '4 new', '0 of 4 solved'));
+      expect(says({a: GameStatus.solved, b: GameStatus.started}), ('Play', '3 new', '1 of 4 solved'));
+      expect(says({a: GameStatus.lost, b: GameStatus.solved}), ('Play', '2 new', '2 of 4 done'));
       expect(says({for (final g in GameId.values) g: GameStatus.solved}), ('All solved', 'Quiz time', 'All solved for today'));
       expect(says({a: GameStatus.lost, b: GameStatus.solved, c: GameStatus.solved, d: GameStatus.solved}), ('All done', 'Quiz time', 'All done for today'));
     });

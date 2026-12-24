@@ -58,6 +58,9 @@ jobs:
           sleep 2
           node layout_shots.mjs http://localhost:8080/
           node face_shots.mjs http://localhost:8080/
+          node web_bench.mjs 'http://localhost:8080/?dpr=2' at2x 2 3 off || true  # TEMP
+          node web_bench.mjs 'http://localhost:8080/?dpr=3' at3x 2 3 off || true  # TEMP
+          cp results/*.json shots/ || true  # TEMP
           node quiz_taps.mjs http://localhost:8080/ || true
       - uses: actions/upload-artifact@v4
         if: always()

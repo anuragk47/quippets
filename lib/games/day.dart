@@ -17,8 +17,12 @@ abstract class GameDay {
 
   static int numberOf(DateTime date) => DateTime.utc(date.year, date.month, date.day).difference(launch).inDays + 1;
 
-  /// Today's number. `?day=5` in the site's address shows another day.
-  static int today() => int.tryParse(Uri.base.queryParameters['day'] ?? '') ?? numberOf(clock());
+  /// Today's number.
+  static int today() => asked(Uri.base) ?? numberOf(clock());
+
+  /// `?day=5` in the address shows another day, for testing. Only when the
+  /// site runs on this computer: on the real one it would give answers away.
+  static int? asked(Uri u) => const {'localhost', '127.0.0.1'}.contains(u.host) ? int.tryParse(u.queryParameters['day'] ?? '') : null;
 
   /// The row of a list of [length] puzzles for a day. After the last one the
   /// list starts again.

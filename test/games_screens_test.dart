@@ -15,6 +15,7 @@ import 'package:quippets/core/tokens.dart';
 import 'package:quippets/games/day.dart';
 import 'package:quippets/games/packs.dart';
 import 'package:quippets/games/rules.dart';
+import 'package:quippets/games/ui/confetti.dart';
 import 'package:quippets/games/ui/game_kit.dart';
 import 'package:quippets/games/ui/game_share.dart';
 import 'package:quippets/games/ui/lineup_screen.dart';
@@ -167,7 +168,15 @@ void main() {
       for (final c in word.eaten.split('').skip(1)) {
         await tapOn(tester, c.toUpperCase());
       }
-      await settle(tester);
+      for (var i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(find.byType(Confetti), findsOneWidget);
+      await shot('chewed-confetti');
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 60));
+      }
+      expect(find.byType(Confetti), findsNothing); // it clears itself
       expect(find.text('Word rescued!'), findsOneWidget);
       await shot('chewed-won');
       await back(tester);
