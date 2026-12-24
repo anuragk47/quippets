@@ -118,6 +118,7 @@ class WidgetSync with WidgetsBindingObserver {
 
       // 2. Which pets need lines, in which category.
       final widgets = await WidgetBridge.widgets();
+      placed = _petsOf(widgets);
       final needs = <String, Set<String>>{};
       void need(String petId, String cat) => (needs[petId] ??= {}).add(cat);
       for (final id in s.adopted) {
@@ -291,10 +292,13 @@ class WidgetSync with WidgetsBindingObserver {
     return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
   }
 
+  /// Pets on widgets when last asked, for drawing a page right away.
+  Set<String>? placed;
+  static Set<String> _petsOf(List<({int id, String? pet})> ws) => {for (final w in ws) if (w.pet != null) w.pet!};
+
   /// Pets currently shown on a home-screen widget.
   Future<Set<String>> petsOnWidgets() async {
-    final ws = await WidgetBridge.widgets();
-    return {for (final w in ws) if (w.pet != null) w.pet!};
+    return placed = _petsOf(await WidgetBridge.widgets());
   }
 
   Future<bool> addToHomeScreen(Pet pet) => WidgetBridge.requestPin(pet.id);

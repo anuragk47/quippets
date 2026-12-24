@@ -262,7 +262,7 @@ void main() {
         ..lastPet = 'cat';
       await tester.pumpWidget(RepaintBoundary(
         key: shotKey,
-        child: MaterialApp(debugShowCheckedModeBanner: false, theme: ThemeData(brightness: Brightness.dark).copyWith(scaffoldBackgroundColor: C.bg), home: const Shell()),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: ThemeData(brightness: Brightness.dark).copyWith(scaffoldBackgroundColor: C.bg, splashFactory: NoSplash.splashFactory), home: const Shell()),
       ));
       await settle(tester);
     }
@@ -348,6 +348,21 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('a pet page arrives looking the way it stays', (tester) async {
+      await open(tester);
+      await tester.tap(icon('gear'));
+      await settle(tester);
+      await tester.tap(find.descendant(of: find.byType(NavPill), matching: find.byType(PetSprite)).first);
+      for (var i = 0; i < 9; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await film(tester, 'tabs-pet-arriving');
+      await settle(tester);
+      await film(tester, 'tabs-pet-arrived');
+      expect(find.byType(PetStage), findsOneWidget);
+      await close(tester);
+    });
+
     testWidgets('swiping across a pet page still only tosses the pet', (tester) async {
       await open(tester);
       final stage = tester.widget<PetStage>(find.byType(PetStage)).frame!;
@@ -374,7 +389,7 @@ void main() {
       await open(tester, const Size(1210, 834));
       final from = highlight(tester);
       await tester.tap(icon('grid'));
-      for (var i = 0; i < 7; i++) {
+      for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
       await film(tester, 'tabs-tablet');

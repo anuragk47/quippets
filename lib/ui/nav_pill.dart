@@ -54,7 +54,7 @@ class _Edge {
 class NavPillState extends State<NavPill> with SingleTickerProviderStateMixin {
   // The edge in front hurries and the one behind catches up: that's the
   // stretch. Under a finger both keep close.
-  static const _front = 27.0, _back = 17.0, _held = 38.0;
+  static const _front = 27.0, _back = 17.0, _held = 60.0;
 
   late final Ticker _ticker = createTicker(_tick);
   final GlobalKey _area = GlobalKey();

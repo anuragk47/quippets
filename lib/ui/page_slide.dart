@@ -4,8 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/tokens.dart';
-
 /// How a page gives way to the next one.
 enum PageMove {
   /// Phones: the two pages sit side by side and slide.
@@ -22,8 +20,9 @@ enum PageMove {
 /// before anything moves, and its pet waits until it has arrived before it
 /// starts playing. Between moves there's nothing extra to do.
 ///
-/// The web can't take that picture quickly, so there the new page only
-/// lights up from the background colour.
+/// The web can't take that picture quickly, and redraws the whole page every
+/// frame. There the new page only settles in over the last few pixels, and
+/// big windows switch at once.
 class PageSlide extends StatefulWidget {
   final Widget child;
   const PageSlide({super.key, required this.child});
@@ -35,9 +34,12 @@ class PageSlide extends StatefulWidget {
 class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixin {
   static const slideTime = Duration(milliseconds: 320);
   static const fadeTime = Duration(milliseconds: 180);
+  static const webTime = Duration(milliseconds: 220);
+  static const webNudge = 28.0;
 
   final GlobalKey _shot = GlobalKey();
   late final AnimationController _c = AnimationController(vsync: this)..addStatusListener(_status);
+  late final Animation<double> _fade = ReverseAnimation(_c);
   ui.Image? _old;
   PageMove _how = PageMove.slide;
   int _dir = 1;
@@ -75,7 +77,7 @@ class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixi
   /// is further along the navigation, -1 when it's before this one. Works
   /// mid-move too: what's on screen then is what slides away.
   void capture(PageMove how, int dir) {
-    if (MediaQuery.of(context).disableAnimations) return;
+    if (MediaQuery.of(context).disableAnimations || (kIsWeb && how == PageMove.fade)) return;
     ui.Image? img;
     if (!kIsWeb) {
       try {
@@ -89,7 +91,7 @@ class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixi
     setState(() {
       _drop();
       _old = img;
-      _how = kIsWeb ? PageMove.fade : how;
+      _how = how;
       _dir = dir;
       _moving = true;
       _c.value = 0;
@@ -102,7 +104,7 @@ class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixi
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || turn != _turn) return;
         final slide = _how == PageMove.slide;
-        _c.animateTo(1, duration: slide ? slideTime : fadeTime, curve: slide ? Curves.easeOutCubic : Curves.easeOut);
+        _c.animateTo(1, duration: kIsWeb ? webTime : (slide ? slideTime : fadeTime), curve: slide ? Curves.easeOutCubic : Curves.easeOut);
       });
       WidgetsBinding.instance.scheduleFrame();
     });
@@ -112,7 +114,7 @@ class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixi
   Widget build(BuildContext context) {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(builder: (context, box) {
-      final w = box.maxWidth;
+      final w = kIsWeb ? webNudge : box.maxWidth;
       final old = _old;
       final slide = _moving && _how == PageMove.slide;
       return RepaintBoundary(
@@ -130,10 +132,8 @@ class PageSlideState extends State<PageSlide> with SingleTickerProviderStateMixi
                 IgnorePointer(
                   child: slide
                       ? Transform.translate(offset: Offset(-_dir * dx, 0), child: RawImage(image: old, fit: BoxFit.fill, filterQuality: FilterQuality.none))
-                      : RawImage(image: old, fit: BoxFit.fill, filterQuality: FilterQuality.none, opacity: AlwaysStoppedAnimation(1 - _c.value)),
-                )
-              else if (_moving)
-                IgnorePointer(child: ColoredBox(color: C.bg.withValues(alpha: .6 * (1 - _c.value)))),
+                      : RawImage(image: old, fit: BoxFit.fill, filterQuality: FilterQuality.none, opacity: _fade),
+                ),
             ]);
           },
         ),

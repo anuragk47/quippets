@@ -100,6 +100,9 @@ adb shell input keyevent KEYCODE_HOME; sleep 4
 shot said-2-home
 
 # Film the tabs: tap Settings, tap Elf, then drag along the pill to All pets.
+# (CI turns animations off; the app reads that as reduce motion.)
+for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 1; done
+adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.MainActivity; sleep 4
 adb shell screenrecord --time-limit 14 --bit-rate 12000000 /sdcard/tabs.mp4 &
 sleep 3
