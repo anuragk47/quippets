@@ -53,6 +53,8 @@ void main() {
     'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
     'ipad': (Size(1376, 1032), 2, EdgeInsets.only(top: 32, bottom: 20), ios),
     'android': (Size(412, 860), 3, EdgeInsets.only(top: 44, bottom: 24), android),
+    // A small folding phone, closed, with a plain status bar (promo pictures).
+    'compact': (Size(466, 678), 3, EdgeInsets.only(top: 40, bottom: 24), android),
     'tablet-7': (Size(600, 960), 2.5, EdgeInsets.only(top: 32, bottom: 24), android),
     'tablet-10': (Size(1280, 800), 2, EdgeInsets.only(top: 32, bottom: 24), android),
     // Between the window's caption bar and the shelf.

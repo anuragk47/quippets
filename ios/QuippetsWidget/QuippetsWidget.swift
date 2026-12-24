@@ -2,10 +2,10 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// The Wide home-screen widget. Tap the pet to boop it: it reacts with a
-/// happy face and particles and says the next line the app queued. Five fast
-/// taps make it dizzy. The arrow opens the pet's page, still saying the line
-/// on show. Pick who lives here with "Edit Widget".
+/// The home-screen widget: Wide, Large and (on iPad) Extra Large. Tap the pet
+/// to boop it: it reacts with a happy face and particles and says the next line
+/// the app queued. Five fast taps make it dizzy. The arrow opens the pet's page,
+/// still saying the line on show. Pick who lives here with "Edit Widget".
 @main
 struct QuippetsWidgetBundle: WidgetBundle {
     var body: some Widget {
@@ -18,9 +18,9 @@ struct QuippetsWideWidget: Widget {
         AppIntentConfiguration(kind: WidgetStore.widgetKind, intent: QuippetsWidgetConfig.self, provider: WideProvider()) { entry in
             WideEntryView(entry: entry)
         }
-        .configurationDisplayName("Wide")
+        .configurationDisplayName("Your pet")
         .description("Boop your pet. Touch and hold, then Edit Widget to pick who lives here.")
-        .supportedFamilies([.systemMedium])
+        .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])
         .contentMarginsDisabled()
     }
 }

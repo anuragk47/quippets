@@ -267,11 +267,20 @@ object WidgetRenderer {
         return b
     }
 
+    /** Exact up to 9,999, then 10k, 12.3k, 123k, 1.2M (shortCount in state.dart). */
+    private fun shortCount(n: Int): String {
+        if (n < 10_000) return String.format("%,d", n)
+        val unit = if (n < 1_000_000) 1_000 else 1_000_000
+        val mark = if (n < 1_000_000) "k" else "M"
+        val tenths = n / (unit / 10)
+        return if (tenths >= 1_000 || tenths % 10 == 0) "${tenths / 10}$mark" else "${tenths / 10}.${tenths % 10}$mark"
+    }
+
     /** "123 boops" in a small chip at the bottom right. */
     private fun drawBoops(ctx: Context, cv: Canvas, dp: Float, w: Float, h: Float, n: Int) {
         val num = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 700); textSize = 12.5f * dp; color = 0xFFFFCF4A.toInt() }
         val word = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 600); textSize = 11f * dp; color = 0xE6FFFFFF.toInt() }
-        val a = String.format("%,d", n)
+        val a = shortCount(n)
         val b = if (n == 1) " boop" else " boops"
         val tw = num.measureText(a) + word.measureText(b)
         val ch = 20 * dp

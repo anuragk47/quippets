@@ -1,9 +1,9 @@
 import SwiftUI
 import UIKit
 
-/// A screen that draws the Wide widget in every state, for screenshots in CI
+/// A screen that draws the widget in every state and size, for screenshots in CI
 /// (like Android's WidgetGalleryActivity). Launch the app with
-/// `-quippetsWidgetGallery <page>` (pages 1...WidgetGallery.pages).
+/// `-quippetsWidgetGallery <page>` (pages 1 to 6, the same as in tools/ios_ci.sh).
 enum WidgetGallery {
     private static var shown = false
 
@@ -16,7 +16,26 @@ enum WidgetGallery {
         vc.present(host, animated: false)
     }
 
-    static let pages = 3
+    /// Sizes on real devices: the last pages use the smallest iPad's, where
+    /// long lines have the least room, and the two bigger widgets.
+    static func size(page: Int) -> CGSize {
+        switch page {
+        case 4: return CGSize(width: 305, height: 141)
+        case 5: return CGSize(width: 305, height: 305)
+        case 6: return CGSize(width: 634, height: 305)
+        default: return CGSize(width: 364, height: 170)
+        }
+    }
+
+    static func samples(page: Int) -> [(String, WideModel)] {
+        let all = samples()
+        switch page {
+        case 4: return [all[6], all[7], all[12], all[2]]
+        case 5: return [all[12], all[1]]
+        case 6: return [all[0], all[1], all[12]]
+        default: return Array(all.dropFirst((page - 1) * 4).prefix(4))
+        }
+    }
 
     /// Every state worth looking at, four to a page.
     static func samples() -> [(String, WideModel)] {
@@ -35,6 +54,7 @@ enum WidgetGallery {
             ("Pet moved out", WideModel(pet: pet("frog"), mode: .swapped, line: line("moved out", WidgetStore.soundDot, "Frog went back to All pets. Touch and hold, then Edit Widget to pick who lives here."), phase: .night)),
             ("Crab, sea, day", WideModel(pet: pet("crab"), mode: .normal, line: line("joke", "#FF8FB1", "Why don't crabs share? They're shellfish."), pose: "bliss", seed: 9, phase: .day, reacting: true)),
             ("Koala, land, night", WideModel(pet: pet("koala"), mode: .normal, line: line("sound", WidgetStore.soundDot, "zzz..."), phase: .night)),
+            ("Longest quiz", WideModel(pet: pet("owl"), mode: .normal, line: line("quiz · tap to answer", "#7CD4FF", "Who was the main author of the US Declaration of Independence?\nA) Thomas Jefferson\nB) George Washington\nC) Benjamin Franklin"), phase: .day, boops: 12345)),
         ]
     }
 }
@@ -43,8 +63,9 @@ private struct GalleryPage: View {
     let page: Int
 
     var body: some View {
-        let all = WidgetGallery.samples()
-        let items = Array(all.dropFirst((page - 1) * 4).prefix(4))
+        let items = WidgetGallery.samples(page: page)
+        let size = WidgetGallery.size(page: page)
+        let fit: CGFloat = min(1, 364 / size.width)
         VStack(alignment: .leading, spacing: 10) {
             ForEach(0..<items.count, id: \.self) { i in
                 VStack(alignment: .leading, spacing: 4) {
@@ -53,9 +74,11 @@ private struct GalleryPage: View {
                         WideWidgetView(model: items[i].1)
                         OpenIcon().padding(8)
                     }
-                    .frame(width: 364, height: 170)
+                    .frame(width: size.width, height: size.height)
                     .background(WideBackground(model: items[i].1))
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .scaleEffect(fit, anchor: .topLeading)
+                    .frame(width: size.width * fit, height: size.height * fit, alignment: .topLeading)
                 }
             }
             Spacer(minLength: 0)

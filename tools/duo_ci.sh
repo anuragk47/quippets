@@ -8,9 +8,21 @@ mkdir -p shots
 xcrun simctl list devicetypes | grep -i "iphone" | tail -12 | tee shots/devices.txt
 xcrun simctl list runtimes | tee -a shots/devices.txt
 TYPE=$(xcrun simctl list devicetypes | grep -i "iPhone Duo" | sed -E 's/.*\((com\.[^)]*)\).*/\1/' | tail -1)
+<<<<<<< HEAD
 RT=$(xcrun simctl list runtimes | grep -i "iOS 27" | sed -E 's/.*(com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+).*/\1/' | tail -1)
 [ -n "$TYPE" ] || { echo "::error::No iPhone Duo simulator here"; exit 1; }
 UDID=$(xcrun simctl create duo "$TYPE" $RT) || exit 1
+=======
+[ -n "$TYPE" ] || { echo "::error::No iPhone Duo simulator here"; exit 1; }
+# Some iOS versions refuse the Duo ("Incompatible device"), so try the newest
+# first and keep the one that takes it.
+UDID=
+for RT in $(xcrun simctl list runtimes | grep "^iOS" | sed -E 's/.*(com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9-]+).*/\1/' | sort -rV); do
+  if UDID=$(xcrun simctl create duo "$TYPE" "$RT"); then echo "Duo runs $RT" | tee -a shots/devices.txt; break; fi
+  UDID=
+done
+[ -n "$UDID" ] || { echo "::error::No iOS version here takes the iPhone Duo"; exit 1; }
+>>>>>>> origin/main
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 { xcrun simctl help; xcrun simctl help io; xcrun simctl help ui; xcrun simctl io "$UDID" enumerate; xcrun simctl help | grep -i "fold\|hinge\|pose"; } > shots/simctl.txt 2>&1

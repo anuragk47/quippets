@@ -1,4 +1,3 @@
-import CoreText
 import Foundation
 import SwiftUI
 import UIKit
@@ -22,8 +21,6 @@ struct WPet: Hashable {
 
 enum WidgetPets {
     private static let data: (pets: [String: WPet], particleColors: [String: Int]) = load()
-
-    static var all: [String: WPet] { data.pets }
 
     static func byId(_ id: String?) -> WPet? { id.flatMap { data.pets[$0] } }
 
@@ -51,33 +48,30 @@ enum WidgetPets {
     }
 }
 
-/// Pixelify Sans, with Quippets Digits for numbers (Pixelify's 5 reads as S),
-/// like the app and the Android widget.
+/// Pixelify Sans with the Quippets Digits numbers built in
+/// (tools/build_widget_fonts.py). iOS draws widgets in its own process, so the
+/// fonts have to be listed under UIAppFonts in Info.plist; ones registered in
+/// code only show up in the simulator.
 enum WidgetFonts {
-    private static let registered: Bool = {
-        for name in ["PixelifySans", "QuippetsDigits-Regular", "QuippetsDigits-Bold"] {
-            if let url = Bundle.main.url(forResource: name, withExtension: "ttf") {
-                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-            }
-        }
-        return true
-    }()
-
     static func font(size: CGFloat, weight: CGFloat) -> Font {
-        _ = registered
-        let wght: NSNumber = 0x7767_6874 // 'wght'
-        var pix = UIFontDescriptor(fontAttributes: [.name: "PixelifySans-Regular"])
-        pix = pix.addingAttributes([UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [wght: weight]])
-        let digits = UIFontDescriptor(fontAttributes: [.name: weight >= 600 ? "QuippetsDigitsBold" : "QuippetsDigits"])
-            .addingAttributes([.cascadeList: [pix]])
-        let ui = UIFont(descriptor: digits, size: size)
-        // If the digits font is missing, fall back to Pixelify alone.
-        if ui.fontName.hasPrefix("QuippetsDigits") { return Font(ui as CTFont) }
-        return Font(UIFont(descriptor: pix, size: size) as CTFont)
+        .custom(name(weight), fixedSize: size)
+    }
+
+    /// The same font, for measuring.
+    static func uiFont(size: CGFloat, weight: CGFloat) -> UIFont {
+        UIFont(name: name(weight), size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+    }
+
+    private static func name(_ weight: CGFloat) -> String {
+        weight >= 700 ? "QuippetsWidget-Bold" : "QuippetsWidget-SemiBold"
     }
 }
 
 extension Color {
+    /// The speech bubble and its text.
+    static let bubble = Color(hex: "#F4EFFC")
+    static let onBubble = Color(hex: "#1A1430")
+
     /// "#RRGGBB" (or "RRGGBB"); grey if it doesn't parse.
     init(hex: String) {
         let s = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex

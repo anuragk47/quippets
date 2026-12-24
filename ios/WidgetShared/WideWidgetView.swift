@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Everything one Wide widget frame shows.
+/// Everything one widget frame shows, at any size.
 struct WideModel: Hashable {
     enum Mode: Hashable { case normal, empty, swapped }
 
@@ -109,33 +109,66 @@ struct OpenIcon: View {
     }
 }
 
-/// The widget's content: pet, particles and the tagged speech bubble, laid
-/// out like Android's WidgetRenderer (in points instead of dp).
+/// Where everything goes, for each widget size. Wide and Extra Large put the
+/// bubble beside the pet; Large is square, so the bubble sits above it.
+struct WidgetLayout {
+    let square: Bool
+    /// Text and chip size, compared with Wide.
+    let scale: CGFloat
+    let cell: CGFloat
+    let left: CGFloat
+    let feet: CGFloat
+    /// The bubble may use all of this, apart from the arrow's corner.
+    let bubble: CGRect
+
+    var pet: CGFloat { cell * 16 }
+
+    /// Kept clear for the arrow, top right.
+    static let arrow: CGFloat = 38
+
+    init(_ size: CGSize) {
+        let w = size.width, h = size.height
+        square = w / h < 1.3
+        let big = h > 250
+        scale = square ? 1.25 : (big ? 1.6 : 1)
+        let k: CGFloat = big ? 2 : 1
+        cell = max(1, floor((square ? h * 0.34 : min(h * 0.6, 96 * k)) / 16))
+        let sprite = cell * 16
+        left = square ? (w - sprite) / 2 : 14 * k
+        feet = h - (square ? 22 : 12 * k)
+        if square {
+            // Room above the head for hats and the jump.
+            bubble = CGRect(x: 14, y: 8, width: w - 28, height: feet - cell * 20 - 10 - 8)
+        } else {
+            let x = left + sprite + 10 * k
+            bubble = CGRect(x: x, y: 8, width: w - 12 * k - x, height: h - 12 * k - 8)
+        }
+    }
+}
+
+/// The widget's content: pet, particles and the tagged speech bubble.
 struct WideWidgetView: View {
     let model: WideModel
-
-    private static let bubble = Color(hex: "#F4EFFC")
 
     var body: some View {
         GeometryReader { g in
             let w = g.size.width
             let h = g.size.height
-            let size = min(h * 0.6, 96)
-            let cell = max(1, floor(size / 16))
-            let sw = cell * 16
-            let left: CGFloat = 14
-            let feet = h - 12
-            let lift: CGFloat = model.reacting ? 6 : 0
+            let lay = WidgetLayout(g.size)
+            let cell = lay.cell
+            let sw = lay.pet
+            let left = lay.left
+            let feet = lay.feet
+            let lift: CGFloat = model.reacting ? cell : 0
             let ac: CGFloat = cell // the app's pictures: 26 × 30 cells, feet at (13, 27)
-            let bubbleLeft = left + sw + 10
-            let maxW = min(w - 12 - bubbleLeft, 236)
-            let topLimit: CGFloat = 46
-            let bottom = h - 30
-            let shadowW: CGFloat = sw * 0.62 / (1 + lift / 30)
+            let shadowW: CGFloat = sw * 0.62 / (1 + lift / (cell * 5))
             let shadowX: CGFloat = left + sw / 2 - shadowW / 2
             let petY: CGFloat = feet - sw - lift
-            let maxLines: Int = max(1, Int((bottom - topLimit - 30) / 15))
             let petOpacity: Double = model.mode == .empty ? 0.35 : (model.mode == .swapped ? 0.5 : 1)
+            // Particles fly over the pet, or either side of it under a bubble.
+            let partW: CGFloat = lay.square ? sw * 2.4 : sw + 16
+            let partH: CGFloat = cell * 7.5
+            let partY: CGFloat = lay.square ? petY : petY - cell * 5
 
             ZStack(alignment: .topLeading) {
                 // Shadow, smaller while in the air.
@@ -169,23 +202,27 @@ struct WideWidgetView: View {
 
                     if model.reacting && model.pose != "dizzy" {
                         Particles(kind: pet.particles, seed: model.seed, cell: max(2, floor(cell / 2)))
-                            .frame(width: sw + 16, height: 44)
-                            .offset(x: left - 4, y: petY - 30)
+                            .frame(width: partW, height: partH)
+                            .offset(x: left + sw / 2 - partW / 2, y: partY)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
 
-                if let line = model.line, maxW >= 60 {
-                    SpeechBubble(line: line, tail: model.pet != nil, maxLines: maxLines)
-                        .frame(width: maxW, height: bottom - topLimit, alignment: .bottomLeading)
-                        .offset(x: bubbleLeft, y: topLimit)
+                if let line = model.line, lay.bubble.width >= 60 {
+                    SpeechBubble(line: line, tail: model.pet == nil ? .none : (lay.square ? .down : .left),
+                                 scale: lay.scale, room: lay.bubble.size)
+                        .frame(width: lay.bubble.width, height: lay.bubble.height,
+                               alignment: lay.square ? .bottom : .bottomLeading)
+                        .offset(x: lay.bubble.minX, y: lay.bubble.minY)
                         .id(line)
                         .transition(.push(from: .bottom))
                 }
 
                 if let n = model.boops, n > 0, model.mode == .normal {
-                    BoopChip(count: n)
-                        .frame(width: w - 12, height: h - 6, alignment: .bottomTrailing)
+                    // Over the pet, so the bubble gets the widget's full height.
+                    BoopChip(count: n, scale: lay.scale)
+                        .padding(10)
+                        .frame(width: w, height: h, alignment: lay.square ? .bottomTrailing : .topLeading)
                         .contentTransition(.numericText())
                 }
             }
@@ -199,18 +236,30 @@ struct WideWidgetView: View {
 /// "123 boops" in a small chip, as on the pet's page.
 private struct BoopChip: View {
     let count: Int
+    let scale: CGFloat
+
+    /// Exact up to 9,999, then 10k, 12.3k, 123k, 1.2M (shortCount in state.dart).
+    static func short(_ n: Int) -> String {
+        if n < 10_000 { return n.formatted() }
+        let unit = n < 1_000_000 ? 1_000 : 1_000_000
+        let mark = n < 1_000_000 ? "k" : "M"
+        let tenths = n / (unit / 10)
+        return tenths >= 1_000 || tenths % 10 == 0 ? "\(tenths / 10)\(mark)" : "\(tenths / 10).\(tenths % 10)\(mark)"
+    }
 
     var body: some View {
         HStack(spacing: 0) {
-            Text(count.formatted())
-                .font(WidgetFonts.font(size: 12.5, weight: 700))
+            Text(BoopChip.short(count))
+                .font(WidgetFonts.font(size: 12.5 * scale, weight: 700))
                 .foregroundStyle(Color(hex: "#FFCF4A"))
             Text(count == 1 ? " boop" : " boops")
-                .font(WidgetFonts.font(size: 11, weight: 600))
+                .font(WidgetFonts.font(size: 11 * scale, weight: 600))
                 .foregroundStyle(Color.white.opacity(0.9))
         }
-        .padding(.horizontal, 8)
-        .frame(height: 20)
+        .lineLimit(1)
+        .fixedSize()
+        .padding(.horizontal, 8 * scale)
+        .frame(height: 20 * scale)
         .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.black.opacity(0.3)))
     }
 }
@@ -271,36 +320,63 @@ struct SeededRandom {
 ///
 /// Short lines start big and long ones small (same length steps as the app's
 /// `widgetLineSize` in bubble_fit.dart and the Android widget), then the size
-/// steps down 1pt at a time until the whole line fits; only at the smallest
-/// size is it cut with "…".
+/// steps down 1pt at a time until the whole line fits below the arrow. Lines
+/// too long for that go up beside the arrow, a little narrower. Every line in
+/// assets/lines fits one way or the other, down to the smallest iPad widget.
 struct SpeechBubble: View {
+    enum Tail { case none, left, down }
+
     let line: WidgetStore.Line
-    let tail: Bool
-    let maxLines: Int
+    let tail: Tail
+    let scale: CGFloat
+    /// The most it can take up.
+    let room: CGSize
 
-    static let minSize: CGFloat = 12
+    private var smallest: CGFloat { scale > 1.5 ? 15 : 10 }
 
-    static func startSize(_ text: String) -> CGFloat {
-        let n = text.count
-        if n <= 20 { return 20 }
-        if n <= 45 { return 17 }
-        if n <= 90 { return 15 }
-        return 14
+    private var start: CGFloat {
+        let n = line.text.count
+        let base: CGFloat = n <= 20 ? 20 : (n <= 45 ? 17 : (n <= 90 ? 15 : 14))
+        return (base * scale).rounded()
     }
 
-    /// Sizes to try, biggest first, ending at the smallest.
-    var sizes: [CGFloat] {
-        let start = SpeechBubble.startSize(line.text)
-        return Array(stride(from: start, through: SpeechBubble.minSize, by: -1))
+    private struct Fit {
+        let size: CGFloat
+        let beside: Bool
+        var lines: Int?
+    }
+
+    /// The biggest size that shows the whole line. Measured here rather than
+    /// with ViewThatFits: the widget then carries one bubble, not one per size.
+    private var fit: Fit {
+        for size in stride(from: start, through: min(start, smallest + 2), by: -1)
+        where fits(size, CGSize(width: room.width, height: room.height - WidgetLayout.arrow)) {
+            return Fit(size: size, beside: false)
+        }
+        let narrow = CGSize(width: room.width - WidgetLayout.arrow, height: room.height)
+        for size in stride(from: min(start, smallest + 4), through: smallest, by: -1) where fits(size, narrow) {
+            return Fit(size: size, beside: true)
+        }
+        return Fit(size: smallest, beside: true, lines: max(1, Int((room.height - 30 * scale) / (smallest * 1.32))))
+    }
+
+    private func fits(_ size: CGFloat, _ room: CGSize) -> Bool {
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = size * 0.12
+        let width = max(1, room.width - 20 * scale - 1)
+        let box = (line.text as NSString).boundingRect(
+            with: CGSize(width: width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: WidgetFonts.uiFont(size: size, weight: 600), .paragraphStyle: style],
+            context: nil)
+        return ceil(box.height) + 28 * scale + 2 <= room.height
     }
 
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            ForEach(sizes, id: \.self) { size in
-                bubble(size: size, lines: nil)
-            }
-            bubble(size: SpeechBubble.minSize, lines: maxLines)
-        }
+        let f = fit
+        bubble(size: f.size, lines: f.lines)
+            .padding(.top, f.beside ? 0 : WidgetLayout.arrow)
+            .padding(.trailing, f.beside ? WidgetLayout.arrow : 0)
     }
 
     private func bubble(size: CGFloat, lines: Int?) -> some View {
@@ -308,51 +384,60 @@ struct SpeechBubble: View {
             tagRow
             Text(line.text)
                 .font(WidgetFonts.font(size: size, weight: 600))
-                .foregroundStyle(Color(hex: "#1A1430"))
+                .foregroundStyle(Color.onBubble)
                 .lineSpacing(size * 0.12)
                 .lineLimit(lines)
                 .truncationMode(.tail)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 7)
+        .padding(.horizontal, 10 * scale)
+        .padding(.vertical, 7 * scale)
         .background(background)
     }
 
     private var tagRow: some View {
-        HStack(spacing: 4) {
-            Rectangle().fill(Color(hex: line.dot)).frame(width: 5, height: 5)
+        HStack(spacing: 4 * scale) {
+            Rectangle().fill(Color(hex: line.dot)).frame(width: 5 * scale, height: 5 * scale)
             Text(line.tag)
-                .font(WidgetFonts.font(size: 10.5, weight: 700))
-                .foregroundStyle(Color(hex: "#1A1430").opacity(0.65))
+                .font(WidgetFonts.font(size: 10.5 * scale, weight: 700))
+                .foregroundStyle(Color.onBubble.opacity(0.65))
                 .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
-        .frame(height: 14)
+        .frame(height: 14 * scale)
     }
 
     private var background: some View {
-        ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 9, style: .continuous)
+        ZStack(alignment: tail == .down ? .bottom : .bottomLeading) {
+            RoundedRectangle(cornerRadius: 9 * scale, style: .continuous)
                 .fill(Color.black.opacity(0.25))
                 .offset(y: 3)
-            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(Color(hex: "#F4EFFC"))
-            if tail {
-                BubbleTail()
-                    .fill(Color(hex: "#F4EFFC"))
-                    .frame(width: 8, height: 10)
-                    .offset(x: -7, y: -6)
+            RoundedRectangle(cornerRadius: 9 * scale, style: .continuous)
+                .fill(Color.bubble)
+            if tail != .none {
+                BubbleTail(down: tail == .down)
+                    .fill(Color.bubble)
+                    .frame(width: tail == .down ? 14 : 8 * scale, height: 10 * scale)
+                    .offset(x: tail == .down ? 0 : -7 * scale, y: tail == .down ? 9 * scale : -6 * scale)
             }
         }
     }
 }
 
 private struct BubbleTail: Shape {
+    let down: Bool
+
     func path(in r: CGRect) -> Path {
         var p = Path()
-        p.move(to: CGPoint(x: r.maxX, y: r.minY))
-        p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
-        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - 1))
+        if down {
+            p.move(to: CGPoint(x: r.minX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.midX, y: r.maxY))
+        } else {
+            p.move(to: CGPoint(x: r.maxX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - 1))
+        }
         p.closeSubpath()
         return p
     }
