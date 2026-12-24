@@ -316,6 +316,30 @@ void main() {
     });
   });
 
+  for (final (n, size) in [('se', const Size(375, 667)), ('360', const Size(360, 780))]) {
+    testWidgets('large text on a small phone: $n', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await show(tester, size, const EdgeInsets.only(top: 24, bottom: 24));
+      await save(tester, 'games-large-$n-card');
+      await tester.tap(find.text('4 new'));
+      await settle(tester);
+      await save(tester, 'games-large-$n-sheet');
+      for (final game in ['Secret line-up', 'One long walk', 'Seating plan', 'Chewed word', 'Quiz']) {
+        await pick(tester, game);
+        await save(tester, 'games-large-$n-${game.split(' ').first.toLowerCase()}');
+        await tester.tap(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'How to play'));
+        await settle(tester);
+        await save(tester, 'games-large-$n-${game.split(' ').first.toLowerCase()}-help');
+        await tester.tapAt(const Offset(4, 4));
+        await settle(tester);
+        await tester.tap(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Back to Play'));
+        await settle(tester);
+      }
+      await leave(tester);
+    });
+  }
+
   testWidgets('keyboards: letters, arrows and quiz answers', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await show(tester, const Size(1440, 900), EdgeInsets.zero);

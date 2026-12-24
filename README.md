@@ -40,7 +40,7 @@ One Flutter codebase for the web app (live now), Android and iOS. The Android ap
 
 ## Testing switches
 
-Add these to the site's address: `?time=day`, `dusk` or `night` (habitat lighting), `?mood=<name>` (hold a facial expression, e.g. `happy`), `?hud=1` (frame meter: fps, worst gap, late frames; tap to reset).
+Add these to the site's address: `?time=day`, `dusk` or `night` (habitat lighting), `?mood=<name>` (hold a facial expression, e.g. `happy`), `?day=12` (the daily games' puzzles for day 12), `?hud=1` (frame meter: fps, worst gap, late frames; tap to reset).
 
 ## Run it
 
@@ -98,6 +98,7 @@ lib/
     pet_stage.dart       the interactive pet (all gestures, physics, bubble)
     moves.dart           move library (keyframes)
     particles.dart       particle shapes and physics
+  games/                 the daily games: day, puzzles, rules, and ui/ for their screens
   ui/
     shell.dart           header, bottom nav, side rail, tab routing
     pet_screen.dart      pet page + says, nickname and swap sheets
@@ -111,6 +112,7 @@ assets/
   pets/core/*.json       the 30 core pets
   pets/christmas/*.json  5 Christmas specials (1 Dec to 6 Jan)
   lines/*.txt            all the copy, one line each
+  games/*.txt            2,920 days of puzzles per game
   sounds/*.wav           synthesised sound effects
   fonts/                 Pixelify Sans (OFL)
 web/index.html           the pixel loading screen and link-preview tags
@@ -164,6 +166,16 @@ A collection in `assets/pets/index.json` can have:
 
 To launch a new batch of pets, add a collection with `showcase: true` and a window, and list it first.
 
+## Daily games
+
+**Play** on a pet's card opens four daily games (Secret line-up, One long walk, Seating plan, Chewed word) and a Quiz that never runs out.
+
+- Every puzzle is a row in `assets/games/*.txt`: row 1 is `GameDay.launch` (`lib/games/day.dart`), row 2 the day after, and so on for 2,920 days. Everyone gets the same row, and it changes at local midnight.
+- **Never reorder, delete or edit a row that's been played**, or change the launch date once the games are out. Add new rows at the end. `python3 tools/check_games.py` checks that every puzzle has one answer, none repeats, and played rows match `main`; CI runs it.
+- `tools/games/` has the generators. Rules are plain Dart in `lib/games/rules.dart`; screens are in `lib/games/ui/`.
+- Only the current puzzle is saved: no streaks or history.
+- The Quiz uses `assets/lines/quiz.txt` and shares what's been seen with the pets and widgets.
+
 ## Add more copy
 
 Every category is a plain text file in `assets/lines/`, one line each (`#` starts a comment). Riddles are `question || answer`. Quiz questions are `question || right answer || wrong answer || wrong answer` (the app shuffles the three). New words are `word | meaning`, a new one on every boop. This week in history is `MM-DD | year | event`; a pet picks from every entry within 7 days of today. Roasts can use `{boops}` (today's boops), `{total}` (all-time boops for this pet) and `{pet}` (the pet's name). `pun.txt` holds puns about everything; each pet's own puns, sounds and facts live in its JSON file.
@@ -186,4 +198,4 @@ Quippets collects no personal data: everything stays on your device. Full policy
 
 ## Credits
 
-Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`). Numbers: a digits-only cut of Silkscreen by Jason Kottke, renamed Quippets Digits, SIL Open Font Licence (`assets/fonts/OFL-Silkscreen.txt`).
+Creature sprites from [Pixbits](https://pixbits.iamjahanvi.com/) by Jahanvi Singh, MIT licence (`THIRD_PARTY_LICENSE_PIXBITS.txt`). Font: Pixelify Sans, SIL Open Font Licence (`assets/fonts/OFL.txt`). Numbers: a digits-only cut of Silkscreen by Jason Kottke, renamed Quippets Digits, and its capital letters, renamed Quippets Letters, SIL Open Font Licence (`assets/fonts/OFL-Silkscreen.txt`).
