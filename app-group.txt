@@ -1,0 +1,31 @@
+group container: /Users/runner/Library/Developer/CoreSimulator/Devices/F852F897-E237-4900-A00E-504F5C61EED1/data/Containers/Shared/AppGroup/35C01057-F8C6-408B-8937-E99C45FF5B14
+{
+  "MCMMetadataActiveDPClass" => -1
+  "MCMMetadataContentClass" => 7
+  "MCMMetadataCreator" => "com.apple.installd"
+  "MCMMetadataIdentifier" => "group.com.anuragk.quippets"
+  "MCMMetadataInfo" => {
+    "com.apple.MobileInstallation.ContentProtectionClass" => -1
+  }
+  "MCMMetadataOwnership" => {
+    "gid" => 20
+    "mode" => "u+rwx,g+rx,o+rx"
+    "uid" => 501
+    "version" => 1
+  }
+  "MCMMetadataSchemaVersion" => 2
+  "MCMMetadataUserIdentity" => {
+    "posixGID" => 20
+    "posixUID" => 501
+    "type" => 2
+    "version" => "2"
+  }
+  "MCMMetadataUUID" => "8CA18A91-6019-4E1C-BC7A-5F3C64956E11"
+  "MCMMetadataVersion" => 11
+}
+{
+  "boopTotals" => "{}"
+  "lastActive" => "{}"
+  "queues" => "[]"
+  "state" => "{"adopted":[],"nicknames":{},"says":{},"lastPet":null,"widgetSound":true,"widgetHaptics":true,"names":{"elf":"Elf","reindeer":"Reindeer","gingerbread-man":"Gingerbread man","polar-bear":"Polar bear","snowman":"Snowman","cat":"Ginger cat","fish":"Goldfish","snail":"Snail","bird":"Robin","dog":"Dog","frog":"Frog","bee":"Bee","butterfly":"Butterfly","penguin":"Penguin","owl":"Owl","ladybug":"Ladybug","turtle":"Turtle","fox":"Fox","pig":"Pig","crab":"Crab","whale":"Whale","duck":"Duck","bear":"Bear","starfish":"Starfish","koala":"Koala","jellyfish":"Jellyfish","seahorse":"Seahorse","cow":"Cow","deer":"Deer","alien":"Alien","giraffe":"Giraffe","hippo":"Hippo","lobster":"Lobster","squirrel":"Squirrel","snake":"Snake"}}"
+}
