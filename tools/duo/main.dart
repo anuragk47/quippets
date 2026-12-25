@@ -41,9 +41,9 @@ Future<bool> _tap(String what) async {
   return true;
 }
 
-/// Where the script waits for news: a folder on the Mac (simulator apps can
-/// write there). What the app prints doesn't reach the script.
-final Directory _news = Directory(Platform.environment['DUO_DIR'] ?? Directory.systemTemp.path);
+/// Where the script looks for news: the app's own temporary folder. (What the
+/// app prints doesn't reach the script, and iOS hides environment variables.)
+final Directory _news = Directory.systemTemp;
 int _n = 0;
 
 void _tell(String name, [String text = '']) {

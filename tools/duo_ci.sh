@@ -39,16 +39,17 @@ shot() {
 }
 shot home
 
-# The app says in $NEWS when a page is ready (a file each), and waits for
+# The app says in its temporary folder when a page is ready (a file each), and waits for
 # <page>.done before moving on.
 tour() {
-  local NEWS="$PWD/duo-news-$1" quiet=0 f name
-  rm -rf "$NEWS"; mkdir -p "$NEWS"
-  SIMCTL_CHILD_DUO_DIR="$NEWS" xcrun simctl launch --terminate-running-process --console-pty "$UDID" $BUNDLE > "shots/log-$1.txt" 2>&1 &
+  local NEWS quiet=0 f name
+  NEWS="$(xcrun simctl get_app_container "$UDID" $BUNDLE data)/tmp"
+  mkdir -p "$NEWS"; rm -f "$NEWS"/[0-9]*-*.txt "$NEWS"/*.done
+  xcrun simctl launch --terminate-running-process --console-pty "$UDID" $BUNDLE > "shots/log-$1.txt" 2>&1 &
   local app=$!
   # Slow Macs can take minutes to open the app; after 5 quiet ones, give up.
   while [ $quiet -lt 300 ]; do
-    f=$(ls "$NEWS" | grep '^[0-9]*-.*\.txt$' | head -1)
+    f=$(ls "$NEWS" 2>/dev/null | grep '^[0-9]*-.*\.txt$' | head -1)
     if [ -z "$f" ]; then
       sleep 1; quiet=$((quiet + 1))
       # Nothing for a while: see what it's up to.
