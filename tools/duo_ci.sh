@@ -73,15 +73,9 @@ tour() {
 }
 tour first
 
-# Opened up: simctl has no fold command, but turning the cover screen off and
-# the inner one on may move the app there.
-if grep -q "first DONE" shots/tour.txt; then
-  C=$(awk '$1=="closed"{print $2}' shots/screens.txt); O=$(awk '$1=="open"{print $2}' shots/screens.txt)
-  { xcrun simctl io "$UDID" screenConfig --display="$C" power off; xcrun simctl io "$UDID" screenConfig --display="$O" power on; } 2>&1 | tee shots/unfold.txt
-  sleep 5
-  shot unfolded
-  tour second
-fi
+# Only the closed phone: simctl has no way to unfold it (Xcode 27.3), and
+# switching the inner screen on by hand leaves it black. Open it in Device Hub
+# on a Mac to check that side.
 
 # No pictures of the app means the test showed nothing.
 ls shots/first-pet-*.png >/dev/null 2>&1 || { echo "::error::The app never got as far as its first page"; exit 1; }
