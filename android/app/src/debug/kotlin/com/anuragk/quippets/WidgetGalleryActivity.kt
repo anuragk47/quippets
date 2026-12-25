@@ -105,11 +105,12 @@ class WidgetGalleryActivity : Activity() {
         label(root, "five-tap burst")
         image(root, cat, WidgetStore.Line("surprise", 0xFFFFCF4A.toInt(), "ta-da!", null), WidgetRenderer.Mode.NORMAL, 1f,
             WidgetRenderer.Frame(scatter = .8f, seed = 5, particles = .4f))
-        label(root, "riddle")
-        image(root, PetData.byId(this, "fish"), WidgetStore.Line("riddle · tap to answer", 0xFFC9A9FF.toInt(), "What has keys but can't open locks?", null), WidgetRenderer.Mode.NORMAL, .5f)
-        label(root, "long line, ellipsis")
+        label(root, "long line, beside the icon")
         image(root, cat, WidgetStore.Line("this week in history", 0xFF9BE7FF.toInt(),
             "On 14 December 1911, Roald Amundsen's team became the first people to reach the South Pole, beating Scott by five weeks.", null), WidgetRenderer.Mode.NORMAL, 1f)
+        label(root, "quiz, all choices showing")
+        image(root, cat, WidgetStore.Line("quiz · tap to answer", 0xFF4FD1C5.toInt(),
+            "Which planet in our solar system has the shortest day?\nA) Jupiter · B) Mercury · C) Mars", null), WidgetRenderer.Mode.NORMAL, 1f)
         label(root, "swapped out")
         image(root, cat, WidgetStore.Line("moved out", 0xFF7CD4FF.toInt(), "Mochi went back to All pets. Tap to pick who lives here.", null), WidgetRenderer.Mode.SWAPPED, 1f)
         label(root, "empty")

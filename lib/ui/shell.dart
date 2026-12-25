@@ -155,6 +155,15 @@ class _ShellState extends State<Shell> {
     setState(() => _tab = NavTab.settings);
   }
 
+  /// Where the Back button goes from here: a pet opened from All pets closes,
+  /// All pets and Settings go to your pet. Null leaves the app (or the site).
+  VoidCallback? get _back {
+    if (_tab == NavTab.all && _viewing != null) return () => _slideKey.currentState?.dismiss();
+    final id = _petId;
+    if (_tab == NavTab.pet || id == null) return _tab == NavTab.settings ? _goAll : null;
+    return () => _openPet(id, move: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -173,7 +182,13 @@ class _ShellState extends State<Shell> {
             textScale: PetLayout.textScaleOf(context),
             web: kIsWeb,
           );
-          return _withTips(_frame(layout));
+          return PopScope<Object?>(
+            canPop: _back == null,
+            onPopInvokedWithResult: (left, _) {
+              if (!left) _back?.call();
+            },
+            child: _withTips(_frame(layout)),
+          );
         });
       },
     );
@@ -232,7 +247,17 @@ class _ShellState extends State<Shell> {
                   ),
                 )
               else
-                Positioned.fill(key: const ValueKey('page-list'), child: RepaintBoundary(child: ColoredBox(color: C.bg, child: _list(l)))),
+                Positioned.fill(
+                  key: const ValueKey('page-list'),
+                  // Behind an open pet, screen readers and the keyboard skip it.
+                  child: ExcludeSemantics(
+                    excluding: v != null,
+                    child: ExcludeFocus(
+                      excluding: v != null,
+                      child: RepaintBoundary(child: ColoredBox(color: C.bg, child: _list(l))),
+                    ),
+                  ),
+                ),
               if (v != null)
                 Positioned.fill(
                   key: const ValueKey('page-view'),

@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/config.dart';
 import '../core/models.dart';
+import '../core/press.dart';
 import '../core/tokens.dart';
 import '../stage/raster.dart';
 
@@ -62,12 +63,7 @@ class _PressableState extends State<Pressable> {
         enabled: enabled,
         mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onShowFocusHighlight: (v) => setState(() => _focus = v),
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onTap?.call();
-            return null;
-          }),
-        },
+        actions: pressActions(() => widget.onTap?.call()),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: enabled ? (_) => setState(() => _down = true) : null,
@@ -241,6 +237,17 @@ class _PxTabsState extends State<PxTabs> {
       ),
     );
   }
+}
+
+/// A pet's name on one line, drawn smaller when it's too long for its spot
+/// ("Gingerbread man") instead of being cut.
+class FitName extends StatelessWidget {
+  final String name;
+  final TextStyle style;
+  const FitName(this.name, {super.key, required this.style});
+
+  @override
+  Widget build(BuildContext context) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(name, maxLines: 1, softWrap: false, style: style));
 }
 
 /// Draws a pet's 16x16 grid with hard pixels at a whole-number scale.
@@ -505,7 +512,13 @@ Future<T?> showPxSheet<T>(BuildContext context,
         // The dialog already keeps clear of the safe area.
         insetPadding: duo ? EdgeInsets.fromLTRB(40, 24, math.max(6, 90 - mq.padding.right), 24) : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius), side: const BorderSide(color: C.surfaceEdge)),
-        child: ConstrainedBox(constraints: BoxConstraints(maxWidth: duo ? 368 : 480), child: Padding(padding: const EdgeInsets.only(top: 16), child: content(ctx))),
+        // Without this, the title and the button at the bottom melt into the
+        // dialog itself, where screen readers can't reach them.
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          child: ConstrainedBox(constraints: BoxConstraints(maxWidth: duo ? 368 : 480), child: Padding(padding: const EdgeInsets.only(top: 16), child: content(ctx))),
+        ),
       ),
     );
   }

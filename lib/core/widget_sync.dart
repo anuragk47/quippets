@@ -27,8 +27,9 @@ class WidgetSync with WidgetsBindingObserver {
   static const queueSize = 100;
 
   /// Part of every queue's signature: bump it to rebuild all queues once
-  /// (v2: lines carry their fingerprint; v3: and the pose to show, 21 Dec 2026).
-  static const _queueFormat = 'v3';
+  /// (v2: lines carry their fingerprint; v3: and the pose to show, 21 Dec 2026;
+  /// v4: no history on Random and no boop counts, 25 Dec 2026).
+  static const _queueFormat = 'v4';
   Timer? _debounce;
   bool _running = false;
   bool _again = false; // asked to sync while one was running

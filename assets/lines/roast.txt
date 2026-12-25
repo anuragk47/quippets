@@ -62,7 +62,7 @@ You talk to pets in a special voice. Including me. Keep going.
 You're late because you were early and then sat down.
 You've watched the 'are you still watching?' screen more than the show.
 You set seven alarms and trust none of them.
-You've opened this app {boops} times today. I'm flattered and concerned.
+That's {boops} boops today already. I'm flattered and concerned.
 You do 'one last scroll' about forty times a night.
 You bought a planner. It's very clean inside.
 You rehearse phone calls in the shower. I know.
@@ -136,7 +136,7 @@ You say 'hmm' when you didn't hear what someone said.
 You nod along to songs you've never heard. Confidently.
 You leave chargers in every room except the one you're in.
 You read 'five-minute recipes' and take an hour.
-You've opened this app {boops} times today. I'm not judging. I'm counting.
+{boops} boops so far today. I'm not judging. I'm counting.
 You 'rest your eyes' and wake up two hours later.
 Your 'quick tidy' turns into a whole personality change.
 You walk into a room, forget why, and boop me instead.

@@ -12,7 +12,7 @@ import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, Tar
 
 /// The same on Android, iOS and the web. Change it with
 /// `tools/version.sh set <version>`, which also updates pubspec.yaml.
-const appVersion = '0.1.0';
+const appVersion = '0.2.0';
 
 String get _platformName => kIsWeb
     ? 'web'
