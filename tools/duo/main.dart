@@ -3,6 +3,7 @@
 //   flutter build ios --simulator --debug -t tools/duo/main.dart
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -10,7 +11,7 @@ import 'package:quippets/main.dart' as app;
 import 'package:quippets/ui/kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// ignore_for_file: avoid_print, invalid_use_of_visible_for_testing_member
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 
 Element? _find(bool Function(Widget w) test) {
   Element? hit;
@@ -28,7 +29,7 @@ Future<bool> _tap(String what) async {
   final e = _find((w) => (w is Text && w.data == what) || (w is PxIcon && 'icon:${w.name}' == what) || (w is Semantics && w.properties.label == what));
   final box = e?.findRenderObject();
   if (box is! RenderBox || !box.hasSize) {
-    print('DUO-MISSING $what');
+    _tell('MISSING-${what.replaceAll(RegExp('[^A-Za-z0-9]+'), '-')}');
     return false;
   }
   final at = box.localToGlobal(box.size.center(Offset.zero));
@@ -40,13 +41,25 @@ Future<bool> _tap(String what) async {
   return true;
 }
 
-/// Tells the script to take a picture, and waits while it does.
+/// Where the script waits for news: a folder on the Mac (simulator apps can
+/// write there). What the app prints doesn't reach the script.
+final Directory _news = Directory(Platform.environment['DUO_DIR'] ?? Directory.systemTemp.path);
+int _n = 0;
+
+void _tell(String name, [String text = '']) {
+  final f = File('${_news.path}/.new')..writeAsStringSync(text);
+  f.renameSync('${_news.path}/${'${_n++}'.padLeft(2, '0')}-$name.txt');
+}
+
+/// Asks the script for a picture, and waits until it has taken it.
 Future<void> _shot(String name) async {
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final d = v.devicePixelRatio;
-  print('DUO-WINDOW ${v.physicalSize / d} dpr $d padding l${v.viewPadding.left / d} t${v.viewPadding.top / d} r${v.viewPadding.right / d} b${v.viewPadding.bottom / d}');
-  print('DUO-SHOT $name');
-  await Future<void>.delayed(const Duration(seconds: 7));
+  _tell(name, 'window ${v.physicalSize / d} dpr $d, kept clear: left ${v.viewPadding.left / d} top ${v.viewPadding.top / d} right ${v.viewPadding.right / d} bottom ${v.viewPadding.bottom / d}');
+  final done = File('${_news.path}/$name.done');
+  for (var i = 0; i < 120 && !done.existsSync(); i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+  }
 }
 
 Future<void> _tour() async {
@@ -71,7 +84,7 @@ Future<void> _tour() async {
   await _shot('all');
   await _tap('icon:gear');
   await _shot('settings');
-  print('DUO-DONE');
+  _tell('DONE');
 }
 
 void main() {
