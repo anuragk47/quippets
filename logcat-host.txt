@@ -1,0 +1,6 @@
+--------- beginning of main
+12-25 09:18:30.722  5803  5803 I QuippetsGallery: bound=true id=2
+12-25 09:18:33.293  5803  5803 I QuippetsGallery: tap 1 clicked=true
+12-25 09:18:34.492  5803  5803 I QuippetsGallery: tap 2 clicked=true
+12-25 09:18:35.692  5803  5803 I QuippetsGallery: tap 3 clicked=true
+12-25 09:18:36.890  5803  5803 I QuippetsGallery: tap 4 clicked=true
