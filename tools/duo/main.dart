@@ -101,5 +101,6 @@ void main() {
     }),
   });
   app.main();
+  _tell('STARTED', 'news goes to ${_news.path}');
   unawaited(_tour());
 }

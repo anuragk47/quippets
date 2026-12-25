@@ -49,21 +49,38 @@ tour() {
   # Slow Macs can take minutes to open the app; after 5 quiet ones, give up.
   while [ $quiet -lt 300 ]; do
     f=$(ls "$NEWS" | grep '^[0-9]*-.*\.txt$' | head -1)
-    if [ -z "$f" ]; then sleep 1; quiet=$((quiet + 1)); continue; fi
+    if [ -z "$f" ]; then
+      sleep 1; quiet=$((quiet + 1))
+      # Nothing for a while: see what it's up to.
+      [ $((quiet % 75)) -eq 0 ] && shot "$1-waiting-$quiet"
+      continue
+    fi
     quiet=0
     name=$(echo "$f" | sed -E 's/^[0-9]+-(.*)\.txt$/\1/')
     echo "$1 $name: $(cat "$NEWS/$f")" | tee -a shots/tour.txt
     rm "$NEWS/$f"
     [ "$name" = DONE ] && break
+    [ "$name" = STARTED ] && continue
     case "$name" in MISSING*) echo "::warning::$1: $name"; continue ;; esac
     sleep 2
     shot "$1-$name"
     touch "$NEWS/$name.done"
   done
+  xcrun simctl spawn "$UDID" log show --last 20m --style compact --predicate 'process == "Runner"' 2>&1 | grep -i "flutter\|error\|exception\|fault\|crash" | tail -300 > "shots/applog-$1.txt"
   xcrun simctl io "$UDID" enumerate | grep -A12 "Screen ID" > "shots/screens-after-$1.txt"
   kill $app 2>/dev/null
 }
 tour first
+
+# Opened up: simctl has no fold command, but turning the cover screen off and
+# the inner one on may move the app there.
+if grep -q "first DONE" shots/tour.txt; then
+  C=$(awk '$1=="closed"{print $2}' shots/screens.txt); O=$(awk '$1=="open"{print $2}' shots/screens.txt)
+  { xcrun simctl io "$UDID" screenConfig --display="$C" power off; xcrun simctl io "$UDID" screenConfig --display="$O" power on; } 2>&1 | tee shots/unfold.txt
+  sleep 5
+  shot unfolded
+  tour second
+fi
 
 # No pictures of the app means the test showed nothing.
 ls shots/first-pet-*.png >/dev/null 2>&1 || { echo "::error::The app never got as far as its first page"; exit 1; }
