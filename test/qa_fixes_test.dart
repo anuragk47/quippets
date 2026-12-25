@@ -126,11 +126,11 @@ void main() {
     await show(tester, const Shell());
     await tester.tap(icon('grid'));
     await settle(tester);
-    expect(find.bySemanticsLabel(RegExp('not adopted')), findsWidgets);
+    expect(find.semantics.byLabel(RegExp('not adopted')), findsWidgets);
     final other = tester.widgetList<PetCard>(find.byType(PetCard)).firstWhere((c) => !c.mine).pet;
     await tester.tap(find.text(other.name).first);
     await settle(tester);
-    expect(find.bySemanticsLabel(RegExp('not adopted')), findsNothing);
+    expect(find.semantics.byLabel(RegExp('not adopted')), findsNothing);
     await leave(tester);
     semantics.dispose();
   });
