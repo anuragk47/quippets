@@ -1,7 +1,7 @@
 name: quippets
 description: Quippets. Playful pixel pets that say the funniest things.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -46,7 +46,7 @@ flutter:
     - family: QuippetsDigitsBold
       fonts:
         - asset: assets/fonts/QuippetsDigits-Bold.ttf
-    # A to Z only, also from Silkscreen: Chewed word and the Quiz (Pixelify's C reads as O).
+    # A to Z only, also from Silkscreen: Chewed word and the Quiz (easier to tell apart than Pixelify's).
     - family: QuippetsLetters
       fonts:
         - asset: assets/fonts/QuippetsLetters-Regular.ttf

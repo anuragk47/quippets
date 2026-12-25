@@ -232,6 +232,8 @@ class WideWidgetProvider : AppWidgetProvider() {
 
             val seed = Random.nextInt()
             if (burst) {
+                // "ta-da!" takes a riddle's place, so its answer goes too.
+                prefs.edit().remove("answer.$id").apply()
                 WidgetStore.setLine(ctx, id, WidgetStore.Line("surprise", SURPRISE_DOT, "ta-da!", null))
                 WidgetStore.setReaction(ctx, id, WidgetStore.Reaction("dizzy", null, now + 2000))
                 return Boop(sound, volume, listOf(

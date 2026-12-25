@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app.dart';
 import '../../core/models.dart';
+import '../../core/press.dart';
 import '../../core/tokens.dart';
 import '../../stage/face.dart' show Mood;
 import '../../stage/pet_stage.dart' show paintPetPose;
@@ -270,12 +271,7 @@ class _TapTileState extends State<TapTile> {
         enabled: tap != null,
         mouseCursor: tap != null ? (widget.bare ? SystemMouseCursors.grab : SystemMouseCursors.click) : MouseCursor.defer,
         onShowFocusHighlight: (v) => setState(() => _focus = v),
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onTap?.call();
-            return null;
-          }),
-        },
+        actions: pressActions(() => widget.onTap?.call()),
         child: widget.bare || tap == null ? w : GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: w),
       ),
     );

@@ -448,7 +448,7 @@ class PetCard extends StatelessWidget {
               child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                 _hop(KeyedSubtree(key: spriteKey, child: Opacity(opacity: hideSprite ? 0 : 1, child: PetSprite(pet, size: 64)))),
                 const SizedBox(height: 4),
-                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13)),
+                FitName(name, style: px(13)),
               ]),
             ),
           ),

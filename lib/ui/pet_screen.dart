@@ -263,10 +263,10 @@ class _Header extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (viewMode)
-              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))
+              FitName(name, style: pageTitleStyle(24))
             else
               Row(children: [
-                Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: pageTitleStyle(24))),
+                Flexible(child: FitName(name, style: pageTitleStyle(24))),
                 Semantics(
                   button: true,
                   label: 'Give a nickname',
@@ -309,12 +309,16 @@ class _Header extends StatelessWidget {
   }
 
   void _nickname(BuildContext context, Pet pet) {
-    final ctl = TextEditingController(text: Pp.state.nameOf(pet.id, pet.name));
+    // Empty without a nickname: the pet's own name can be longer than one
+    // ("Gingerbread man"). Saving it empty goes back to that name.
+    final now = Pp.state.nicknames[pet.id];
+    final ctl = TextEditingController(text: now ?? '');
     showPxSheet<void>(
       context,
       title: 'Give a nickname',
       body: (ctx) => StatefulBuilder(builder: (ctx, set) {
-        final bad = ctl.text.trim().isEmpty;
+        final empty = ctl.text.trim().isEmpty;
+        final bad = empty && now == null;
         void save() {
           if (bad) return;
           Pp.state.setNick(pet.id, ctl.text, pet.name);
@@ -336,14 +340,12 @@ class _Header extends StatelessWidget {
               filled: true,
               fillColor: C.surface,
               counterStyle: px(13, color: C.mute),
-              helperText: bad ? null : 'Letters, numbers and spaces',
+              hintText: pet.name,
+              hintStyle: px(17, color: C.quietEdge),
+              helperText: empty && now != null ? 'Save it empty to go back to ${pet.name}' : 'Letters, numbers and spaces',
               helperStyle: px(13, color: C.mute),
-              errorText: bad ? 'Add at least 1 character' : null,
-              errorStyle: px(13, color: const Color(0xFFFF8FB1)),
               enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.line, width: 2)),
               focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.sky, width: 2)),
-              errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.error, width: 2)),
-              focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.error, width: 2)),
             ),
           ),
           const SizedBox(height: 10),

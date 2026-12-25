@@ -120,6 +120,8 @@ enum WidgetBoop {
 
         // Five fast taps: dizzy.
         if WidgetStore.tap(pet: petId, now: now) {
+            // This takes a riddle's place, so its answer goes too.
+            WidgetStore.setPendingAnswer(pet: petId, nil)
             WidgetStore.setLine(pet: petId, .init(tag: "surprise", dot: WidgetStore.surpriseDot, text: "Whoa, so dizzy!"))
             WidgetStore.setReaction(pet: petId, .init(until: now.timeIntervalSince1970 + 2, pose: "dizzy", seed: seed))
             return

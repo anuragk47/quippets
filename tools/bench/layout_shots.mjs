@@ -87,5 +87,29 @@ for (const [name, w, h] of [['phone', 402, 754], ['small', 360, 640], ['tablet',
   }
   await ctx.close();
 }
+// Back stays in the app, and Enter boops (both once broke only on the web).
+{
+  const { ctx, page, press } = await open('keys', 1280, 720);
+  const has = (label) => page.getByRole('button', { name: label }).count();
+  const check = (ok, what) => { if (!ok) errors.push(`keys: ${what}`); };
+  const back = async () => { await page.goBack({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(1200); };
+  await press('All pets');
+  await press(/^Dog/);
+  check(await has('Adopt Dog'), 'Dog did not open');
+  await back();
+  check(page.url().startsWith(url), 'Back left the site from a viewed pet');
+  check(!(await has('Adopt Dog')) && (await has(/^Dog/)), 'Back did not go from a viewed pet to All pets');
+  await back();
+  check(await has(/^Personality/), 'Back did not go from All pets to the pet');
+  const boops = async () => { await page.waitForTimeout(2500); return page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('flutter.quippets.v1'))).boops.cat); };
+  for (const key of ['Enter', 'Space']) {
+    const before = await boops().catch(() => -1);
+    await page.getByRole('button', { name: /^Boop/ }).first().focus({ timeout: 5000 }).catch((e) => errors.push(`keys: ${e}`));
+    await page.keyboard.press(key);
+    const after = await boops().catch(() => -1);
+    check(after === before + 1, `${key}: ${before} boops, then ${after}`);
+  }
+  await ctx.close();
+}
 await browser.close();
 fs.writeFileSync('shots/web-errors.txt', errors.join('\n') || 'none');
