@@ -1,0 +1,66 @@
+Resolving dependencies...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.1 available)
+  flutter_lints 4.0.0 (6.0.0 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  lints 4.0.0 (6.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.13.0 (1.14.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  test_api 0.7.14 (0.7.16 available)
+Got dependencies!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/quippets/quippets/test/store_shots_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: avatars
+00:00 +1: iphone-large: pets
+00:07 +2: iphone-large: personality and all pets
+00:08 +3: iphone-large: games
+00:10 +4: iphone-medium: pets
+00:20 +5: iphone-medium: personality and all pets
+00:21 +6: iphone-medium: games
+00:22 +7: duo-outer: pets
+00:25 +8: duo-outer: personality and all pets
+00:26 +9: duo-outer: games
+00:27 +10: duo-inner: pets
+00:40 +11: duo-inner: personality and all pets
+00:41 +12: duo-inner: games
+00:42 +13: ipad: pets
+00:50 +14: ipad: personality and all pets
+00:51 +15: ipad: games
+00:53 +16: android: pets
+00:58 +17: android: personality and all pets
+00:58 +18: android: games
+01:00 +19: compact: pets
+01:03 +20: compact: personality and all pets
+01:04 +21: compact: games
+01:05 +22: tablet-7: pets
+01:10 +23: tablet-7: personality and all pets
+01:11 +24: tablet-7: games
+01:12 +25: tablet-10: pets
+01:18 +26: tablet-10: personality and all pets
+01:19 +27: tablet-10: games
+01:20 +28: fold-square: pets
+01:28 +29: fold-square: personality and all pets
+01:29 +30: fold-square: games
+01:30 +31: fold-wide: pets
+01:34 +32: fold-wide: personality and all pets
+01:35 +33: fold-wide: games
+01:36 +34: fold-outer: pets
+01:46 +35: fold-outer: personality and all pets
+01:47 +36: fold-outer: games
+01:47 +37: chromebook: pets
+01:59 +38: chromebook: personality and all pets
+02:00 +39: chromebook: games
+02:01 +40: xr: pets
+02:05 +41: xr: personality and all pets
+02:06 +42: xr: games
+02:07 +43: (tearDownAll)
+02:08 +43: All tests passed!
