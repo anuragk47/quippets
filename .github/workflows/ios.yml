@@ -11,6 +11,10 @@ name: iOS app
 # screen to apps built with the iOS 27.1 SDK or later. Those Macs can be hard
 # to get. If a run ends with "The job was not acquired by Runner", run it again,
 # or start one by hand on macos-latest (an older Xcode) to check the rest.
+#
+# Publishing a release builds it again for devices. The app isn't signed, so it
+# can't be installed: it's kept with the run, not attached to the release. The
+# App Store build is made on a Mac.
 on:
   push:
     branches: [main, 'ios*']
@@ -29,6 +33,8 @@ on:
         type: choice
         options: [xcode-27, macos-latest]
         default: xcode-27
+  release:
+    types: [published]
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -52,6 +58,12 @@ jobs:
           flutter-version: 3.50.3
           channel: stable
           cache: true
+
+      - name: The release's tag matches the app's version
+        if: github.event_name == 'release'
+        run: |
+          [ "$GITHUB_REF_NAME" = "v$(tools/version.sh name)" ] || {
+            echo "::error::The tag is $GITHUB_REF_NAME, but the app is version $(tools/version.sh name)"; exit 1; }
 
       - name: Pick Xcode
         run: |
@@ -80,11 +92,13 @@ jobs:
       - run: flutter pub get
 
       - name: Build for the simulator
+        if: github.event_name != 'release'  # it ran when this code was merged
         run: |
           set -o pipefail
           flutter build ios --simulator --debug $(tools/version.sh flags) 2>&1 | tee shots/build-simulator.log
 
       - name: Run on a simulator
+        if: github.event_name != 'release'
         run: bash tools/ios_ci.sh
 
       - name: Build for devices (release, unsigned)
@@ -92,8 +106,17 @@ jobs:
           set -o pipefail
           flutter build ios --release --no-codesign $(tools/version.sh flags) 2>&1 | tee shots/build-release.log
 
+      - name: Zip the unsigned app
+        run: ditto -c -k --keepParent build/ios/iphoneos/Runner.app quippets-ios-unsigned.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quippets-ios-unsigned
+          path: quippets-ios-unsigned.zip
+          retention-days: 30
+
       - name: Push screenshots and logs to ci/ios-shots
-        if: always()
+        if: always() && github.event_name != 'release'
         run: |
           [ -d shots ] || exit 0
           # On failure, keep the Xcode errors where they're easy to find.
