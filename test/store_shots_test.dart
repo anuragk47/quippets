@@ -240,7 +240,7 @@ void main() {
       await tester.tap(find.text('Done'));
       await settle(tester);
       await tester.tap(find.byWidgetPredicate((w) => w.runtimeType.toString() == 'PxIcon' && (w as dynamic).name == 'grid').first);
-      await settle(tester);
+      await settle(tester, 45); // until the pill's highlight has stopped
       await save(tester, 'all');
       await tester.tap(find.text('Wake everyone'));
       await settle(tester, 20);
