@@ -1,0 +1,44 @@
+/Applications/Xcode_27.0.0.app
+/Applications/Xcode_27.0.app
+/Applications/Xcode_27.1.0.app
+/Applications/Xcode_27.1.app
+/Applications/Xcode_27.2.0.app
+/Applications/Xcode_27.2.app
+/Applications/Xcode_27.3_Release_Candidate.app
+/Applications/Xcode_27.3.0.app
+/Applications/Xcode_27.3.app
+/Applications/Xcode_27.app
+/Applications/Xcode.app
+Xcode 27.3
+Build version 27C47
+DriverKit SDKs:
+	DriverKit 27.3                	-sdk driverkit27.3
+
+iOS SDKs:
+	iOS 27.3                      	-sdk iphoneos27.3
+
+iOS Simulator SDKs:
+	Simulator - iOS 27.3          	-sdk iphonesimulator27.3
+
+macOS SDKs:
+	macOS 27.3                    	-sdk macosx27.3
+	macOS 27.3                    	-sdk macosx27.3
+
+tvOS SDKs:
+	tvOS 27.3                     	-sdk appletvos27.3
+
+tvOS Simulator SDKs:
+	Simulator - tvOS 27.3         	-sdk appletvsimulator27.3
+
+visionOS SDKs:
+	visionOS 27.3                 	-sdk xros27.3
+
+visionOS Simulator SDKs:
+	Simulator - visionOS 27.3     	-sdk xrsimulator27.3
+
+watchOS SDKs:
+	watchOS 27.3                  	-sdk watchos27.3
+
+watchOS Simulator SDKs:
+	Simulator - watchOS 27.3      	-sdk watchsimulator27.3
+

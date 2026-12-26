@@ -1,0 +1,32 @@
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/home-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/home-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-pet-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-pet-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-play-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-play-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-lineup-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-lineup-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-walk-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-walk-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-personality-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-personality-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-all-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-all-open.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-settings-closed.png
+Detected file type from extension: PNG
+Wrote screenshot to: /Users/runner/work/quippets/quippets/shots/first-settings-open.png

@@ -1,0 +1,69 @@
+        Screen ID: 1
+        Name: LCD
+        Unique ID: 43E29766-9B73-498B-B2F9-552373C4942A
+        Device Name: primary
+        Seed: 142
+        Screen Type: Integrated
+        Pixel Size: {1398, 2034}
+        Dot Pitch: 460
+        Mask URL: file:///Library/Developer/DeviceKit/FramebufferMasks/1C896A2B-F0D7-405C-8D0F-66E4B80AD044.pdf
+        Mask ID: 1C896A2B-F0D7-405C-8D0F-66E4B80AD044
+        Chrome ID: com.apple.dt.devicekit.chrome.phone15
+        Preferred UI Scale: 3
+        Pixel Format: 'BGRA'
+--
+        Screen ID: 2
+        Name: TVOut
+        Unique ID: F97BCAEC-3A91-4D57-A687-614CC58EE977
+        Device Name: external-0
+        Seed: 143
+        Screen Type: TVOut
+        Pixel Size: {720, 480}
+        Dot Pitch: 72
+        Mask URL: (none)
+        Mask ID: (none)
+        Chrome ID: (none)
+        Preferred UI Scale: 1
+        Pixel Format: 'BGRA'
+--
+        Screen ID: 3
+        Name: LCD-1
+        Unique ID: B6975AAA-F374-43EF-917E-013228417988
+        Device Name: primary-1
+        Seed: 144
+        Screen Type: Integrated
+        Pixel Size: {2007, 2853}
+        Dot Pitch: 460
+        Mask URL: file:///Library/Developer/DeviceKit/FramebufferMasks/BF0DC480-5EE2-4EC1-B02B-C75E94759832.pdf
+        Mask ID: BF0DC480-5EE2-4EC1-B02B-C75E94759832
+        Chrome ID: com.apple.dt.devicekit.chrome.phone14
+        Preferred UI Scale: 3
+        Pixel Format: 'BGRA'
+--
+        Screen ID: 4
+        Name: Wireless
+        Unique ID: 496BCDF3-FF75-48E3-8431-67DBF59FFA74
+        Device Name: wireless0
+        Seed: 145
+        Screen Type: CarPlay
+        Pixel Size: {720, 480}
+        Dot Pitch: 72
+        Mask URL: (none)
+        Mask ID: (none)
+        Chrome ID: (none)
+        Preferred UI Scale: 1
+        Pixel Format: 'BGRA'
+--
+        Screen ID: 5
+        Name: Resizable
+        Unique ID: D0296290-25A0-4423-AD4F-C25CE339A08A
+        Device Name: resizable
+        Seed: 146
+        Screen Type: Scene
+        Pixel Size: {7680, 4320}
+        Dot Pitch: 120
+        Mask URL: (none)
+        Mask ID: (none)
+        Chrome ID: (none)
+        Preferred UI Scale: 3
+        Pixel Format: 'BGRA'

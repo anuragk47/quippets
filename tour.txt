@@ -1,0 +1,9 @@
+first STARTED: news goes to /Users/runner/Library/Developer/CoreSimulator/Devices/27DABBDB-C5E1-4C81-8003-701DA2CC40E1/data/Containers/Data/Application/586121A0-35ED-4E05-8C9B-5D797B73E1B6/tmp
+first pet: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first play: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first lineup: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first walk: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first personality: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first all: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first settings: window Size(466.0, 678.0) dpr 3.0, kept clear: left 0.0 top 0.0 right 84.0 bottom 34.0
+first DONE: 
