@@ -58,6 +58,11 @@ void main() {
     'compact': (Size(466, 678), 3, EdgeInsets.only(top: 40, bottom: 24), android),
     'tablet-7': (Size(600, 960), 2.5, EdgeInsets.only(top: 32, bottom: 24), android),
     'tablet-10': (Size(1280, 800), 2, EdgeInsets.only(top: 32, bottom: 24), android),
+    // Android foldables, at the three shapes Play asks for: open and square
+    // (1:1), open and wide (4:3), and the wide one closed (10:16).
+    'fold-square': (Size(864, 864), 2.4375, EdgeInsets.only(top: 32, bottom: 24), android),
+    'fold-wide': (Size(1024, 768), 2.625, EdgeInsets.only(top: 32, bottom: 24), android),
+    'fold-outer': (Size(480, 768), 2.625, EdgeInsets.only(top: 44, bottom: 24), android),
     // Between the window's caption bar and the shelf.
     'chromebook': (Size(1440, 820), 2, EdgeInsets.zero, android),
     // Home Space's default panel.
