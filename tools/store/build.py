@@ -42,13 +42,16 @@ D={
  'google-play/tablet-10-inch':(2560,1440,'tablet-10','and',108,58,1190,1,(24,)*4,L),
  'google-play/chromebook':(2560,1440,'chromebook','and',108,58,1190,1,(10,)*4,L),
  'google-play/android-xr':(3840,2400,'xr','and',180,100,1990,1,(28,)*4,L),
+ 'google-play/foldable-1-square':(2106,2106,'fold-square','and',124,64,1700,1,(26,)*4,['boop','play','all']),
+ 'google-play/foldable-2-wide':(2688,2016,'fold-wide','and',128,76,1690,1,(26,)*4,['walk','lineup','chewed']),
+ 'google-play/foldable-3-closed':(1260,2016,'fold-outer','and',104,50,1590,2,(40,)*4,['boop','seating']),
  'app-store/iphone-6.9-inch':(1320,2868,'iphone-large','ios',122,92,2260,2,(62,)*4,AP),
  'app-store/iphone-6.3-inch':(1206,2622,'iphone-medium','ios',112,84,2060,2,(62,)*4,AP),
  'app-store/iphone-duo-outer':(1398,2034,'duo-outer','ios',112,50,1550,2,(12,54,54,12),AL),
  'app-store/iphone-duo-inner':(2853,2007,'duo-inner','ios',138,84,1660,1,(54,)*4,AL),
  'app-store/ipad-13-inch':(2752,2064,'ipad','ios',128,84,1720,1,(30,)*4,AL),
 }
-LW={'iphone-large':440,'iphone-medium':402,'duo-outer':466,'duo-inner':951,'ipad':1376,'android':412,'tablet-7':600,'tablet-10':1280,'chromebook':1440,'xr':1024}
+LW={'iphone-large':440,'iphone-medium':402,'duo-outer':466,'duo-inner':951,'ipad':1376,'android':412,'tablet-7':600,'tablet-10':1280,'chromebook':1440,'xr':1024,'fold-square':864,'fold-wide':1024,'fold-outer':480}
 SHOT={'boop':'cat-b','lineup':'lineup','walk':'walk','chewed':'chewed','seating':'seating','play':'play','all':'all'}
 OVR=json.load(open('ovr.json')) if os.path.exists('ovr.json') else {}
 # ---- personalities (names and vibes from lib/core/lines.dart) and lines (from assets/lines)
@@ -132,7 +135,7 @@ def page(dev,key):
                 y0+=h_+gap
         body=out
     else:
-        f=ST+cap+'/'+(OVR.get(cap+'/'+key) or ('whale-b' if key=='boop' and cap.startswith('duo') else SHOT[key]))+'.png'; im=Image.open(f); bz=0 if cap=='xr' else round(min(W,H)*.011)
+        f=ST+cap+'/'+(OVR.get(cap+'/'+key) or ('whale-b' if key=='boop' and cap.startswith(('duo','fold-outer')) else SHOT[key]))+'.png'; im=Image.open(f); bz=0 if cap=='xr' else round(min(W,H)*.011)
         lw=LW[cap]; ih=im.height*lw/im.width; lh=ih+(sysui.CAPTION+sysui.SHELF if cap=='chromebook' else 0)
         fy=H-bot-fh; w=(fh-2*bz)*lw/lh; fw=w+2*bz; fx=(W-fw)/2; s=w/lw
         rr=' '.join(f'{q*s}px' for q in rad); ro=' '.join(f'{q*s+bz}px' for q in rad)

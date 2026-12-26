@@ -138,7 +138,7 @@ def chromebook(w, h):
 
 
 BARS = {'iphone-large': iphone, 'iphone-medium': iphone, 'duo-outer': duo_outer, 'duo-inner': duo_inner, 'ipad': ipad,
-        'android': android, 'tablet-7': tablet, 'tablet-10': tablet, 'chromebook': chromebook, 'xr': lambda w, h: ''}
+        'android': android, 'tablet-7': tablet, 'tablet-10': tablet, 'fold-square': tablet, 'fold-wide': tablet, 'fold-outer': android, 'chromebook': chromebook, 'xr': lambda w, h: ''}
 
 
 def overlay(cap, w, h):
