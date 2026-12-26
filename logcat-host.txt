@@ -1,0 +1,8 @@
+--------- beginning of system
+12-26 11:15:34.675   521   541 W ActivityManager: setHasOverlayUi called on unknown pid: 5659
+--------- beginning of main
+12-26 11:15:35.270  5877  5877 I QuippetsGallery: bound=true id=2
+12-26 11:15:37.801  5877  5877 I QuippetsGallery: tap 1 clicked=true
+12-26 11:15:38.997  5877  5877 I QuippetsGallery: tap 2 clicked=true
+12-26 11:15:40.198  5877  5877 I QuippetsGallery: tap 3 clicked=true
+12-26 11:15:41.398  5877  5877 I QuippetsGallery: tap 4 clicked=true
