@@ -49,7 +49,8 @@ void main() {
     'iphone-large': (Size(440, 956), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
     'iphone-medium': (Size(402, 874), 3, EdgeInsets.only(top: 62, bottom: 34), ios),
     // iPhone Duo reports the strip with its camera and status as a right inset.
-    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
+    // The closed one's are measured on the simulator (iOS 27.2).
+    'duo-outer': (Size(466, 678), 3, EdgeInsets.only(right: 84, bottom: 34), ios),
     'duo-inner': (Size(951, 669), 3, EdgeInsets.only(top: 24, right: 84, bottom: 24), ios),
     'ipad': (Size(1376, 1032), 2, EdgeInsets.only(top: 32, bottom: 20), ios),
     'android': (Size(412, 860), 3, EdgeInsets.only(top: 44, bottom: 24), android),
