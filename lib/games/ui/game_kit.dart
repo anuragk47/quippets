@@ -566,9 +566,10 @@ class GamePage extends StatelessWidget {
     final shape = shapeOf(size, web: kIsWeb);
     final big = size.width >= 800 && size.height >= 700;
     // iPhone Duo's camera is at the top right of its small screen. Usually
-    // the safe area keeps the whole strip under it clear.
+    // the safe area keeps the whole strip under it clear, and nothing at the
+    // top, so leave a gap there.
     final duo = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && size.width >= 440 && size.width < 600 && size.height < 720;
-    final top = duo ? pad.top : pad.top + (pad.top > 50 ? 3 : (big ? 12 : (kIsWeb ? 14 : 8)));
+    final top = duo ? max(pad.top, 12.0) : pad.top + (pad.top > 50 ? 3 : (big ? 12 : (kIsWeb ? 14 : 8)));
     final side = big ? 32.0 : 16.0;
     final bodyTop = top + 44 + (big ? 16 : (size.height < 800 ? 8 : 12));
     final bottom = max(pad.bottom, big ? 24.0 : 12.0);

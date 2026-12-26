@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui' show SemanticsAction;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -320,5 +321,22 @@ void main() {
     expect(drawn.where((id) => id == today.first).length, 1);
     expect(drawn.where((id) => !today.contains(id)).length, 1);
     await leave(tester);
+  });
+
+  testWidgets('closed iPhone Duo: a game\'s buttons keep off the top edge', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    pets(['cat']);
+    Pp.state
+      ..games = {}
+      ..gamesKnown = {'seating'};
+    // What the simulator reports: nothing kept clear at the top.
+    tester.view
+      ..padding = const FakeViewPadding(right: 84, bottom: 34)
+      ..viewPadding = const FakeViewPadding(right: 84, bottom: 34);
+    await show(tester, SeatingScreen(host: Pp.reg.byId('cat')!), const Size(466, 678));
+    final back = tester.getRect(find.ancestor(of: icon('back'), matching: find.byType(Pressable)).first);
+    expect(back.top, greaterThanOrEqualTo(12));
+    await leave(tester);
+    debugDefaultTargetPlatformOverride = null;
   });
 }
