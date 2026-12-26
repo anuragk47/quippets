@@ -1,237 +1,238 @@
-QUIZ 1553 down 180,407 touch
-QUIZ 1553 up 180,407
-QUIZ 1553 boop quiz=null pick=null
-QUIZ 1646 chips open=true pick=null correct=0 head=244 rects=79,187,80,29;143,187,90,29;215,187,90,29
-QUIZ 1766 chips open=true pick=null correct=0 head=244 rects=43,174,80,29;130,174,90,29;227,174,90,29
-QUIZ 1851 down 99,196 touch
-QUIZ 1851 up 99,196
-QUIZ 1851 answer-tap i=0 quiz=true pick=null
-QUIZ 1922 chips open=false pick=0 correct=0 head=244 rects=43,174,80,29;130,174,90,29;227,174,90,29
-QUIZ 2601 down 180,407 touch
-QUIZ 2601 up 180,407
-QUIZ 2601 boop quiz=true pick=0
-QUIZ 2697 chips open=true pick=null correct=1 head=244 rects=75,187,70,29;131,187,92,29;204,187,111,29
-QUIZ 2786 chips open=true pick=null correct=1 head=244 rects=56,180,70,29;122,180,92,29;208,180,111,29
-QUIZ 2873 chips open=true pick=null correct=1 head=244 rects=36,174,70,29;113,174,92,29;212,174,111,29
-QUIZ 3101 down 168,186 touch
-QUIZ 3101 up 168,186
-QUIZ 3101 answer-tap i=1 quiz=true pick=null
-QUIZ 3171 chips open=false pick=1 correct=1 head=244 rects=36,174,70,29;113,174,92,29;212,174,111,29
-QUIZ 3829 down 180,407 touch
-QUIZ 3829 up 180,407
-QUIZ 3829 boop quiz=true pick=1
-QUIZ 3924 chips open=true pick=null correct=2 head=244 rects=88,180,79,37;152,180,76,37;215,180,79,37
-QUIZ 4012 chips open=true pick=null correct=2 head=244 rects=71,172,79,37;147,172,76,37;221,172,79,37
-QUIZ 4095 chips open=true pick=null correct=2 head=244 rects=54,164,79,37;142,164,76,37;228,164,79,37
-QUIZ 4510 down 264,184 touch
-QUIZ 4510 up 264,184
-QUIZ 4510 answer-tap i=2 quiz=true pick=null
-QUIZ 4581 chips open=false pick=2 correct=2 head=244 rects=54,164,79,37;142,164,76,37;228,164,79,37
-QUIZ 5240 down 180,407 touch
-QUIZ 5240 up 180,407
-QUIZ 5240 boop quiz=true pick=2
-QUIZ 5334 chips open=true pick=null correct=2 head=244 rects=123,180,39,37;158,180,50,37;202,180,48,37
-QUIZ 5419 chips open=true pick=null correct=2 head=244 rects=113,172,39,37;154,172,50,37;206,172,48,37
-QUIZ 5501 chips open=true pick=null correct=2 head=244 rects=102,164,39,37;150,164,50,37;210,164,48,37
-QUIZ 6242 down 114,188 touch
-QUIZ 6242 up 114,188
-QUIZ 6242 answer-tap i=0 quiz=true pick=null
-QUIZ 6309 chips open=false pick=0 correct=2 head=244 rects=102,164,39,37;150,164,50,37;210,164,48,37
-QUIZ 6942 down 180,407 touch
-QUIZ 6942 up 180,407
-QUIZ 6942 boop quiz=true pick=0
-QUIZ 7023 chips open=true pick=null correct=0 head=244 rects=79,164,152,28;195,164,117,28;150,189,83,28
-QUIZ 7112 chips open=true pick=null correct=0 head=244 rects=61,153,152,28;198,153,117,28;144,183,83,28
-QUIZ 7198 chips open=true pick=null correct=0 head=244 rects=42,143,152,28;201,143,117,28;139,177,83,28
-QUIZ 8410 down 277,154 touch
-QUIZ 8410 up 277,154
-QUIZ 8410 answer-tap i=1 quiz=true pick=null
-QUIZ 8480 chips open=false pick=1 correct=0 head=244 rects=42,143,152,28;201,143,117,28;139,177,83,28
-QUIZ 9124 down 180,407 touch
-QUIZ 9124 up 180,407
-QUIZ 9124 boop quiz=true pick=1
-QUIZ 9207 chips open=true pick=null correct=0 head=244 rects=73,180,98,37;151,180,105,37;234,180,72,37
-QUIZ 9292 chips open=true pick=null correct=0 head=244 rects=53,172,98,37;145,172,105,37;244,172,72,37
-QUIZ 9373 chips open=true pick=null correct=0 head=244 rects=34,164,98,37;140,164,105,37;254,164,72,37
-QUIZ 11878 down 290,183 touch
-QUIZ 11878 up 290,183
-QUIZ 11878 answer-tap i=2 quiz=true pick=null
-QUIZ 11945 chips open=false pick=2 correct=0 head=244 rects=34,164,98,37;140,164,105,37;254,164,72,37
-QUIZ 12591 down 180,407 touch
-QUIZ 12591 up 180,407
-QUIZ 12591 boop quiz=true pick=2
-QUIZ 12671 chips open=true pick=null correct=0 head=244 rects=90,164,135,28;193,164,105,28;132,189,132,28
-QUIZ 12760 chips open=true pick=null correct=0 head=244 rects=73,153,135,28;196,153,105,28;123,183,132,28
-QUIZ 12844 chips open=true pick=null correct=0 head=244 rects=57,143,135,28;198,143,105,28;114,177,132,28
-QUIZ 12981 down 104,160 touch
-QUIZ 12981 up 104,160
-QUIZ 12981 answer-tap i=0 quiz=true pick=null
-QUIZ 13048 chips open=false pick=0 correct=0 head=244 rects=57,143,135,28;198,143,105,28;114,177,132,28
-QUIZ 13614 down 180,407 touch
-QUIZ 13614 up 180,407
-QUIZ 13614 boop quiz=true pick=0
-QUIZ 13710 chips open=true pick=null correct=2 head=244 rects=97,164,95,28;172,164,124,28;127,189,145,28
-QUIZ 13795 chips open=true pick=null correct=2 head=244 rects=82,153,95,28;170,153,124,28;117,183,145,28
-QUIZ 13881 chips open=true pick=null correct=2 head=244 rects=67,143,95,28;169,143,124,28;108,177,145,28
-QUIZ 14152 down 256,153 touch
-QUIZ 14152 up 256,153
-QUIZ 14152 answer-tap i=1 quiz=true pick=null
-QUIZ 14221 chips open=false pick=1 correct=2 head=244 rects=67,143,95,28;169,143,124,28;108,177,145,28
-QUIZ 14855 down 180,407 touch
-QUIZ 14855 up 180,407
-QUIZ 14855 boop quiz=true pick=1
-QUIZ 14939 chips open=true pick=null correct=0 head=244 rects=116,180,53,37;161,180,53,37;206,180,53,37
-QUIZ 15030 chips open=true pick=null correct=0 head=244 rects=104,172,53,37;157,172,53,37;211,172,53,37
-QUIZ 15111 chips open=true pick=null correct=0 head=244 rects=92,164,53,37;154,164,53,37;215,164,53,37
-QUIZ 15511 down 244,181 touch
-QUIZ 15511 up 244,181
-QUIZ 15511 answer-tap i=2 quiz=true pick=null
-QUIZ 15579 chips open=false pick=2 correct=0 head=244 rects=92,164,53,37;154,164,53,37;215,164,53,37
-QUIZ 16210 down 180,407 touch
-QUIZ 16210 up 180,407
-QUIZ 16210 boop quiz=true pick=2
-QUIZ 16290 chips open=true pick=null correct=2 head=244 rects=125,180,44,37;163,180,44,37;202,180,46,37
-QUIZ 16372 chips open=true pick=null correct=2 head=244 rects=115,172,44,37;160,172,44,37;206,172,46,37
-QUIZ 16455 chips open=true pick=null correct=2 head=244 rects=105,164,44,37;157,164,44,37;210,164,46,37
-QUIZ 17181 down 123,185 touch
-QUIZ 17181 up 123,185
-QUIZ 17181 answer-tap i=0 quiz=true pick=null
-QUIZ 17249 chips open=false pick=0 correct=2 head=244 rects=105,164,44,37;157,164,44,37;210,164,46,37
-QUIZ 17879 down 180,407 touch
-QUIZ 17879 up 180,407
-QUIZ 17879 boop quiz=true pick=0
-QUIZ 17962 chips open=true pick=null correct=1 head=244 rects=82,187,93,29;156,187,89,29;226,187,70,29
-QUIZ 18047 chips open=true pick=null correct=1 head=244 rects=65,180,93,29;151,180,89,29;234,180,70,29
-QUIZ 18129 chips open=true pick=null correct=1 head=244 rects=47,174,93,29;147,174,89,29;243,174,70,29
-QUIZ 19373 down 169,183 touch
-QUIZ 19373 up 169,183
-QUIZ 19373 answer-tap i=1 quiz=true pick=null
-QUIZ 19442 chips open=false pick=1 correct=1 head=244 rects=47,174,93,29;147,174,89,29;243,174,70,29
-QUIZ 20083 down 180,407 touch
-QUIZ 20083 up 180,407
-QUIZ 20083 boop quiz=true pick=1
-QUIZ 20176 chips open=true pick=null correct=2 head=244 rects=98,184,69,33;155,184,69,33;211,184,69,33
-QUIZ 20259 chips open=true pick=null correct=2 head=244 rects=83,177,69,33;150,177,69,33;217,177,69,33
-QUIZ 20341 chips open=true pick=null correct=2 head=244 rects=68,170,69,33;145,170,69,33;223,170,69,33
-QUIZ 22840 down 264,184 touch
-QUIZ 22840 up 264,184
-QUIZ 22840 answer-tap i=2 quiz=true pick=null
-QUIZ 22906 chips open=false pick=2 correct=2 head=244 rects=68,170,69,33;145,170,69,33;223,170,69,33
-QUIZ 23636 down 180,407 touch
-QUIZ 23636 up 180,407
-QUIZ 23636 boop quiz=true pick=2
-QUIZ 23748 chips open=true pick=null correct=1 head=244 rects=79,184,92,33;152,184,85,33;220,184,82,33
-QUIZ 23849 chips open=true pick=null correct=1 head=244 rects=43,170,92,33;142,170,85,33;235,170,82,33
-QUIZ 24096 down 84,188 touch
-QUIZ 24096 up 84,188
-QUIZ 24096 answer-tap i=0 quiz=true pick=null
-QUIZ 24181 chips open=false pick=0 correct=1 head=244 rects=43,170,92,33;142,170,85,33;235,170,82,33
-QUIZ 24866 down 180,407 touch
-QUIZ 24866 up 180,407
-QUIZ 24866 boop quiz=true pick=0
-QUIZ 24965 chips open=true pick=null correct=1 head=244 rects=94,164,109,28;179,164,119,28;150,189,83,28
-QUIZ 25068 chips open=true pick=null correct=1 head=244 rects=63,143,109,28;178,143,119,28;139,177,83,28
-QUIZ 25422 down 214,161 touch
-QUIZ 25422 up 214,161
-QUIZ 25422 answer-tap i=1 quiz=true pick=null
-QUIZ 25491 chips open=false pick=1 correct=1 head=244 rects=63,143,109,28;178,143,119,28;139,177,83,28
-QUIZ 26145 down 180,407 touch
-QUIZ 26145 up 180,407
-QUIZ 26145 boop quiz=true pick=1
-QUIZ 26238 chips open=true pick=null correct=1 head=244 rects=89,180,80,37;155,180,76,37;217,180,73,37
-QUIZ 26324 chips open=true pick=null correct=1 head=244 rects=73,172,80,37;150,172,76,37;224,172,73,37
-QUIZ 26404 chips open=true pick=null correct=1 head=244 rects=56,164,80,37;146,164,76,37;230,164,73,37
-QUIZ 26801 down 277,178 touch
-QUIZ 26801 up 277,178
-QUIZ 26801 answer-tap i=2 quiz=true pick=null
-QUIZ 26869 chips open=false pick=2 correct=1 head=244 rects=56,164,80,37;146,164,76,37;230,164,73,37
-QUIZ 27501 down 180,407 touch
-QUIZ 27501 up 180,407
-QUIZ 27501 boop quiz=true pick=2
-QUIZ 27580 chips open=true pick=null correct=0 head=244 rects=83,187,108,29;167,187,97,29;243,187,47,29
-QUIZ 27668 chips open=true pick=null correct=0 head=244 rects=65,180,108,29;164,180,97,29;254,180,47,29
-QUIZ 27749 chips open=true pick=null correct=0 head=244 rects=48,174,108,29;162,174,97,29;266,174,47,29
-QUIZ 28472 down 102,189 touch
-QUIZ 28472 up 102,189
-QUIZ 28472 answer-tap i=0 quiz=true pick=null
-QUIZ 28538 chips open=false pick=0 correct=0 head=244 rects=48,174,108,29;162,174,97,29;266,174,47,29
-QUIZ 29186 down 180,407 touch
-QUIZ 29186 up 180,407
-QUIZ 29186 boop quiz=true pick=0
-QUIZ 29282 chips open=true pick=null correct=1 head=244 rects=80,184,108,33;165,184,92,33;239,184,56,33
-QUIZ 29367 chips open=true pick=null correct=1 head=244 rects=62,177,108,33;162,177,92,33;249,177,56,33
-QUIZ 29450 chips open=true pick=null correct=1 head=244 rects=44,170,108,33;160,170,92,33;260,170,56,33
-QUIZ 30639 down 192,190 touch
-QUIZ 30639 up 192,190
-QUIZ 30639 answer-tap i=1 quiz=true pick=null
-QUIZ 30707 chips open=false pick=1 correct=1 head=244 rects=44,170,108,33;160,170,92,33;260,170,56,33
-QUIZ 31353 down 180,407 touch
-QUIZ 31353 up 180,407
-QUIZ 31353 boop quiz=true pick=1
-QUIZ 31448 chips open=true pick=null correct=0 head=244 rects=109,154,193,33;90,184,126,33;188,184,112,33
-QUIZ 31534 chips open=true pick=null correct=0 head=244 rects=96,142,193,33;73,177,126,33;190,177,112,33
-QUIZ 31616 chips open=true pick=null correct=0 head=244 rects=84,130,193,33;57,170,126,33;191,170,112,33
-QUIZ 34143 down 269,181 touch
-QUIZ 34143 up 269,181
-QUIZ 34143 answer-tap i=2 quiz=true pick=null
-QUIZ 34211 chips open=false pick=2 correct=0 head=244 rects=84,130,193,33;57,170,126,33;191,170,112,33
-QUIZ 34850 down 180,407 touch
-QUIZ 34850 up 180,407
-QUIZ 34850 boop quiz=true pick=2
-QUIZ 34930 chips open=true pick=null correct=0 head=244 rects=115,187,56,29;161,187,55,29;206,187,53,29
-QUIZ 35011 chips open=true pick=null correct=0 head=244 rects=103,180,56,29;157,180,55,29;211,180,53,29
-QUIZ 35090 chips open=true pick=null correct=0 head=244 rects=91,174,56,29;154,174,55,29;216,174,53,29
-QUIZ 35291 down 122,187 touch
-QUIZ 35291 up 122,187
-QUIZ 35291 answer-tap i=0 quiz=true pick=null
-QUIZ 35361 chips open=false pick=0 correct=0 head=244 rects=91,174,56,29;154,174,55,29;216,174,53,29
-QUIZ 36006 down 180,407 touch
-QUIZ 36006 up 180,407
-QUIZ 36006 boop quiz=true pick=0
-QUIZ 36100 chips open=true pick=null correct=2 head=244 rects=93,164,105,28;175,164,125,28;138,189,115,28
-QUIZ 36186 chips open=true pick=null correct=2 head=244 rects=77,153,105,28;174,153,125,28;130,183,115,28
-QUIZ 36268 chips open=true pick=null correct=2 head=244 rects=62,143,105,28;174,143,125,28;122,177,115,28
-QUIZ 36542 down 224,159 touch
-QUIZ 36542 up 224,159
-QUIZ 36542 answer-tap i=1 quiz=true pick=null
-QUIZ 36610 chips open=false pick=1 correct=2 head=244 rects=62,143,105,28;174,143,125,28;122,177,115,28
-QUIZ 37248 down 180,407 touch
-QUIZ 37248 up 180,407
-QUIZ 37248 boop quiz=true pick=1
-QUIZ 37329 chips open=true pick=null correct=2 head=244 rects=85,187,104,29;166,187,65,29;219,187,77,29
-QUIZ 37414 chips open=true pick=null correct=2 head=244 rects=68,180,104,29;164,180,65,29;226,180,77,29
-QUIZ 37499 chips open=true pick=null correct=2 head=244 rects=50,174,104,29;161,174,65,29;233,174,77,29
-QUIZ 37898 down 252,183 touch
-QUIZ 37898 up 252,183
-QUIZ 37898 answer-tap i=2 quiz=true pick=null
-QUIZ 37964 chips open=false pick=2 correct=2 head=244 rects=50,174,104,29;161,174,65,29;233,174,77,29
-QUIZ 38529 down 180,407 touch
-QUIZ 38529 up 180,407
-QUIZ 38529 boop quiz=true pick=2
-QUIZ 38626 chips open=true pick=null correct=2 head=244 rects=110,164,93,28;183,164,92,28;139,189,112,28
-QUIZ 38711 chips open=true pick=null correct=2 head=244 rects=97,153,93,28;183,153,92,28;132,183,112,28
-QUIZ 38793 chips open=true pick=null correct=2 head=244 rects=84,143,93,28;184,143,92,28;124,177,112,28
-QUIZ 39528 down 140,155 touch
-QUIZ 39528 up 140,155
-QUIZ 39528 answer-tap i=0 quiz=true pick=null
-QUIZ 39597 chips open=false pick=0 correct=2 head=244 rects=84,143,93,28;184,143,92,28;124,177,112,28
-QUIZ 40228 down 180,407 touch
-QUIZ 40228 up 180,407
-QUIZ 40228 boop quiz=true pick=0
-QUIZ 40309 chips open=true pick=null correct=0 head=244 rects=89,184,84,33;156,184,90,33;228,184,59,33
-QUIZ 40390 chips open=true pick=null correct=0 head=244 rects=72,177,84,33;152,177,90,33;236,177,59,33
-QUIZ 40476 chips open=true pick=null correct=0 head=244 rects=56,170,84,33;147,170,90,33;245,170,59,33
-QUIZ 41600 down 188,188 touch
-QUIZ 41600 up 188,188
-QUIZ 41600 answer-tap i=1 quiz=true pick=null
-QUIZ 41669 chips open=false pick=1 correct=0 head=244 rects=56,170,84,33;147,170,90,33;245,170,59,33
-QUIZ 42297 down 180,407 touch
-QUIZ 42297 up 180,407
-QUIZ 42297 boop quiz=true pick=1
-QUIZ 42383 chips open=true pick=null correct=2 head=244 rects=107,180,45,37;147,180,68,37;204,180,68,37
-QUIZ 42466 chips open=true pick=null correct=2 head=244 rects=94,172,45,37;141,172,68,37;208,172,68,37
-QUIZ 42550 chips open=true pick=null correct=2 head=244 rects=80,164,45,37;135,164,68,37;212,164,68,37
-QUIZ 45054 down 232,188 touch
-QUIZ 45054 up 232,188
-QUIZ 45054 answer-tap i=2 quiz=true pick=null
-QUIZ 45122 chips open=false pick=2 correct=2 head=244 rects=80,164,45,37;135,164,68,37;212,164,68,37
+QUIZ 1557 down 180,407 touch
+QUIZ 1557 up 180,407
+QUIZ 1557 boop quiz=null pick=null
+QUIZ 1651 chips open=true pick=null correct=1 head=244 rects=85,154,87,33;155,154,163,33;135,184,123,33
+QUIZ 1771 chips open=true pick=null correct=1 head=244 rects=51,130,87,33;146,130,163,33;118,170,123,33
+QUIZ 1922 down 107,164 touch
+QUIZ 1922 up 107,164
+QUIZ 1922 boop quiz=true pick=null
+QUIZ 1998 chips open=false pick=-1 correct=1 head=244 rects=51,130,87,33;146,130,163,33;118,170,123,33
+QUIZ 3664 down 180,407 touch
+QUIZ 3664 up 180,407
+QUIZ 3664 boop quiz=true pick=-1
+QUIZ 3765 chips open=true pick=null correct=1 head=244 rects=91,164,106,28;174,164,130,28;147,189,90,28
+QUIZ 3885 chips open=true pick=null correct=1 head=244 rects=59,143,106,28;171,143,130,28;135,177,90,28
+QUIZ 4171 down 249,155 touch
+QUIZ 4245 up 249,155
+QUIZ 4245 answer-tap i=1 quiz=true pick=null
+QUIZ 4318 chips open=false pick=1 correct=1 head=244 rects=59,143,106,28;171,143,130,28;135,177,90,28
+QUIZ 5001 down 180,407 touch
+QUIZ 5001 up 180,407
+QUIZ 5001 boop quiz=true pick=1
+QUIZ 5102 chips open=true pick=null correct=0 head=244 rects=79,184,71,33;137,184,103,33;219,184,84,33
+QUIZ 5193 chips open=true pick=null correct=0 head=244 rects=61,177,71,33;129,177,103,33;226,177,84,33
+QUIZ 5279 chips open=true pick=null correct=0 head=244 rects=43,170,71,33;122,170,103,33;233,170,84,33
+QUIZ 5705 down 271,188 touch
+QUIZ 5705 up 271,188
+QUIZ 5705 answer-tap i=2 quiz=true pick=null
+QUIZ 5777 chips open=false pick=2 correct=0 head=244 rects=43,170,71,33;122,170,103,33;233,170,84,33
+QUIZ 6439 down 180,407 touch
+QUIZ 6439 up 180,407
+QUIZ 6439 boop quiz=true pick=2
+QUIZ 6525 chips open=true pick=null correct=0 head=244 rects=130,180,39,37;166,180,39,37;201,180,39,37
+QUIZ 6612 chips open=true pick=null correct=0 head=244 rects=121,172,39,37;163,172,39,37;205,172,39,37
+QUIZ 6695 chips open=true pick=null correct=0 head=244 rects=112,164,39,37;160,164,39,37;209,164,39,37
+QUIZ 7412 down 124,188 touch
+QUIZ 7412 up 124,188
+QUIZ 7412 answer-tap i=0 quiz=true pick=null
+QUIZ 7484 chips open=false pick=0 correct=0 head=244 rects=112,164,39,37;160,164,39,37;209,164,39,37
+QUIZ 8162 down 180,407 touch
+QUIZ 8162 up 180,407
+QUIZ 8162 boop quiz=true pick=0
+QUIZ 8266 chips open=true pick=null correct=0 head=244 rects=95,164,117,28;186,164,107,28;144,189,98,28
+QUIZ 8356 chips open=true pick=null correct=0 head=244 rects=80,153,117,28;187,153,107,28;138,183,98,28
+QUIZ 8452 chips open=true pick=null correct=0 head=244 rects=65,143,117,28;188,143,107,28;131,177,98,28
+QUIZ 9632 down 258,154 touch
+QUIZ 9632 up 258,154
+QUIZ 9632 answer-tap i=1 quiz=true pick=null
+QUIZ 9704 chips open=false pick=1 correct=0 head=244 rects=65,143,117,28;188,143,107,28;131,177,98,28
+QUIZ 10363 down 180,407 touch
+QUIZ 10363 up 180,407
+QUIZ 10363 boop quiz=true pick=1
+QUIZ 10448 chips open=true pick=null correct=1 head=244 rects=69,189,85,28;136,189,107,28;220,189,97,28
+QUIZ 10540 chips open=true pick=null correct=1 head=244 rects=49,183,85,28;128,183,107,28;227,183,97,28
+QUIZ 10624 chips open=true pick=null correct=1 head=244 rects=29,177,85,28;120,177,107,28;234,177,97,28
+QUIZ 13152 down 283,191 touch
+QUIZ 13152 up 283,191
+QUIZ 13152 answer-tap i=2 quiz=true pick=null
+QUIZ 13223 chips open=false pick=2 correct=1 head=244 rects=29,177,85,28;120,177,107,28;234,177,97,28
+QUIZ 13874 down 180,407 touch
+QUIZ 13874 up 180,407
+QUIZ 13874 boop quiz=true pick=2
+QUIZ 13957 chips open=true pick=null correct=1 head=244 rects=98,180,68,37;155,180,68,37;212,180,68,37
+QUIZ 14042 chips open=true pick=null correct=1 head=244 rects=83,172,68,37;150,172,68,37;217,172,68,37
+QUIZ 14124 chips open=true pick=null correct=1 head=244 rects=69,164,68,37;146,164,68,37;223,164,68,37
+QUIZ 14265 down 93,187 touch
+QUIZ 14265 up 93,187
+QUIZ 14265 answer-tap i=0 quiz=true pick=null
+QUIZ 14337 chips open=false pick=0 correct=1 head=244 rects=69,164,68,37;146,164,68,37;223,164,68,37
+QUIZ 14998 down 180,407 touch
+QUIZ 14998 up 180,407
+QUIZ 14998 boop quiz=true pick=0
+QUIZ 15081 chips open=true pick=null correct=0 head=244 rects=90,164,117,28;181,164,122,28;146,189,93,28
+QUIZ 15168 chips open=true pick=null correct=0 head=244 rects=74,153,117,28;181,153,122,28;140,183,93,28
+QUIZ 15252 chips open=true pick=null correct=0 head=244 rects=57,143,117,28;181,143,122,28;133,177,93,28
+QUIZ 15533 down 266,153 touch
+QUIZ 15533 up 266,153
+QUIZ 15533 answer-tap i=1 quiz=true pick=null
+QUIZ 15603 chips open=false pick=1 correct=0 head=244 rects=57,143,117,28;181,143,122,28;133,177,93,28
+QUIZ 16259 down 180,407 touch
+QUIZ 16259 up 180,407
+QUIZ 16259 boop quiz=true pick=1
+QUIZ 16342 chips open=true pick=null correct=0 head=244 rects=82,184,73,33;141,184,95,33;217,184,84,33
+QUIZ 16428 chips open=true pick=null correct=0 head=244 rects=64,177,73,33;134,177,95,33;223,177,84,33
+QUIZ 16518 chips open=true pick=null correct=0 head=244 rects=46,170,73,33;127,170,95,33;230,170,84,33
+QUIZ 16931 down 276,185 touch
+QUIZ 16931 up 276,185
+QUIZ 16931 answer-tap i=2 quiz=true pick=null
+QUIZ 17002 chips open=false pick=2 correct=0 head=244 rects=46,170,73,33;127,170,95,33;230,170,84,33
+QUIZ 17656 down 180,407 touch
+QUIZ 17656 up 180,407
+QUIZ 17656 boop quiz=true pick=2
+QUIZ 17739 chips open=true pick=null correct=2 head=244 rects=126,180,50,37;170,180,39,37;205,180,39,37
+QUIZ 17823 chips open=true pick=null correct=2 head=244 rects=117,172,50,37;168,172,39,37;210,172,39,37
+QUIZ 17908 chips open=true pick=null correct=2 head=244 rects=107,164,50,37;166,164,39,37;214,164,39,37
+QUIZ 18657 down 127,185 touch
+QUIZ 18657 up 127,185
+QUIZ 18657 answer-tap i=0 quiz=true pick=null
+QUIZ 18727 chips open=false pick=0 correct=2 head=244 rects=107,164,50,37;166,164,39,37;214,164,39,37
+QUIZ 19380 down 180,407 touch
+QUIZ 19380 up 180,407
+QUIZ 19380 boop quiz=true pick=0
+QUIZ 19462 chips open=true pick=null correct=1 head=244 rects=87,180,80,37;152,180,80,37;217,180,77,37
+QUIZ 19549 chips open=true pick=null correct=1 head=244 rects=70,172,80,37;147,172,80,37;223,172,77,37
+QUIZ 19633 chips open=true pick=null correct=1 head=244 rects=53,164,80,37;141,164,80,37;230,164,77,37
+QUIZ 20882 down 161,175 touch
+QUIZ 20882 up 161,175
+QUIZ 20882 answer-tap i=1 quiz=true pick=null
+QUIZ 20955 chips open=false pick=1 correct=1 head=244 rects=53,164,80,37;141,164,80,37;230,164,77,37
+QUIZ 21629 down 180,407 touch
+QUIZ 21629 up 180,407
+QUIZ 21629 boop quiz=true pick=1
+QUIZ 21725 chips open=true pick=null correct=1 head=244 rects=90,180,91,37;163,180,79,37;228,180,58,37
+QUIZ 21818 chips open=true pick=null correct=1 head=244 rects=73,172,91,37;160,172,79,37;236,172,58,37
+QUIZ 21902 chips open=true pick=null correct=1 head=244 rects=57,164,91,37;157,164,79,37;245,164,58,37
+QUIZ 24411 down 280,180 touch
+QUIZ 24411 up 280,180
+QUIZ 24411 answer-tap i=2 quiz=true pick=null
+QUIZ 24482 chips open=false pick=2 correct=1 head=244 rects=57,164,91,37;157,164,79,37;245,164,58,37
+QUIZ 25133 down 180,407 touch
+QUIZ 25133 up 180,407
+QUIZ 25133 boop quiz=true pick=2
+QUIZ 25217 chips open=true pick=null correct=0 head=244 rects=76,184,95,33;151,184,64,33;205,184,109,33
+QUIZ 25305 chips open=true pick=null correct=0 head=244 rects=57,177,95,33;146,177,64,33;209,177,109,33
+QUIZ 25390 chips open=true pick=null correct=0 head=244 rects=38,170,95,33;141,170,64,33;213,170,109,33
+QUIZ 25532 down 81,188 touch
+QUIZ 25532 up 81,188
+QUIZ 25532 answer-tap i=0 quiz=true pick=null
+QUIZ 25604 chips open=false pick=0 correct=0 head=244 rects=38,170,95,33;141,170,64,33;213,170,109,33
+QUIZ 26274 down 180,407 touch
+QUIZ 26274 up 180,407
+QUIZ 26274 boop quiz=true pick=0
+QUIZ 26372 chips open=true pick=null correct=0 head=244 rects=100,187,81,29;164,187,60,29;213,187,63,29
+QUIZ 26459 chips open=true pick=null correct=0 head=244 rects=86,180,81,29;162,180,60,29;219,180,63,29
+QUIZ 26543 chips open=true pick=null correct=0 head=244 rects=71,174,81,29;159,174,60,29;225,174,63,29
+QUIZ 26820 down 177,193 touch
+QUIZ 26820 up 177,193
+QUIZ 26820 answer-tap i=1 quiz=true pick=null
+QUIZ 26890 chips open=false pick=1 correct=0 head=244 rects=71,174,81,29;159,174,60,29;225,174,63,29
+QUIZ 27532 down 180,407 touch
+QUIZ 27532 up 180,407
+QUIZ 27532 boop quiz=true pick=1
+QUIZ 27614 chips open=true pick=null correct=1 head=244 rects=106,187,56,29;152,187,59,29;201,187,72,29
+QUIZ 27703 chips open=true pick=null correct=1 head=244 rects=93,180,56,29;147,180,59,29;204,180,72,29
+QUIZ 27787 chips open=true pick=null correct=1 head=244 rects=80,174,56,29;142,174,59,29;208,174,72,29
+QUIZ 28206 down 255,185 touch
+QUIZ 28206 up 255,185
+QUIZ 28206 answer-tap i=2 quiz=true pick=null
+QUIZ 28278 chips open=false pick=2 correct=1 head=244 rects=80,174,56,29;142,174,59,29;208,174,72,29
+QUIZ 28935 down 180,407 touch
+QUIZ 28935 up 180,407
+QUIZ 28935 boop quiz=true pick=2
+QUIZ 29020 chips open=true pick=null correct=0 head=244 rects=118,180,50,37;162,180,50,37;205,180,50,37
+QUIZ 29106 chips open=true pick=null correct=0 head=244 rects=107,172,50,37;158,172,50,37;210,172,50,37
+QUIZ 29187 chips open=true pick=null correct=0 head=244 rects=96,164,50,37;155,164,50,37;214,164,50,37
+QUIZ 29879 down 121,183 touch
+QUIZ 29879 up 121,183
+QUIZ 29879 answer-tap i=0 quiz=true pick=null
+QUIZ 29949 chips open=false pick=0 correct=0 head=244 rects=96,164,50,37;155,164,50,37;214,164,50,37
+QUIZ 30615 down 180,407 touch
+QUIZ 30615 up 180,407
+QUIZ 30615 boop quiz=true pick=0
+QUIZ 30713 chips open=true pick=null correct=2 head=244 rects=70,189,84,28;137,189,111,28;222,189,92,28
+QUIZ 30806 chips open=true pick=null correct=2 head=244 rects=50,183,84,28;129,183,111,28;230,183,92,28
+QUIZ 30892 chips open=true pick=null correct=2 head=244 rects=30,177,84,28;121,177,111,28;238,177,92,28
+QUIZ 32137 down 160,194 touch
+QUIZ 32137 up 160,194
+QUIZ 32137 answer-tap i=1 quiz=true pick=null
+QUIZ 32207 chips open=false pick=1 correct=2 head=244 rects=30,177,84,28;121,177,111,28;238,177,92,28
+QUIZ 32861 down 180,407 touch
+QUIZ 32861 up 180,407
+QUIZ 32861 boop quiz=true pick=1
+QUIZ 32944 chips open=true pick=null correct=0 head=244 rects=93,184,81,33;159,184,73,33;218,184,67,33
+QUIZ 33030 chips open=true pick=null correct=0 head=244 rects=77,177,81,33;155,177,73,33;225,177,67,33
+QUIZ 33113 chips open=true pick=null correct=0 head=244 rects=62,170,81,33;151,170,73,33;232,170,67,33
+QUIZ 35646 down 279,181 touch
+QUIZ 35646 up 279,181
+QUIZ 35646 answer-tap i=2 quiz=true pick=null
+QUIZ 35717 chips open=false pick=2 correct=0 head=244 rects=62,170,81,33;151,170,73,33;232,170,67,33
+QUIZ 36369 down 180,407 touch
+QUIZ 36369 up 180,407
+QUIZ 36369 boop quiz=true pick=2
+QUIZ 36452 chips open=true pick=null correct=0 head=244 rects=92,180,70,37;150,180,70,37;208,180,81,37
+QUIZ 36538 chips open=true pick=null correct=0 head=244 rects=76,172,70,37;145,172,70,37;213,172,81,37
+QUIZ 36623 chips open=true pick=null correct=0 head=244 rects=60,164,70,37;139,164,70,37;218,164,81,37
+QUIZ 36764 down 99,181 touch
+QUIZ 36764 up 99,181
+QUIZ 36764 answer-tap i=0 quiz=true pick=null
+QUIZ 36836 chips open=false pick=0 correct=0 head=244 rects=60,164,70,37;139,164,70,37;218,164,81,37
+QUIZ 37513 down 180,407 touch
+QUIZ 37513 up 180,407
+QUIZ 37513 boop quiz=true pick=0
+QUIZ 37612 chips open=true pick=null correct=1 head=244 rects=69,187,76,29;130,187,143,29;240,187,69,29
+QUIZ 37703 chips open=true pick=null correct=1 head=244 rects=49,180,76,29;121,180,143,29;251,180,69,29
+QUIZ 37791 chips open=true pick=null correct=1 head=244 rects=29,174,76,29;112,174,143,29;262,174,69,29
+QUIZ 38070 down 169,191 touch
+QUIZ 38070 up 169,191
+QUIZ 38070 answer-tap i=1 quiz=true pick=null
+QUIZ 38141 chips open=false pick=1 correct=1 head=244 rects=29,174,76,29;112,174,143,29;262,174,69,29
+QUIZ 38821 down 180,407 touch
+QUIZ 38821 up 180,407
+QUIZ 38821 boop quiz=true pick=1
+QUIZ 38919 chips open=true pick=null correct=1 head=244 rects=75,164,138,28;181,164,141,28;146,189,93,28
+QUIZ 39007 chips open=true pick=null correct=1 head=244 rects=56,153,138,28;181,153,141,28;140,183,93,28
+QUIZ 39097 chips open=true pick=null correct=1 head=244 rects=37,143,138,28;182,143,141,28;134,177,93,28
+QUIZ 39521 down 157,185 touch
+QUIZ 39521 up 157,185
+QUIZ 39521 answer-tap i=2 quiz=true pick=null
+QUIZ 39594 chips open=false pick=2 correct=1 head=244 rects=37,143,138,28;182,143,141,28;134,177,93,28
+QUIZ 40267 down 180,407 touch
+QUIZ 40267 up 180,407
+QUIZ 40267 boop quiz=true pick=2
+QUIZ 40350 chips open=true pick=null correct=2 head=244 rects=73,189,78,28;135,189,88,28;204,189,114,28
+QUIZ 40440 chips open=true pick=null correct=2 head=244 rects=53,183,78,28;127,183,88,28;208,183,114,28
+QUIZ 40523 chips open=true pick=null correct=2 head=244 rects=33,177,78,28;118,177,88,28;213,177,114,28
+QUIZ 41279 down 80,189 touch
+QUIZ 41279 up 80,189
+QUIZ 41279 answer-tap i=0 quiz=true pick=null
+QUIZ 41351 chips open=false pick=0 correct=2 head=244 rects=33,177,78,28;118,177,88,28;213,177,114,28
+QUIZ 42003 down 180,407 touch
+QUIZ 42003 up 180,407
+QUIZ 42003 boop quiz=true pick=0
+QUIZ 42089 chips open=true pick=null correct=1 head=244 rects=95,164,94,28;169,164,130,28;144,189,97,28
+QUIZ 42179 chips open=true pick=null correct=1 head=244 rects=80,153,94,28;167,153,130,28;138,183,97,28
+QUIZ 42267 chips open=true pick=null correct=1 head=244 rects=64,143,94,28;165,143,130,28;131,177,97,28
+QUIZ 43468 down 224,158 touch
+QUIZ 43468 up 224,158
+QUIZ 43468 answer-tap i=1 quiz=true pick=null
+QUIZ 43540 chips open=false pick=1 correct=1 head=244 rects=64,143,94,28;165,143,130,28;131,177,97,28
+QUIZ 44218 down 180,407 touch
+QUIZ 44218 up 180,407
+QUIZ 44218 boop quiz=true pick=1
+QUIZ 44315 chips open=true pick=null correct=2 head=244 rects=83,154,121,33;178,154,136,33;161,184,53,33
+QUIZ 44401 chips open=true pick=null correct=2 head=244 rects=65,142,121,33;177,142,136,33;157,177,53,33
+QUIZ 44487 chips open=true pick=null correct=2 head=244 rects=48,130,121,33;177,130,136,33;154,170,53,33
+QUIZ 46903 down 170,192 touch
+QUIZ 46903 up 170,192
+QUIZ 46903 answer-tap i=2 quiz=true pick=null
+QUIZ 46975 chips open=false pick=2 correct=2 head=244 rects=48,130,121,33;177,130,136,33;154,170,53,33
