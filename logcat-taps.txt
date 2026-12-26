@@ -1,0 +1,45 @@
+--------- beginning of main
+12-26 11:59:49.557 I/QuippetsGallery( 5610): bound=true id=3
+12-26 11:59:52.249 I/QuippetsGallery( 5610): tap 1 clicked=true
+12-26 11:59:52.250 D/QuippetsWidget( 5610): boop received
+12-26 11:59:52.269 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:52.296 D/QuippetsWidget( 5610): boop done
+12-26 11:59:52.376 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:52.509 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:52.620 D/QuippetsWidget( 5610): frame 3 shown
+12-26 11:59:52.645 I/QuippetsGallery( 5610): tap 2 clicked=true
+12-26 11:59:52.660 D/QuippetsWidget( 5610): boop received
+12-26 11:59:52.686 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:52.717 D/QuippetsWidget( 5610): boop done
+12-26 11:59:52.778 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:52.917 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:53.028 D/QuippetsWidget( 5610): frame 3 shown
+12-26 11:59:53.045 I/QuippetsGallery( 5610): tap 3 clicked=true
+12-26 11:59:53.046 D/QuippetsWidget( 5610): boop received
+12-26 11:59:53.090 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:53.113 D/QuippetsWidget( 5610): boop done
+12-26 11:59:53.178 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:53.318 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:53.428 D/QuippetsWidget( 5610): frame 3 shown
+12-26 11:59:53.445 I/QuippetsGallery( 5610): tap 4 clicked=true
+12-26 11:59:53.446 D/QuippetsWidget( 5610): boop received
+12-26 11:59:53.468 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:53.491 D/QuippetsWidget( 5610): boop done
+12-26 11:59:53.560 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:53.701 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:53.811 D/QuippetsWidget( 5610): frame 3 shown
+12-26 11:59:53.863 I/QuippetsGallery( 5610): tap 5 clicked=true
+12-26 11:59:53.868 D/QuippetsWidget( 5610): boop received
+12-26 11:59:53.889 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:53.927 D/QuippetsWidget( 5610): boop done
+12-26 11:59:54.009 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:54.159 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:54.245 I/QuippetsGallery( 5610): tap 6 clicked=true
+12-26 11:59:54.246 D/QuippetsWidget( 5610): boop received
+12-26 11:59:54.263 D/QuippetsWidget( 5610): frame 0 shown
+12-26 11:59:54.295 D/QuippetsWidget( 5610): boop done
+12-26 11:59:54.360 D/QuippetsWidget( 5610): frame 1 shown
+12-26 11:59:54.498 D/QuippetsWidget( 5610): frame 2 shown
+12-26 11:59:54.608 D/QuippetsWidget( 5610): frame 3 shown
+12-26 11:59:54.729 D/QuippetsWidget( 5610): frame 4 shown
+12-26 11:59:56.915 D/QuippetsWidget( 5610): frame 5 shown
