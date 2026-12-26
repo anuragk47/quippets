@@ -45,6 +45,17 @@ class SeatingScreen extends StatefulWidget {
 class _SeatingScreenState extends DayGameState<SeatingScreen, SeatingGame> {
   @override
   Pet get host => widget.host;
+
+  /// Your pet drives, unless it has a seat today: then another of your pets
+  /// does, or any that isn't on the bus.
+  late final Pet _driver = [host.id, ...Pp.state.adopted, 'dog', ...Pp.reg.all.map((p) => p.id)]
+          .where((id) => !game.puzzle.seats.contains(id))
+          .map(Pp.reg.byId)
+          .whereType<Pet>()
+          .firstOrNull ??
+      host;
+  String get _driverName => Pp.state.nameOf(_driver.id, _driver.name);
+
   @override
   GameId get gameId => GameId.seating;
   @override
@@ -290,7 +301,7 @@ class _SeatingScreenState extends DayGameState<SeatingScreen, SeatingGame> {
               child: SizedBox(
                 height: 52,
                 child: Row(children: [
-                  MoodSprite(host, mood: _says.$2),
+                  MoodSprite(_driver, mood: _says.$2),
                   const SizedBox(width: 8),
                   const PxIcon('wheel', size: 24, color: G.faint),
                   const SizedBox(width: 8),
@@ -389,7 +400,7 @@ class _SeatingScreenState extends DayGameState<SeatingScreen, SeatingGame> {
       ],
       SizedBox(height: gap),
       Row(children: [
-        Expanded(child: GameButton(helps > 0 ? 'Ask $hostName · $helps left' : 'No help left', ink: helps > 0 ? C.accent : G.faint, onTap: _ask)),
+        Expanded(child: GameButton(helps > 0 ? 'Ask $_driverName · $helps left' : 'No help left', ink: helps > 0 ? C.accent : G.faint, onTap: _ask)),
         const SizedBox(width: 8),
         Expanded(
           child: GameButton.main(

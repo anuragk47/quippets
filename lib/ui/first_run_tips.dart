@@ -184,8 +184,8 @@ class _TipCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      liveRegion: true,
       container: true,
+      explicitChildNodes: true, // Skip and Next stay buttons of their own
       child: Material(
         type: MaterialType.transparency,
         child: Container(
@@ -197,9 +197,15 @@ class _TipCard extends StatelessWidget {
             boxShadow: const [BoxShadow(color: C.shadow, offset: Offset(0, 6))],
           ),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(title, style: px(20, w: 700, color: C.accent, height: 1.15)),
-            const SizedBox(height: 4),
-            Text(body, style: px(15, color: C.ink, height: 1.35)),
+            Semantics(
+              liveRegion: true,
+              container: true,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(title, style: px(20, w: 700, color: C.accent, height: 1.15)),
+                const SizedBox(height: 4),
+                Text(body, style: px(15, color: C.ink, height: 1.35)),
+              ]),
+            ),
             if (gestures) ...[
               const SizedBox(height: 10),
               const _GestureGrid(),

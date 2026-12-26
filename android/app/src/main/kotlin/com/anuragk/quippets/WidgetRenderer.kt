@@ -242,8 +242,8 @@ object WidgetRenderer {
         // ---- Open icon (its tap area is a view at the same spot) ----
         drawIcon(cv, dp, w - (4 + 38) * dp, 4 * dp, iconOpen)
 
-        // ---- Boops so far, under the bubble (as on the pet's page) ----
-        if (boops != null && boops > 0 && mode == Mode.NORMAL) drawBoops(ctx, cv, dp, w.toFloat(), h.toFloat(), boops)
+        // ---- Boops so far, over the pet, so the bubble gets the full height ----
+        if (boops != null && boops > 0 && mode == Mode.NORMAL) drawBoops(ctx, cv, dp, boops)
 
         @Suppress("UNUSED_VARIABLE") val keep = spriteCx
         return bmp
@@ -276,17 +276,16 @@ object WidgetRenderer {
         return if (tenths >= 1_000 || tenths % 10 == 0) "${tenths / 10}$mark" else "${tenths / 10}.${tenths % 10}$mark"
     }
 
-    /** "123 boops" in a small chip at the bottom right. */
-    private fun drawBoops(ctx: Context, cv: Canvas, dp: Float, w: Float, h: Float, n: Int) {
+    /** "123 boops" in a small chip at the top left (as on iOS). */
+    private fun drawBoops(ctx: Context, cv: Canvas, dp: Float, n: Int) {
         val num = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 700); textSize = 12.5f * dp; color = 0xFFFFCF4A.toInt() }
         val word = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face(ctx, 600); textSize = 11f * dp; color = 0xE6FFFFFF.toInt() }
         val a = shortCount(n)
         val b = if (n == 1) " boop" else " boops"
         val tw = num.measureText(a) + word.measureText(b)
-        val ch = 20 * dp
-        val right = w - 12 * dp
-        val bottom = h - 6 * dp
-        val r = RectF(right - tw - 16 * dp, bottom - ch, right, bottom)
+        val left = 10 * dp
+        val top = 10 * dp
+        val r = RectF(left, top, left + tw + 16 * dp, top + 20 * dp)
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x4D000000 }
         cv.drawRoundRect(r, 7 * dp, 7 * dp, p)
         val base = r.centerY() + 4.3f * dp
@@ -312,7 +311,9 @@ object WidgetRenderer {
         }
     }
 
-    private const val MIN_LINE = 12f
+    /** Smallest text below the open icon, then beside it (dp). */
+    private const val MIN_BELOW = 12f
+    private const val MIN_BESIDE = 10f
 
     /** Line text size in dp by length: big for short lines, smaller for long ones. */
     private fun lineSize(n: Int): Float = when {
@@ -325,12 +326,10 @@ object WidgetRenderer {
     private fun drawBubble(ctx: Context, cv: Canvas, dp: Float, w: Float, h: Float, left0: Float, line: WidgetStore.Line, tail: Boolean) {
         val right = w - 12 * dp
         val left = left0
-        val maxW = min(right - left, 236 * dp)
-        if (maxW < 60 * dp) return
+        if (right - left < 60 * dp) return
         val padH = 10 * dp
         val padV = 7 * dp
-        val bottom = h - 30 * dp
-        val topLimit = 46 * dp
+        val bottom = h - 12 * dp
 
         val tagPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = face(ctx, 700); textSize = 10.5f * dp; color = ON_BUBBLE_MUTE
@@ -338,13 +337,16 @@ object WidgetRenderer {
         val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = face(ctx, 600); color = ON_BUBBLE
         }
-        val innerW = (maxW - padH * 2).roundToInt().coerceAtLeast(10)
         val tagH = 14 * dp
         val gap = 2 * dp
-        val avail = bottom - topLimit - padV * 2 - tagH - gap
+        // Below the open icon, or (see below) beside it.
+        var topLimit = 46 * dp
+        var maxW = min(right - left, 236 * dp)
+        fun innerW() = (maxW - padH * 2).roundToInt().coerceAtLeast(10)
+        fun avail() = bottom - topLimit - padV * 2 - tagH - gap
         fun build(size: Float, maxLines: Int = Int.MAX_VALUE): StaticLayout {
             textPaint.textSize = size * dp
-            return StaticLayout.Builder.obtain(line.text, 0, line.text.length, textPaint, innerW)
+            return StaticLayout.Builder.obtain(line.text, 0, line.text.length, textPaint, innerW())
                 .setAlignment(Layout.Alignment.ALIGN_NORMAL)
                 .setLineSpacing(0f, 1.12f)
                 .setIncludePad(false)
@@ -354,20 +356,32 @@ object WidgetRenderer {
         }
         // Short lines start big, long ones small (same length steps as the
         // app's widgetLineSize in bubble_fit.dart); then step down until the
-        // whole line fits, and only cut it with "…" at the smallest size.
+        // whole line fits. Lines too long for that go up beside the open icon,
+        // a little narrower, and are only cut with "…" at the smallest size.
         var size = lineSize(line.text.codePointCount(0, line.text.length))
         var layout = build(size)
-        while (layout.height > avail && size > MIN_LINE) {
-            size = max(MIN_LINE, size - 1f)
+        while (layout.height > avail() && size > MIN_BELOW) {
+            size = max(MIN_BELOW, size - 1f)
             layout = build(size)
         }
-        if (layout.height > avail) {
+        val besideW = min(w - 44 * dp - left, 296 * dp)
+        if (layout.height > avail() && besideW >= 60 * dp) {
+            topLimit = 8 * dp
+            maxW = besideW
+            size = MIN_BELOW + 2f
+            layout = build(size)
+            while (layout.height > avail() && size > MIN_BESIDE) {
+                size -= 1f
+                layout = build(size)
+            }
+        }
+        if (layout.height > avail()) {
             val lineH = textPaint.fontSpacing * 1.12f
-            layout = build(size, max(1, floor(avail / lineH).toInt()))
+            layout = build(size, max(1, floor(avail() / lineH).toInt()))
         }
         var textW = 0f
         for (i in 0 until layout.lineCount) textW = max(textW, layout.getLineWidth(i))
-        val tag = TextUtils.ellipsize(line.tag, tagPaint, innerW - 9 * dp, TextUtils.TruncateAt.END).toString()
+        val tag = TextUtils.ellipsize(line.tag, tagPaint, innerW() - 9 * dp, TextUtils.TruncateAt.END).toString()
         val tagW = 9 * dp + tagPaint.measureText(tag)
         val bw = min(maxW, max(textW, tagW) + padH * 2)
         val bh = padV * 2 + tagH + gap + layout.height

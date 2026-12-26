@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app.dart';
 import '../../core/models.dart';
+import '../../core/press.dart';
 import '../../core/tokens.dart';
 import '../../stage/face.dart' show Mood;
 import '../../stage/pet_stage.dart' show paintPetPose;
@@ -270,12 +271,7 @@ class _TapTileState extends State<TapTile> {
         enabled: tap != null,
         mouseCursor: tap != null ? (widget.bare ? SystemMouseCursors.grab : SystemMouseCursors.click) : MouseCursor.defer,
         onShowFocusHighlight: (v) => setState(() => _focus = v),
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onTap?.call();
-            return null;
-          }),
-        },
+        actions: pressActions(() => widget.onTap?.call()),
         child: widget.bare || tap == null ? w : GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: w),
       ),
     );
@@ -570,9 +566,10 @@ class GamePage extends StatelessWidget {
     final shape = shapeOf(size, web: kIsWeb);
     final big = size.width >= 800 && size.height >= 700;
     // iPhone Duo's camera is at the top right of its small screen. Usually
-    // the safe area keeps the whole strip under it clear.
+    // the safe area keeps the whole strip under it clear, and nothing at the
+    // top, so leave a gap there.
     final duo = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && size.width >= 440 && size.width < 600 && size.height < 720;
-    final top = duo ? pad.top : pad.top + (pad.top > 50 ? 3 : (big ? 12 : (kIsWeb ? 14 : 8)));
+    final top = duo ? max(pad.top, 12.0) : pad.top + (pad.top > 50 ? 3 : (big ? 12 : (kIsWeb ? 14 : 8)));
     final side = big ? 32.0 : 16.0;
     final bodyTop = top + 44 + (big ? 16 : (size.height < 800 ? 8 : 12));
     final bottom = max(pad.bottom, big ? 24.0 : 12.0);

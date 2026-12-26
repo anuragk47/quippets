@@ -1,17 +1,22 @@
 name: Deploy web to GitHub Pages
 
+# Every push to main goes live. Publishing a release builds the site again and
+# attaches it as a zip, without deploying: that code is live since its merge.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
-  contents: read
+  contents: write  # to attach the zip to a release
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'release' && 'web-release' || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -21,6 +26,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # tools/version.sh counts commits for the build number
+
+      - name: The release's tag matches the app's version
+        if: github.event_name == 'release'
+        run: |
+          [ "$GITHUB_REF_NAME" = "v$(tools/version.sh name)" ] || {
+            echo "::error::The tag is $GITHUB_REF_NAME, but the app is version $(tools/version.sh name)"; exit 1; }
 
       - uses: subosito/flutter-action@v2
         with:
@@ -44,12 +55,23 @@ jobs:
       - name: Build
         run: flutter build web --release $(tools/version.sh flags) --base-href /${{ github.event.repository.name }}/
 
+      - name: Zip the site
+        run: (cd build/web && zip -qr ../../quippets-web.zip .) && ls -l quippets-web.zip
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" quippets-web.zip --clobber
+
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'release'
         with:
           path: build/web
 
   deploy:
     needs: build
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

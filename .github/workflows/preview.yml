@@ -74,3 +74,6 @@ jobs:
           if git rev-parse --verify ci/preview >/dev/null 2>&1; then git checkout -qf ci/preview; else git checkout -qf --orphan ci/preview && git rm -rfq .; fi
           rm -rf "shots/$B" && mkdir -p shots && cp -r "/tmp/out/$B" "shots/$B"
           git add shots && git commit -qm "Preview shots for $B" && git push origin ci/preview
+      # A button that couldn't be pressed means the screenshots show the wrong page.
+      - name: Every page opened
+        run: cat tools/bench/shots/web-errors.txt && grep -qx none tools/bench/shots/web-errors.txt

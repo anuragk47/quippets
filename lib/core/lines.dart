@@ -417,7 +417,8 @@ class LinePicker {
     } else {
       final pool = _randomPool.where((x) {
         if (x.name == s.lastCat[pet.id]) return false;
-        if (x == Cat.day && s.shownOn['day:${pet.id}'] == today) return false;
+        // A widget may show its queue days later, when "this week" is over.
+        if (x == Cat.day && (reserve || s.shownOn['day:${pet.id}'] == today)) return false;
         if (x == Cat.pun) return pet.puns.isNotEmpty || lib.count(x) > 0;
         return lib.count(x) > 0;
       }).toList();
@@ -435,7 +436,7 @@ class LinePicker {
       s.lastCat[pet.id] = c.name;
     }
     final line = _pick(pet, c, displayName, reserve: reserve);
-    if (c == Cat.day) s.shownOn['day:${pet.id}'] = today;
+    if (c == Cat.day && !reserve) s.shownOn['day:${pet.id}'] = today;
     s.touch(notify: false);
     return line;
   }
@@ -489,18 +490,29 @@ class LinePicker {
     final list = lib.plain[c] ?? const <String>[];
     if (list.isEmpty) return sound();
     final ids = lib.plainIds[c]!;
-    final i = _choose(ids, reserve: reserve);
+    // A widget may say its lines much later, so none with a boop count in it.
+    final i = _choose(ids, reserve: reserve, skip: reserve ? _counted(c, list, ids) : const {});
     var text = list[i];
     if (const {Cat.roast, Cat.office, Cat.rap}.contains(c)) {
-      text = text
-          .replaceAll('{boops}', '${s.todayBoops(pet.id)}')
-          .replaceAll('{total}', '${s.boops[pet.id] ?? 0}')
-          .replaceAll('{pet}', displayName);
+      text = _count(text, '{boops}', s.todayBoops(pet.id));
+      text = _count(text, '{total}', s.boops[pet.id] ?? 0).replaceAll('{pet}', displayName);
     }
     // Rap verses are written "line one / line two" and show on two lines.
     if (c == Cat.rap) text = text.replaceAll(' / ', '\n');
     return _line(c, text, ids[i]);
   }
+
+  /// Fills in a boop count, "1 boop" and "1 time" included.
+  static String _count(String text, String token, int n) {
+    if (n == 1) text = text.replaceAll('$token boops', '1 boop').replaceAll('$token times', '1 time');
+    return text.replaceAll(token, '$n');
+  }
+
+  final Map<Cat, Set<String>> _countedIds = {};
+
+  /// The lines of [c] that mention how often the pet's been booped.
+  Set<String> _counted(Cat c, List<String> list, List<String> ids) =>
+      _countedIds[c] ??= {for (var i = 0; i < list.length; i++) if (list[i].contains('{boops}') || list[i].contains('{total}')) ids[i]};
 
   Line _quizLine({bool reserve = false}) {
     final i = _choose(lib.quizIds, reserve: reserve);

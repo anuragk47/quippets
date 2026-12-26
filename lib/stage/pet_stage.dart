@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import '../core/config.dart';
 import '../core/lines.dart';
 import '../core/models.dart';
+import '../core/press.dart';
 import '../core/sfx.dart';
 import '../core/tokens.dart';
 import 'bubble_fit.dart';
@@ -298,7 +299,6 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     if (o == null || !mounted || o.$1 != widget.pet.id) return;
     WidgetBridge.openedLine.value = null;
     _show(o.$2, fromWidget: true);
-    _pendingAnswer = o.$2.answer;
   }
 
   @override
@@ -672,6 +672,8 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     _wake();
     _line = l;
     _quizPick = null;
+    // Any other line takes the riddle's place, so its answer goes too.
+    _pendingAnswer = l.answer;
     widget.onLine?.call(l);
     if (!fromWidget) widget.onSaid?.call(l);
     _lineT0 = _now;
@@ -751,14 +753,12 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
     }
     final pending = _pendingAnswer;
     if (pending != null) {
-      _pendingAnswer = null;
       _show(Line('answer', catMeta[Cat.riddle]!.dot, pending));
       _feelAfterBoop(Mood.joy, idleFor, comboHit);
       return;
     }
     final l = widget.nextLine();
     _show(l);
-    if (l.answer != null) _pendingAnswer = l.answer;
     final mood = _moodFor(l);
     _putOn(comboHit ? Wear.partyHat : _wearFor(l, mood), _lineDur.clamp(2200.0, 4200.0).toDouble());
     _feelAfterBoop(mood, idleFor, comboHit);
@@ -898,12 +898,7 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
       // Drawn before it first moves (while its page slides in).
       _scene.place(_size, widget.pet.habitat, widget.frame?.horizon ?? .74);
       return FocusableActionDetector(
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            _boop();
-            return null;
-          }),
-        },
+        actions: pressActions(_boop),
         onShowFocusHighlight: (v) => setState(() => _focused = v),
         mouseCursor: _dragging ? SystemMouseCursors.grabbing : SystemMouseCursors.click,
         child: Semantics(
@@ -933,9 +928,16 @@ class _PetStageState extends State<PetStage> with SingleTickerProviderStateMixin
                 decoration: BoxDecoration(
                   borderRadius: widget.frame == null ? BorderRadius.circular(widget.radius) : null,
                   color: hab,
-                  border: _focused ? Border.all(color: C.accent, width: 3) : null,
                   boxShadow: widget.frame == null ? const [BoxShadow(color: C.edge, offset: Offset(0, 5))] : null,
                 ),
+                // Drawn on top: a border in the decoration would shrink the
+                // drawing, and the scenery would jump.
+                foregroundDecoration: _focused
+                    ? BoxDecoration(
+                        borderRadius: widget.frame == null ? BorderRadius.circular(widget.radius) : null,
+                        border: Border.all(color: C.accent, width: 3),
+                      )
+                    : null,
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   children: [

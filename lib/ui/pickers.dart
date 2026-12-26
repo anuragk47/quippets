@@ -231,7 +231,8 @@ class SaysSummary extends StatelessWidget {
           } else if (v.isRandom) {
             sub = 'A bit of every personality.';
           } else if (v.cats.length == 1) {
-            sub = catMeta[v.cats.first]!.desc;
+            final c = catMeta[v.cats.first]!;
+            sub = v.label == 'Custom' ? '${c.label}: ${c.desc[0].toLowerCase()}${c.desc.substring(1)}' : c.desc;
           } else {
             sub = v.ordered.map((c) => catMeta[c]!.label).join(', ');
           }
@@ -274,7 +275,7 @@ class PetChoice extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             PetSprite(pet, size: 40),
             const SizedBox(height: 4),
-            Text(Pp.state.nameOf(pet.id, pet.name), maxLines: 1, overflow: TextOverflow.ellipsis, style: px(13, w: selected ? 700 : 400)),
+            FitName(Pp.state.nameOf(pet.id, pet.name), style: px(13, w: selected ? 700 : 400)),
             if (note != null) Text(note!, maxLines: 2, textAlign: TextAlign.center, style: px(11, color: C.mute, height: 1.15)),
           ]),
         ),
