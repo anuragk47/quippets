@@ -14,8 +14,8 @@ class StoreLinks {
   /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
   static const String androidBetaGuide = 'guide/#android';
 
-  /// The App Store listing, live since 30 Dec 2026. No country in the link, so
-  /// Apple opens each visitor's own store.
+  /// The App Store listing, live since 30 Dec 2026. No country in the link:
+  /// iPhones and iPads open their own store; browsers may show the US page.
   static const String? ios = 'https://apps.apple.com/app/id6852423617';
 
   /// Settings > About the app > "Rate on Play Store". Opens the Play Store
