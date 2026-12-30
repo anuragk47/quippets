@@ -9,10 +9,10 @@
 <p align="center">
   <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="74"></a>&nbsp;
   <a href="https://anuragk47.github.io/quippets/guide/#android"><img src="docs/readme/btn-android.svg" alt="Join the Android beta on Google Play" width="252" height="74"></a>&nbsp;
-  <a href="https://apps.apple.com/us/app/quippets-pixel-pets/id6852423617"><img src="docs/readme/btn-ios.svg" alt="Download for iOS on the App Store" width="252" height="74"></a>
+  <a href="https://apps.apple.com/app/id6852423617"><img src="docs/readme/btn-ios.svg" alt="Download for iOS on the App Store" width="252" height="74"></a>
 </p>
 
-<p align="center">Free · open source · no ads · Web, <a href="https://apps.apple.com/us/app/quippets-pixel-pets/id6852423617">iPhone and iPad</a>, Android (early access on Google Play) · <a href="https://anuragk47.github.io/quippets/guide/">guide</a></p>
+<p align="center">Free · open source · no ads · Web, <a href="https://apps.apple.com/app/id6852423617">iPhone and iPad</a>, Android (early access on Google Play) · <a href="https://anuragk47.github.io/quippets/guide/">guide</a></p>
 
 <p align="center">
   <img src="docs/readme/shot-pick.png" alt="Pick your pets: a grid of pixel pets, with limited Christmas specials on top and a penguin saying hello" width="195">
@@ -100,7 +100,7 @@ Android, iOS and web share one version. `tools/version.sh set 1.2.3` changes it 
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
 - **All pets:** showcased collections on top (the Christmas pets), filters, Wake everyone, a page for each pet you haven't adopted yet, adopt and swap.
 - **Settings:** sound and haptics (set separately for widgets on Android), change my pets, add a widget (in the app) or get the app (on the web), save or load a backup file (web only for now), rate on Google Play (Android) or the App Store (iOS), credits, start over.
-- **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android opens the [beta guide](https://anuragk47.github.io/quippets/guide/#android) until the Play Store listing is public (`StoreLinks.androidBeta` in `lib/core/config.dart`); iOS opens the [App Store](https://apps.apple.com/us/app/quippets-pixel-pets/id6852423617).
+- **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android opens the [beta guide](https://anuragk47.github.io/quippets/guide/#android) until the Play Store listing is public (`StoreLinks.androidBeta` in `lib/core/config.dart`); iOS opens the [App Store](https://apps.apple.com/app/id6852423617).
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
 
 Everything is saved on your device with shared_preferences (localStorage on the web).

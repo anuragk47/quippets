@@ -14,8 +14,9 @@ class StoreLinks {
   /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
   static const String androidBetaGuide = 'guide/#android';
 
-  /// The App Store listing, live since 30 Dec 2026.
-  static const String? ios = 'https://apps.apple.com/us/app/quippets-pixel-pets/id6852423617';
+  /// The App Store listing, live since 30 Dec 2026. No country in the link, so
+  /// Apple opens each visitor's own store.
+  static const String? ios = 'https://apps.apple.com/app/id6852423617';
 
   /// Settings > About the app > "Rate on Play Store". Opens the Play Store
   /// app straight on Quippets; [android] is the fallback if it can't.
