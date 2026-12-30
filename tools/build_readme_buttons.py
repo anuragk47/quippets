@@ -7,7 +7,7 @@ body is drawn pixel by pixel and the text is Pixelify Sans turned into
 outlines, so the buttons stay crisp at any size and need no fonts on GitHub.
 Needs fonttools (pip install fonttools).
 
-When the Play Store or App Store listing goes live, change that button's
+When the Play Store listing goes live, change the Android button's
 'sub' text below (e.g. to 'Get it on') and rerun, then update its link in
 README.md.
 """
@@ -29,7 +29,7 @@ BUTTONS = [
     # file, sub, label, icon, fill, shade, light, ink
     ('btn-web.svg', 'Play now on', 'Web', 'globe', '#FFCF4A', '#D9A21F', '#FFE79A', '#2A1A00'),
     ('btn-android.svg', 'Join the beta on', 'Android', 'download', '#7CD4FF', '#4AA3D6', '#BDEBFF', '#06263A'),
-    ('btn-ios.svg', 'Coming soon', 'iOS', 'download', '#F4EFFC', '#C9BFE0', '#FFFFFF', '#1A1430'),
+    ('btn-ios.svg', 'Download for', 'iOS', 'download', '#F4EFFC', '#C9BFE0', '#FFFFFF', '#1A1430'),
 ]
 
 # Same masks as PxIcon in lib/ui/kit.dart

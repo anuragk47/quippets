@@ -128,7 +128,7 @@ Scope (built):
 - Nickname. All pets with filters (Everyone, Mine, seasonal tab, habitats) and "Wake everyone" (each pet does its signature move, particles, sound and a speech bubble, 110 ms apart). Non-adopted pets open in a page that slides in from the right; swipe right to go back. "Adopt <pet>" (asks who goes back when you already have 3).
 - Settings: pixel-style switches for sound and haptics (in the Android app: the Sound & feel grid, see v1), change my pets, get the app, About (about the app, about the developer with links, free and open source, credits), start over, version footer.
 - Licences (PR #3, #4): the Pixbits MIT licence and both font OFL texts ship as assets and are registered with Flutter's LicenseRegistry; Settings → Credits has an "Open-source licences" row that opens Flutter's licence page.
-- **Header on every page: "Get the app" with Android and iOS buttons.** Placeholders ("Coming soon") until `StoreLinks` in `lib/core/config.dart` is filled in.
+- **Header on every page: "Get the app" with Android and iOS buttons.** iOS opens the App Store (live since 30 Dec 2026); links are in `StoreLinks` in `lib/core/config.dart`.
 - Layouts: below 1200px, a bottom nav (content capped at 720px); from 1200px, a side rail, the full header with both store buttons, a two-column pet page. Sheets become centred dialogs from 900px.
 
 Web differences from the app design:
