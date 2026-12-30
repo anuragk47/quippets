@@ -20,7 +20,7 @@ Got dependencies!
 Try `flutter pub outdated` for more information.
 Analyzing quippets...                                           
 
-   info • Type could be non-nullable. Try changing the type to be non-nullable • lib/core/config.dart:18:24 • unnecessary_nullable_for_final_variable_declarations
+   info • Type could be non-nullable. Try changing the type to be non-nullable • lib/core/config.dart:19:24 • unnecessary_nullable_for_final_variable_declarations
    info • Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check • lib/games/ui/play_sheet.dart:88:9 • use_build_context_synchronously
    info • Use 'isNotEmpty' instead of 'length' to test whether the collection is empty. Try rewriting the expression to use 'isNotEmpty' • lib/stage/wear.dart:316:36 • prefer_is_empty
 warning • Unused import: 'kit.dart'. Try removing the import directive • lib/ui/nav_pill.dart:7:8 • unused_import
