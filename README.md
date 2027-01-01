@@ -7,23 +7,25 @@
 <p align="center"><b>Tiny pixel pets that never stop talking. Boop one for a pun, a fortune, a riddle or a gentle roast you probably earned.</b></p>
 
 <p align="center">
-  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="74"></a>&nbsp;
-  <a href="https://anuragk47.github.io/quippets/guide/#android"><img src="docs/readme/btn-android.svg" alt="Join the Android beta on Google Play" width="252" height="74"></a>&nbsp;
-  <a href="https://apps.apple.com/app/id6852423617"><img src="docs/readme/btn-ios.svg" alt="Download for iOS on the App Store" width="252" height="74"></a>
+  <a href="https://anuragk47.github.io/quippets/"><img src="docs/readme/btn-web.svg" alt="Play now on Web" width="252" height="84"></a>&nbsp;
+  <a href="https://play.google.com/store/apps/details?id=com.anuragk.quippets"><img src="docs/readme/btn-android.svg" alt="Download for Android on Google Play" width="252" height="84"></a>&nbsp;
+  <a href="https://apps.apple.com/app/id6852423617"><img src="docs/readme/btn-ios.svg" alt="Download for iOS on the App Store" width="252" height="84"></a>
 </p>
 
-<p align="center">Free · open source · no ads · Web, <a href="https://apps.apple.com/app/id6852423617">iPhone and iPad</a>, Android (early access on Google Play) · <a href="https://anuragk47.github.io/quippets/guide/">guide</a></p>
+<p align="center">Free · open source · no ads · <a href="https://anuragk47.github.io/quippets/">Web</a>, <a href="https://play.google.com/store/apps/details?id=com.anuragk.quippets">Android</a>, <a href="https://apps.apple.com/app/id6852423617">iPhone and iPad</a> · <a href="https://anuragk47.github.io/quippets/guide/">guide</a></p>
 
 <p align="center">
-  <img src="docs/readme/shot-pick.png" alt="Pick your pets: a grid of pixel pets, with limited Christmas specials on top and a penguin saying hello" width="195">
-  <img src="docs/readme/shot-cat.png" alt="Ginger cat surrounded by hearts after being petted, saying 'You're toast-ally amazing.'" width="195">
-  <img src="docs/readme/shot-frog.png" alt="Frog leaping mid-boop with sparkles and a fun fact in its speech bubble" width="195">
-  <img src="docs/readme/shot-penguin.png" alt="Penguin underwater sharing a hot take about moon-watching" width="195">
+  <img src="docs/readme/shot-cat.png" alt="Ginger cat laughing in a meadow after a boop, saying 'That boop was purr-fect.'" width="195">
+  <img src="docs/readme/shot-play.png" alt="The Play sheet: four daily puzzles, each marked New today, and a Quiz" width="195">
+  <img src="docs/readme/shot-walk.png" alt="One long walk: a cat follows a winding path through a garden, eating treats on the way home" width="195">
+  <img src="docs/readme/shot-all.png" alt="All pets: a grid of pixel pets, from Elf and Reindeer to Ginger cat, Frog and Bee" width="195">
+</p>
+
+<p align="center">
+  <img src="docs/readme/shot-widget.png" alt="A home-screen widget: a goldfish under the sea saying 'Blub! I'm small, shiny and full of opinions.'" width="400">
 </p>
 
 **New here?** The [guide](https://anuragk47.github.io/quippets/guide/) shows how to get Quippets on [Android](https://anuragk47.github.io/quippets/guide/#android), [iOS](https://anuragk47.github.io/quippets/guide/#ios) and the [web](https://anuragk47.github.io/quippets/guide/#web).
-
-**Android:** Quippets is in early access on Google Play. Join the tester group, become a tester and install it from Play; the [Android guide](https://anuragk47.github.io/quippets/guide/#android) walks through it in 7 taps. (CI also publishes a sideloadable APK on the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest) for development; it can't update a Play install.)
 
 ## What your pets do
 
@@ -34,11 +36,11 @@
   - **One long walk:** find the one route home that eats every treat.
   - **Seating plan:** seat six fussy pets so they're all happy.
   - **Chewed word:** your pet ate some of the letters. Use the clue to fill them in.
-- **Live on your home screen.** On Android, boop your pet from a widget. Leave it alone and it nods off in a nightcap.
+- **Live on your home screen.** Boop your pet from a widget on Android, iPhone or iPad. Leave it alone and it nods off in a nightcap.
 
-There are 35 pets to adopt, up to three at a time, including five Christmas ones that stay all year. More are coming.
+There are 35 pets to adopt, with more coming. Have up to three at a time. The five Christmas ones stay all year.
 
-One Flutter codebase makes the web app (live), the Android app (early access) and the iOS app (on the App Store), with a native home-screen widget on Android and iOS. Early design decisions are in [docs/implementation-plan.md](docs/implementation-plan.md).
+One Flutter codebase makes the website, the Android app and the iOS app, with a native home-screen widget on Android and iOS. Early design decisions are in [docs/implementation-plan.md](docs/implementation-plan.md).
 
 ## Repo layout
 
@@ -49,7 +51,7 @@ One Flutter codebase makes the web app (live), the Android app (early access) an
 | `tools/` | Scripts that rebuild pet files, faces, sounds, widget art and the README buttons, and check lines and puzzles; `tools/games/` makes the daily puzzles; `tools/bench/` has the web benchmark and preview screenshots; `tools/android_ci.sh` and `tools/ios_ci.sh` drive the Android emulator and iOS simulator in CI |
 | `docs/readme/` | Buttons and screenshots for this README (`tools/build_readme_buttons.py`, `tools/readme_shots.py`) |
 | `docs/` | Implementation plan |
-| `.github/workflows/` | `deploy-web.yml` publishes the site, `android.yml` builds the APK and `ios.yml` builds the iOS app on every push to `main`; `preview.yml` screenshots other branches; `perf.yml` runs the web benchmark on demand |
+| `.github/workflows/` | `deploy-web.yml` publishes the site, `android.yml` builds the Android app and `ios.yml` builds the iOS app on every push to `main`; `preview.yml` screenshots other branches; `perf.yml` runs the web benchmark on demand |
 
 ## Testing switches
 
@@ -70,6 +72,10 @@ flutter run -d chrome
 ## Deploy
 
 Every push to `main` runs `.github/workflows/deploy-web.yml`: check lines and puzzles, analyze, test, `flutter build web --base-href /quippets/`, then publish to GitHub Pages. Nothing to do by hand.
+
+## Test builds
+
+Every push to `main` also puts an APK on the [android-latest release](https://github.com/anuragk47/quippets/releases/tag/android-latest), for trying changes before they reach Google Play. It can't update the Google Play version, and uninstalling that one deletes your pets, so most people should get Quippets from the stores.
 
 ## Version
 
@@ -92,15 +98,15 @@ Android, iOS and web share one version. `tools/version.sh set 1.2.3` changes it 
 - **Personality:** Random (default), or any mix of 14 kinds of lines grouped into seven personalities: Goofball (Puns, Riddles: two taps, question then answer), Sassy (Gentle roasts, Hot takes), Sweetheart (Cheesy lines, Pep talks), Mystic (Fortune cookie, Quotes), Corporate buddy (Office memes), Rapper (Rap verses, shown on two lines) and Brainy (Fun facts, Quiz: general-knowledge questions with three answer buttons on the pet page, shown as a riddle with A/B/C choices on widgets; New words, This week in history). Pets make their own sounds when you pet, toss or wake them. The pet page shows the personality's name, or Custom for any other mix. In the sheet, your pet shows each personality's face and outfit: a party hat, sparkles, an ID card on a lanyard, shades and a gold chain, glasses.
 - **Faces and outfits:** pets change their face to suit the line, and sometimes put something on: shades, a crown, a graduation cap, a wizard hat, headphones and more (`lib/stage/reactions.dart` decides, `lib/stage/wear.dart` draws).
 - **Play:** the four daily games and the Quiz. See [Daily games](#daily-games).
-- **Home-screen widget** (Android and iOS apps, 4×2):
+- **Home-screen widget** (4×2 on Android; Medium, Large and, on iPad, Extra Large on iOS):
   - tap to boop: the pet reacts and says its next line; five fast taps make it dizzy
   - the arrow opens the pet's page, still saying the same line
   - same faces and outfits as the app, a boop counter, and a scene that follows the clock
   - left alone, it gets bored after 3 hours and falls asleep after 8 (sooner at night)
 - **Share:** a share button on every pet page makes a 4:5 picture of the pet saying its last line (or a sound, if it hasn't said anything yet), with its nickname and the Quippets link. Phones open the share sheet; desktop browsers save the picture and copy the link. The link (`?pet=fox`) opens that pet, or picks it for someone new.
 - **All pets:** showcased collections on top (the Christmas pets), filters, Wake everyone, a page for each pet you haven't adopted yet, adopt and swap.
-- **Settings:** sound and haptics (set separately for widgets on Android), change my pets, add a widget (in the app) or get the app (on the web), save or load a backup file (web only for now), rate on Google Play (Android) or the App Store (iOS), credits, start over.
-- **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. Android opens the [beta guide](https://anuragk47.github.io/quippets/guide/#android) until the Play Store listing is public (`StoreLinks.androidBeta` in `lib/core/config.dart`); iOS opens the [App Store](https://apps.apple.com/app/id6852423617).
+- **Settings:** sound and haptics (set separately for widgets on Android), change my pets, add a widget (in the app) or get the app (on the web), save or load a backup file, rate on Google Play (Android) or the App Store (iOS), credits, start over.
+- **Get the app** (web): Android and iOS buttons at the top right from 900px; narrower, a Get the app button in the pet's card and at the top of All pets and Settings. They open [Google Play](https://play.google.com/store/apps/details?id=com.anuragk.quippets) and the [App Store](https://apps.apple.com/app/id6852423617); the links are `StoreLinks` in `lib/core/config.dart`.
 - **Loading:** a pixel loading screen in `web/index.html` while Flutter starts, then a short in-app loader.
 
 Everything is saved on your device with shared_preferences (localStorage on the web).
