@@ -677,14 +677,10 @@ class StoreButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget b(String store, String sub, String? url, [VoidCallback? also, VoidCallback? instead]) => Pressable(
+    Widget b(String store, String sub, String? url, [VoidCallback? also]) => Pressable(
           onTap: () {
             also?.call();
-            if (instead != null) {
-              instead();
-            } else {
-              openStore(context, url);
-            }
+            openStore(context, url);
           },
           height: compact ? 40 : 52,
           radius: radius,
@@ -701,9 +697,7 @@ class StoreButtons extends StatelessWidget {
             ]),
           ]),
         );
-    final a = StoreLinks.androidBeta
-        ? b('Android', 'Join the beta on', StoreLinks.android, onAndroid, () => openStore(context, Uri.base.resolve(StoreLinks.androidBetaGuide).toString()))
-        : b('Android', 'Get it on', StoreLinks.android, onAndroid);
+    final a = b('Android', 'Download for', StoreLinks.android, onAndroid);
     final i = b('iOS', 'Download for', StoreLinks.ios);
     if (stacked) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, const SizedBox(height: 10), i]);

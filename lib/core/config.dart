@@ -1,18 +1,7 @@
-/// Store links for the 'Get the app' buttons. Leave null to show
-/// 'Coming soon'. Fill these in when the apps go live (v1, v2).
+/// Store links for the 'Get the app' buttons.
 class StoreLinks {
-  /// The Play Store listing. Used once [androidBeta] is false.
+  /// The Play Store listing, public since 1 Jan 2027.
   static const String android = 'https://play.google.com/store/apps/details?id=com.anuragk.quippets';
-
-  /// While Quippets is in closed testing on Google Play, the Android button
-  /// opens the step-by-step guide ([androidBetaGuide]) instead of the
-  /// listing (which only testers can see). Set to false on launch day.
-  static const bool androidBeta = true;
-
-  /// The guide page (web/guide/index.html) on its Android tab, relative to the
-  /// site. Its links: the tester Google Group (groups.google.com/g/quippetstesters)
-  /// and the Play opt-in page (play.google.com/apps/testing/com.anuragk.quippets).
-  static const String androidBetaGuide = 'guide/#android';
 
   /// The App Store listing, live since 30 Dec 2026. No country in the link:
   /// iPhones and iPads open their own store; browsers may show the US page.

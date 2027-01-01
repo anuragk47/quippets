@@ -1,109 +1,33 @@
-"""Takes the README screenshots from a local web build.
+"""Makes the README's screenshots from the app captures CI takes.
 
-    flutter build web --release --base-href /
-    python3 tools/readme_shots.py build/web docs/readme/raw
+    git worktree add /tmp/store origin/ci/store-shots
+    git worktree add /tmp/android origin/ci/android-shots
+    python3 tools/readme_shots.py /tmp/store /tmp/android
+
+Writes docs/readme/shot-*.png, with rounded corners. Needs Pillow.
 """
-import functools
-import http.server
-import json
 import os
 import sys
-import threading
 
-from playwright.sync_api import sync_playwright
+from PIL import Image, ImageDraw
 
-SITE, OUT = sys.argv[1], sys.argv[2]
-os.makedirs(OUT, exist_ok=True)
-
-handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=SITE)
-server = http.server.ThreadingHTTPServer(('127.0.0.1', 8765), handler)
-threading.Thread(target=server.serve_forever, daemon=True).start()
-URL = 'http://127.0.0.1:8765/'
+STORE, ANDROID = sys.argv[1], sys.argv[2]
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs/readme')
+WIDTH = 585  # 3x the 195 they're shown at
 
 
-def seeded(pets, last):
-    state = {
-        'adopted': pets, 'lastPet': last, 'pickedPets': True, 'sawGetApp': True,
-        'sound': False, 'haptics': False, 'boops': {last: 128},
-    }
-    # shared_preferences stores JSON-encoded values; one more dumps makes it a JS string literal
-    value = json.dumps(json.dumps(json.dumps(state)))
-    return f"localStorage.setItem('flutter.quippets.v1', {value});"
+def save(im, name, width, radius):
+    im = im.convert('RGB')
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    mask = Image.new('L', (im.width * 4, im.height * 4))
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, mask.width - 1, mask.height - 1), radius * 4, fill=255)
+    im.putalpha(mask.resize(im.size, Image.LANCZOS))
+    im.save(f'{OUT}/shot-{name}.png', optimize=True)
+    print(f'shot-{name}.png', im.size)
 
 
-def semantics(page):
-    page.evaluate("""() => { const p = document.querySelector('flt-semantics-placeholder');
-        if (p) p.click(); }""")
-    page.wait_for_timeout(800)
+for name, src in [('cat', 'cat-b'), ('play', 'play'), ('walk', 'walk'), ('all', 'all')]:
+    save(Image.open(f'{STORE}/android/{src}.png'), name, WIDTH, 48)
 
-
-def tap_label(page, label):
-    el = page.locator(f'flt-semantics[aria-label="{label}"], [role="button"][aria-label*="{label}"]').first
-    box = el.bounding_box()
-    page.mouse.click(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
-
-
-def stage_center(page):
-    # The pet stage is the big area between header and nav; aim a bit above the middle.
-    vw, vh = page.viewport_size['width'], page.viewport_size['height']
-    return vw / 2, vh * 0.42
-
-
-with sync_playwright() as p:
-    browser = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
-    phone = dict(viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True)
-
-    # 1. Pick your pets (fresh start)
-    ctx = browser.new_context(**phone)
-    page = ctx.new_page()
-    page.goto(URL)
-    page.wait_for_timeout(9000)
-    page.screenshot(path=f'{OUT}/pick.png')
-    semantics(page)
-    # Pick three pets if their buttons are labelled
-    for name in ['Cat', 'Frog', 'Penguin']:
-        try:
-            tap_label(page, name)
-            page.wait_for_timeout(900)
-        except Exception as e:  # noqa: BLE001
-            print('pick', name, e)
-    page.screenshot(path=f'{OUT}/pick-selected.png')
-    ctx.close()
-
-    # 2. A pet page with a line, a few frames after a boop
-    for pet, others in [('cat', ['frog', 'penguin']), ('frog', ['cat', 'penguin']), ('penguin', ['cat', 'frog'])]:
-        ctx = browser.new_context(**phone)
-        ctx.add_init_script(seeded([pet] + others, pet))
-        page = ctx.new_page()
-        page.goto(URL)
-        page.wait_for_timeout(9000)
-        page.screenshot(path=f'{OUT}/pet-{pet}-idle.png')
-        x, y = stage_center(page)
-        page.mouse.click(x, y)
-        for ms in (250, 700, 1500):
-            page.wait_for_timeout(ms if ms == 250 else ms - 250)
-            page.screenshot(path=f'{OUT}/pet-{pet}-{ms}.png')
-        # Hold to pet: hearts
-        page.wait_for_timeout(2500)
-        page.mouse.move(x, y)
-        page.mouse.down()
-        page.wait_for_timeout(1400)
-        page.screenshot(path=f'{OUT}/pet-{pet}-hold.png')
-        page.mouse.up()
-        page.wait_for_timeout(900)
-        page.screenshot(path=f'{OUT}/pet-{pet}-hold-after.png')
-
-        if pet == 'cat':
-            semantics(page)
-            try:
-                tap_label(page, 'All pets')
-                page.wait_for_timeout(2000)
-                page.screenshot(path=f'{OUT}/all.png')
-            except Exception as e:  # noqa: BLE001
-                print('all pets', e)
-        ctx.close()
-
-
-    browser.close()
-server.shutdown()
-print('\n'.join(sorted(os.listdir(OUT))))
+# The widget, cut out of the emulator's home screen.
+save(Image.open(f'{ANDROID}/add-3-home.png').crop((57, 223, 1023, 809)), 'widget', 800, 60)
